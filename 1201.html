@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>만나 큐티</title>
+<meta property="og:title" content="12/1(화) 큐티 · 이사야 43:1–13">
+<meta property="og:description" content="하나님은 왜 실패한 우리를 여전히 사랑하시고 증인으로 부르실까요?">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3eee5; --ink0:#1f1a14; --gold:#c9a25a; --ink:#2b241c; --ink2:#6b5f4e; --line:#d9cfbc;
+    --sun:#c8772a; --sun2:#f0b26a; --card:#fffaf0; --sky:#3f6d8e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:clamp(15px,4.1vw,18px)}
+  html.f1{font-size:clamp(13.5px,3.6vw,16px)} html.f3{font-size:clamp(17px,4.8vw,21px)}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;
+    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 3px)}
+  .wrap{max-width:560px;margin:0 auto;padding:.8rem 1.1rem 4rem}
+  h1,h2,blockquote.key{font-family:'Gowun Batang',serif}
+
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem .6rem;font-size:.8rem;color:var(--ink2);padding:0 .1rem}
+  .topRight{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+  .bgm{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+  .bgm.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+  .bgm.on .bar{display:inline-flex;gap:2px;align-items:flex-end;height:.8rem}
+  .bgm .bar{display:none}
+  .bgm .bar i{width:2px;background:#fff;animation:eq .8s ease-in-out infinite}
+  .bgm .bar i:nth-child(2){animation-delay:.2s}.bgm .bar i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+  .langsw{display:inline-flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.15rem}
+  .langsw button{font:inherit;font-size:.8rem;background:transparent;border:0;border-radius:999px;padding:.2rem .55rem;color:var(--ink2);cursor:pointer;line-height:1.3}
+  .langsw button.on{background:var(--sun);color:#fff}
+  .fs button{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.15rem .55rem;margin-left:.25rem;color:var(--ink2);cursor:pointer}
+  .fs button.on{background:var(--sun);color:#fff;border-color:var(--sun)}
+  .fs b:nth-child(2){font-size:.75rem}.fs b:nth-child(3){font-size:.95rem}.fs b:nth-child(4){font-size:1.15rem}
+
+  header{position:relative;margin:.9rem -1.1rem 0;padding:5.5rem 1.4rem 1.6rem;text-align:left;color:#f5efe3;
+    background:#3a2d21 url(header.jpg) center 22%/cover no-repeat;border-radius:0 0 26px 26px;overflow:hidden;min-height:17rem;display:flex;flex-direction:column;justify-content:flex-end}
+  header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,12,0) 0%,rgba(25,18,12,.05) 35%,rgba(35,24,14,.55) 70%,rgba(35,24,14,.82) 100%)}
+  header>*{position:relative}
+  .kicker{font-size:.7rem;letter-spacing:.28em;color:#f3d79a;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;align-items:center;gap:.6rem}
+  .kicker::before{content:'';width:1.4rem;height:1px;background:#f3d79a;opacity:.9}
+  .date{font-size:.85rem;margin-top:.45rem;color:#efe6d6;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .ref{display:inline-block;margin:.6rem 0 0;padding:.2rem .8rem;border:1px solid rgba(243,215,154,.65);border-radius:999px;font-size:.8rem;color:#f3d79a;background:rgba(25,18,12,.45);backdrop-filter:blur(3px)}
+  h1{font-size:1.55rem;line-height:1.4;margin:.8rem 0 0;font-weight:700;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.4)}
+  h1::after{display:none}
+
+  .name{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1rem;margin-top:1.2rem}
+  .name label{font-size:.9rem;color:var(--ink2);white-space:nowrap}
+  .name input{flex:1;font:inherit;font-size:1rem;border:0;border-bottom:1px solid var(--line);background:transparent;padding:.2rem;color:var(--ink)}
+  .name input:focus{outline:0;border-color:var(--sun)}
+
+  .video{display:flex;align-items:center;gap:.8rem;background:#2b241c;color:#fff;border-radius:14px;padding:.8rem 1rem;margin-top:1.2rem;text-decoration:none}
+  .video .play{width:2.4rem;height:2.4rem;border-radius:50%;background:#e33;display:flex;align-items:center;justify-content:center;flex:none}
+  .video .play::after{content:'';border-left:.8rem solid #fff;border-top:.5rem solid transparent;border-bottom:.5rem solid transparent;margin-left:.2rem}
+  .video small{display:block;opacity:.7;font-size:.8rem}
+
+  section{margin-top:2rem}
+  h2{font-size:1.15rem;color:var(--sun);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+  h2 .n{font-size:.75rem;background:var(--sun);color:#fff;border-radius:50%;width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-family:sans-serif;flex:none}
+
+  blockquote.key{background:var(--card);border-left:5px solid var(--sun);padding:1rem 1.1rem;border-radius:0 12px 12px 0;font-size:1.05rem;line-height:1.8}
+  blockquote.key small{display:block;margin-top:.5rem;color:var(--ink2);font-family:'Gowun Dodum';font-size:.85rem}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.7rem;overflow:hidden}
+  .card b.t{color:var(--sun);display:block;margin-bottom:.25rem}
+  mark{background:linear-gradient(transparent 45%,#ffd88f 45%);color:inherit;font-weight:700;padding:0 .1em}
+  .point{margin-top:.7rem;background:#fff3df;border:1px dashed var(--sun);border-radius:10px;padding:.6rem .8rem;font-size:.95rem;font-weight:700;color:#7a4a14;display:flex;gap:.5rem;align-items:flex-start}
+  .point::before{content:'★';color:var(--sun);flex:none}
+  .card p{font-size:.95rem;margin-bottom:.6rem}.card p:last-child{margin-bottom:0}
+
+  label.chk{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer;transition:.2s}
+  label.chk:has(input:checked){background:#fff3df;border-color:var(--sun)}
+  label.chk input{width:1.4rem;height:1.4rem;margin-top:.2rem;accent-color:var(--sun);flex:none}
+  label.chk span{font-size:.98rem}
+  label.chk .tag{display:inline-block;font-size:.75rem;background:var(--sun2);color:#5a3a12;border-radius:6px;padding:0 .4rem;margin-right:.3rem;vertical-align:middle}
+
+  textarea,input.line{width:100%;font:inherit;font-size:1rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+  textarea{min-height:100px;resize:vertical}
+  textarea:focus,input.line:focus{outline:2px solid var(--sun2)}
+  .hint{font-size:.85rem;color:var(--ink2);margin:0 0 .5rem}
+  .field{margin-bottom:.8rem}
+  .field label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:.3rem}
+
+  .pill{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pill label{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer}
+  .pill label:has(input:checked){background:var(--sun);color:#fff;border-color:var(--sun)}
+  .pill input{display:none}
+  #actDetail{display:none;margin-top:.7rem}
+  #actDetail.on{display:block}
+
+  .actions{position:fixed;bottom:0;left:0;right:0;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:.45rem .8rem calc(.45rem + env(safe-area-inset-bottom));display:flex;gap:.5rem;justify-content:center}
+  button.b{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer;white-space:nowrap;line-height:1.3}
+  .b1{background:var(--sun);color:#fff;flex:1;max-width:240px}
+  .b2{background:#fff;border:1px solid var(--line)!important;color:var(--ink2)}
+  .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1}
+  .done{font-size:.85rem;color:var(--ink2);text-align:center;margin-top:1.5rem}
+  footer{text-align:center;font-size:.8rem;color:var(--ink2);margin-top:2.5rem;font-family:'Gowun Batang',serif}
+</style>
+<div class="wrap">
+
+<div class="top">
+  <button class="bgm" id="bgm">🎵 <span id="bgmLabel">묵상 음악</span> <span class="bar"><i></i><i></i><i></i></span></button>
+  <div class="topRight">
+    <span class="langsw" id="langsw">
+      <button data-lang="ko">한국어</button><button data-lang="en">English</button><button data-lang="tl">Tagalog</button>
+    </span>
+    <span class="fs"><span id="fontLabel">글자</span> <button data-f="f1"><b>가</b></button><button data-f="" class="on"><b>가</b></button><button data-f="f3"><b>가</b></button></span>
+  </div>
+</div>
+
+<header>
+  <div class="kicker" id="kickerEl">Daily Bible QT</div>
+  <div class="date" id="dateEl"></div>
+  <div class="ref" id="refEl"></div>
+  <h1 id="headlineEl"></h1>
+</header>
+
+<a class="video" id="video" href="VIDEO_URL" target="_blank">
+  <div class="play"></div>
+  <div><span id="videoLabelEl"></span><small id="videoSubEl"></small></div>
+</a>
+
+<section>
+  <h2><span class="n">1</span><span id="s1heading"></span></h2>
+  <blockquote class="key">
+    <span id="verseEl"></span>
+    <small id="verseRefEl"></small>
+  </blockquote>
+</section>
+
+<section>
+  <h2><span class="n">2</span><span id="s2heading"></span></h2>
+  <div id="cardsContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">3</span><span id="s3heading"></span></h2>
+  <div id="checklistContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span><span id="s4heading"></span></h2>
+  <p class="hint" id="memoHintEl"></p>
+  <textarea id="memo" placeholder=""></textarea>
+</section>
+
+<section>
+  <h2><span class="n">5</span><span id="s5heading"></span></h2>
+  <div class="pill" id="pillsContainer"></div>
+  <div id="actDetail">
+    <input class="line" id="actWho" placeholder="">
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span><span id="s6heading"></span></h2>
+  <div id="prayerContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span><span id="s7heading"></span></h2>
+  <div class="field"><label id="pr1LabelEl"></label><input class="line" id="pr1" placeholder=""></div>
+  <div class="field"><label id="pr2LabelEl"></label><input class="line" id="pr2" placeholder=""></div>
+  <p class="done" id="saved"></p>
+</section>
+
+<footer id="footerEl"></footer>
+</div>
+
+<div class="actions">
+  <button class="b b1" id="copy"></button>
+  <button class="b b2" id="share"></button>
+</div>
+<audio id="audio" src="bgm.mp3" loop preload="none"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTENT = {"ko": {"kicker": "Daily Bible QT", "date": "12월 1일 화요일", "ref": "이사야 43장 1–13절", "headline": "하나님은 왜 실패한 우리를<br>여전히 사랑하시고 증인으로 부르실까요?", "videoLabel": "오늘의 10분 말씀 듣기", "videoSub": "매일성경 큐티 · 이사야 43:1-13", "s1heading": "오늘의 말씀", "verse": "\"야곱아 너를 창조하신 여호와께서 지금 말씀하시느니라<br>이스라엘아 너를 지으신 이가 지금 말씀하시느니라 너는 두려워하지 말라<br>내가 너를 구속하였고 내가 너를 지명하여 불렀나니 너는 내 것이라\"", "verseRef": "이사야 43:1", "s2heading": "5분 요약", "cards": [{"title": "들어가며 · 책임을 동반하는 하나님의 사랑", "paragraphs": ["하나님의 사랑은 <mark>책임을 동반하는 사랑</mark>입니다. 그리고 그 사랑을 받은 우리에게도 살아가야 할 목적과 사명이 있습니다. 우리는 때때로 하나님이 우리를 사랑하시는 이유가 우리가 신실하고 순종하며 하나님께 기쁨이 되는 사람이기 때문이라고 생각합니다. 그런데 오늘 본문은 다른 질문을 던집니다. <mark>만약 하나님의 백성이 실패했다면 어떻게 될까요?</mark>", "바로 앞 42장에서 이스라엘은 하나님의 종으로 선택받았지만 영적으로 눈멀고 귀먹은 백성이 되었습니다. 말씀을 듣고도 순종하지 않았고, 심판을 겪으면서도 그 뜻을 깨닫지 못했습니다. 그런데 43장은 놀라운 선언으로 시작합니다. 하나님은 그들을 창조하셨고 구속하셨으며 이름으로 부르셨다고, 그리고 <mark>여전히 \"너는 내 것이라\"</mark>고 말씀하십니다. 이것은 이스라엘의 실패를 가볍게 여기시는 것이 아니라, 그 실패에도 불구하고 언약에 신실하신 하나님의 모습입니다.", "하나님은 한 걸음 더 나아가십니다. 그들을 구속하실 뿐 아니라 다시 <mark>자신의 증인으로 세우십니다</mark>. 하나님의 백성을 증인 되게 하는 것은 그들의 완전한 과거가 아니라 그들을 구원하신 하나님의 역사, 곧 은혜입니다. 오늘 두 가지를 돌아보십시오. 나는 하나님의 사랑을 어떤 사랑으로 이해하고 있습니까? 그리고 그 사랑을 받은 사람으로서 하나님의 증인으로 살아가고 있습니까?"], "points": ["나는 하나님이 나를 사랑하시는 이유를, 나의 신실함과 순종에서 찾고 있지는 않습니까?"]}, {"title": "1절 · 창조하시고, 지으시고, 구속하시고, 이름으로 부르신 하나님", "paragraphs": ["1절은 히브리어로 <mark>'베아타', 곧 '그러나 이제'</mark>로 시작합니다. 개역개정은 이를 '지금 말씀하시느니라'로 옮겼습니다. 앞선 심판의 말씀에서 구원의 말씀으로 전환되는 것입니다. 하나님은 이스라엘을 향한 관계를 네 가지 행동으로 설명하십니다. 첫째, <mark>'창조하셨다'(바라)</mark>. 아브라함을 부르시고 그 후손을 언약 백성으로 세우셨다는 뜻입니다. 둘째, <mark>'지으셨다'(야차르)</mark>. 토기장이가 진흙으로 그릇을 빚듯 특별한 목적을 가지고 이스라엘을 빚으셨습니다.", "셋째, <mark>'구속하였다'(가알)</mark>. 어려움에 처한 가족을 위해 책임을 감당하는 친족 구속자의 개념입니다. 룻기에서 보아스가 룻과 나오미의 가정을 위해 책임을 졌던 모습을 떠올릴 수 있습니다. 하나님은 자기 백성의 어려움을 외면하지 않으시고 친히 구속자가 되어 주십니다. 넷째, <mark>'지명하여 불렀다'</mark>. 그들을 인격적으로 아시며 특별한 관계 가운데 자기 백성으로 삼으셨다는 뜻입니다.", "그리고 이 모든 행동은 하나의 선언으로 이어집니다. <mark>\"너는 내 것이라\"</mark>. 주목할 것은 이스라엘이 먼저 회개하고 변화되었다는 설명이 없다는 사실입니다. 하나님은 그들의 상태보다 <mark>그들과 맺으신 관계를 먼저 말씀하십니다</mark>. 그들의 실패를 모르셔서가 아니라 그들을 향한 언약에 신실하시기 때문입니다."], "points": ["내 상태가 어떠하든, 하나님이 \"너는 내 것이라\" 하시는 관계를 붙들고 있습니까?"]}, {"title": "2–4절 · 물과 불 가운데서도 함께하시는 사랑", "paragraphs": ["<mark>\"네가 물 가운데로 지날 때에 내가 함께 할 것이라 강을 건널 때에 물이 너를 침몰하지 못할 것이며 네가 불 가운데로 지날 때에 타지도 아니할 것이요 불꽃이 너를 사르지도 못하리니\"</mark>(2절). 42장 25절에서는 하나님의 심판의 불이 이스라엘을 둘러싸 태웠습니다. 그런데 오늘은 불 가운데서도 그들을 보호하시겠다고 하십니다. 심판은 실제였지만 하나님의 언약을 끝내지는 못했습니다. 중요한 것은 <mark>물이나 불을 만나지 않을 것이라고 하지 않으셨다</mark>는 점입니다. 지날 때, 건널 때 함께하시겠다고 하셨습니다.", "물론 이것은 모든 성도가 질병이나 사고, 육체적 고통을 반드시 피한다는 약속은 아닙니다. 하나님은 고난 가운데서도 자기 백성을 버리지 않으시고 <mark>자신의 구원 목적을 이루시는 분</mark>이라는 뜻입니다. 이것이 하나님께 속한 백성이 두려워하지 않을 수 있는 근거입니다. 3절에서 하나님은 자신을 <mark>\"여호와 네 하나님이요 이스라엘의 거룩한 이요 네 구원자\"</mark>로 소개하십니다. 거룩하시기에 죄를 심판하시지만, 자기 백성을 사랑하시기에 그들을 구속하십니다.", "3절 후반부에서는 <mark>\"애굽을 너의 속량물로, 구스와 스바를 너를 대신하여 주었노라\"</mark>고 하십니다. 구체적인 역사적 배경에는 여러 견해가 있지만, 중심 메시지는 하나님이 자기 백성을 구원하시려고 <mark>큰 대가도 아끼지 않으신다</mark>는 것입니다. 그리고 4절은 그 이유를 말합니다. <mark>\"네가 내 눈에 보배롭고 존귀하며 내가 너를 사랑하였은즉\"</mark>. 하나님이 사랑한다고 말씀하시는 백성은 바로 앞 장에서 눈멀고 귀먹었던 그 사람들입니다. 그들의 실제 모습을 아시면서도 사랑하십니다. 그러나 그 사랑이 그들의 모든 행동을 인정한다는 뜻은 아닙니다. 하나님은 죄를 가볍게 여기지 않으시면서 죄인을 구원하시는 데 신실하신 분입니다."], "points": ["물과 불 같은 고난 가운데서, \"내가 함께 할 것이라\"는 약속을 붙들고 있습니까?"]}, {"title": "5–7절 · 흩어진 아들딸을 모으시는 하나님, 그 영광을 위하여", "paragraphs": ["<mark>\"두려워하지 말라 내가 너와 함께 하여 네 자손을 동쪽에서부터 오게 하며 서쪽에서부터 너를 모을 것이며\"</mark>(5절). 다시 한번 두려워하지 말라고 하시며 그 이유를 하나님이 함께하시기 때문이라고 말씀하십니다. 하나님은 동서남북에 흩어진 백성을 다시 모으시겠다고 약속하십니다.", "<mark>\"내 아들들을 먼 곳에서 이끌며 내 딸들을 땅 끝에서 오게 하며\"</mark>(6절). 1절에서 '내 것'이라 하신 하나님이 이제 그 의미를 더 분명히 보여 주십니다. 그들은 하나님이 지배하시는 대상이 아니라 <mark>하나님이 사랑하시고 돌보시는 아들과 딸</mark>입니다.", "<mark>\"내 이름으로 불려지는 모든 자 곧 내가 내 영광을 위하여 창조한 자를 오게 하라 그를 내가 지었고 그를 내가 만들었느니라\"</mark>(7절). 1절의 '창조하셨다', '지으셨다'가 다시 나오며 그 목적이 드러납니다. <mark>하나님의 영광을 위해서</mark>입니다. 하나님은 이스라엘을 이전의 편안한 삶으로 돌아가게만 하시려는 것이 아니라, 그들의 회복을 통해 하나님이 어떤 분이신지 세상에 드러내려 하십니다. 42장에서 본 '목적이 있는 은혜'입니다. \"너는 내 것이라\"는 단순한 소유권 선언이 아니라 <mark>책임을 동반하는 사랑의 선언</mark>입니다. 참된 사랑은 그 사람의 어려움을 외면하지 않고 그를 위해 대가를 지불하는 데까지 나아갑니다. 하나님의 사랑을 받는다는 것은 좋은 감정을 느끼는 것을 넘어 우리를 향한 하나님의 신실하심을 신뢰하며 사는 것입니다."], "points": ["하나님의 사랑을 좋은 감정으로만 누리고 있습니까, 그분의 신실하심을 신뢰하며 살고 있습니까?"]}, {"title": "8–10절 · 눈멀고 귀먹은 백성을 증인으로 부르시다", "paragraphs": ["8절부터 다시 법정 장면이 나옵니다. 하나님은 모든 민족을 모으시고 그들의 신이 참된 신이라는 증거를 내놓으라고 하십니다. 특히 이번에는 <mark>증인을 세우라</mark>고 요구하십니다(9절). 그런데 하나님이 자신의 증인으로 부르시는 사람들은 누구입니까? <mark>\"눈이 있어도 맹인이요 귀가 있어도 못 듣는 자를 이끌어 내라\"</mark>(8절). 얼마나 역설적입니까? 증인은 보고 들은 것을 증언하는 사람인데, 하나님은 영적으로 눈멀고 귀먹은 이스라엘을 증인의 자리에 세우십니다.", "그들이 스스로 완전해서가 아니라, <mark>하나님이 그들을 구원하심으로 증언할 근거를 주시기 때문</mark>입니다. <mark>\"나의 증인, 나의 종은 너희라 이는 너희가 나를 알고 믿으며 내가 그인 줄 깨닫게 하려 함이라\"</mark>(10절). 여기서 중요한 사실을 발견합니다. 하나님은 그들을 증인으로 부르시면서 먼저 다른 사람에게 하나님을 알리라고 하지 않으시고, <mark>그들 자신이 먼저 하나님을 알고 믿고 깨닫게 하려는 목적</mark>을 말씀하십니다.", "첫째, <mark>알아야 합니다</mark>. 하나님에 관한 지식을 넘어 말씀과 구원의 역사를 통해 하나님을 인격적으로 알아가는 것입니다. 둘째, <mark>믿어야 합니다</mark>. 하나님의 말씀과 성품이 참되다는 것을 신뢰하는 것입니다. 셋째, <mark>깨달아야 합니다</mark>. 나를 구원하신 분이 누구이며 그 구원이 어떤 의미인지 이해하는 것입니다. 이 셋은 긴밀하게 연결되어 있습니다. 하나님에 관해 말할 수 있는 사람과 하나님을 실제로 알고 증언하는 사람은 다릅니다. 하나님의 증인으로 살기 위해서는 먼저 내가 하나님을 알아야 합니다."], "points": ["나는 하나님에 관해 말할 줄 아는 사람입니까, 하나님을 실제로 알고 믿고 깨달은 사람입니까?"]}, {"title": "11–13절 · 나 외에 구원자가 없느니라", "paragraphs": ["<mark>\"나 곧 나는 여호와라 나 외에 구원자가 없느니라\"</mark>(11절). 하나님은 이스라엘을 애굽에서 구원하셨고 광야에서 인도하셨으며 약속을 이루셨습니다. 이제 그들이 불순종하여 심판받았음에도 다시 구원하시겠다고 하십니다. 하나님은 자신이 하나님이라고 주장만 하시는 분이 아니라 <mark>구원의 역사를 통해 하나님 되심을 드러내시는 분</mark>입니다. 이것이 이스라엘이 증언해야 할 내용입니다.", "<mark>\"내가 알려 주었으며 구원하였으며 보였고… 그러므로 너희는 나의 증인이요 나는 하나님이니라\"</mark>(12절). 하나님은 이루실 일을 말씀하시고, 실제로 구원하시며, 그 의미를 백성에게 알려 주십니다. 42장에서 이스라엘은 심판을 겪으면서도 그 의미를 깨닫지 못했습니다. 어떤 일을 경험하는 것과 그 의미를 깨닫는 것은 다릅니다. 우리 삶의 모든 사건에 숨겨진 하나님의 뜻을 다 안다고 단정해서는 안 되지만, <mark>성경을 통해 분명히 드러난 하나님의 성품과 구원의 은혜는 증언할 수 있습니다</mark>.", "<mark>\"과연 태초로부터 나는 그이니 내 손에서 건질 자가 없도다 내가 행하리니 누가 막으리요\"</mark>(13절). 이스라엘이 바벨론의 지배 아래 있다고 하나님이 패배하신 것은 아닙니다. 이것은 우리가 원하는 모든 계획이 이루어진다는 약속이 아니라, 하나님이 자신의 뜻과 구원 약속을 반드시 이루신다는 선언입니다. <mark>하나님의 증인은 자신의 완전함을 증명하는 사람이 아니라 자신을 구원하신 하나님의 사랑과 일하심을 증언하는 사람</mark>입니다. 우리의 증언은 내가 얼마나 훌륭한지가 아니라 나를 구원하신 하나님이 얼마나 신실하신지에 근거합니다. 그러므로 부족함을 숨기기보다 그 부족함 가운데서 나를 붙드시고 변화시키시는 하나님을 드러내는 것이 중요합니다."], "points": ["내 부족함을 숨기기에 바빠, 그 가운데 일하신 하나님을 증언하는 일을 놓치고 있지는 않습니까?"]}, {"title": "적용 · \"너는 내 것이라\", \"너희는 나의 증인이라\"", "paragraphs": ["오늘 본문에는 두 가지 선언이 있습니다. <mark>\"너는 내 것이라\"</mark>는 우리가 누구에게 속한 존재인지를, <mark>\"너희는 나의 증인이라\"</mark>는 우리가 무엇을 위해 살아야 하는지를 보여 줍니다. 마가복음 10장에서 예수님은 <mark>\"인자가 온 것은… 자기 목숨을 많은 사람의 대속물로 주려 함이니라\"</mark>(막 10:45)고 말씀하십니다. 예수님은 우리를 사랑한다고 말씀하시는 데서 멈추지 않으시고, 우리 죄를 담당하시고 십자가에서 생명을 내어 주셨으며, 부활하심으로 구원의 길을 여셨습니다. 이것이 책임을 동반하는 하나님의 사랑입니다. 구원은 값없이 주어진 은혜이지만, 하나님이 아무 대가도 치르지 않으신 은혜는 아닙니다.", "그 사랑을 받은 우리는 어떻게 살아야 할까요? 요한복음 13장에서 예수님은 <mark>\"내가 너희를 사랑한 것 같이 너희도 서로 사랑하라 너희가 서로 사랑하면 이로써 모든 사람이 너희가 내 제자인 줄 알리라\"</mark>(요 13:34–35)고 하십니다. 이것이 증인의 삶입니다. 또 요한복음 15장에서는 제자들을 택하여 세우신 목적이 <mark>열매를 맺게 하려는 것</mark>이라고 하십니다(요 15:16). 우리가 사랑받을 자격을 증명하려고 남을 사랑하는 것이 아니라, <mark>이미 사랑받았기 때문에 사랑하며 사는 것</mark>입니다.", "우리는 하나님의 사랑을 누리는 데는 익숙하지만 그 사랑을 실천하는 데는 무관심하지 않습니까? <mark>하나님이 나의 연약함을 아시면서도 나를 사랑하셨다면, 나는 다른 사람의 연약함을 어떻게 대하고 있습니까? 하나님이 나의 실패에도 다시 돌아올 길을 열어 주셨다면, 나는 내게 잘못한 사람을 어떻게 대하고 있습니까?</mark> 가정과 직장과 교회에서 이런 사랑을 실천할 때 우리는 우리를 구원하신 예수님을 증언하게 됩니다.", "하나님의 사랑은 우리가 완전해서 시작된 사랑이 아닙니다. 그러나 그 사랑은 우리를 이전과 똑같은 삶에 머물게 하지 않습니다. 하나님의 사랑이 우리를 구원하셨다면, 이제 우리의 삶은 <mark>그 사랑을 증언하는 삶</mark>이 되어야 합니다. 오늘도 \"너는 내 것이라\" 말씀하시는 하나님의 사랑을 신뢰하며, \"너희는 나의 증인이라\" 하신 부르심에 합당하게 살아가시기 바랍니다."], "points": ["하나님이 내 연약함을 품으셨듯이, 오늘 한 사람의 연약함과 잘못을 사랑으로 품겠습니다."]}], "s3heading": "오늘 나를 점검합니다", "checks": [{"key": "c1", "text": "내 실패에도 \"너는 내 것이라\" 하시는 하나님의 사랑을 신뢰했다"}, {"key": "c2", "text": "고난 가운데서도 함께하시는 하나님을 바라보며 두려움을 이겼다"}, {"key": "c3", "text": "부족함을 숨기기보다 그 가운데 일하신 하나님을 누군가에게 증언했다"}, {"key": "c4", "text": "다른 사람의 연약함과 잘못을 하나님이 나를 대하신 사랑으로 대했다"}], "s4heading": "묵상 한 줄", "memoHint": "\"너는 내 것이라\"는 하나님의 사랑을 받은 내가, 오늘 어떤 모습으로 \"나의 증인\"이 되겠습니까?", "memoPlaceholder": "한 문장이면 충분합니다.", "s5heading": "오늘 실천 하나", "pills": [{"key": "act1", "label": "내 것이라 고백", "value": "거울 앞에서 \"하나님, 저는 주님의 것입니다\"라고 고백하며 하루를 시작하기"}, {"key": "act2", "label": "하나님 증언하기", "value": "내 부족함 가운데 하나님이 일하신 이야기 하나를 누군가에게 나누기"}, {"key": "act3", "label": "연약함 품기", "value": "자주 답답하게 느껴지던 사람의 연약함을 판단하지 않고 한 번 더 기다려 주기"}, {"key": "act4", "label": "서로 사랑하기", "value": "나에게 잘못한 사람에게 용서의 마음으로 먼저 따뜻한 말 한마디 건네기"}, {"key": "act5", "label": "말씀 암송", "value": "이사야 43:1–2를 외우며 물과 불 가운데서도 함께하시는 하나님을 기억하기"}], "s6heading": "오늘의 기도", "prayers": [{"key": "p1", "tag": "감사", "text": "실패한 저를 여전히 \"너는 내 것이라\" 부르시고, 물과 불 가운데서도 함께하시며, 예수님의 생명을 대속물로 내어 주신 책임 있는 사랑에 감사드립니다."}, {"key": "p2", "tag": "회개", "text": "하나님의 사랑을 누리기만 하고 실천에는 무관심했으며, 다른 사람의 연약함과 잘못을 하나님이 저를 대하신 사랑으로 대하지 못했던 것을 회개합니다."}, {"key": "p3", "tag": "간구", "text": "주님을 더 깊이 알고 믿고 깨닫게 하시고, 제 부족함 가운데서도 일하시는 하나님을 증언하며, 서로 사랑함으로 예수님의 제자임을 드러내게 해 주십시오."}], "s7heading": "나의 기도제목", "pr1Label": "나를 위해", "pr1Placeholder": "한 줄", "pr2Label": "구역 · 이웃을 위해", "pr2Placeholder": "서로 기도해 드릴 수 있도록", "actWhoPlaceholder": "누구에게 · 언제 · 어떻게 (예: ○○에게 오늘 저녁 전화)", "footer": "항상 기뻐하라 · 쉬지 말고 기도하라 · 범사에 감사하라", "ui": {"bgmIdle": "🎵 묵상 음악 ", "bgmPlaying": "🎵 재생 중 ", "bgmTapToPlay": "🎵 눌러서 재생 ", "fontLabel": "글자", "copyBtn": "📋 나눔 복사", "shareBtn": "공유", "toastMusicFail": "음악 파일을 불러올 수 없습니다", "toastCopied": "복사됨! 카톡방에 붙여넣으세요", "toastLinkCopied": "링크 복사됨", "savedPrefix": "이 기기에 자동 저장됨 · ", "loadedPrev": "이전에 저장한 내용을 불러왔습니다", "shareText": "오늘 큐티 함께해요", "copyHeader": "나눔", "copyCheck": "점검", "copyAct": "실천", "copyPrayer": "기도", "copyPrayerReq": "기도제목", "copyMine": "나", "copyGroup": "구역"}}, "en": {"kicker": "Daily Bible QT", "date": "December 1, Tuesday", "ref": "Isaiah 43:1–13", "headline": "Why Does God Still Love Us When We Fail,<br>and Call Us His Witnesses?", "videoLabel": "Listen to Today's 10-Minute Message", "videoSub": "Daily Bible QT · Isaiah 43:1-13", "s1heading": "Today's Word", "verse": "\"But now thus says the LORD, he who created you, O Jacob, he who formed you, O Israel:<br>'Fear not, for I have redeemed you;<br>I have called you by name, you are mine.'\"", "verseRef": "Isaiah 43:1", "s2heading": "5-Minute Summary", "cards": [{"title": "Introduction · God's Love That Takes Responsibility", "paragraphs": ["God's love is <mark>a love that takes responsibility</mark>. And we who have received that love also have a purpose and mission to live for. Sometimes we think God loves us because we are faithful, obedient, and pleasing to Him. But today's passage asks a different question: <mark>what happens if God's people fail?</mark>", "In chapter 42, Israel had been chosen as God's servant but had become spiritually blind and deaf. They heard the word but did not obey, and though they experienced judgment, they did not grasp its meaning. Yet chapter 43 opens with an astonishing declaration: God created them, redeemed them, called them by name—and <mark>still says, \"You are mine.\"</mark> This is not God taking Israel's failure lightly, but God showing His faithfulness to His covenant despite their failure.", "God goes a step further. He not only redeems them but <mark>appoints them again as His witnesses</mark>. What makes God's people witnesses is not a flawless past, but God's work of saving them—His grace. Reflect on two things today: How do I understand God's love? And as one who has received that love, am I living as God's witness?"], "points": ["Am I looking for the reason God loves me in my own faithfulness and obedience?"]}, {"title": "Verse 1 · The God Who Created, Formed, Redeemed, and Called by Name", "paragraphs": ["Verse 1 begins in Hebrew with <mark><i>ve'attah</i>, \"But now.\"</mark> It marks the shift from the preceding words of judgment to words of salvation. God describes His relationship with Israel through four actions. First, <mark>'created' (<i>bara</i>)</mark>: He called Abraham and established his descendants as His covenant people. Second, <mark>'formed' (<i>yatsar</i>)</mark>: like a potter shaping clay into a vessel, God shaped Israel with a special purpose.", "Third, <mark>'redeemed' (<i>ga'al</i>)</mark>: the idea of a kinsman-redeemer who takes responsibility for family members in trouble. We can recall Boaz taking responsibility for the household of Ruth and Naomi. God does not turn away from His people's troubles; He Himself becomes their Redeemer. Fourth, <mark>'called you by name'</mark>: He knows them personally and has made them His own people in a special relationship.", "All these actions lead to one declaration: <mark>\"You are mine.\"</mark> Notice that there is no explanation that Israel first repented and changed. God speaks first of <mark>the relationship He has with them</mark>, rather than of their condition. It's not that He doesn't know their failure, but that He is faithful to His covenant with them."], "points": ["Whatever my condition, am I holding on to the relationship in which God says, \"You are mine\"?"]}, {"title": "Verses 2–4 · A Love That Is With Us Even Through Water and Fire", "paragraphs": ["<mark>\"When you pass through the waters, I will be with you; and through the rivers, they shall not overwhelm you; when you walk through fire you shall not be burned, and the flame shall not consume you\"</mark> (v.2). In 42:25, the fire of God's judgment surrounded and burned Israel. Now He says He will protect them even in the fire. The judgment was real, but it did not end God's covenant. What matters is that <mark>He did not say they would never face water or fire</mark>; He said He would be with them when they pass through.", "Of course, this is not a promise that every believer will avoid illness, accidents, or physical pain. It means that God does not abandon His people in suffering and <mark>accomplishes His saving purpose</mark>. This is the ground on which God's people need not fear. In verse 3, God introduces Himself as <mark>\"the LORD your God, the Holy One of Israel, your Savior.\"</mark> Because He is holy, He judges sin; because He loves His people, He redeems them.", "In the second half of verse 3 He says, <mark>\"I give Egypt as your ransom, Cush and Seba in exchange for you.\"</mark> There are various views on the specific historical background, but the central message is that God <mark>spares no great cost</mark> to save His people. And verse 4 gives the reason: <mark>\"Because you are precious in my eyes, and honored, and I love you.\"</mark> The people God says He loves are the very ones who were blind and deaf in the previous chapter. He loves them knowing what they are really like. Yet that love does not mean He approves of all their actions. God does not take sin lightly, yet He is faithful in saving sinners."], "points": ["In sufferings like water and fire, am I holding on to the promise, \"I will be with you\"?"]}, {"title": "Verses 5–7 · God Gathers His Scattered Sons and Daughters—for His Glory", "paragraphs": ["<mark>\"Fear not, for I am with you; I will bring your offspring from the east, and from the west I will gather you\"</mark> (v.5). Once again He says, 'Fear not,' and the reason is that God is with them. He promises to gather His people scattered in every direction.", "<mark>\"Bring my sons from afar and my daughters from the end of the earth\"</mark> (v.6). The God who said 'You are mine' in verse 1 now makes its meaning even clearer. They are not merely subjects under God's rule; they are <mark>sons and daughters whom God loves and cares for</mark>.", "<mark>\"Everyone who is called by my name, whom I created for my glory, whom I formed and made\"</mark> (v.7). The words 'created' and 'formed' from verse 1 return, now revealing their purpose: <mark>for God's glory</mark>. God does not simply want to return Israel to their former comfortable life; through their restoration He wants to show the world who He is. This is the 'grace with a purpose' we saw in chapter 42. \"You are mine\" is not a mere declaration of ownership but <mark>a declaration of love that takes responsibility</mark>. True love does not turn away from someone's troubles but goes as far as paying a price for them. Receiving God's love means more than feeling good; it means living with trust in God's faithfulness toward us."], "points": ["Am I enjoying God's love only as a good feeling, or living with trust in His faithfulness?"]}, {"title": "Verses 8–10 · Calling a Blind and Deaf People to Be Witnesses", "paragraphs": ["From verse 8, the courtroom scene returns. God gathers all nations and tells them to present proof that their gods are true. This time He specifically demands that they <mark>bring witnesses</mark> (v.9). But who are the people God calls as His own witnesses? <mark>\"Bring out the people who are blind, yet have eyes, who are deaf, yet have ears!\"</mark> (v.8). How ironic! A witness testifies to what they have seen and heard, yet God places spiritually blind and deaf Israel in the witness stand.", "Not because they are flawless in themselves, but because <mark>God gives them grounds for testimony by saving them</mark>. <mark>\"'You are my witnesses,' declares the LORD, 'and my servant whom I have chosen, that you may know and believe me and understand that I am he'\"</mark> (v.10). Here we discover something important. In calling them witnesses, God doesn't first tell them to make Him known to others; He states the purpose <mark>that they themselves may first know, believe, and understand Him</mark>.", "First, we must <mark>know</mark> Him—beyond knowledge about God, coming to know Him personally through His word and His saving work. Second, we must <mark>believe</mark>—trusting that His word and character are true. Third, we must <mark>understand</mark>—grasping who it is that saved us and what that salvation means. These three are closely linked. Someone who can talk about God and someone who actually knows God and testifies are different. To live as God's witness, I must first know God myself."], "points": ["Am I someone who can talk about God, or someone who truly knows, believes, and understands Him?"]}, {"title": "Verses 11–13 · Besides Me There Is No Savior", "paragraphs": ["<mark>\"I, I am the LORD, and besides me there is no savior\"</mark> (v.11). God saved Israel from Egypt, led them through the wilderness, and fulfilled His promises. Now, though they disobeyed and were judged, He says He will save them again. God is not one who merely claims to be God; He is <mark>the One who reveals that He is God through His saving acts</mark>. This is what Israel must testify to.", "<mark>\"I declared and saved and proclaimed… and you are my witnesses, and I am God\"</mark> (v.12). God speaks of what He will do, actually saves, and makes its meaning known to His people. In chapter 42, Israel experienced judgment without grasping its meaning. Experiencing something and understanding its meaning are different. We should not presume to know God's hidden purpose in every event of our lives, but <mark>we can testify to God's character and saving grace clearly revealed in Scripture</mark>.", "<mark>\"Also henceforth I am he; there is none who can deliver from my hand; I work, and who can turn it back?\"</mark> (v.13). Israel being under Babylon's rule did not mean God had been defeated. This is not a promise that every plan we want will come true, but a declaration that God will surely accomplish His will and His promise of salvation. <mark>God's witness is not someone who proves their own perfection, but someone who testifies to the love and work of the God who saved them.</mark> Our testimony rests not on how admirable we are but on how faithful the God who saved us is. So rather than hiding our weaknesses, it matters more to reveal the God who holds and transforms us in the midst of them."], "points": ["Am I so busy hiding my weaknesses that I miss testifying to the God who worked in them?"]}, {"title": "Application · \"You Are Mine\" and \"You Are My Witnesses\"", "paragraphs": ["Today's passage contains two declarations. <mark>\"You are mine\"</mark> shows to whom we belong; <mark>\"You are my witnesses\"</mark> shows what we are to live for. In Mark 10, Jesus says, <mark>\"For even the Son of Man came… to give his life as a ransom for many\"</mark> (Mark 10:45). Jesus did not stop at saying He loves us; He bore our sins, gave His life on the cross, and opened the way of salvation by His resurrection. This is God's love that takes responsibility. Salvation is grace freely given, but it is not grace that cost God nothing.", "How then should we who have received that love live? In John 13, Jesus says, <mark>\"Just as I have loved you, you also are to love one another. By this all people will know that you are my disciples, if you have love for one another\"</mark> (John 13:34–35). This is the life of a witness. And in John 15, He says the purpose of choosing and appointing His disciples is that they <mark>bear fruit</mark> (John 15:16). We don't love others to prove we deserve to be loved; <mark>we love because we have already been loved</mark>.", "Aren't we used to enjoying God's love but indifferent to practicing it? <mark>If God loved me knowing my weakness, how am I treating others' weaknesses? If God opened a way back for me despite my failures, how am I treating those who have wronged me?</mark> When we practice this kind of love at home, at work, and at church, we testify to the Jesus who saved us.", "God's love did not begin because we were perfect. But that love does not leave us in the same life as before. If God's love has saved us, our lives must now become <mark>lives that testify to that love</mark>. Today, trust the love of God who says, \"You are mine,\" and live worthy of His call, \"You are my witnesses.\""], "points": ["As God has embraced my weakness, today I will embrace one person's weakness and wrong with love."]}], "s3heading": "Check Myself Today", "checks": [{"key": "c1", "text": "Despite my failures, I trusted God's love that says, \"You are mine.\""}, {"key": "c2", "text": "Even in hardship, I overcame fear by looking to the God who is with me."}, {"key": "c3", "text": "Rather than hiding my weaknesses, I testified to someone about God's work in them."}, {"key": "c4", "text": "I treated others' weaknesses and wrongs with the love God has shown me."}], "s4heading": "One-Line Reflection", "memoHint": "Having received God's love that says \"You are mine,\" how will I be \"His witness\" today?", "memoPlaceholder": "One sentence is enough.", "s5heading": "One Action Today", "pills": [{"key": "act1", "label": "Confess \"I Am Yours\"", "value": "Begin the day confessing in front of the mirror, \"God, I belong to You\""}, {"key": "act2", "label": "Testify to God", "value": "Share with someone one story of how God worked in your weakness"}, {"key": "act3", "label": "Embrace Weakness", "value": "Instead of judging someone who often frustrates you, wait for them one more time"}, {"key": "act4", "label": "Love One Another", "value": "Offer a warm word first, with a forgiving heart, to someone who wronged you"}, {"key": "act5", "label": "Memorize the Word", "value": "Memorize Isaiah 43:1–2 and remember the God who is with you through water and fire"}], "s6heading": "Today's Prayer", "prayers": [{"key": "p1", "tag": "Thanks", "text": "Thank You for still calling me \"mine\" when I fail, for being with me through water and fire, and for Your responsible love that gave Jesus' life as a ransom."}, {"key": "p2", "tag": "Repent", "text": "I repent of only enjoying Your love while being indifferent to practicing it, and of not treating others' weaknesses and wrongs with the love You have shown me."}, {"key": "p3", "tag": "Ask", "text": "Help me know, believe, and understand You more deeply; let me testify to Your work even in my weakness, and reveal that I am Jesus' disciple by loving others."}], "s7heading": "My Prayer Requests", "pr1Label": "For myself", "pr1Placeholder": "One line", "pr2Label": "For my group · neighbors", "pr2Placeholder": "So we can pray for one another", "actWhoPlaceholder": "To whom · when · how (e.g., call ○○ this evening)", "footer": "Rejoice always · Pray without ceasing · Give thanks in all circumstances", "ui": {"bgmIdle": "🎵 Reflection Music ", "bgmPlaying": "🎵 Playing ", "bgmTapToPlay": "🎵 Tap to play ", "fontLabel": "Text", "copyBtn": "📋 Copy to Share", "shareBtn": "Share", "toastMusicFail": "Couldn't load the music file", "toastCopied": "Copied! Paste it in your group chat", "toastLinkCopied": "Link copied", "savedPrefix": "Auto-saved on this device · ", "loadedPrev": "Loaded your previous entry", "shareText": "Join today's QT with me", "copyHeader": "QT share", "copyCheck": "Checked", "copyAct": "Action", "copyPrayer": "Prayer", "copyPrayerReq": "Prayer requests", "copyMine": "Me", "copyGroup": "Group"}}, "tl": {"kicker": "Daily Bible QT", "date": "Disyembre 1, Martes", "ref": "Isaias 43:1–13", "headline": "Bakit Tayo Iniibig Pa Rin ng Diyos Kahit Tayo'y Nabigo,<br>at Tinatawag Tayong Kanyang mga Saksi?", "videoLabel": "Pakinggan ang 10-Minutong Mensahe Ngayon", "videoSub": "Daily Bible QT · Isaias 43:1-13", "s1heading": "Salita Ngayon", "verse": "\"Ngunit ngayon, ganito ang sabi ng PANGINOON, Siya na lumikha sa iyo, O Jacob, Siya na humubog sa iyo, O Israel:<br>'Huwag kang matakot, sapagkat tinubos kita;<br>tinawag kita sa iyong pangalan, ikaw ay Akin.'\"", "verseRef": "Isaias 43:1", "s2heading": "5 Minutong Buod", "cards": [{"title": "Panimula · Ang Pag-ibig ng Diyos na May Pananagutan", "paragraphs": ["Ang pag-ibig ng Diyos ay <mark>pag-ibig na may pananagutan</mark>. At tayong tumanggap ng pag-ibig na iyon ay may layunin at misyon ding dapat isabuhay. Minsan iniisip natin na iniibig tayo ng Diyos dahil tayo'y tapat, masunurin, at kalugud-lugod sa Kanya. Ngunit may ibang tanong ang talata ngayon: <mark>paano kung nabigo ang bayan ng Diyos?</mark>", "Sa kabanata 42, pinili ang Israel bilang lingkod ng Diyos ngunit naging espirituwal na bulag at bingi. Narinig nila ang salita ngunit hindi sumunod, at kahit naranasan nila ang hatol, hindi nila naunawaan ang kahulugan nito. Gayunman, nagsisimula ang kabanata 43 sa isang kamangha-manghang pahayag: nilikha sila ng Diyos, tinubos sila, tinawag sila sa pangalan—at <mark>sinasabi pa rin, \"Ikaw ay Akin.\"</mark> Hindi ito pagbabalewala ng Diyos sa kabiguan ng Israel, kundi pagpapakita ng Kanyang katapatan sa Kanyang tipan sa kabila ng kanilang kabiguan.", "Humahakbang pa ang Diyos. Hindi lamang Niya sila tinutubos kundi <mark>muli silang itinatalaga bilang Kanyang mga saksi</mark>. Ang nagpapasaksi sa bayan ng Diyos ay hindi isang walang-dungis na nakaraan, kundi ang gawa ng Diyos sa pagliligtas sa kanila—ang Kanyang biyaya. Pagnilayan ang dalawang bagay ngayon: Paano ko nauunawaan ang pag-ibig ng Diyos? At bilang isang tumanggap ng pag-ibig na iyon, namumuhay ba ako bilang saksi ng Diyos?"], "points": ["Hinahanap ko ba ang dahilan ng pag-ibig ng Diyos sa akin sa sarili kong katapatan at pagsunod?"]}, {"title": "Talata 1 · Ang Diyos na Lumikha, Humubog, Tumubos, at Tumawag sa Pangalan", "paragraphs": ["Nagsisimula ang talata 1 sa Hebreo sa <mark><i>ve'attah</i>, \"Ngunit ngayon.\"</mark> Minamarkahan nito ang paglipat mula sa mga salita ng hatol tungo sa mga salita ng kaligtasan. Inilalarawan ng Diyos ang Kanyang relasyon sa Israel sa pamamagitan ng apat na gawa. Una, <mark>'lumikha' (<i>bara</i>)</mark>: tinawag Niya si Abraham at itinatag ang kanyang mga inapo bilang Kanyang bayan ng tipan. Ikalawa, <mark>'humubog' (<i>yatsar</i>)</mark>: gaya ng magpapalayok na humuhubog ng luwad upang maging sisidlan, hinubog ng Diyos ang Israel na may natatanging layunin.", "Ikatlo, <mark>'tumubos' (<i>ga'al</i>)</mark>: ang ideya ng kamag-anak na manunubos na nananagot para sa mga kapamilyang nasa kagipitan. Maaalala natin si Boaz na nanagot para sa sambahayan nina Ruth at Naomi. Hindi tinatalikuran ng Diyos ang mga kagipitan ng Kanyang bayan; Siya Mismo ang nagiging kanilang Manunubos. Ikaapat, <mark>'tinawag kita sa iyong pangalan'</mark>: kilala Niya sila nang personal at ginawa silang Kanyang sariling bayan sa isang natatanging relasyon.", "Lahat ng gawang ito ay humahantong sa iisang pahayag: <mark>\"Ikaw ay Akin.\"</mark> Pansinin na walang paliwanag na unang nagsisi at nagbago ang Israel. Unang binabanggit ng Diyos <mark>ang relasyong mayroon Siya sa kanila</mark>, sa halip na ang kanilang kalagayan. Hindi dahil hindi Niya alam ang kanilang kabiguan, kundi dahil tapat Siya sa Kanyang tipan sa kanila."], "points": ["Anuman ang aking kalagayan, pinanghahawakan ko ba ang relasyon kung saan sinasabi ng Diyos, \"Ikaw ay Akin\"?"]}, {"title": "Talata 2–4 · Isang Pag-ibig na Kasama Natin Kahit sa Tubig at Apoy", "paragraphs": ["<mark>\"Kapag dumaan ka sa tubig, Ako'y sasaiyo; at sa mga ilog, hindi ka nila aapawan; kapag lumakad ka sa apoy ay hindi ka masusunog, at hindi ka tutupukin ng liyab\"</mark> (t.2). Sa 42:25, pinalibutan at sinunog ng apoy ng hatol ng Diyos ang Israel. Ngayon ay sinasabi Niyang iingatan Niya sila kahit sa apoy. Totoo ang hatol, ngunit hindi nito tinapos ang tipan ng Diyos. Ang mahalaga ay <mark>hindi Niya sinabing hindi sila kailanman haharap sa tubig o apoy</mark>; sinabi Niyang sasakanila Siya kapag sila'y dumaan.", "Siyempre, hindi ito pangako na maiiwasan ng bawat mananampalataya ang sakit, aksidente, o pisikal na paghihirap. Nangangahulugan itong hindi pinababayaan ng Diyos ang Kanyang bayan sa paghihirap at <mark>isinasakatuparan Niya ang Kanyang layunin ng kaligtasan</mark>. Ito ang batayan kung bakit hindi kailangang matakot ang bayan ng Diyos. Sa talata 3, ipinakikilala ng Diyos ang Kanyang sarili bilang <mark>\"ang PANGINOON mong Diyos, ang Banal ng Israel, ang iyong Tagapagligtas.\"</mark> Dahil Siya'y banal, hinahatulan Niya ang kasalanan; dahil iniibig Niya ang Kanyang bayan, tinutubos Niya sila.", "Sa ikalawang bahagi ng talata 3 ay sinasabi Niya, <mark>\"Ibinibigay Ko ang Ehipto bilang iyong pantubos, ang Cush at Seba kapalit mo.\"</mark> May iba't ibang pananaw sa tiyak na makasaysayang konteksto, ngunit ang pangunahing mensahe ay <mark>hindi ipinagkakait ng Diyos ang malaking halaga</mark> upang iligtas ang Kanyang bayan. At ibinibigay ng talata 4 ang dahilan: <mark>\"Sapagkat ikaw ay mahalaga sa Aking paningin, at pinararangalan, at iniibig kita.\"</mark> Ang bayang sinasabi ng Diyos na iniibig Niya ay ang mismong mga bulag at bingi sa nakaraang kabanata. Iniibig Niya sila kahit alam Niya kung ano talaga sila. Gayunman, hindi nangangahulugan ang pag-ibig na iyon na sinasang-ayunan Niya ang lahat ng kanilang ginagawa. Hindi binabalewala ng Diyos ang kasalanan, ngunit tapat Siya sa pagliligtas sa mga makasalanan."], "points": ["Sa mga paghihirap na gaya ng tubig at apoy, pinanghahawakan ko ba ang pangakong, \"Ako'y sasaiyo\"?"]}, {"title": "Talata 5–7 · Tinitipon ng Diyos ang Kanyang Nagkalat na mga Anak—para sa Kanyang Kaluwalhatian", "paragraphs": ["<mark>\"Huwag kang matakot, sapagkat Ako'y kasama mo; dadalhin Ko ang iyong mga supling mula sa silangan, at mula sa kanluran ay titipunin kita\"</mark> (t.5). Muli Niyang sinasabi, 'Huwag kang matakot,' at ang dahilan ay kasama nila ang Diyos. Nangangako Siyang titipunin ang Kanyang bayang nagkalat sa lahat ng direksyon.", "<mark>\"Dalhin ninyo ang Aking mga anak na lalaki mula sa malayo at ang Aking mga anak na babae mula sa dulo ng lupa\"</mark> (t.6). Ang Diyos na nagsabing 'Ikaw ay Akin' sa talata 1 ay lalo pang nililinaw ngayon ang kahulugan nito. Hindi lamang sila mga sakop sa ilalim ng pamamahala ng Diyos; sila ay <mark>mga anak na iniibig at inaalagaan ng Diyos</mark>.", "<mark>\"Ang bawat isang tinatawag sa Aking pangalan, na nilikha Ko para sa Aking kaluwalhatian, na hinubog Ko at ginawa\"</mark> (t.7). Bumabalik ang mga salitang 'nilikha' at 'hinubog' mula sa talata 1, at ngayon ay inihahayag ang kanilang layunin: <mark>para sa kaluwalhatian ng Diyos</mark>. Hindi lamang nais ng Diyos na ibalik ang Israel sa dati nilang maginhawang buhay; sa pamamagitan ng kanilang panunumbalik, nais Niyang ipakita sa mundo kung sino Siya. Ito ang 'biyayang may layunin' na nakita natin sa kabanata 42. Ang \"Ikaw ay Akin\" ay hindi lamang pahayag ng pagmamay-ari kundi <mark>pahayag ng pag-ibig na may pananagutan</mark>. Ang tunay na pag-ibig ay hindi tumatalikod sa mga kagipitan ng isang tao kundi umaabot hanggang sa pagbabayad ng halaga para sa kanya. Ang pagtanggap sa pag-ibig ng Diyos ay higit pa sa pagkakaroon ng magandang pakiramdam; ito ay pamumuhay nang may pagtitiwala sa katapatan ng Diyos sa atin."], "points": ["Tinatamasa ko ba ang pag-ibig ng Diyos bilang magandang pakiramdam lamang, o namumuhay ako nang may tiwala sa Kanyang katapatan?"]}, {"title": "Talata 8–10 · Pagtawag sa Bulag at Bingi na Bayan upang Maging mga Saksi", "paragraphs": ["Mula sa talata 8, bumabalik ang tagpo ng hukuman. Tinitipon ng Diyos ang lahat ng bansa at sinasabihang magharap ng patunay na tunay ang kanilang mga diyos. Sa pagkakataong ito, partikular Niyang hinihinging <mark>magdala sila ng mga saksi</mark> (t.9). Ngunit sino ang mga taong tinatawag ng Diyos bilang Kanyang sariling mga saksi? <mark>\"Ilabas ninyo ang bayang bulag, bagaman may mga mata, na bingi, bagaman may mga tainga!\"</mark> (t.8). Napakabalintuna! Ang saksi ay nagpapatotoo sa kanyang nakita at narinig, ngunit inilalagay ng Diyos ang espirituwal na bulag at bingi na Israel sa upuan ng saksi.", "Hindi dahil sila'y walang kapintasan sa kanilang sarili, kundi dahil <mark>binibigyan sila ng Diyos ng batayan ng patotoo sa pamamagitan ng pagliligtas sa kanila</mark>. <mark>\"'Kayo ang Aking mga saksi,' sabi ng PANGINOON, 'at ang Aking lingkod na Aking pinili, upang inyong malaman at sampalatayanan Ako at maunawaan na Ako nga'\"</mark> (t.10). Dito natutuklasan natin ang isang mahalagang bagay. Sa pagtawag sa kanila bilang mga saksi, hindi muna sinasabi ng Diyos na ipakilala Siya sa iba; ipinahahayag Niya ang layuning <mark>sila mismo ang unang makakilala, sumampalataya, at makaunawa sa Kanya</mark>.", "Una, dapat nating <mark>makilala</mark> Siya—higit pa sa kaalaman tungkol sa Diyos, ang personal na pagkakilala sa Kanya sa pamamagitan ng Kanyang salita at gawa ng pagliligtas. Ikalawa, dapat tayong <mark>sumampalataya</mark>—nagtitiwala na totoo ang Kanyang salita at pagkatao. Ikatlo, dapat tayong <mark>makaunawa</mark>—nauunawaan kung sino ang nagligtas sa atin at kung ano ang kahulugan ng kaligtasang iyon. Malapit na magkaugnay ang tatlong ito. Magkaiba ang taong nakapagsasalita tungkol sa Diyos at ang taong talagang nakakikilala sa Diyos at nagpapatotoo. Upang mamuhay bilang saksi ng Diyos, dapat ko munang makilala ang Diyos."], "points": ["Ako ba ay isang nakapagsasalita tungkol sa Diyos, o isang tunay na nakakikilala, sumasampalataya, at nakauunawa sa Kanya?"]}, {"title": "Talata 11–13 · Liban sa Akin ay Walang Tagapagligtas", "paragraphs": ["<mark>\"Ako, Ako ang PANGINOON, at liban sa Akin ay walang tagapagligtas\"</mark> (t.11). Iniligtas ng Diyos ang Israel mula sa Ehipto, inakay sila sa ilang, at tinupad ang Kanyang mga pangako. Ngayon, kahit sila'y sumuway at hinatulan, sinasabi Niyang muli Niya silang ililigtas. Ang Diyos ay hindi lamang umaangking Siya ang Diyos; Siya <mark>ang naghahayag na Siya ang Diyos sa pamamagitan ng Kanyang mga gawa ng pagliligtas</mark>. Ito ang dapat patotohanan ng Israel.", "<mark>\"Ako ang nagpahayag at nagligtas at nagbalita… at kayo ang Aking mga saksi, at Ako ang Diyos\"</mark> (t.12). Sinasabi ng Diyos ang Kanyang gagawin, talagang nagliligtas, at ipinaaalam sa Kanyang bayan ang kahulugan nito. Sa kabanata 42, naranasan ng Israel ang hatol nang hindi nauunawaan ang kahulugan nito. Magkaiba ang pagdanas sa isang bagay at ang pag-unawa sa kahulugan nito. Hindi natin dapat ipalagay na alam natin ang nakatagong layunin ng Diyos sa bawat pangyayari sa ating buhay, ngunit <mark>maaari nating patotohanan ang pagkatao ng Diyos at ang Kanyang biyaya ng kaligtasan na malinaw na inihayag sa Kasulatan</mark>.", "<mark>\"Mula ngayon, Ako nga; walang makapagliligtas mula sa Aking kamay; Ako'y gumagawa, at sino ang makahahadlang?\"</mark> (t.13). Ang pagiging nasa ilalim ng pamamahala ng Babilonia ng Israel ay hindi nangangahulugang natalo ang Diyos. Hindi ito pangako na matutupad ang bawat planong gusto natin, kundi pahayag na tiyak na isasakatuparan ng Diyos ang Kanyang kalooban at pangako ng kaligtasan. <mark>Ang saksi ng Diyos ay hindi isang nagpapatunay ng sarili niyang kaganapan, kundi isang nagpapatotoo sa pag-ibig at gawa ng Diyos na nagligtas sa kanya.</mark> Ang ating patotoo ay nakasalalay hindi sa kung gaano tayo kahanga-hanga kundi sa kung gaano katapat ang Diyos na nagligtas sa atin. Kaya sa halip na itago ang ating mga kahinaan, mas mahalagang ihayag ang Diyos na humahawak at nagbabago sa atin sa gitna ng mga ito."], "points": ["Abala ba ako sa pagtatago ng aking mga kahinaan kaya nakakaligtaan kong patotohanan ang Diyos na kumilos sa mga ito?"]}, {"title": "Pagsasabuhay · \"Ikaw ay Akin\" at \"Kayo ang Aking mga Saksi\"", "paragraphs": ["May dalawang pahayag sa talata ngayon. Ang <mark>\"Ikaw ay Akin\"</mark> ay nagpapakita kung kanino tayo nabibilang; ang <mark>\"Kayo ang Aking mga saksi\"</mark> ay nagpapakita kung para saan tayo dapat mamuhay. Sa Marcos 10, sinabi ni Jesus, <mark>\"Sapagkat ang Anak ng Tao ay dumating… upang ibigay ang Kanyang buhay bilang pantubos para sa marami\"</mark> (Marcos 10:45). Hindi huminto si Jesus sa pagsasabing iniibig Niya tayo; pinasan Niya ang ating mga kasalanan, ibinigay ang Kanyang buhay sa krus, at binuksan ang daan ng kaligtasan sa Kanyang muling pagkabuhay. Ito ang pag-ibig ng Diyos na may pananagutan. Ang kaligtasan ay biyayang ibinigay nang libre, ngunit hindi ito biyayang walang naging halaga sa Diyos.", "Paano kung gayon dapat mamuhay tayong tumanggap ng pag-ibig na iyon? Sa Juan 13, sinabi ni Jesus, <mark>\"Kung paanong inibig Ko kayo, kayo rin ay dapat mag-ibigan sa isa't isa. Sa pamamagitan nito ay malalaman ng lahat na kayo'y Aking mga alagad, kung kayo'y may pag-ibig sa isa't isa\"</mark> (Juan 13:34–35). Ito ang buhay ng saksi. At sa Juan 15, sinabi Niya na ang layunin ng pagpili at pagtatalaga sa Kanyang mga alagad ay upang sila'y <mark>mamunga</mark> (Juan 15:16). Hindi tayo umiibig sa iba upang patunayang karapat-dapat tayong ibigin; <mark>umiibig tayo dahil inibig na tayo</mark>.", "Hindi ba't sanay tayong tamasahin ang pag-ibig ng Diyos ngunit walang pakialam sa pagsasagawa nito? <mark>Kung inibig ako ng Diyos kahit alam Niya ang aking kahinaan, paano ko tinatrato ang kahinaan ng iba? Kung binuksan ng Diyos ang daan pabalik para sa akin sa kabila ng aking mga kabiguan, paano ko tinatrato ang mga nagkasala sa akin?</mark> Kapag isinasagawa natin ang ganitong pag-ibig sa tahanan, sa trabaho, at sa iglesya, pinatotohanan natin si Jesus na nagligtas sa atin.", "Ang pag-ibig ng Diyos ay hindi nagsimula dahil tayo'y ganap. Ngunit hindi tayo iniiwan ng pag-ibig na iyon sa parehong buhay gaya ng dati. Kung iniligtas tayo ng pag-ibig ng Diyos, ang ating buhay ngayon ay dapat maging <mark>buhay na nagpapatotoo sa pag-ibig na iyon</mark>. Ngayon, magtiwala sa pag-ibig ng Diyos na nagsasabing, \"Ikaw ay Akin,\" at mamuhay nang karapat-dapat sa Kanyang pagtawag, \"Kayo ang Aking mga saksi.\""], "points": ["Kung paanong kinalinga ng Diyos ang aking kahinaan, kakalingain ko ngayon nang may pag-ibig ang kahinaan at pagkakamali ng isang tao."]}], "s3heading": "Suriin Ko ang Sarili Ngayon", "checks": [{"key": "c1", "text": "Sa kabila ng aking mga kabiguan, nagtiwala ako sa pag-ibig ng Diyos na nagsasabing, \"Ikaw ay Akin.\""}, {"key": "c2", "text": "Kahit sa paghihirap, napagtagumpayan ko ang takot sa pagtingin sa Diyos na kasama ko."}, {"key": "c3", "text": "Sa halip na itago ang aking mga kahinaan, nagpatotoo ako sa isang tao tungkol sa gawa ng Diyos sa mga ito."}, {"key": "c4", "text": "Tinrato ko ang kahinaan at pagkakamali ng iba nang may pag-ibig na ipinakita sa akin ng Diyos."}], "s4heading": "Isang-Linyang Pagninilay", "memoHint": "Bilang tumanggap ng pag-ibig ng Diyos na nagsasabing \"Ikaw ay Akin,\" paano ako magiging \"Kanyang saksi\" ngayon?", "memoPlaceholder": "Sapat na ang isang pangungusap.", "s5heading": "Isang Gawain Ngayon", "pills": [{"key": "act1", "label": "Ipahayag \"Ako'y Sa Iyo\"", "value": "Simulan ang araw sa pagpapahayag sa harap ng salamin, \"Diyos, ako'y sa Iyo\""}, {"key": "act2", "label": "Magpatotoo sa Diyos", "value": "Ibahagi sa isang tao ang isang kuwento kung paano kumilos ang Diyos sa iyong kahinaan"}, {"key": "act3", "label": "Kalingain ang Kahinaan", "value": "Sa halip na hatulan ang taong madalas mong ikainis, hintayin siya nang isa pang beses"}, {"key": "act4", "label": "Mag-ibigan", "value": "Mag-alay ng mainit na salita, na may pusong nagpapatawad, sa taong nagkasala sa iyo"}, {"key": "act5", "label": "Isaulo ang Salita", "value": "Isaulo ang Isaias 43:1–2 at alalahanin ang Diyos na kasama mo sa tubig at apoy"}], "s6heading": "Panalangin Ngayon", "prayers": [{"key": "p1", "tag": "Pasasalamat", "text": "Salamat sa patuloy na pagtawag sa akin na \"Akin\" kahit ako'y nabigo, sa pagsama sa akin sa tubig at apoy, at sa Iyong pag-ibig na may pananagutan na nag-alay ng buhay ni Jesus bilang pantubos."}, {"key": "p2", "tag": "Pagsisisi", "text": "Pinagsisisihan ko ang pagtatamasa lamang ng Iyong pag-ibig habang walang pakialam sa pagsasagawa nito, at ang hindi pagtrato sa kahinaan at pagkakamali ng iba nang may pag-ibig na ipinakita Mo sa akin."}, {"key": "p3", "tag": "Kahilingan", "text": "Tulungan Mo akong makilala, sampalatayanan, at maunawaan Ka nang mas malalim; hayaan Mong patotohanan ko ang Iyong gawa kahit sa aking kahinaan, at ihayag na ako'y alagad ni Jesus sa pag-ibig sa iba."}], "s7heading": "Aking mga Kahilingan sa Panalangin", "pr1Label": "Para sa akin", "pr1Placeholder": "Isang linya", "pr2Label": "Para sa grupo · kapwa", "pr2Placeholder": "Upang makapanalangin tayo sa isa't isa", "actWhoPlaceholder": "Kanino · kailan · paano (hal., tawagan si ○○ ngayong gabi)", "footer": "Magalak kayong lagi · Manalangin kayong walang tigil · Magpasalamat kayo sa lahat ng bagay", "ui": {"bgmIdle": "🎵 Musika sa Pagninilay ", "bgmPlaying": "🎵 Tumutugtog ", "bgmTapToPlay": "🎵 Pindutin para tumugtog ", "fontLabel": "Font", "copyBtn": "📋 Kopyahin para Ibahagi", "shareBtn": "Ibahagi", "toastMusicFail": "Hindi ma-load ang music file", "toastCopied": "Nakopya! I-paste sa inyong group chat", "toastLinkCopied": "Nakopya ang link", "savedPrefix": "Awtomatikong na-save sa device na ito · ", "loadedPrev": "Na-load ang dati mong sagot", "shareText": "Sumali sa QT natin ngayon", "copyHeader": "QT sharing", "copyCheck": "Nasuri", "copyAct": "Gawain", "copyPrayer": "Panalangin", "copyPrayerReq": "Mga kahilingan", "copyMine": "Ako", "copyGroup": "Grupo"}}};
+const KEY='qt-2026-12-01';
+const LANGKEY='qt-lang';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+let LANG = ls.get(LANGKEY) || 'ko';
+
+// 글자 크기
+$$('.fs button').forEach(b=>b.onclick=()=>{document.documentElement.className=b.dataset.f;$$('.fs button').forEach(x=>x.classList.toggle('on',x===b));ls.set('qt-font',b.dataset.f)});
+const f=ls.get('qt-font');if(f!==null){document.documentElement.className=f;$$('.fs button').forEach(x=>x.classList.toggle('on',x.dataset.f===f))}
+
+// 배경음악
+const au=$('#audio'),bb=$('#bgm');au.volume=0.35;
+function bgmUI(on){bb.classList.toggle('on',on);$('#bgmLabel').textContent=on?CONTENT[LANG].ui.bgmPlaying:CONTENT[LANG].ui.bgmIdle}
+bb.onclick=async()=>{if(au.paused){try{await au.play();bgmUI(true);ls.set('qt-bgm','1')}catch(e){toast(CONTENT[LANG].ui.toastMusicFail)}}else{au.pause();bgmUI(false);ls.set('qt-bgm','0')}};
+au.onerror=()=>{bb.style.display='none'};
+
+// 영상 링크 없으면 숨김
+if($('#video').getAttribute('href')==='VIDEO_URL')$('#video').style.display='none';
+
+function actToggle(){$('#actDetail').classList.toggle('on',!!$('input[name=act]:checked'))}
+
+function state(){return{
+  c:$$('input[name=c]:checked').map(i=>i.value),
+  memo:$('#memo').value.trim(),
+  act:($('input[name=act]:checked')||{}).value||'', actWho:$('#actWho').value.trim(),
+  p:$$('input[name=p]:checked').map(i=>i.value),
+  pr1:$('#pr1').value.trim(), pr2:$('#pr2').value.trim()
+}}
+function save(){const s=state();ls.set(KEY,JSON.stringify(s));
+  $('#saved').textContent=CONTENT[LANG].ui.savedPrefix+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
+function load(){
+  const s=JSON.parse(ls.get(KEY)||'null');if(!s)return;
+  $$('input[name=c]').forEach(i=>i.checked=s.c.includes(i.value));
+  $('#memo').value=s.memo||'';if(s.act)($$('input[name=act]').find(i=>i.value===s.act)||{}).checked=true;
+  $('#actWho').value=s.actWho||'';$$('input[name=p]').forEach(i=>i.checked=(s.p||[]).includes(i.value));
+  $('#pr1').value=s.pr1||'';$('#pr2').value=s.pr2||'';
+  $('#saved').textContent=CONTENT[LANG].ui.loadedPrev}
+
+function bindDynamicEvents(){
+  document.removeEventListener('input',save);document.removeEventListener('change',changeHandler);
+  document.addEventListener('input',save);document.addEventListener('change',changeHandler);
+}
+function changeHandler(){actToggle();save()}
+
+function render(lang){
+  LANG = lang; ls.set(LANGKEY, lang);
+  const c = CONTENT[lang];
+  $$('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+
+  $('#dateEl').textContent = c.date;
+  $('#refEl').textContent = c.ref;
+  $('#headlineEl').innerHTML = c.headline;
+  $('#videoLabelEl').textContent = c.videoLabel;
+  $('#videoSubEl').textContent = c.videoSub;
+  $('#s1heading').textContent = c.s1heading;
+  $('#verseEl').innerHTML = c.verse;
+  $('#verseRefEl').textContent = c.verseRef;
+  $('#s2heading').textContent = c.s2heading;
+
+  $('#cardsContainer').innerHTML = c.cards.map(card=>{
+    const paras = card.paragraphs.map(p=>`<p>${p}</p>`).join('');
+    const points = (card.points||[]).map(p=>`<div class="point">${p}</div>`).join('');
+    return `<div class="card"><b class="t">${card.title}</b>${paras}${points}</div>`;
+  }).join('');
+
+  $('#s3heading').textContent = c.s3heading;
+  $('#checklistContainer').innerHTML = c.checks.map(ch=>
+    `<label class="chk"><input type="checkbox" name="c" value="${ch.key}"><span>${ch.text}</span></label>`
+  ).join('');
+
+  $('#s4heading').textContent = c.s4heading;
+  $('#memoHintEl').textContent = c.memoHint;
+  $('#memo').placeholder = c.memoPlaceholder;
+
+  $('#s5heading').textContent = c.s5heading;
+  $('#pillsContainer').innerHTML = c.pills.map(p=>
+    `<label><input type="radio" name="act" value="${p.key}">${p.label}</label>`
+  ).join('');
+  $('#actWho').placeholder = c.actWhoPlaceholder;
+
+  $('#s6heading').textContent = c.s6heading;
+  $('#prayerContainer').innerHTML = c.prayers.map(p=>
+    `<label class="chk"><input type="checkbox" name="p" value="${p.key}"><span><em class="tag">${p.tag}</em>${p.text}</span></label>`
+  ).join('');
+
+  $('#s7heading').textContent = c.s7heading;
+  $('#pr1LabelEl').textContent = c.pr1Label; $('#pr1').placeholder = c.pr1Placeholder;
+  $('#pr2LabelEl').textContent = c.pr2Label; $('#pr2').placeholder = c.pr2Placeholder;
+
+  $('#footerEl').textContent = c.footer;
+
+  $('#fontLabel').textContent = c.ui.fontLabel;
+  $('#copy').textContent = c.ui.copyBtn;
+  $('#share').textContent = c.ui.shareBtn;
+  bgmUI(!au.paused);
+
+  bindDynamicEvents();
+  load();
+  actToggle();
+}
+
+$$('#langsw button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+
+render(LANG);
+
+$('#copy').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const s=state();
+  const checkMap={}; c.checks.forEach(ch=>checkMap[ch.key]=ch.text);
+  const actMap={}; c.pills.forEach(p=>actMap[p.key]=p.label);
+  const prayerMap={}; c.prayers.forEach(p=>prayerMap[p.key]=p.tag);
+  const L=[`📖 ${c.date} ${c.ref} ${c.ui.copyHeader}`,`✅ ${c.ui.copyCheck} ${s.c.length}/${c.checks.length}`];
+  if(s.memo)L.push(`💭 ${s.memo}`);
+  if(s.act)L.push(`🙏 ${c.ui.copyAct}: ${actMap[s.act]||s.act}`+(s.actWho?` — ${s.actWho}`:''));
+  if(s.p.length)L.push(`🕯 ${c.ui.copyPrayer}: ${s.p.map(k=>prayerMap[k]||k).join('·')}`);
+  if(s.pr1||s.pr2)L.push(`🕊 ${c.ui.copyPrayerReq}`+(s.pr1?`\n  ${c.ui.copyMine} — ${s.pr1}`:'')+(s.pr2?`\n  ${c.ui.copyGroup} — ${s.pr2}`:''));
+  const txt=L.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(c.ui.toastCopied)}catch(e){prompt('',txt)}
+};
+$('#share').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const d={title:document.title,text:c.ui.shareText,url:location.href};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);toast(c.ui.toastLinkCopied)}catch(e){prompt('',location.href)}}
+};
+</script>
+
+</body>
+</html>
