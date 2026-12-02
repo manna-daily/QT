@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>만나 큐티</title>
+<meta property="og:title" content="12/3(목) 큐티 · 이사야 44:1–20">
+<meta property="og:description" content="내가 만든 것을 붙들고 살아갑니까, 나를 만드신 하나님을 붙들고 살아갑니까?">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3eee5; --ink0:#1f1a14; --gold:#c9a25a; --ink:#2b241c; --ink2:#6b5f4e; --line:#d9cfbc;
+    --sun:#c8772a; --sun2:#f0b26a; --card:#fffaf0; --sky:#3f6d8e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:clamp(15px,4.1vw,18px)}
+  html.f1{font-size:clamp(13.5px,3.6vw,16px)} html.f3{font-size:clamp(17px,4.8vw,21px)}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;
+    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 3px)}
+  .wrap{max-width:560px;margin:0 auto;padding:.8rem 1.1rem 4rem}
+  h1,h2,blockquote.key{font-family:'Gowun Batang',serif}
+
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem .6rem;font-size:.8rem;color:var(--ink2);padding:0 .1rem}
+  .topRight{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+  .bgm{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+  .bgm.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+  .bgm.on .bar{display:inline-flex;gap:2px;align-items:flex-end;height:.8rem}
+  .bgm .bar{display:none}
+  .bgm .bar i{width:2px;background:#fff;animation:eq .8s ease-in-out infinite}
+  .bgm .bar i:nth-child(2){animation-delay:.2s}.bgm .bar i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+  .langsw{display:inline-flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.15rem}
+  .langsw button{font:inherit;font-size:.8rem;background:transparent;border:0;border-radius:999px;padding:.2rem .55rem;color:var(--ink2);cursor:pointer;line-height:1.3}
+  .langsw button.on{background:var(--sun);color:#fff}
+  .fs button{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.15rem .55rem;margin-left:.25rem;color:var(--ink2);cursor:pointer}
+  .fs button.on{background:var(--sun);color:#fff;border-color:var(--sun)}
+  .fs b:nth-child(2){font-size:.75rem}.fs b:nth-child(3){font-size:.95rem}.fs b:nth-child(4){font-size:1.15rem}
+
+  header{position:relative;margin:.9rem -1.1rem 0;padding:5.5rem 1.4rem 1.6rem;text-align:left;color:#f5efe3;
+    background:#3a2d21 url(header.jpg) center 22%/cover no-repeat;border-radius:0 0 26px 26px;overflow:hidden;min-height:17rem;display:flex;flex-direction:column;justify-content:flex-end}
+  header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,12,0) 0%,rgba(25,18,12,.05) 35%,rgba(35,24,14,.55) 70%,rgba(35,24,14,.82) 100%)}
+  header>*{position:relative}
+  .kicker{font-size:.7rem;letter-spacing:.28em;color:#f3d79a;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;align-items:center;gap:.6rem}
+  .kicker::before{content:'';width:1.4rem;height:1px;background:#f3d79a;opacity:.9}
+  .date{font-size:.85rem;margin-top:.45rem;color:#efe6d6;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .ref{display:inline-block;margin:.6rem 0 0;padding:.2rem .8rem;border:1px solid rgba(243,215,154,.65);border-radius:999px;font-size:.8rem;color:#f3d79a;background:rgba(25,18,12,.45);backdrop-filter:blur(3px)}
+  h1{font-size:1.55rem;line-height:1.4;margin:.8rem 0 0;font-weight:700;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.4)}
+  h1::after{display:none}
+
+  .name{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1rem;margin-top:1.2rem}
+  .name label{font-size:.9rem;color:var(--ink2);white-space:nowrap}
+  .name input{flex:1;font:inherit;font-size:1rem;border:0;border-bottom:1px solid var(--line);background:transparent;padding:.2rem;color:var(--ink)}
+  .name input:focus{outline:0;border-color:var(--sun)}
+
+  .video{display:flex;align-items:center;gap:.8rem;background:#2b241c;color:#fff;border-radius:14px;padding:.8rem 1rem;margin-top:1.2rem;text-decoration:none}
+  .video .play{width:2.4rem;height:2.4rem;border-radius:50%;background:#e33;display:flex;align-items:center;justify-content:center;flex:none}
+  .video .play::after{content:'';border-left:.8rem solid #fff;border-top:.5rem solid transparent;border-bottom:.5rem solid transparent;margin-left:.2rem}
+  .video small{display:block;opacity:.7;font-size:.8rem}
+
+  section{margin-top:2rem}
+  h2{font-size:1.15rem;color:var(--sun);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+  h2 .n{font-size:.75rem;background:var(--sun);color:#fff;border-radius:50%;width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-family:sans-serif;flex:none}
+
+  blockquote.key{background:var(--card);border-left:5px solid var(--sun);padding:1rem 1.1rem;border-radius:0 12px 12px 0;font-size:1.05rem;line-height:1.8}
+  blockquote.key small{display:block;margin-top:.5rem;color:var(--ink2);font-family:'Gowun Dodum';font-size:.85rem}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.7rem;overflow:hidden}
+  .card b.t{color:var(--sun);display:block;margin-bottom:.25rem}
+  mark{background:linear-gradient(transparent 45%,#ffd88f 45%);color:inherit;font-weight:700;padding:0 .1em}
+  .point{margin-top:.7rem;background:#fff3df;border:1px dashed var(--sun);border-radius:10px;padding:.6rem .8rem;font-size:.95rem;font-weight:700;color:#7a4a14;display:flex;gap:.5rem;align-items:flex-start}
+  .point::before{content:'★';color:var(--sun);flex:none}
+  .card p{font-size:.95rem;margin-bottom:.6rem}.card p:last-child{margin-bottom:0}
+
+  label.chk{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer;transition:.2s}
+  label.chk:has(input:checked){background:#fff3df;border-color:var(--sun)}
+  label.chk input{width:1.4rem;height:1.4rem;margin-top:.2rem;accent-color:var(--sun);flex:none}
+  label.chk span{font-size:.98rem}
+  label.chk .tag{display:inline-block;font-size:.75rem;background:var(--sun2);color:#5a3a12;border-radius:6px;padding:0 .4rem;margin-right:.3rem;vertical-align:middle}
+
+  textarea,input.line{width:100%;font:inherit;font-size:1rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+  textarea{min-height:100px;resize:vertical}
+  textarea:focus,input.line:focus{outline:2px solid var(--sun2)}
+  .hint{font-size:.85rem;color:var(--ink2);margin:0 0 .5rem}
+  .field{margin-bottom:.8rem}
+  .field label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:.3rem}
+
+  .pill{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pill label{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer}
+  .pill label:has(input:checked){background:var(--sun);color:#fff;border-color:var(--sun)}
+  .pill input{display:none}
+  #actDetail{display:none;margin-top:.7rem}
+  #actDetail.on{display:block}
+
+  .actions{position:fixed;bottom:0;left:0;right:0;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:.45rem .8rem calc(.45rem + env(safe-area-inset-bottom));display:flex;gap:.5rem;justify-content:center}
+  button.b{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer;white-space:nowrap;line-height:1.3}
+  .b1{background:var(--sun);color:#fff;flex:1;max-width:240px}
+  .b2{background:#fff;border:1px solid var(--line)!important;color:var(--ink2)}
+  .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1}
+  .done{font-size:.85rem;color:var(--ink2);text-align:center;margin-top:1.5rem}
+  footer{text-align:center;font-size:.8rem;color:var(--ink2);margin-top:2.5rem;font-family:'Gowun Batang',serif}
+</style>
+<div class="wrap">
+
+<div class="top">
+  <button class="bgm" id="bgm">🎵 <span id="bgmLabel">묵상 음악</span> <span class="bar"><i></i><i></i><i></i></span></button>
+  <div class="topRight">
+    <span class="langsw" id="langsw">
+      <button data-lang="ko">한국어</button><button data-lang="en">English</button><button data-lang="tl">Tagalog</button>
+    </span>
+    <span class="fs"><span id="fontLabel">글자</span> <button data-f="f1"><b>가</b></button><button data-f="" class="on"><b>가</b></button><button data-f="f3"><b>가</b></button></span>
+  </div>
+</div>
+
+<header>
+  <div class="kicker" id="kickerEl">Daily Bible QT</div>
+  <div class="date" id="dateEl"></div>
+  <div class="ref" id="refEl"></div>
+  <h1 id="headlineEl"></h1>
+</header>
+
+<a class="video" id="video" href="VIDEO_URL" target="_blank">
+  <div class="play"></div>
+  <div><span id="videoLabelEl"></span><small id="videoSubEl"></small></div>
+</a>
+
+<section>
+  <h2><span class="n">1</span><span id="s1heading"></span></h2>
+  <blockquote class="key">
+    <span id="verseEl"></span>
+    <small id="verseRefEl"></small>
+  </blockquote>
+</section>
+
+<section>
+  <h2><span class="n">2</span><span id="s2heading"></span></h2>
+  <div id="cardsContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">3</span><span id="s3heading"></span></h2>
+  <div id="checklistContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span><span id="s4heading"></span></h2>
+  <p class="hint" id="memoHintEl"></p>
+  <textarea id="memo" placeholder=""></textarea>
+</section>
+
+<section>
+  <h2><span class="n">5</span><span id="s5heading"></span></h2>
+  <div class="pill" id="pillsContainer"></div>
+  <div id="actDetail">
+    <input class="line" id="actWho" placeholder="">
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span><span id="s6heading"></span></h2>
+  <div id="prayerContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span><span id="s7heading"></span></h2>
+  <div class="field"><label id="pr1LabelEl"></label><input class="line" id="pr1" placeholder=""></div>
+  <div class="field"><label id="pr2LabelEl"></label><input class="line" id="pr2" placeholder=""></div>
+  <p class="done" id="saved"></p>
+</section>
+
+<footer id="footerEl"></footer>
+</div>
+
+<div class="actions">
+  <button class="b b1" id="copy"></button>
+  <button class="b b2" id="share"></button>
+</div>
+<audio id="audio" src="bgm.mp3" loop preload="none"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTENT = {"ko": {"kicker": "Daily Bible QT", "date": "12월 3일 목요일", "ref": "이사야 44장 1–20절", "headline": "내가 만든 것을 붙들고 살아갑니까,<br>나를 만드신 하나님을 붙들고 살아갑니까?", "videoLabel": "오늘의 10분 말씀 듣기", "videoSub": "매일성경 큐티 · 이사야 44:1-20", "s1heading": "오늘의 말씀", "verse": "\"나는 갈한 자에게 물을 주며<br>마른 땅에 시내가 흐르게 하며<br>나의 영을 네 자손에게, 나의 복을 네 후손에게 부어 주리니\"", "verseRef": "이사야 44:3", "s2heading": "5분 요약", "cards": [{"title": "들어가며 · 누가 나를 만들었고, 누가 나를 구원할 수 있습니까", "paragraphs": ["앞선 본문의 핵심은 <mark>사람은 환경의 변화를 원하지만 하나님은 우리의 변화를 원하신다</mark>는 것이었습니다. 오늘 본문은 하나님이 우리를 실제로 어떻게 변화시키시는지 구체적으로 보여 줍니다. 본문은 <mark>하나님의 영으로 변화되는 사람</mark>과 <mark>자신이 만든 우상에 매여 허망한 삶을 사는 사람</mark>을 대조합니다. 우리는 하나님을 예배한다고 말하면서도, 내가 원하는 삶을 위해 하나님을 나의 생각과 욕망에 맞추고 있지는 않은지 점검해야 합니다.", "인간은 끊임없이 우상을 만들어 내는 존재입니다. 모세가 하나님을 만나러 시내산에 올라갔을 때, 이스라엘 백성은 기다리지 못하고 금송아지를 만들어 자신들을 인도할 신으로 삼았습니다. 그래서 우리는 늘 두 가지를 물어야 합니다. <mark>누가 나를 만들었습니까? 누가 나를 구원할 수 있습니까?</mark> 우리는 돈이나 능력과 경험, 사회적 지위가 우리를 지켜 줄 것이라 생각합니다. 실제로 그것들은 이 땅에서 어느 정도 안정감을 줄 수 있습니다. 그러나 우리의 존재와 미래까지 궁극적으로 책임질 수는 없습니다.", "오늘 이사야는 <mark>인간이 만든 것이 어떻게 인간을 구원할 수 있느냐</mark>고 반복해서 묻습니다. 그러므로 오늘 본문은 단지 우리에게 어떤 우상이 있는지만 묻지 않고, 누가 우리를 창조했으며 누가 우리를 새롭게 할 수 있는지를 묻습니다. 나는 내가 만들어 낸 것을 붙들고 살아갑니까, 아니면 <mark>나를 창조하시고 변화시키시는 하나님</mark>을 붙들고 살아갑니까?"], "points": ["나는 하나님을 내 생각과 욕망에 맞추고 있습니까, 내 삶을 하나님께 맞추고 있습니까?"]}, {"title": "1–2절 · 실패한 백성을 여전히 \"나의 여수룬\"이라 부르시는 하나님", "paragraphs": ["<mark>\"나의 종 야곱, 나의 택한 이스라엘아 이제 들으라\"</mark>(1절). 1절은 히브리어로 <mark>'베아타', 곧 '그러나 이제'</mark>로 시작하며, 개역개정은 이를 '이제'로 옮겼습니다. 43장 마지막에서 이스라엘은 불순종으로 심판을 받았습니다. 그런데 하나님은 그들을 여전히 <mark>자신의 종이요 택한 백성</mark>이라 부르십니다. 그들의 죄를 모르시거나 가볍게 여기셔서가 아니라, <mark>그들을 향한 구원의 목적이 아직 끝나지 않았기 때문</mark>입니다.", "<mark>\"너를 만들고 너를 모태에서부터 지어 낸 너를 도와 줄 여호와가 말하노라 나의 종, 내가 택한 여수룬아 두려워하지 말라\"</mark>(2절). 여기서 '지어 낸'은 히브리어 '야차르'로, 토기장이가 진흙을 빚듯 하나님이 목적을 가지고 이스라엘을 지으셨다는 뜻입니다. 그리고 그들을 도우시겠다고 약속하십니다.", "특별히 하나님은 이스라엘을 <mark>'여수룬'</mark>이라 부르십니다. 정확한 어원은 확실하지 않지만 '올바른 자'라는 의미와 연결되는 애정 어린 이름으로 볼 수 있습니다. 불순종했던 백성을 이런 이름으로 부르신다는 것이 얼마나 놀라운 은혜입니까? 하나님은 실패한 백성에게 은혜로 회복될 미래를 바라보게 하십니다. <mark>하나님의 은혜는 우리의 과거를 부정하지 않지만, 우리의 과거가 우리의 미래를 결정하도록 내버려 두지도 않습니다.</mark>"], "points": ["과거의 실패가 나의 미래를 결정한다고 여기며, 하나님이 부르시는 이름을 잊고 있지는 않습니까?"]}, {"title": "3–5절 · 마른 땅에 부어지는 하나님의 영", "paragraphs": ["<mark>\"나는 갈한 자에게 물을 주며 마른 땅에 시내가 흐르게 하며 나의 영을 네 자손에게, 나의 복을 네 후손에게 부어 주리니\"</mark>(3절). 앞 장에서는 광야에 길을, 사막에 강을 내시겠다고 하셨는데, 오늘은 한 걸음 더 나아가 <mark>자신의 영을 부어 주시겠다</mark>고 약속하십니다. 이스라엘에게 필요한 것은 새로운 환경만이 아니었습니다. 바벨론에서 돌아오더라도 불순종하는 마음이 그대로라면 같은 실패를 반복할 수밖에 없습니다. 그래서 하나님은 <mark>근본적인 문제를 해결하시려고 자신의 영을 부어 주십니다</mark>.", "<mark>\"그들이 풀 가운데에서 솟아나기를 시냇가의 버들 같이 할 것이라\"</mark>(4절). 메마른 땅이 스스로 생명을 만들어 낼 수 없듯이, 인간도 자기 노력만으로 영적 생명을 만들어 낼 수 없습니다. 그러나 하나님이 영을 부으시면 <mark>메마른 삶에 새로운 생명과 성장</mark>이 나타납니다.", "<mark>\"한 사람은 이르기를 나는 여호와께 속하였다 할 것이며… 또 다른 사람은 자기가 여호와께 속하였음을 그의 손으로 기록하고\"</mark>(5절). 성령의 역사로 사람들이 스스로 하나님께 속했다고 고백합니다. 43장 1절에서는 하나님이 먼저 <mark>\"너는 내 것이라\"</mark> 선언하셨고, 오늘 5절에서는 백성이 <mark>\"나는 여호와께 속하였다\"</mark>고 고백합니다. 이 두 선언 사이에 무엇이 있습니까? 3절의 <mark>하나님의 영의 부으심</mark>입니다. 43장 22절에서는 하나님을 부르지 않고 괴롭게 여겼던 백성이, 이제는 기꺼이 하나님께 속하기를 원합니다. 하나님의 은혜는 용서에서 끝나지 않고, 하나님께 속한 삶을 기쁨으로 받아들이게 합니다."], "points": ["의무감이 아니라 기쁨으로 \"나는 여호와께 속하였다\"고 고백하고 있습니까?"]}, {"title": "6–8절 · 나는 처음이요 마지막이라, 나 외에 반석이 없느니라", "paragraphs": ["<mark>\"이스라엘의 왕인 여호와, 이스라엘의 구원자인 만군의 여호와가 이같이 말하노라 나는 처음이요 나는 마지막이라 나 외에 다른 신이 없느니라\"</mark>(6절). 하나님은 누군가에 의해 만들어진 분이 아니라, 스스로 계시며 모든 시간과 역사를 주관하시는 분입니다.", "7절에서 하나님은 다른 신들에게, 자신처럼 과거의 역사를 설명하고 <mark>\"될 일과 장차 올 일\"</mark>을 알려 보라고 하십니다. 그러나 인간이 만든 우상에게는 그런 능력이 없습니다. <mark>하나님만이 역사를 시작하시고 이끄시며 자신의 약속을 이루실 수 있습니다.</mark>", "<mark>\"너희는 두려워하지 말며 겁내지 말라… 너희는 나의 증인이라 나 외에 신이 있겠느냐 과연 반석은 없나니 다 알지 못하노라\"</mark>(8절). '반석'은 히브리어 '추르'로 견고한 보호자, 신뢰할 수 있는 피난처를 뜻합니다. 하나님의 백성이 두려워하지 않을 수 있는 이유는 환경이 안전해서가 아니라 <mark>의지하는 하나님이 신실하시기 때문</mark>입니다. 그리고 하나님은 다시 이스라엘을 자신의 증인으로 부르십니다. 하나님은 변화된 삶을 요구하실 뿐 아니라 그렇게 살아갈 수 있도록 자신의 영을 부어 주십니다. 신앙은 스스로 완전해져서 하나님 앞에 나아가는 것이 아니라, <mark>하나님의 은혜 안에서 하나님이 원하시는 사람으로 빚어져 가는 것</mark>입니다."], "points": ["나의 두려움 앞에서, 하나님 외에 다른 반석을 찾고 있지는 않습니까?"]}, {"title": "9–14절 · 사람이 만든 신, 사람을 닮은 신", "paragraphs": ["<mark>\"우상을 만드는 자는 다 허망하도다 그들이 원하는 것들은 무익한 것이거늘 그것들의 증인들은 보지도 못하며 알지도 못하니 그러므로 수치를 당하리라\"</mark>(9절). '허망하다'는 히브리어 '토후'로 공허함과 무의미함을 뜻합니다. 우상만 헛된 것이 아니라 <mark>그것을 궁극적으로 의지하는 사람의 삶까지 허망해진다</mark>는 것입니다. 8절과 9절을 비교해 보십시오. 8절에는 하나님의 증인이, 9절에는 우상의 증인이 나옵니다. 하나님의 증인은 하나님이 행하신 일을 증언하지만, 우상의 증인은 보지도 알지도 못합니다. 11절에서는 대장장이들도 결국 사람일 뿐이라고 하며, 8절에서 두려워하지 말라 하신 것과 달리 우상을 의지하는 이들은 두려움과 수치를 겪습니다.", "12절에서 철공은 자기 기술과 힘으로 우상을 만듭니다. 그런데 <mark>\"배가 고프면 기운이 없고 물을 마시지 아니하면 피로하니라\"</mark>. 3절과 비교해 보십시오. 3절에서 하나님은 목마른 자에게 물을 주시지만, 12절에서 우상을 만드는 사람은 물을 마시지 못해 지쳐 갑니다. <mark>참 하나님은 인간에게 생명을 공급하시지만, 인간이 만든 우상은 오히려 인간의 힘과 수고에 기대야 합니다.</mark> 자신조차 지탱하기 어려운 인간이 자신을 지탱해 줄 신을 만들고 있는 것입니다.", "13절의 목공은 나무를 재고 깎아 <mark>\"사람의 아름다움을 따라 사람의 모양을\"</mark> 만듭니다. 창세기 1장에서는 하나님이 자신의 형상대로 사람을 지으셨는데, 여기서는 사람이 자기 모양을 따라 신을 만듭니다. <mark>창조주와 피조물의 관계가 완전히 뒤바뀐 것</mark>입니다. 우리는 나무 우상에게 절하지 않을 수 있습니다. 그러나 말씀 가운데 내가 좋아하는 말씀만 받아들이고 내 삶을 바꾸라는 말씀은 거부한다면 어떨까요? 하나님을 믿는다 하면서 <mark>내가 원하는 하나님을 만들어 가고</mark> 있을 수 있습니다. 14절에서 사람은 나무를 심지만 그 나무를 자라게 하는 비는 하나님이 내리십니다. 참된 신앙은 하나님을 내 생각에 맞추는 것이 아니라 내 생각과 삶을 하나님의 말씀에 맞추는 것입니다."], "points": ["내 마음에 드는 말씀만 받아들이고, 나를 바꾸라는 말씀은 피하고 있지는 않습니까?"]}, {"title": "15–20절 · 재를 먹으며 오른손의 거짓을 깨닫지 못하는 사람", "paragraphs": ["15–16절에서 사람은 같은 나무의 일부로 불을 피워 몸을 덥히고 떡을 굽고 고기를 구워 먹습니다. 그리고 <mark>\"그 나머지로 신상 곧 자기의 우상을 만들고 그 앞에 엎드려 경배하며… 너는 나의 신이니 나를 구원하라\"</mark>(17절) 합니다. 나무 자체가 잘못은 아닙니다. 나무는 하나님이 주신 유익한 자원입니다. 문제는 <mark>하나님이 주신 선물을 하나님을 대신하는 존재로 만들어 버린 것</mark>입니다. 돈과 직업, 건강과 자녀, 우리의 능력도 감사하며 누릴 선물이지만, 그것들이 궁극적인 안정과 정체성을 책임지는 자리에 오르면 우상이 됩니다. 우상숭배는 나쁜 것을 사랑하는 데서만 시작되지 않고, <mark>좋은 것을 하나님의 자리에 올려놓는 데서</mark> 시작될 수도 있습니다.", "2절에서는 하나님이 이스라엘을 만드셨지만, 17절에서는 사람이 자기 신을 만듭니다. 6절에서는 하나님이 구원자이심을 선언하셨지만, 17절에서는 사람이 자기가 만든 우상에게 구원을 구합니다. 여기에 결정적인 차이가 있습니다. <mark>참 하나님은 자신이 만드신 사람을 구원하시지만, 거짓 신은 자신을 만든 사람조차 구원하지 못합니다.</mark> 18–19절은 그들의 눈이 가려지고 마음이 어두워져, 같은 나무의 절반으로 떡을 구웠으면서 나머지로 가증한 것을 만들어 그 앞에 굴복하는 모순을 깨닫지 못한다고 말합니다. 그들에게 부족한 것은 정보만이 아니라 <mark>자신이 의지하는 대상의 실체를 분별하는 능력</mark>이었습니다.", "<mark>\"그는 재를 먹고 허탄한 마음에 미혹되어 자기의 영혼을 구원하지 못하며 나의 오른손에 거짓 것이 있지 아니하냐 하지도 못하느니라\"</mark>(20절). 재는 아무리 먹어도 생명을 유지할 수 없는 것입니다. 그런데 인간은 생명을 줄 수 없는 것을 붙들고 살아갑니다. 처음에는 사람이 우상을 만들고 손으로 붙들었지만, 이제는 오히려 <mark>그 우상에 붙들려 살아갑니다</mark>. 돈을 소유한다고 생각하지만 돈에 붙들릴 수 있고, 성공을 추구한다고 생각하지만 성공에 대한 욕망이 삶을 지배할 수 있습니다. 내가 무엇을 붙들고 있는지만이 아니라 <mark>무엇이 나를 지배하고 있는지</mark>를 돌아봐야 합니다. 우상숭배의 가장 무서운 결과는 거짓을 의지하면서도 그것이 거짓임을 깨닫지 못하는 것, 곧 분별력을 잃는 것입니다."], "points": ["내가 붙들고 있다고 생각한 것이, 오히려 나를 붙들고 지배하고 있지는 않습니까?"]}, {"title": "적용 · 성령으로 새롭게 되는 다섯 가지 변화", "paragraphs": ["오늘 본문은 인간이 자신을 구원할 신을 만드는 모습과, 하나님이 자기 백성을 새롭게 만드시는 모습을 대조합니다. 예수님은 요한복음 3장에서 니고데모에게 <mark>성령으로 거듭나야 한다</mark>고 가르치셨고, 요한복음 7장에서는 목마른 사람을 초대하시며 자신을 믿는 자가 받을 성령을 <mark>\"생수의 강\"</mark>으로 표현하셨습니다(요 7:37–39). 예수님은 십자가에서 우리 죄를 담당하시고 부활하셨으며, 믿는 자들에게 성령님을 주십니다. 성령으로 변화된다는 것은 무엇일까요?", "첫째, <mark>은혜로 정체성을 회복시키십니다</mark>. 실패한 백성을 여전히 '나의 종'이라 부르셨듯, 성령님은 세상의 평가나 실패가 아니라 하나님의 사랑받는 자녀로 살게 하십니다. 둘째, <mark>두려움을 하나님을 향한 신뢰로 바꾸십니다</mark>(2, 8절). 모든 상황을 통제하려는 삶에서 벗어나 하나님을 신뢰하며 살게 하십니다. 셋째, <mark>메마른 마음에 새로운 생명과 삶의 동기를 주십니다</mark>(3–4절). 하나님을 향한 사랑이 식고 말씀이 부담스러울 때, 내 의지만으로 해결하려 하지 말고 성령님께 마음을 새롭게 해 달라고 구해 보십시오.", "넷째, <mark>하나님께 속한 자로서 자발적인 고백과 헌신으로 이끄십니다</mark>(5절). 의무감 때문에 섬기는 삶에서 하나님을 사랑하기 때문에 순종하는 삶으로 이끄십니다. 다섯째, <mark>진리와 우상을 구별하는 영적 분별력을 회복시키십니다</mark>. 우상숭배자들은 자기가 붙든 것이 거짓임을 깨닫지 못했지만, 예수님은 <mark>\"진리의 성령이 오시면 그가 너희를 모든 진리 가운데로 인도하시리니\"</mark>(요 16:13)라고 하셨습니다. 성령의 역사는 특별한 감정을 경험하는 데 있지 않고, 말씀을 통해 내가 무엇을 붙들고 있는지 깨닫고 그것을 내려놓으며 하나님께 돌아가는 데 있습니다.", "우리가 만든 우상은 우리를 구원할 수 없지만, <mark>우리를 지으신 하나님은 우리를 구원하시고 새로운 사람으로 변화시키실 수 있습니다</mark>. 오늘 내가 하나님보다 더 의지하고 있는 것은 무엇인지 돌아보십시오. 그리고 그것을 주님 앞에 내려놓으며, 성령님께 메마른 마음을 새롭게 해 달라고 구하십시오. 오늘도 우리가 만들어 낸 것이 아니라 우리를 창조하시고 변화시키시는 하나님을 붙들며 살아가시기 바랍니다."], "points": ["하나님보다 더 의지하던 것 하나를 내려놓고, 성령님께 마음을 새롭게 해 달라고 구하겠습니다."]}], "s3heading": "오늘 나를 점검합니다", "checks": [{"key": "c1", "text": "돈·능력·지위 같은 선물을 하나님의 자리에 올려놓지 않았는지 돌아보았다"}, {"key": "c2", "text": "내 마음에 드는 말씀만이 아니라 나를 바꾸라는 말씀에도 순종하려 했다"}, {"key": "c3", "text": "과거의 실패가 아니라 하나님이 부르시는 이름으로 나를 바라보았다"}, {"key": "c4", "text": "메마른 마음을 내 힘으로만 해결하려 하지 않고 성령님께 새롭게 해 달라고 구했다"}], "s4heading": "묵상 한 줄", "memoHint": "내가 붙들고 있다고 생각했지만 오히려 나를 붙들고 있는 '오른손의 거짓'은 무엇입니까?", "memoPlaceholder": "한 문장이면 충분합니다.", "s5heading": "오늘 실천 하나", "pills": [{"key": "act1", "label": "우상 점검하기", "value": "요즘 하나님보다 더 의지하는 것 하나(돈·일·사람·인정)를 적고 주님께 내려놓기"}, {"key": "act2", "label": "불편한 말씀 순종", "value": "나를 바꾸라고 하는 말씀 한 구절을 찾아 오늘 하나 실천하기"}, {"key": "act3", "label": "성령님께 구하기", "value": "메마른 마음을 솔직히 고백하고 \"성령님, 저를 새롭게 해 주세요\"라고 기도하기"}, {"key": "act4", "label": "나는 주님 것", "value": "손바닥이나 메모에 \"나는 여호와께 속하였다\"라고 적고 하루 동안 기억하기"}, {"key": "act5", "label": "말씀 암송", "value": "이사야 44:3을 외우며 목마른 나에게 영을 부어 주시는 하나님을 바라보기"}], "s6heading": "오늘의 기도", "prayers": [{"key": "p1", "tag": "감사", "text": "실패한 저를 여전히 \"나의 여수룬\"이라 부르시고, 마른 땅 같은 제 마음에 성령을 부어 주시며 새 생명을 주시는 하나님께 감사드립니다."}, {"key": "p2", "tag": "회개", "text": "하나님이 주신 좋은 선물을 하나님의 자리에 올려놓고, 내 마음에 드는 말씀만 붙들며 내가 원하는 하나님을 만들어 왔던 것을 회개합니다."}, {"key": "p3", "tag": "간구", "text": "성령님, 제가 붙들고 있는 오른손의 거짓을 깨닫게 하시고, 그것을 내려놓고 저를 지으신 하나님을 기쁨으로 붙들며 살게 해 주십시오."}], "s7heading": "나의 기도제목", "pr1Label": "나를 위해", "pr1Placeholder": "한 줄", "pr2Label": "구역 · 이웃을 위해", "pr2Placeholder": "서로 기도해 드릴 수 있도록", "actWhoPlaceholder": "누구에게 · 언제 · 어떻게 (예: ○○에게 오늘 저녁 전화)", "footer": "항상 기뻐하라 · 쉬지 말고 기도하라 · 범사에 감사하라", "ui": {"bgmIdle": "🎵 묵상 음악 ", "bgmPlaying": "🎵 재생 중 ", "bgmTapToPlay": "🎵 눌러서 재생 ", "fontLabel": "글자", "copyBtn": "📋 나눔 복사", "shareBtn": "공유", "toastMusicFail": "음악 파일을 불러올 수 없습니다", "toastCopied": "복사됨! 카톡방에 붙여넣으세요", "toastLinkCopied": "링크 복사됨", "savedPrefix": "이 기기에 자동 저장됨 · ", "loadedPrev": "이전에 저장한 내용을 불러왔습니다", "shareText": "오늘 큐티 함께해요", "copyHeader": "나눔", "copyCheck": "점검", "copyAct": "실천", "copyPrayer": "기도", "copyPrayerReq": "기도제목", "copyMine": "나", "copyGroup": "구역"}}, "en": {"kicker": "Daily Bible QT", "date": "December 3, Thursday", "ref": "Isaiah 44:1–20", "headline": "Am I Holding On to What I Made,<br>or to the God Who Made Me?", "videoLabel": "Listen to Today's 10-Minute Message", "videoSub": "Daily Bible QT · Isaiah 44:1-20", "s1heading": "Today's Word", "verse": "\"For I will pour water on the thirsty land, and streams on the dry ground;<br>I will pour my Spirit upon your offspring,<br>and my blessing on your descendants.\"", "verseRef": "Isaiah 44:3", "s2heading": "5-Minute Summary", "cards": [{"title": "Introduction · Who Made Me, and Who Can Save Me?", "paragraphs": ["The heart of the previous passage was that <mark>people want their circumstances to change, but God wants us to change</mark>. Today's passage shows concretely how God actually changes us. It contrasts <mark>people transformed by God's Spirit</mark> with <mark>people bound to idols of their own making, living empty lives</mark>. We need to check whether, while claiming to worship God, we are fitting God to our own thoughts and desires in order to live the life we want.", "Human beings are constant idol-makers. When Moses went up Mount Sinai to meet God, the people of Israel could not wait; they made a golden calf and took it as the god who would lead them. So we must always ask two questions: <mark>Who made me? And who can save me?</mark> We think money, ability, experience, or social status will protect us. In fact, they can provide some security on this earth. But they cannot ultimately take responsibility for our existence and our future.", "Today Isaiah repeatedly asks, <mark>how can something humans made save humans?</mark> So today's passage doesn't just ask what idols we have; it asks who created us and who can make us new. Am I living by holding on to what I've made, or to <mark>the God who created me and is transforming me</mark>?"], "points": ["Am I fitting God to my thoughts and desires, or fitting my life to God?"]}, {"title": "Verses 1–2 · God Still Calls a Failed People \"My Jeshurun\"", "paragraphs": ["<mark>\"But now hear, O Jacob my servant, Israel whom I have chosen!\"</mark> (v.1). Verse 1 opens in Hebrew with <mark><i>ve'attah</i>, \"But now.\"</mark> At the end of chapter 43, Israel was judged for disobedience. Yet God still calls them <mark>His servant and His chosen people</mark>—not because He doesn't know or takes lightly their sin, but <mark>because His saving purpose for them is not yet finished</mark>.", "<mark>\"Thus says the LORD who made you, who formed you from the womb and will help you: Fear not, O Jacob my servant, Jeshurun whom I have chosen\"</mark> (v.2). 'Formed' here is the Hebrew <i>yatsar</i>—as a potter shapes clay, God shaped Israel with a purpose. And He promises to help them.", "Notably, God calls Israel <mark>'Jeshurun.'</mark> Its exact origin is uncertain, but it can be understood as an affectionate name connected with the meaning 'upright one.' How astonishing is the grace of calling a disobedient people by such a name! God lets a failed people look toward a future restored by grace. <mark>God's grace does not deny our past, but neither does it let our past determine our future.</mark>"], "points": ["Thinking my past failures decide my future, have I forgotten the name God calls me?"]}, {"title": "Verses 3–5 · God's Spirit Poured Out on Dry Ground", "paragraphs": ["<mark>\"For I will pour water on the thirsty land, and streams on the dry ground; I will pour my Spirit upon your offspring, and my blessing on your descendants\"</mark> (v.3). In the previous chapter God promised a way in the wilderness and rivers in the desert; today He goes a step further and promises <mark>to pour out His Spirit</mark>. What Israel needed was not just a new environment. Even returning from Babylon, if their disobedient hearts remained, they would inevitably repeat the same failures. So God <mark>pours out His Spirit to deal with the root problem</mark>.", "<mark>\"They shall spring up among the grass like willows by flowing streams\"</mark> (v.4). Just as dry ground cannot produce life by itself, humans cannot produce spiritual life by their own effort. But when God pours out His Spirit, <mark>new life and growth appear in a dry life</mark>.", "<mark>\"This one will say, 'I am the LORD's'… and another will write on his hand, 'The LORD's'\"</mark> (v.5). Through the Spirit's work, people confess for themselves that they belong to God. In 43:1 God first declared, <mark>\"You are mine\"</mark>; today in 44:5 the people confess, <mark>\"I am the LORD's.\"</mark> What lies between these two declarations? The <mark>outpouring of God's Spirit</mark> in verse 3. The people who in 43:22 did not call on God and grew weary of Him now gladly want to belong to Him. God's grace does not end with forgiveness; it leads us to embrace a life that belongs to God with joy."], "points": ["Am I confessing \"I am the LORD's\" with joy, not out of obligation?"]}, {"title": "Verses 6–8 · I Am the First and the Last—There Is No Other Rock", "paragraphs": ["<mark>\"Thus says the LORD, the King of Israel and his Redeemer, the LORD of hosts: 'I am the first and I am the last; besides me there is no god'\"</mark> (v.6). God was not made by anyone; He exists by Himself and governs all time and history.", "In verse 7, God challenges other gods to explain past history as He does and to declare <mark>\"what is to come, and what will happen.\"</mark> But idols made by humans have no such power. <mark>Only God begins history, leads it, and fulfills His promises.</mark>", "<mark>\"Fear not, nor be afraid… And you are my witnesses! Is there a God besides me? There is no Rock; I know not any\"</mark> (v.8). 'Rock' is the Hebrew <i>tsur</i>, meaning a firm protector and trustworthy refuge. God's people need not fear, not because their circumstances are safe, but <mark>because the God they rely on is faithful</mark>. And God again calls Israel His witnesses. God not only requires a changed life but pours out His Spirit so that we can live it. Faith is not becoming perfect by ourselves and then coming to God; it is <mark>being shaped, within God's grace, into the people He wants us to be</mark>."], "points": ["In the face of my fears, am I looking for some other rock besides God?"]}, {"title": "Verses 9–14 · Gods Made by Humans, Gods Shaped Like Humans", "paragraphs": ["<mark>\"All who fashion idols are nothing, and the things they delight in do not profit. Their witnesses neither see nor know, that they may be put to shame\"</mark> (v.9). 'Nothing' is the Hebrew <i>tohu</i>, meaning emptiness and futility. Not only are idols empty, but <mark>the lives of those who ultimately rely on them become empty too</mark>. Compare verses 8 and 9: verse 8 has God's witnesses, verse 9 the idols' witnesses. God's witnesses testify to what God has done; the idols' witnesses neither see nor know. Verse 11 says the craftsmen are only human; and unlike the 'fear not' of verse 8, those who rely on idols experience fear and shame.", "In verse 12, the ironsmith makes an idol with his skill and strength. But <mark>\"he becomes hungry, and his strength fails; he drinks no water and is faint.\"</mark> Compare verse 3: there God gives water to the thirsty, but in verse 12 the idol-maker grows faint for lack of water. <mark>The true God supplies life to humans, but idols made by humans depend instead on human strength and labor.</mark> Humans who can barely sustain themselves are making gods to sustain them.", "In verse 13, the carpenter measures and carves wood <mark>\"into the figure of a man, with the beauty of a man.\"</mark> In Genesis 1, God made humanity in His own image; here humans make a god in their own image. <mark>The relationship between Creator and creature has been completely reversed.</mark> We may not bow to wooden idols. But what if we accept only the parts of God's word we like and reject the parts that call us to change? While claiming to believe in God, we may be <mark>making the God we want</mark>. In verse 14, a person plants a tree, but it is God's rain that makes it grow. True faith is not fitting God to my thinking, but fitting my thinking and life to God's word."], "points": ["Am I accepting only the words I like and avoiding the words that call me to change?"]}, {"title": "Verses 15–20 · Feeding on Ashes, Unaware of the Lie in One's Right Hand", "paragraphs": ["In verses 15–16, a person burns part of the same wood to warm himself, bake bread, and roast meat. Then <mark>\"the rest of it he makes into a god, his idol, and falls down to it and worships it… 'Deliver me, for you are my god!'\"</mark> (v.17). The wood itself is not wrong; it is a useful resource God gave. The problem is <mark>turning God's gift into something that replaces God</mark>. Money, work, health, children, and our abilities are gifts to enjoy with thanks, but when they are lifted into the place of guaranteeing our ultimate security and identity, they become idols. Idolatry doesn't only begin with loving bad things; it can begin <mark>by putting good things in God's place</mark>.", "In verse 2 God made Israel; in verse 17 a person makes his own god. In verse 6 God declared Himself Redeemer; in verse 17 a person asks the idol he made to save him. Here is the decisive difference: <mark>the true God saves the people He made, but a false god cannot even save the person who made it.</mark> Verses 18–19 say their eyes are shut and their hearts darkened, so they don't realize the contradiction of baking bread with half the wood and bowing down before an abomination made from the rest. What they lacked was not just information, but <mark>the ability to discern the reality of what they relied on</mark>.", "<mark>\"He feeds on ashes; a deluded heart has led him astray, and he cannot deliver himself or say, 'Is there not a lie in my right hand?'\"</mark> (v.20). Ashes can never sustain life, no matter how much one eats. Yet humans live holding on to what cannot give life. At first a person made the idol and held it in his hand; now he is <mark>held by that idol</mark>. We think we possess money, but we can be possessed by it; we think we pursue success, but the desire for success can rule our lives. We must examine not only what we hold, but <mark>what is ruling us</mark>. The most frightening result of idolatry is relying on a lie without realizing it is a lie—losing discernment."], "points": ["Is what I think I'm holding on to actually holding on to me and ruling me?"]}, {"title": "Application · Five Ways the Spirit Makes Us New", "paragraphs": ["Today's passage contrasts humans making gods to save themselves with God making His people new. In John 3, Jesus taught Nicodemus that one must be <mark>born of the Spirit</mark>, and in John 7 He invited the thirsty to come and described the Spirit that believers would receive as <mark>\"rivers of living water\"</mark> (John 7:37–39). Jesus bore our sins on the cross, rose again, and gives the Holy Spirit to those who believe. What does it mean to be transformed by the Spirit?", "First, <mark>He restores our identity by grace</mark>. Just as God still called a failed people 'My servant,' the Spirit leads us to live not by the world's evaluation or our failures, but as God's beloved children. Second, <mark>He turns fear into trust in God</mark> (vv.2, 8), freeing us from a life of trying to control everything so we can live trusting God. Third, <mark>He gives new life and motivation to a dry heart</mark> (vv.3–4). When love for God grows cold and the Word feels burdensome, don't try to fix it by willpower alone—ask the Holy Spirit to renew your heart.", "Fourth, <mark>He leads us into voluntary confession and devotion as those who belong to God</mark> (v.5), moving us from serving out of obligation to obeying because we love God. Fifth, <mark>He restores the spiritual discernment to tell truth from idols</mark>. The idol-worshipers didn't realize what they held was a lie, but Jesus said, <mark>\"When the Spirit of truth comes, he will guide you into all the truth\"</mark> (John 16:13). The Spirit's work is not about experiencing special feelings, but about realizing through the Word what I'm holding on to, letting it go, and returning to God.", "The idols we make cannot save us, but <mark>the God who made us can save us and transform us into new people</mark>. Reflect today on what you rely on more than God. Lay it down before the Lord, and ask the Holy Spirit to renew your dry heart. Today, may you live holding on not to what we have made, but to the God who created us and is transforming us."], "points": ["I will lay down one thing I've relied on more than God and ask the Holy Spirit to renew my heart."]}], "s3heading": "Check Myself Today", "checks": [{"key": "c1", "text": "I examined whether I'd put gifts like money, ability, or status in God's place."}, {"key": "c2", "text": "I tried to obey not just the words I like, but also the words that call me to change."}, {"key": "c3", "text": "I saw myself not by my past failures but by the name God calls me."}, {"key": "c4", "text": "Rather than fixing my dry heart by my own strength, I asked the Holy Spirit to renew it."}], "s4heading": "One-Line Reflection", "memoHint": "What 'lie in my right hand' do I think I'm holding, but is actually holding me?", "memoPlaceholder": "One sentence is enough.", "s5heading": "One Action Today", "pills": [{"key": "act1", "label": "Check for Idols", "value": "Write down one thing you rely on more than God lately (money, work, people, approval) and lay it down before the Lord"}, {"key": "act2", "label": "Obey a Hard Word", "value": "Find one verse that calls you to change, and put it into practice today"}, {"key": "act3", "label": "Ask the Spirit", "value": "Honestly confess your dry heart and pray, \"Holy Spirit, make me new\""}, {"key": "act4", "label": "I Am the LORD's", "value": "Write \"I am the LORD's\" on your hand or a note and remember it all day"}, {"key": "act5", "label": "Memorize the Word", "value": "Memorize Isaiah 44:3 and look to the God who pours His Spirit on the thirsty"}], "s6heading": "Today's Prayer", "prayers": [{"key": "p1", "tag": "Thanks", "text": "Thank You, God, for still calling me \"My Jeshurun\" though I failed, and for pouring Your Spirit on my heart like dry ground and giving new life."}, {"key": "p2", "tag": "Repent", "text": "I repent of putting Your good gifts in Your place, holding only the words I like, and making the God I want."}, {"key": "p3", "tag": "Ask", "text": "Holy Spirit, help me see the lie in my right hand, lay it down, and joyfully hold on to the God who made me."}], "s7heading": "My Prayer Requests", "pr1Label": "For myself", "pr1Placeholder": "One line", "pr2Label": "For my group · neighbors", "pr2Placeholder": "So we can pray for one another", "actWhoPlaceholder": "To whom · when · how (e.g., call ○○ this evening)", "footer": "Rejoice always · Pray without ceasing · Give thanks in all circumstances", "ui": {"bgmIdle": "🎵 Reflection Music ", "bgmPlaying": "🎵 Playing ", "bgmTapToPlay": "🎵 Tap to play ", "fontLabel": "Text", "copyBtn": "📋 Copy to Share", "shareBtn": "Share", "toastMusicFail": "Couldn't load the music file", "toastCopied": "Copied! Paste it in your group chat", "toastLinkCopied": "Link copied", "savedPrefix": "Auto-saved on this device · ", "loadedPrev": "Loaded your previous entry", "shareText": "Join today's QT with me", "copyHeader": "QT share", "copyCheck": "Checked", "copyAct": "Action", "copyPrayer": "Prayer", "copyPrayerReq": "Prayer requests", "copyMine": "Me", "copyGroup": "Group"}}, "tl": {"kicker": "Daily Bible QT", "date": "Disyembre 3, Huwebes", "ref": "Isaias 44:1–20", "headline": "Hinahawakan Ko ba ang Ginawa Ko,<br>o ang Diyos na Gumawa sa Akin?", "videoLabel": "Pakinggan ang 10-Minutong Mensahe Ngayon", "videoSub": "Daily Bible QT · Isaias 44:1-20", "s1heading": "Salita Ngayon", "verse": "\"Sapagkat magbubuhos Ako ng tubig sa uhaw na lupa, at mga batis sa tuyong lupa;<br>ibubuhos Ko ang Aking Espiritu sa iyong mga supling,<br>at ang Aking pagpapala sa iyong mga inapo.\"", "verseRef": "Isaias 44:3", "s2heading": "5 Minutong Buod", "cards": [{"title": "Panimula · Sino ang Gumawa sa Akin, at Sino ang Makapagliligtas sa Akin?", "paragraphs": ["Ang puso ng nakaraang talata ay <mark>nais ng tao na magbago ang kanyang kalagayan, ngunit nais ng Diyos na tayo ang magbago</mark>. Ipinapakita ng talata ngayon nang kongkreto kung paano tayo talagang binabago ng Diyos. Pinaghahambing nito ang <mark>mga taong binago ng Espiritu ng Diyos</mark> at ang <mark>mga taong nakagapos sa mga diyus-diyusang sila mismo ang gumawa, na namumuhay nang walang kabuluhan</mark>. Kailangan nating suriin kung, habang sinasabing sinasamba natin ang Diyos, iniaangkop natin ang Diyos sa ating sariling kaisipan at pagnanasa upang mamuhay sa buhay na gusto natin.", "Ang tao ay patuloy na gumagawa ng diyus-diyusan. Nang umakyat si Moises sa Bundok Sinai upang makipagkita sa Diyos, hindi nakapaghintay ang bayang Israel; gumawa sila ng gintong guya at ginawa itong diyos na mangunguna sa kanila. Kaya dapat lagi nating itanong ang dalawang bagay: <mark>Sino ang gumawa sa akin? At sino ang makapagliligtas sa akin?</mark> Iniisip natin na iingatan tayo ng pera, kakayahan, karanasan, o posisyon sa lipunan. Sa katunayan, makapagbibigay ang mga ito ng kaunting seguridad sa lupa. Ngunit hindi nila sa huli mapananagutan ang ating buhay at kinabukasan.", "Ngayon ay paulit-ulit na itinatanong ni Isaias, <mark>paano maililigtas ng isang bagay na ginawa ng tao ang tao?</mark> Kaya hindi lamang itinatanong ng talata ngayon kung anong mga diyus-diyusan ang mayroon tayo; itinatanong nito kung sino ang lumikha sa atin at kung sino ang makapagpapanibago sa atin. Namumuhay ba ako na hinahawakan ang aking ginawa, o <mark>ang Diyos na lumikha at nagbabago sa akin</mark>?"], "points": ["Iniaangkop ko ba ang Diyos sa aking kaisipan at pagnanasa, o iniaangkop ko ang aking buhay sa Diyos?"]}, {"title": "Talata 1–2 · Tinatawag Pa Rin ng Diyos ang Nabigong Bayan na \"Aking Jesurun\"", "paragraphs": ["<mark>\"Ngunit ngayon ay makinig ka, O Jacob na Aking lingkod, Israel na Aking pinili!\"</mark> (t.1). Nagsisimula ang talata 1 sa Hebreo sa <mark><i>ve'attah</i>, \"Ngunit ngayon.\"</mark> Sa dulo ng kabanata 43, hinatulan ang Israel dahil sa pagsuway. Gayunman, tinatawag pa rin sila ng Diyos na <mark>Kanyang lingkod at Kanyang piniling bayan</mark>—hindi dahil hindi Niya alam o binabalewala ang kanilang kasalanan, kundi <mark>dahil hindi pa tapos ang Kanyang layunin ng kaligtasan para sa kanila</mark>.", "<mark>\"Ganito ang sabi ng PANGINOON na gumawa sa iyo, na humubog sa iyo mula sa sinapupunan at tutulong sa iyo: Huwag kang matakot, O Jacob na Aking lingkod, Jesurun na Aking pinili\"</mark> (t.2). Ang 'humubog' dito ay ang Hebreong <i>yatsar</i>—gaya ng magpapalayok na humuhubog ng luwad, hinubog ng Diyos ang Israel na may layunin. At nangangako Siyang tutulungan sila.", "Kapansin-pansin, tinatawag ng Diyos ang Israel na <mark>'Jesurun.'</mark> Hindi tiyak ang eksaktong pinagmulan nito, ngunit maaari itong unawain bilang magiliw na pangalang nakaugnay sa kahulugang 'ang matuwid.' Napakahanga-hanga ng biyaya ng pagtawag sa isang masuwaying bayan sa ganitong pangalan! Hinahayaan ng Diyos ang nabigong bayan na tumingin sa kinabukasang pinanumbalik ng biyaya. <mark>Hindi itinatanggi ng biyaya ng Diyos ang ating nakaraan, ngunit hindi rin nito hinahayaang ang ating nakaraan ang magtakda ng ating kinabukasan.</mark>"], "points": ["Sa pag-iisip na ang aking mga nakaraang kabiguan ang nagtatakda ng aking kinabukasan, nakalimutan ko na ba ang pangalang itinatawag sa akin ng Diyos?"]}, {"title": "Talata 3–5 · Ang Espiritu ng Diyos na Ibinubuhos sa Tuyong Lupa", "paragraphs": ["<mark>\"Sapagkat magbubuhos Ako ng tubig sa uhaw na lupa, at mga batis sa tuyong lupa; ibubuhos Ko ang Aking Espiritu sa iyong mga supling, at ang Aking pagpapala sa iyong mga inapo\"</mark> (t.3). Sa nakaraang kabanata, nangako ang Diyos ng daan sa ilang at mga ilog sa disyerto; ngayon ay humahakbang pa Siya at nangangakong <mark>ibubuhos ang Kanyang Espiritu</mark>. Ang kailangan ng Israel ay hindi lamang bagong kapaligiran. Kahit makabalik mula sa Babilonia, kung mananatili ang kanilang masuwaying puso, tiyak na uulitin nila ang parehong mga kabiguan. Kaya <mark>ibinubuhos ng Diyos ang Kanyang Espiritu upang harapin ang ugat ng problema</mark>.", "<mark>\"Sila'y sisibol sa gitna ng damo gaya ng mga punong-sauce sa tabi ng umaagos na batis\"</mark> (t.4). Kung paanong hindi makalilikha ng buhay ang tuyong lupa sa sarili nito, hindi rin makalilikha ang tao ng espirituwal na buhay sa sarili niyang pagsisikap. Ngunit kapag ibinuhos ng Diyos ang Kanyang Espiritu, <mark>lumilitaw ang bagong buhay at paglago sa tuyong buhay</mark>.", "<mark>\"Ang isa'y magsasabi, 'Ako'y sa PANGINOON'… at ang isa pa'y isusulat sa kanyang kamay, 'Sa PANGINOON'\"</mark> (t.5). Sa pamamagitan ng gawa ng Espiritu, ipinahahayag ng mga tao sa kanilang sarili na sila'y nabibilang sa Diyos. Sa 43:1, unang ipinahayag ng Diyos, <mark>\"Ikaw ay Akin\"</mark>; ngayon sa 44:5, ipinahahayag ng bayan, <mark>\"Ako'y sa PANGINOON.\"</mark> Ano ang nasa pagitan ng dalawang pahayag na ito? Ang <mark>pagbubuhos ng Espiritu ng Diyos</mark> sa talata 3. Ang bayang sa 43:22 ay hindi tumawag sa Diyos at napagod sa Kanya ay masaya nang nagnanais na mapabilang sa Kanya. Hindi nagtatapos sa kapatawaran ang biyaya ng Diyos; inaakay tayo nito na yakapin nang may galak ang buhay na nabibilang sa Diyos."], "points": ["Ipinahahayag ko ba ang \"Ako'y sa PANGINOON\" nang may galak, hindi dahil sa obligasyon?"]}, {"title": "Talata 6–8 · Ako ang Una at ang Huli—Walang Ibang Bato", "paragraphs": ["<mark>\"Ganito ang sabi ng PANGINOON, ang Hari ng Israel at ang kanyang Manunubos, ang PANGINOON ng mga hukbo: 'Ako ang una at Ako ang huli; liban sa Akin ay walang diyos'\"</mark> (t.6). Ang Diyos ay hindi ginawa ninuman; Siya ay umiiral sa Kanyang sarili at namamahala sa lahat ng panahon at kasaysayan.", "Sa talata 7, hinahamon ng Diyos ang ibang mga diyos na ipaliwanag ang nakaraang kasaysayan gaya ng ginagawa Niya at ipahayag <mark>\"ang darating, at ang mangyayari.\"</mark> Ngunit walang ganoong kapangyarihan ang mga diyus-diyusang gawa ng tao. <mark>Ang Diyos lamang ang nagsisimula ng kasaysayan, nangunguna rito, at tumutupad ng Kanyang mga pangako.</mark>", "<mark>\"Huwag kayong matakot, ni mangamba… At kayo ang Aking mga saksi! May Diyos ba liban sa Akin? Walang Bato; wala Akong alam na iba\"</mark> (t.8). Ang 'Bato' ay ang Hebreong <i>tsur</i>, na nangangahulugang matatag na tagapagtanggol at mapagkakatiwalaang kanlungan. Hindi kailangang matakot ng bayan ng Diyos, hindi dahil ligtas ang kanilang kalagayan, kundi <mark>dahil tapat ang Diyos na kanilang inaasahan</mark>. At muling tinatawag ng Diyos ang Israel na Kanyang mga saksi. Hindi lamang hinihingi ng Diyos ang binagong buhay kundi ibinubuhos din Niya ang Kanyang Espiritu upang maisabuhay natin ito. Ang pananampalataya ay hindi pagiging ganap sa sarili at saka paglapit sa Diyos; ito ay <mark>paghubog, sa loob ng biyaya ng Diyos, upang maging taong nais Niya</mark>."], "points": ["Sa harap ng aking mga takot, naghahanap ba ako ng ibang bato liban sa Diyos?"]}, {"title": "Talata 9–14 · Mga Diyos na Gawa ng Tao, mga Diyos na Kahugis ng Tao", "paragraphs": ["<mark>\"Lahat ng gumagawa ng diyus-diyusan ay walang kabuluhan, at ang mga bagay na kanilang kinalulugdan ay walang pakinabang. Ang kanilang mga saksi ay hindi nakakakita ni nakaaalam, upang sila'y mapahiya\"</mark> (t.9). Ang 'walang kabuluhan' ay ang Hebreong <i>tohu</i>, na nangangahulugang kahungkagan at kawalang-saysay. Hindi lamang walang kabuluhan ang mga diyus-diyusan, kundi <mark>nagiging walang kabuluhan din ang buhay ng mga sa huli'y umaasa sa mga ito</mark>. Ihambing ang talata 8 at 9: may mga saksi ng Diyos sa talata 8, mga saksi ng diyus-diyusan sa talata 9. Nagpapatotoo ang mga saksi ng Diyos sa ginawa ng Diyos; ang mga saksi ng diyus-diyusan ay hindi nakakakita ni nakaaalam. Sinasabi ng talata 11 na ang mga manggagawa ay tao lamang; at hindi gaya ng 'huwag matakot' sa talata 8, ang mga umaasa sa diyus-diyusan ay nakararanas ng takot at kahihiyan.", "Sa talata 12, gumagawa ang panday ng diyus-diyusan gamit ang kanyang kasanayan at lakas. Ngunit <mark>\"siya'y nagugutom, at nanghihina ang kanyang lakas; hindi siya umiinom ng tubig at nanlulupaypay.\"</mark> Ihambing sa talata 3: doon ay nagbibigay ang Diyos ng tubig sa nauuhaw, ngunit sa talata 12, nanlulupaypay ang gumagawa ng diyus-diyusan dahil sa kawalan ng tubig. <mark>Nagbibigay ng buhay ang tunay na Diyos sa tao, ngunit ang mga diyus-diyusang gawa ng tao ay umaasa sa lakas at pagod ng tao.</mark> Ang mga taong halos hindi kayang alalayan ang sarili ay gumagawa ng mga diyos upang umalalay sa kanila.", "Sa talata 13, sinusukat at inuukit ng karpintero ang kahoy <mark>\"upang maging anyo ng tao, na may kagandahan ng tao.\"</mark> Sa Genesis 1, nilikha ng Diyos ang tao ayon sa Kanyang sariling larawan; dito ay gumagawa ang tao ng diyos ayon sa kanyang sariling larawan. <mark>Ganap na nabaligtad ang relasyon ng Manlilikha at nilikha.</mark> Maaaring hindi tayo yumuyukod sa mga diyus-diyusang kahoy. Ngunit paano kung tinatanggap lamang natin ang mga bahagi ng salita ng Diyos na gusto natin at tinatanggihan ang mga bahaging tumatawag sa atin upang magbago? Habang sinasabing naniniwala tayo sa Diyos, maaaring <mark>ginagawa natin ang Diyos na gusto natin</mark>. Sa talata 14, nagtatanim ang tao ng puno, ngunit ulan ng Diyos ang nagpapalago rito. Ang tunay na pananampalataya ay hindi pag-aangkop ng Diyos sa aking kaisipan, kundi pag-aangkop ng aking kaisipan at buhay sa salita ng Diyos."], "points": ["Tinatanggap ko lamang ba ang mga salitang gusto ko at iniiwasan ang mga salitang tumatawag sa akin upang magbago?"]}, {"title": "Talata 15–20 · Kumakain ng Abo, Hindi Alam ang Kasinungalingan sa Kanyang Kanang Kamay", "paragraphs": ["Sa talata 15–16, sinusunog ng tao ang bahagi ng parehong kahoy upang magpainit, maghurno ng tinapay, at mag-ihaw ng karne. Pagkatapos, <mark>\"ang natitira ay ginagawa niyang diyos, ang kanyang diyus-diyusan, at nagpapatirapa siya rito at sinasamba ito… 'Iligtas mo ako, sapagkat ikaw ang aking diyos!'\"</mark> (t.17). Hindi mali ang kahoy mismo; ito ay kapaki-pakinabang na kayamanang ibinigay ng Diyos. Ang problema ay <mark>ang paggawa sa kaloob ng Diyos bilang bagay na pumapalit sa Diyos</mark>. Ang pera, trabaho, kalusugan, mga anak, at ating mga kakayahan ay mga kaloob na dapat tamasahin nang may pasasalamat, ngunit kapag itinaas ang mga ito sa lugar ng pagtitiyak ng ating pangunahing seguridad at pagkakakilanlan, nagiging diyus-diyusan ang mga ito. Ang pagsamba sa diyus-diyusan ay hindi lamang nagsisimula sa pag-ibig sa masasamang bagay; maaari itong magsimula <mark>sa paglalagay ng mabubuting bagay sa lugar ng Diyos</mark>.", "Sa talata 2, ginawa ng Diyos ang Israel; sa talata 17, gumagawa ang tao ng sarili niyang diyos. Sa talata 6, ipinahayag ng Diyos ang Kanyang sarili bilang Manunubos; sa talata 17, humihingi ang tao sa diyus-diyusang ginawa niya na iligtas siya. Narito ang mapagpasyang pagkakaiba: <mark>inililigtas ng tunay na Diyos ang mga taong Kanyang ginawa, ngunit hindi man lang mailigtas ng huwad na diyos ang taong gumawa rito.</mark> Sinasabi ng talata 18–19 na nakapikit ang kanilang mga mata at nagdilim ang kanilang puso, kaya hindi nila napagtanto ang kontradiksyon ng paghurno ng tinapay sa kalahati ng kahoy at pagyukod sa harap ng karumal-dumal na ginawa mula sa natitira. Ang kulang sa kanila ay hindi lamang impormasyon, kundi <mark>ang kakayahang makilala ang tunay na kalikasan ng kanilang sinasandalan</mark>.", "<mark>\"Kumakain siya ng abo; inililigaw siya ng nalinlang na puso, at hindi niya mailigtas ang sarili o masabi, 'Hindi ba't may kasinungalingan sa aking kanang kamay?'\"</mark> (t.20). Hindi kailanman makapagpapanatili ng buhay ang abo, gaano man karami ang kainin. Gayunman, namumuhay ang tao na hinahawakan ang hindi makapagbibigay ng buhay. Sa simula, ginawa ng tao ang diyus-diyusan at hinawakan ito sa kanyang kamay; ngayon ay <mark>siya na ang hinahawakan ng diyus-diyusang iyon</mark>. Iniisip nating pag-aari natin ang pera, ngunit maaari tayong maangkin nito; iniisip nating hinahabol natin ang tagumpay, ngunit maaaring maghari sa ating buhay ang pagnanasa sa tagumpay. Dapat nating suriin hindi lamang kung ano ang hinahawakan natin, kundi <mark>kung ano ang naghahari sa atin</mark>. Ang pinakanakatatakot na bunga ng pagsamba sa diyus-diyusan ay ang pag-asa sa kasinungalingan nang hindi napagtatantong ito'y kasinungalingan—ang pagkawala ng pagkilala."], "points": ["Ang inaakala ko bang hinahawakan ko ay siya palang humahawak at naghahari sa akin?"]}, {"title": "Pagsasabuhay · Limang Paraan ng Pagpapanibago sa Atin ng Espiritu", "paragraphs": ["Pinaghahambing ng talata ngayon ang taong gumagawa ng mga diyos upang iligtas ang sarili at ang Diyos na nagpapanibago sa Kanyang bayan. Sa Juan 3, itinuro ni Jesus kay Nicodemo na dapat <mark>ipanganak sa Espiritu</mark>, at sa Juan 7 ay inanyayahan Niya ang mga nauuhaw at inilarawan ang Espiritung tatanggapin ng mga mananampalataya bilang <mark>\"mga ilog ng tubig na buhay\"</mark> (Juan 7:37–39). Pinasan ni Jesus ang ating mga kasalanan sa krus, muling nabuhay, at ibinibigay ang Banal na Espiritu sa mga sumasampalataya. Ano ang ibig sabihin ng mabago ng Espiritu?", "Una, <mark>pinanunumbalik Niya ang ating pagkakakilanlan sa pamamagitan ng biyaya</mark>. Kung paanong tinawag pa rin ng Diyos ang nabigong bayan na 'Aking lingkod,' inaakay tayo ng Espiritu na mamuhay hindi ayon sa pagtatasa ng mundo o sa ating mga kabiguan, kundi bilang mga minamahal na anak ng Diyos. Ikalawa, <mark>binabago Niya ang takot tungo sa pagtitiwala sa Diyos</mark> (t.2, 8), pinalalaya tayo mula sa buhay ng pagsisikap na kontrolin ang lahat upang mamuhay nang nagtitiwala sa Diyos. Ikatlo, <mark>nagbibigay Siya ng bagong buhay at motibasyon sa tuyong puso</mark> (t.3–4). Kapag lumamig ang pag-ibig sa Diyos at naging pabigat ang Salita, huwag subukang ayusin ito sa sariling kalooban lamang—hilingin sa Banal na Espiritu na panibaguhin ang iyong puso.", "Ikaapat, <mark>inaakay Niya tayo sa kusang pagpapahayag at pag-aalay bilang mga nabibilang sa Diyos</mark> (t.5), mula sa paglilingkod dahil sa obligasyon tungo sa pagsunod dahil iniibig natin ang Diyos. Ikalima, <mark>pinanunumbalik Niya ang espirituwal na pagkilala upang makilala ang katotohanan mula sa mga diyus-diyusan</mark>. Hindi napagtanto ng mga sumasamba sa diyus-diyusan na kasinungalingan ang hawak nila, ngunit sinabi ni Jesus, <mark>\"Kapag dumating ang Espiritu ng katotohanan, papatnubayan Niya kayo sa buong katotohanan\"</mark> (Juan 16:13). Ang gawa ng Espiritu ay hindi tungkol sa pagdanas ng natatanging damdamin, kundi sa pagkatanto sa pamamagitan ng Salita kung ano ang aking hinahawakan, pagbitaw dito, at pagbabalik sa Diyos.", "Hindi tayo maililigtas ng mga diyus-diyusang ginawa natin, ngunit <mark>ang Diyos na gumawa sa atin ay makapagliligtas at makapagbabago sa atin upang maging bagong tao</mark>. Pagnilayan ngayon kung ano ang inaasahan mo nang higit sa Diyos. Ilapag ito sa harap ng Panginoon, at hilingin sa Banal na Espiritu na panibaguhin ang iyong tuyong puso. Ngayon, mamuhay nawa kayo na hinahawakan hindi ang ating ginawa, kundi ang Diyos na lumikha at nagbabago sa atin."], "points": ["Ilalapag ko ang isang bagay na inaasahan ko nang higit sa Diyos at hihilingin sa Banal na Espiritu na panibaguhin ang aking puso."]}], "s3heading": "Suriin Ko ang Sarili Ngayon", "checks": [{"key": "c1", "text": "Sinuri ko kung inilagay ko ang mga kaloob gaya ng pera, kakayahan, o posisyon sa lugar ng Diyos."}, {"key": "c2", "text": "Sinikap kong sundin hindi lamang ang mga salitang gusto ko, kundi pati ang mga salitang tumatawag sa akin upang magbago."}, {"key": "c3", "text": "Tiningnan ko ang aking sarili hindi ayon sa aking mga nakaraang kabiguan kundi ayon sa pangalang itinatawag sa akin ng Diyos."}, {"key": "c4", "text": "Sa halip na ayusin ang aking tuyong puso sa sarili kong lakas, hiniling ko sa Banal na Espiritu na panibaguhin ito."}], "s4heading": "Isang-Linyang Pagninilay", "memoHint": "Anong 'kasinungalingan sa aking kanang kamay' ang inaakala kong hawak ko, ngunit siya palang humahawak sa akin?", "memoPlaceholder": "Sapat na ang isang pangungusap.", "s5heading": "Isang Gawain Ngayon", "pills": [{"key": "act1", "label": "Suriin ang mga Diyus-diyusan", "value": "Isulat ang isang bagay na inaasahan mo nang higit sa Diyos kamakailan (pera, trabaho, tao, pagkilala) at ilapag ito sa harap ng Panginoon"}, {"key": "act2", "label": "Sundin ang Mahirap na Salita", "value": "Maghanap ng isang talatang tumatawag sa iyo upang magbago, at isagawa ito ngayon"}, {"key": "act3", "label": "Humingi sa Espiritu", "value": "Tapat na ipagtapat ang iyong tuyong puso at manalangin, \"Banal na Espiritu, panibaguhin Mo ako\""}, {"key": "act4", "label": "Ako'y sa PANGINOON", "value": "Isulat ang \"Ako'y sa PANGINOON\" sa iyong kamay o sa isang papel at alalahanin ito buong araw"}, {"key": "act5", "label": "Isaulo ang Salita", "value": "Isaulo ang Isaias 44:3 at tumingin sa Diyos na nagbubuhos ng Kanyang Espiritu sa nauuhaw"}], "s6heading": "Panalangin Ngayon", "prayers": [{"key": "p1", "tag": "Pasasalamat", "text": "Salamat, Diyos, sa patuloy na pagtawag sa akin na \"Aking Jesurun\" kahit ako'y nabigo, at sa pagbubuhos ng Iyong Espiritu sa aking pusong tulad ng tuyong lupa at pagbibigay ng bagong buhay."}, {"key": "p2", "tag": "Pagsisisi", "text": "Pinagsisisihan ko ang paglalagay ng Iyong mabubuting kaloob sa Iyong lugar, ang paghawak lamang sa mga salitang gusto ko, at ang paggawa sa Diyos na gusto ko."}, {"key": "p3", "tag": "Kahilingan", "text": "Banal na Espiritu, tulungan Mo akong makita ang kasinungalingan sa aking kanang kamay, bitawan ito, at masayang hawakan ang Diyos na gumawa sa akin."}], "s7heading": "Aking mga Kahilingan sa Panalangin", "pr1Label": "Para sa akin", "pr1Placeholder": "Isang linya", "pr2Label": "Para sa grupo · kapwa", "pr2Placeholder": "Upang makapanalangin tayo sa isa't isa", "actWhoPlaceholder": "Kanino · kailan · paano (hal., tawagan si ○○ ngayong gabi)", "footer": "Magalak kayong lagi · Manalangin kayong walang tigil · Magpasalamat kayo sa lahat ng bagay", "ui": {"bgmIdle": "🎵 Musika sa Pagninilay ", "bgmPlaying": "🎵 Tumutugtog ", "bgmTapToPlay": "🎵 Pindutin para tumugtog ", "fontLabel": "Font", "copyBtn": "📋 Kopyahin para Ibahagi", "shareBtn": "Ibahagi", "toastMusicFail": "Hindi ma-load ang music file", "toastCopied": "Nakopya! I-paste sa inyong group chat", "toastLinkCopied": "Nakopya ang link", "savedPrefix": "Awtomatikong na-save sa device na ito · ", "loadedPrev": "Na-load ang dati mong sagot", "shareText": "Sumali sa QT natin ngayon", "copyHeader": "QT sharing", "copyCheck": "Nasuri", "copyAct": "Gawain", "copyPrayer": "Panalangin", "copyPrayerReq": "Mga kahilingan", "copyMine": "Ako", "copyGroup": "Grupo"}}};
+const KEY='qt-2026-12-03';
+const LANGKEY='qt-lang';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+let LANG = ls.get(LANGKEY) || 'ko';
+
+// 글자 크기
+$$('.fs button').forEach(b=>b.onclick=()=>{document.documentElement.className=b.dataset.f;$$('.fs button').forEach(x=>x.classList.toggle('on',x===b));ls.set('qt-font',b.dataset.f)});
+const f=ls.get('qt-font');if(f!==null){document.documentElement.className=f;$$('.fs button').forEach(x=>x.classList.toggle('on',x.dataset.f===f))}
+
+// 배경음악
+const au=$('#audio'),bb=$('#bgm');au.volume=0.35;
+function bgmUI(on){bb.classList.toggle('on',on);$('#bgmLabel').textContent=on?CONTENT[LANG].ui.bgmPlaying:CONTENT[LANG].ui.bgmIdle}
+bb.onclick=async()=>{if(au.paused){try{await au.play();bgmUI(true);ls.set('qt-bgm','1')}catch(e){toast(CONTENT[LANG].ui.toastMusicFail)}}else{au.pause();bgmUI(false);ls.set('qt-bgm','0')}};
+au.onerror=()=>{bb.style.display='none'};
+
+// 영상 링크 없으면 숨김
+if($('#video').getAttribute('href')==='VIDEO_URL')$('#video').style.display='none';
+
+function actToggle(){$('#actDetail').classList.toggle('on',!!$('input[name=act]:checked'))}
+
+function state(){return{
+  c:$$('input[name=c]:checked').map(i=>i.value),
+  memo:$('#memo').value.trim(),
+  act:($('input[name=act]:checked')||{}).value||'', actWho:$('#actWho').value.trim(),
+  p:$$('input[name=p]:checked').map(i=>i.value),
+  pr1:$('#pr1').value.trim(), pr2:$('#pr2').value.trim()
+}}
+function save(){const s=state();ls.set(KEY,JSON.stringify(s));
+  $('#saved').textContent=CONTENT[LANG].ui.savedPrefix+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
+function load(){
+  const s=JSON.parse(ls.get(KEY)||'null');if(!s)return;
+  $$('input[name=c]').forEach(i=>i.checked=s.c.includes(i.value));
+  $('#memo').value=s.memo||'';if(s.act)($$('input[name=act]').find(i=>i.value===s.act)||{}).checked=true;
+  $('#actWho').value=s.actWho||'';$$('input[name=p]').forEach(i=>i.checked=(s.p||[]).includes(i.value));
+  $('#pr1').value=s.pr1||'';$('#pr2').value=s.pr2||'';
+  $('#saved').textContent=CONTENT[LANG].ui.loadedPrev}
+
+function bindDynamicEvents(){
+  document.removeEventListener('input',save);document.removeEventListener('change',changeHandler);
+  document.addEventListener('input',save);document.addEventListener('change',changeHandler);
+}
+function changeHandler(){actToggle();save()}
+
+function render(lang){
+  LANG = lang; ls.set(LANGKEY, lang);
+  const c = CONTENT[lang];
+  $$('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+
+  $('#dateEl').textContent = c.date;
+  $('#refEl').textContent = c.ref;
+  $('#headlineEl').innerHTML = c.headline;
+  $('#videoLabelEl').textContent = c.videoLabel;
+  $('#videoSubEl').textContent = c.videoSub;
+  $('#s1heading').textContent = c.s1heading;
+  $('#verseEl').innerHTML = c.verse;
+  $('#verseRefEl').textContent = c.verseRef;
+  $('#s2heading').textContent = c.s2heading;
+
+  $('#cardsContainer').innerHTML = c.cards.map(card=>{
+    const paras = card.paragraphs.map(p=>`<p>${p}</p>`).join('');
+    const points = (card.points||[]).map(p=>`<div class="point">${p}</div>`).join('');
+    return `<div class="card"><b class="t">${card.title}</b>${paras}${points}</div>`;
+  }).join('');
+
+  $('#s3heading').textContent = c.s3heading;
+  $('#checklistContainer').innerHTML = c.checks.map(ch=>
+    `<label class="chk"><input type="checkbox" name="c" value="${ch.key}"><span>${ch.text}</span></label>`
+  ).join('');
+
+  $('#s4heading').textContent = c.s4heading;
+  $('#memoHintEl').textContent = c.memoHint;
+  $('#memo').placeholder = c.memoPlaceholder;
+
+  $('#s5heading').textContent = c.s5heading;
+  $('#pillsContainer').innerHTML = c.pills.map(p=>
+    `<label><input type="radio" name="act" value="${p.key}">${p.label}</label>`
+  ).join('');
+  $('#actWho').placeholder = c.actWhoPlaceholder;
+
+  $('#s6heading').textContent = c.s6heading;
+  $('#prayerContainer').innerHTML = c.prayers.map(p=>
+    `<label class="chk"><input type="checkbox" name="p" value="${p.key}"><span><em class="tag">${p.tag}</em>${p.text}</span></label>`
+  ).join('');
+
+  $('#s7heading').textContent = c.s7heading;
+  $('#pr1LabelEl').textContent = c.pr1Label; $('#pr1').placeholder = c.pr1Placeholder;
+  $('#pr2LabelEl').textContent = c.pr2Label; $('#pr2').placeholder = c.pr2Placeholder;
+
+  $('#footerEl').textContent = c.footer;
+
+  $('#fontLabel').textContent = c.ui.fontLabel;
+  $('#copy').textContent = c.ui.copyBtn;
+  $('#share').textContent = c.ui.shareBtn;
+  bgmUI(!au.paused);
+
+  bindDynamicEvents();
+  load();
+  actToggle();
+}
+
+$$('#langsw button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+
+render(LANG);
+
+$('#copy').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const s=state();
+  const checkMap={}; c.checks.forEach(ch=>checkMap[ch.key]=ch.text);
+  const actMap={}; c.pills.forEach(p=>actMap[p.key]=p.label);
+  const prayerMap={}; c.prayers.forEach(p=>prayerMap[p.key]=p.tag);
+  const L=[`📖 ${c.date} ${c.ref} ${c.ui.copyHeader}`,`✅ ${c.ui.copyCheck} ${s.c.length}/${c.checks.length}`];
+  if(s.memo)L.push(`💭 ${s.memo}`);
+  if(s.act)L.push(`🙏 ${c.ui.copyAct}: ${actMap[s.act]||s.act}`+(s.actWho?` — ${s.actWho}`:''));
+  if(s.p.length)L.push(`🕯 ${c.ui.copyPrayer}: ${s.p.map(k=>prayerMap[k]||k).join('·')}`);
+  if(s.pr1||s.pr2)L.push(`🕊 ${c.ui.copyPrayerReq}`+(s.pr1?`\n  ${c.ui.copyMine} — ${s.pr1}`:'')+(s.pr2?`\n  ${c.ui.copyGroup} — ${s.pr2}`:''));
+  const txt=L.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(c.ui.toastCopied)}catch(e){prompt('',txt)}
+};
+$('#share').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const d={title:document.title,text:c.ui.shareText,url:location.href};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);toast(c.ui.toastLinkCopied)}catch(e){prompt('',location.href)}}
+};
+</script>
+
+</body>
+</html>
