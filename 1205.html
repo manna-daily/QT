@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>만나 큐티</title>
+<meta property="og:title" content="12/5(토) 큐티 · 이사야 45:8–17">
+<meta property="og:description" content="하나님의 방법을 이해할 수 없을 때에도 그분을 신뢰할 수 있습니까?">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3eee5; --ink0:#1f1a14; --gold:#c9a25a; --ink:#2b241c; --ink2:#6b5f4e; --line:#d9cfbc;
+    --sun:#c8772a; --sun2:#f0b26a; --card:#fffaf0; --sky:#3f6d8e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:clamp(15px,4.1vw,18px)}
+  html.f1{font-size:clamp(13.5px,3.6vw,16px)} html.f3{font-size:clamp(17px,4.8vw,21px)}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;
+    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 3px)}
+  .wrap{max-width:560px;margin:0 auto;padding:.8rem 1.1rem 4rem}
+  h1,h2,blockquote.key{font-family:'Gowun Batang',serif}
+
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem .6rem;font-size:.8rem;color:var(--ink2);padding:0 .1rem}
+  .topRight{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+  .bgm{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+  .bgm.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+  .bgm.on .bar{display:inline-flex;gap:2px;align-items:flex-end;height:.8rem}
+  .bgm .bar{display:none}
+  .bgm .bar i{width:2px;background:#fff;animation:eq .8s ease-in-out infinite}
+  .bgm .bar i:nth-child(2){animation-delay:.2s}.bgm .bar i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+  .langsw{display:inline-flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.15rem}
+  .langsw button{font:inherit;font-size:.8rem;background:transparent;border:0;border-radius:999px;padding:.2rem .55rem;color:var(--ink2);cursor:pointer;line-height:1.3}
+  .langsw button.on{background:var(--sun);color:#fff}
+  .fs button{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.15rem .55rem;margin-left:.25rem;color:var(--ink2);cursor:pointer}
+  .fs button.on{background:var(--sun);color:#fff;border-color:var(--sun)}
+  .fs b:nth-child(2){font-size:.75rem}.fs b:nth-child(3){font-size:.95rem}.fs b:nth-child(4){font-size:1.15rem}
+
+  header{position:relative;margin:.9rem -1.1rem 0;padding:5.5rem 1.4rem 1.6rem;text-align:left;color:#f5efe3;
+    background:#3a2d21 url(header.jpg) center 22%/cover no-repeat;border-radius:0 0 26px 26px;overflow:hidden;min-height:17rem;display:flex;flex-direction:column;justify-content:flex-end}
+  header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,12,0) 0%,rgba(25,18,12,.05) 35%,rgba(35,24,14,.55) 70%,rgba(35,24,14,.82) 100%)}
+  header>*{position:relative}
+  .kicker{font-size:.7rem;letter-spacing:.28em;color:#f3d79a;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;align-items:center;gap:.6rem}
+  .kicker::before{content:'';width:1.4rem;height:1px;background:#f3d79a;opacity:.9}
+  .date{font-size:.85rem;margin-top:.45rem;color:#efe6d6;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .ref{display:inline-block;margin:.6rem 0 0;padding:.2rem .8rem;border:1px solid rgba(243,215,154,.65);border-radius:999px;font-size:.8rem;color:#f3d79a;background:rgba(25,18,12,.45);backdrop-filter:blur(3px)}
+  h1{font-size:1.55rem;line-height:1.4;margin:.8rem 0 0;font-weight:700;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.4)}
+  h1::after{display:none}
+
+  .name{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1rem;margin-top:1.2rem}
+  .name label{font-size:.9rem;color:var(--ink2);white-space:nowrap}
+  .name input{flex:1;font:inherit;font-size:1rem;border:0;border-bottom:1px solid var(--line);background:transparent;padding:.2rem;color:var(--ink)}
+  .name input:focus{outline:0;border-color:var(--sun)}
+
+  .video{display:flex;align-items:center;gap:.8rem;background:#2b241c;color:#fff;border-radius:14px;padding:.8rem 1rem;margin-top:1.2rem;text-decoration:none}
+  .video .play{width:2.4rem;height:2.4rem;border-radius:50%;background:#e33;display:flex;align-items:center;justify-content:center;flex:none}
+  .video .play::after{content:'';border-left:.8rem solid #fff;border-top:.5rem solid transparent;border-bottom:.5rem solid transparent;margin-left:.2rem}
+  .video small{display:block;opacity:.7;font-size:.8rem}
+
+  section{margin-top:2rem}
+  h2{font-size:1.15rem;color:var(--sun);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+  h2 .n{font-size:.75rem;background:var(--sun);color:#fff;border-radius:50%;width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-family:sans-serif;flex:none}
+
+  blockquote.key{background:var(--card);border-left:5px solid var(--sun);padding:1rem 1.1rem;border-radius:0 12px 12px 0;font-size:1.05rem;line-height:1.8}
+  blockquote.key small{display:block;margin-top:.5rem;color:var(--ink2);font-family:'Gowun Dodum';font-size:.85rem}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.7rem;overflow:hidden}
+  .card b.t{color:var(--sun);display:block;margin-bottom:.25rem}
+  mark{background:linear-gradient(transparent 45%,#ffd88f 45%);color:inherit;font-weight:700;padding:0 .1em}
+  .point{margin-top:.7rem;background:#fff3df;border:1px dashed var(--sun);border-radius:10px;padding:.6rem .8rem;font-size:.95rem;font-weight:700;color:#7a4a14;display:flex;gap:.5rem;align-items:flex-start}
+  .point::before{content:'★';color:var(--sun);flex:none}
+  .card p{font-size:.95rem;margin-bottom:.6rem}.card p:last-child{margin-bottom:0}
+
+  label.chk{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer;transition:.2s}
+  label.chk:has(input:checked){background:#fff3df;border-color:var(--sun)}
+  label.chk input{width:1.4rem;height:1.4rem;margin-top:.2rem;accent-color:var(--sun);flex:none}
+  label.chk span{font-size:.98rem}
+  label.chk .tag{display:inline-block;font-size:.75rem;background:var(--sun2);color:#5a3a12;border-radius:6px;padding:0 .4rem;margin-right:.3rem;vertical-align:middle}
+
+  textarea,input.line{width:100%;font:inherit;font-size:1rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+  textarea{min-height:100px;resize:vertical}
+  textarea:focus,input.line:focus{outline:2px solid var(--sun2)}
+  .hint{font-size:.85rem;color:var(--ink2);margin:0 0 .5rem}
+  .field{margin-bottom:.8rem}
+  .field label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:.3rem}
+
+  .pill{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pill label{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer}
+  .pill label:has(input:checked){background:var(--sun);color:#fff;border-color:var(--sun)}
+  .pill input{display:none}
+  #actDetail{display:none;margin-top:.7rem}
+  #actDetail.on{display:block}
+
+  .actions{position:fixed;bottom:0;left:0;right:0;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:.45rem .8rem calc(.45rem + env(safe-area-inset-bottom));display:flex;gap:.5rem;justify-content:center}
+  button.b{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer;white-space:nowrap;line-height:1.3}
+  .b1{background:var(--sun);color:#fff;flex:1;max-width:240px}
+  .b2{background:#fff;border:1px solid var(--line)!important;color:var(--ink2)}
+  .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1}
+  .done{font-size:.85rem;color:var(--ink2);text-align:center;margin-top:1.5rem}
+  footer{text-align:center;font-size:.8rem;color:var(--ink2);margin-top:2.5rem;font-family:'Gowun Batang',serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <button class="bgm" id="bgm"><span id="bgmLabel">🎵 묵상 음악 </span> <span class="bar"><i></i><i></i><i></i></span></button>
+  <div class="topRight">
+    <span class="langsw" id="langsw">
+      <button data-lang="ko">한국어</button><button data-lang="en">English</button><button data-lang="tl">Tagalog</button>
+    </span>
+    <span class="fs"><span id="fontLabel">글자</span> <button data-f="f1"><b>가</b></button><button data-f="" class="on"><b>가</b></button><button data-f="f3"><b>가</b></button></span>
+  </div>
+</div>
+
+<header>
+  <div class="kicker" id="kickerEl">Daily Bible QT</div>
+  <div class="date" id="dateEl"></div>
+  <div class="ref" id="refEl"></div>
+  <h1 id="headlineEl"></h1>
+</header>
+
+<a class="video" id="video" href="VIDEO_URL" target="_blank">
+  <div class="play"></div>
+  <div><span id="videoLabelEl"></span><small id="videoSubEl"></small></div>
+</a>
+
+<section>
+  <h2><span class="n">1</span><span id="s1heading"></span></h2>
+  <blockquote class="key">
+    <span id="verseEl"></span>
+    <small id="verseRefEl"></small>
+  </blockquote>
+</section>
+
+<section>
+  <h2><span class="n">2</span><span id="s2heading"></span></h2>
+  <div id="cardsContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">3</span><span id="s3heading"></span></h2>
+  <div id="checklistContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span><span id="s4heading"></span></h2>
+  <p class="hint" id="memoHintEl"></p>
+  <textarea id="memo" placeholder=""></textarea>
+</section>
+
+<section>
+  <h2><span class="n">5</span><span id="s5heading"></span></h2>
+  <div class="pill" id="pillsContainer"></div>
+  <div id="actDetail">
+    <input class="line" id="actWho" placeholder="">
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span><span id="s6heading"></span></h2>
+  <div id="prayerContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span><span id="s7heading"></span></h2>
+  <div class="field"><label id="pr1LabelEl"></label><input class="line" id="pr1" placeholder=""></div>
+  <div class="field"><label id="pr2LabelEl"></label><input class="line" id="pr2" placeholder=""></div>
+  <p class="done" id="saved"></p>
+</section>
+
+<footer id="footerEl"></footer>
+</div>
+
+<div class="actions">
+  <button class="b b1" id="copy"></button>
+  <button class="b b2" id="share"></button>
+</div>
+<audio id="audio" src="bgm.mp3" loop preload="none"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTENT = {"ko": {"kicker": "Daily Bible QT", "date": "12월 5일 토요일", "ref": "이사야 45장 8절–17절", "headline": "하나님의 방법을 이해할 수 없을 때에도<br>그분을 신뢰할 수 있습니까?", "videoLabel": "오늘의 10분 말씀 듣기", "videoSub": "매일성경 큐티 · 이사야 45:8-17", "s1heading": "오늘의 말씀", "verse": "\"구원자 이스라엘의 하나님이여<br>진실로 주는 스스로 숨어 계시는<br>하나님이시니이다\"", "verseRef": "이사야 45:15", "s2heading": "5분 요약", "cards": [{"title": "들어가며 · 기대한 방법대로 일하지 않으셔도 신뢰할 수 있습니까", "paragraphs": ["우리는 하나님이 우리의 삶과 교회 가운데 일하시기를 간절히 원하며 기도합니다. 그런데 때로는 <mark>하나님이 어떻게 일하셔야 하는지까지 이미 마음속에 정해 놓고</mark> 기도할 때가 많습니다. 우리가 생각하는 가장 좋은 사람, 가장 합리적인 방법, 가장 적절한 시기가 있기 때문입니다. 그 방법대로 이루어지면 쉽게 감사하고 신뢰하지만, 하나님이 우리가 기대하는 방법과 시간에 일하지 않으셔도 그분을 신뢰할 수 있을까요?", "앞선 본문에서 하나님은 이방 왕 고레스를 통해 이스라엘을 구원하시겠다고 말씀하셨습니다. 오늘 본문에서는 그러한 하나님의 계획을 받아들이지 못하는 인간의 태도가 드러납니다. 이스라엘은 모세 같은 지도자를 기대했을 수 있지만, 하나님은 자신을 알지도 못하는 이방 왕을 사용하십니다. <mark>하나님의 새로운 역사를 기대하는 것과, 실제로 새롭게 일하실 때 그 방법을 받아들이는 것은 다른 문제</mark>입니다. 우리 역시 새로운 역사를 위해 기도하면서도 예상하지 못한 사람과 방법이 등장하면 오히려 저항할 수 있습니다.", "오늘 두 가지 질문을 마음에 품고 본문을 살펴보십시오. 첫째, <mark>하나님은 왜 그런 방법으로 일하시는가?(8–13절)</mark>. 둘째, <mark>그렇게 일하시는 하나님의 목적은 무엇인가?(14–17절)</mark>."], "points": ["하나님이 내가 기대한 방법과 때에 일하지 않으셔도, 나는 그분을 신뢰할 수 있습니까?"]}, {"title": "45:8–10 · 의와 구원을 창조하시는 토기장이 하나님", "paragraphs": ["8절은 아름다운 시적 이미지로 시작합니다. 하늘에서 공의가 비처럼 내리고 땅에서는 구원과 공의가 함께 싹틉니다. 비가 메마른 땅을 적시면 새 생명이 자라나듯, 하나님이 자신의 의를 나타내실 때 구원의 역사가 이루어집니다. 앞선 7절에서 빛과 어둠, 평안과 환난을 주관하신다고 하신 하나님이 그 주권으로 이루시는 것이 바로 <mark>의와 구원</mark>입니다. 그리고 하나님이 친히 이 일을 창조하셨다고 선언하십니다. 우리가 하나님의 주권을 신뢰할 수 있는 이유는 <mark>그분이 강하시기 때문만이 아니라 의로우시기 때문</mark>입니다.", "그런데 9절에서 분위기가 갑자기 바뀝니다. 자신을 지으신 이와 다투는 자에게 화가 있을 것이라 하십니다. '다투다'(히브리어 <i>리브</i>)는 논쟁하며 상대방의 행동을 따지고 판단하는 뜻입니다. 진흙이 토기장이에게 무엇을 만드느냐, 손이 없다고 따지고(9절), 자녀가 부모에게 자신의 출생을 따지는 비유(10절)가 이어집니다. 두 비유의 공통점은 <mark>자신의 존재를 있게 한 분의 권한을 자신이 판단하고 통제하려는 태도</mark>입니다.", "그렇다면 하나님께 질문하는 것 자체가 잘못일까요? 그렇지 않습니다. 욥도 하박국도 하나님께 고통과 의문을 솔직히 아뢰었습니다. 그러나 <mark>하나님의 뜻을 알고 싶어 묻는 것과, 하나님께 내 뜻을 따르라고 요구하는 것은 다른 문제</mark>입니다. 성경을 깊이 알아간다는 것은 하나님을 우리의 지식 안에 가두는 것이 아니라, 말씀 앞에 더욱 겸손해지는 것입니다."], "points": ["나는 하나님의 뜻을 알고 싶어 묻고 있습니까, 아니면 내 뜻을 따르라고 따지고 있습니까?"]}, {"title": "45:11–13 · 하늘을 펼치신 손으로 공의로 일으키신 구원", "paragraphs": ["11절에서 하나님은 자신을 이스라엘의 거룩하신 이, 그들을 지으신 분으로 소개하시며, 인간이 자신의 자녀들과 손으로 행하실 일에 대해 명령하려는 태도를 반어적으로 책망하십니다. 우리가 하나님의 자녀라는 것은 놀라운 은혜이지만, <mark>하나님의 자녀라는 사실이 하나님께 우리의 뜻을 따르라고 명령할 권리를 주는 것은 아닙니다.</mark>", "12절에서 하나님은 땅과 인간을 창조하시고 <mark>자신의 손으로 하늘을 펼치셨다</mark>고 말씀하십니다. 9절에서 인간이 토기장이에게 '손이 없다'고 비판했는데, 바로 그 손으로 하늘을 펼치셨다고 답하신 것입니다. 우리가 누구에게 명령하려 하는지 기억해야 합니다. <mark>기도는 하나님을 우리의 뜻에 복종시키려는 수단이 아니라, 우리의 뜻과 삶을 하나님께 맡기는 신앙의 행동</mark>입니다.", "13절에서는 구체적인 대답이 나옵니다. 하나님은 <mark>고레스를 공의로 일으키셨으며</mark>, 고레스는 값이나 갚음을 받지 않고 포로들을 놓아줍니다. 고레스의 모든 행동이 의롭다는 뜻이 아니라, 고레스를 사용하시는 <mark>하나님의 결정과 구원 목적이 의롭다</mark>는 뜻입니다. 하나님의 방법이 이해되지 않을 때 우리가 붙들어야 할 것은 방법에 대한 예측이 아니라 <mark>하나님의 의로우신 성품</mark>입니다. 참된 믿음은 모든 방법을 이해한 후에 신뢰하는 것이 아니라, 모든 방법을 이해하지 못하더라도 하나님이 어떤 분이신지를 신뢰하는 것입니다."], "points": ["내 기도는 하나님을 내 뜻에 복종시키려는 시도입니까, 내 삶을 하나님께 맡기는 신뢰입니까?"]}, {"title": "45:14–15 · 열방의 고백과 스스로 숨어 계시는 하나님", "paragraphs": ["14절에서는 애굽과 구수와 스바 사람들이 재물을 가지고 이스라엘에게 나아와, 하나님이 이스라엘 가운데 계시고 다른 하나님은 없다고 고백합니다. 사슬에 매여 엎드리는 표현은 고대의 정복 이미지를 사용한 것이지만, 핵심은 이스라엘의 정치적 우월함이 아니라 <mark>열방의 믿음 고백</mark>입니다. 13절에서는 이방 왕을 통해 이스라엘을 구원하시더니, 14절에서는 이스라엘의 구원을 통해 다시 이방 민족들이 하나님을 인정하며 나아오는 아름다운 반전이 일어납니다. 하나님이 우리에게 은혜를 베푸시는 목적도 <mark>우리를 통해 다른 사람들이 하나님을 발견하게 하는 것</mark>입니다.", "15절은 오늘 특별히 깊이 묵상할 말씀입니다. <mark>\"구원자 이스라엘의 하나님이여 진실로 주는 스스로 숨어 계시는 하나님이시니이다.\"</mark> 숨어 계신다는 것은 아무 일도 하지 않으신다는 뜻이 아닙니다. <mark>인간의 이해를 넘어 일하시는 하나님에 대한 놀라움의 고백</mark>입니다. 사람들 눈에는 페르시아가 일어나고 바벨론이 무너지는 역사적 사건으로만 보였지만, 그 역사 가운데 하나님은 자신의 구원 계획을 이루고 계셨습니다.", "이어지는 19절에서 하나님은 은밀한 곳에서 말씀하지 않으셨다고 선언하십니다. 하나님은 자신의 성품과 구원 목적을 말씀으로 분명히 드러내시지만, 그 목적을 이루어 가시는 모든 과정까지 다 설명해 주시는 것은 아닙니다. <mark>하나님의 일하심이 보이지 않는다는 사실이 하나님이 일하지 않으신다는 증거는 아닙니다.</mark> 보이지 않을 때 우리는 이미 말씀을 통해 자신을 드러내신 하나님을 붙들어야 합니다."], "points": ["하나님의 일하심이 보이지 않는 순간에도, 이미 말씀으로 드러내신 그분의 성품을 붙들고 있습니까?"]}, {"title": "45:16–17 · 우상의 수치와 흔들리지 않는 영원한 구원", "paragraphs": ["16절과 17절에서는 두 가지 결과가 선명하게 대조됩니다. 우상을 만드는 사람들은 수치를 당하지만, 하나님의 백성 이스라엘에게는 <mark>영원한 구원</mark>이 약속됩니다. 우상을 의지하는 사람들이 수치를 당하는 이유는 자신들의 생명과 미래를 맡겼던 대상이 결국 자신들을 구원하지 못하기 때문입니다.", "그렇다면 바벨론에서 돌아온 이스라엘은 이후 아무 어려움도 겪지 않았을까요? 전혀 아닙니다. 그들은 여전히 여러 제국의 지배 아래 있었고 많은 고난을 경험했습니다. 따라서 하나님이 약속하신 영원한 구원은 <mark>일시적인 정치적 해방이나 환경의 변화를 넘어서는 구원</mark>입니다. 삶에 어려움이 없을 것이라는 약속이 아니라, <mark>어떠한 어려움도 하나님의 궁극적인 구원을 무너뜨릴 수 없다는 소망의 말씀</mark>입니다.", "하나님의 목적은 눈앞의 문제를 해결하는 데서 끝나지 않고, 우리를 통해 영광을 드러내시며 영원한 구원을 이루시는 데 있습니다. 우리는 현재의 문제에 집중하지만 하나님은 그보다 더 크고 깊은 목적을 가지고 계십니다. 그러므로 <mark>지금 경험하는 한 장면만으로 하나님의 전체 계획을 판단해서는 안 됩니다.</mark>"], "points": ["눈앞의 환경 변화에만 시선을 고정한 채, 흔들리지 않는 영원한 구원을 놓치고 있지는 않습니까?"]}, {"title": "적용 · 십자가의 방법을 신뢰하고, 다시 오실 주님을 기다리며", "paragraphs": ["오늘의 두 질문을 예수 그리스도의 십자가와 연결해 보십시오. 마태복음 16장에서 베드로는 예수님을 그리스도라 고백했지만, 고난받고 죽으신다는 말씀은 받아들이지 못했습니다. 메시아이심은 믿었지만 <mark>메시아가 선택하신 구원의 방법</mark>은 받아들이지 못한 것입니다. 왜 하나님은 십자가라는 방법을 쓰셨을까요? 우리의 죄를 담당하시며 <mark>하나님의 의로우심과 사랑을 함께 드러내시기 위함</mark>이었습니다. 실패처럼 보였던 십자가가 하나님의 구원 방법이었고, 부활은 죽음도 그 구원을 막지 못함을 보여 주었습니다. 그리고 예수님은 다시 오셔서 모든 것을 새롭게 하시고 구원 목적을 완성하실 것입니다.", "십자가와 부활을 믿고 다시 오실 예수님을 기다리는 우리는 오늘을 어떻게 살아야 할까요? 첫째, <mark>하나님의 방법을 신뢰하며 살아가십시오</mark>. 경제·건강·자녀·교회 문제를 위해 기도하되, 반드시 내가 원하는 방법으로 일하셔야 한다는 생각은 내려놓으십시오. 둘째, <mark>하나님의 목적에 참여하며 살아가십시오</mark>. 가정과 직장, 교회에서 내 뜻을 관철하려는 것보다 하나님의 사랑과 의로우심을 드러내는 일에 마음을 열어 두십시오.", "셋째, <mark>영원한 구원을 바라보며 오늘에 충실하게 살아가십시오</mark>. 바울은 부활의 소망을 근거로 흔들리지 말고 주의 일에 더욱 힘쓰라고 권면합니다(고전 15장). 다시 오심을 기다린다는 것은 오늘을 포기하고 미래만 바라보는 것이 아니라, <mark>영원한 소망을 가지고 오늘 주어진 삶을 신실하게 살아가는 것</mark>입니다.", "하나님의 모든 방법을 이해할 수는 없어도 <mark>십자가를 통해 그분의 사랑을 알 수 있고, 부활을 통해 구원의 능력을 믿을 수 있으며, 다시 오시겠다는 약속을 통해 미래를 맡길 수 있습니다.</mark> 오늘도 우리의 생각을 넘어 일하시는 하나님을 신뢰하며, 그분의 영원한 구원 목적에 합당하게 살아가는 복된 하루가 되기를 바랍니다."], "points": ["내려놓지 못한 나의 방법 하나를 주님께 맡기고, 영원한 소망을 품고 오늘 주어진 순종 하나를 신실히 행하겠습니다."]}], "s3heading": "오늘 나를 점검합니다", "checks": [{"key": "c1", "text": "내가 기대한 사람·방법·시기를 고집하지 않고 의로우신 하나님을 신뢰했다"}, {"key": "c2", "text": "기도를 내 뜻을 관철하는 수단이 아니라 내 삶을 하나님께 맡기는 신뢰로 드렸다"}, {"key": "c3", "text": "하나님의 일하심이 보이지 않을 때도 말씀으로 드러내신 그분의 성품을 붙들었다"}, {"key": "c4", "text": "영원한 구원의 소망을 품고 오늘 나에게 주어진 자리에서 신실하게 순종했다"}], "s4heading": "묵상 한 줄", "memoHint": "오늘 하나님께 맡기지 못하고 있는 나의 방법이나 계획은 무엇입니까?", "memoPlaceholder": "한 문장이면 충분합니다.", "s5heading": "오늘 실천 하나", "pills": [{"key": "act1", "label": "내 방법 내려놓기", "value": "간절한 기도 제목 하나를 놓고 내가 정해 둔 해결책을 내려놓으며 \"의로우신 주님의 방법을 신뢰합니다\"라고 기도하기"}, {"key": "act2", "label": "겸손히 묻기", "value": "이해되지 않는 일 앞에서 따지거나 원망하는 대신 \"주님의 뜻을 가르쳐 주소서\"라고 겸손히 기도하기"}, {"key": "act3", "label": "보이지 않아도 신뢰", "value": "답답한 상황 속에 이사야 45:15을 읽으며 보이지 않는 곳에서도 일하시는 하나님을 고백하기"}, {"key": "act4", "label": "사랑과 의 드러내기", "value": "가정·직장·교회에서 내 주장을 세우기보다 한 사람에게 하나님의 선하심과 사랑을 흘려보내기"}, {"key": "act5", "label": "오늘에 충실하기", "value": "다시 오실 주님을 소망하며 오늘 미뤄 두었던 작은 책임과 순종 한 가지를 기쁨으로 완수하기"}], "s6heading": "오늘의 기도", "prayers": [{"key": "p1", "tag": "감사", "text": "우리의 이해를 넘어 의와 구원을 이루시며, 십자가와 부활로 영원한 구원을 약속하시고 보이지 않는 곳에서도 신실하게 일하시는 하나님께 감사드립니다."}, {"key": "p2", "tag": "회개", "text": "하나님이 일하실 방법과 때를 미리 정해 놓고 내 기대와 다를 때 따지며 저항했던 교만과, 기도를 내 뜻의 수단으로 삼았던 모습을 회개합니다."}, {"key": "p3", "tag": "간구", "text": "모든 방법을 이해하지 못해도 의로우신 주님의 성품을 끝까지 신뢰하게 하시고, 영원한 소망을 품고 오늘 주어진 삶에 신실하게 참여하게 해 주십시오."}], "s7heading": "나의 기도제목", "pr1Label": "나를 위해", "pr1Placeholder": "한 줄", "pr2Label": "구역 · 이웃을 위해", "pr2Placeholder": "서로 기도해 드릴 수 있도록", "actWhoPlaceholder": "누구에게 · 언제 · 어떻게 (예: ○○에게 오늘 저녁 전화)", "footer": "항상 기뻐하라 · 쉬지 말고 기도하라 · 범사에 감사하라", "ui": {"bgmIdle": "🎵 묵상 음악 ", "bgmPlaying": "🎵 재생 중 ", "bgmTapToPlay": "🎵 눌러서 재생 ", "fontLabel": "글자", "copyBtn": "📋 나눔 복사", "shareBtn": "공유", "toastMusicFail": "음악 파일을 불러올 수 없습니다", "toastCopied": "복사됨! 카톡방에 붙여넣으세요", "toastLinkCopied": "링크 복사됨", "savedPrefix": "이 기기에 자동 저장됨 · ", "loadedPrev": "이전에 저장한 내용을 불러왔습니다", "shareText": "오늘 큐티 함께해요", "copyHeader": "나눔", "copyCheck": "점검", "copyAct": "실천", "copyPrayer": "기도", "copyPrayerReq": "기도제목", "copyMine": "나", "copyGroup": "구역"}}, "en": {"kicker": "Daily Bible QT", "date": "December 5, Saturday", "ref": "Isaiah 45:8–17", "headline": "Can You Trust God Even When You<br>Cannot Understand His Ways?", "videoLabel": "Listen to Today's 10-Minute Message", "videoSub": "Daily Bible QT · Isaiah 45:8-17", "s1heading": "Today's Word", "verse": "\"Truly, you are a God who hides himself,<br>O God of Israel, the Savior.\"", "verseRef": "Isaiah 45:15", "s2heading": "5-Minute Summary", "cards": [{"title": "Introduction · Can I Trust God When He Doesn't Work My Way?", "paragraphs": ["We earnestly pray for God to work in our lives and our church. Yet often we pray having <mark>already decided in our hearts how God must work</mark>—with the best person, the most reasonable method, and the right timing already picked out. When He works that way, it's easy to give thanks and trust Him. But can we still trust Him when He does not work in the way or time we expect?", "In the previous passage, God said He would save Israel through the foreign king Cyrus. Today's passage reveals the human attitude that struggles to accept such a plan. Israel may have expected a leader like Moses, yet God uses a foreign king who doesn't even know Him. <mark>Expecting God to do a new thing is one thing; accepting His method when He actually does it is another.</mark> We too can pray for a new work of God and yet resist when He uses unexpected people and ways.", "Hold two questions in your heart as we read today. First, <mark>why does God work in this way? (vv.8–13)</mark>. Second, <mark>what is God's purpose in working this way? (vv.14–17)</mark>."], "points": ["Can I trust God even when He does not work in the way or timing I expected?"]}, {"title": "45:8–10 · The Potter God Who Creates Righteousness and Salvation", "paragraphs": ["Verse 8 opens with a beautiful poetic image: righteousness rains down from the heavens, and the earth sprouts salvation and righteousness together. Just as rain waters dry ground and brings new life, salvation blossoms when God reveals His righteousness. In verse 7 God declared His sovereignty over light and darkness, well-being and calamity; verse 8 shows what His sovereignty achieves—<mark>righteousness and salvation</mark>, which He Himself creates. We can trust God's sovereignty <mark>not only because He is strong, but because He is righteous</mark>.", "In verse 9, the tone suddenly shifts: woe to the one who strives with his Maker. 'Strive' (Hebrew <i>rib</i>) means to dispute, argue with, and pass judgment on another's actions. Clay challenges the potter—'What are you making? He has no handles/hands!' (v.9)—and a child questions parents about its birth (v.10). Both images share the same attitude: <mark>trying to judge and control the authority of the One who gave you existence</mark>.", "Is it wrong to ask God questions? Not at all. Both Job and Habakkuk honestly brought their pain and questions to God. Yet <mark>asking because we want to know God's will is very different from demanding that God follow ours</mark>. Growing deeper in Scripture does not mean confining God inside our knowledge, but becoming more humble before His Word."], "points": ["Am I asking God in order to know His will, or arguing with Him to follow mine?"]}, {"title": "45:11–13 · Salvation Raised Up in Righteousness by the Hand That Stretched the Heavens", "paragraphs": ["In verse 11, God introduces Himself as the Holy One of Israel and its Maker, and ironically rebukes the human attitude that presumes to command Him concerning His children and the work of His hands. Being God's children is an astonishing grace, yet <mark>being His children does not give us the right to command God to obey our will.</mark>", "In verse 12, God says He made the earth and humanity, and <mark>with His own hands stretched out the heavens</mark>. In verse 9, clay criticized the potter as having no hands; here God replies that those very hands stretched out the skies. We must remember whom we are trying to command. <mark>Prayer is not a tool to bend God to our will, but an act of faith entrusting our will and life to God.</mark>", "Verse 13 gives the concrete answer: God <mark>stirred up Cyrus in righteousness</mark>, and Cyrus will set the exiles free without price or reward. This doesn't mean every action of Cyrus was righteous, but that <mark>God's decision and saving purpose in using him are righteous</mark>. When we cannot understand God's methods, what we must hold onto is not our prediction of His methods, but <mark>His righteous character</mark>. True faith is not trusting after understanding every method, but trusting who God is even when we cannot understand them all."], "points": ["Is my prayer an attempt to bend God to my will, or an act of entrusting my life to Him?"]}, {"title": "45:14–15 · The Confession of the Nations and the God Who Hides Himself", "paragraphs": ["In verse 14, people from Egypt, Cush, and Seba come to Israel with their wealth, confessing that God is surely in Israel and there is no other god. Though chains and bowing borrow ancient imagery of conquest, the focus is not Israel's political superiority but <mark>the nations' confession of faith</mark>. Notice the beautiful reversal: in verse 13 God saves Israel through a foreign king, and in verse 14 through Israel's salvation foreign nations come to acknowledge God. God's purpose in giving us grace is likewise <mark>so that others may discover God through us</mark>.", "Verse 15 calls for deep reflection today: <mark>\"Truly, you are a God who hides himself, O God of Israel, the Savior.\"</mark> Hiding Himself does not mean God is doing nothing; it is <mark>a confession of awe at a God who works beyond human understanding</mark>. To human eyes, it looked merely like Persia rising and Babylon falling, yet within history God was accomplishing His plan of salvation.", "In verse 19, God declares He did not speak in secret. God clearly reveals His character and saving purpose through His Word, though He does not explain every step of the process. <mark>Not seeing how God is working is never proof that God is not working.</mark> When His hand feels unseen, we hold onto the God who has already revealed Himself in His Word."], "points": ["Even when God's work is unseen, am I holding onto the character He has already revealed in His Word?"]}, {"title": "45:16–17 · The Shame of Idols and Everlasting Salvation", "paragraphs": ["Verses 16 and 17 contrast two outcomes starkly. Makers of idols go into confusion and shame, while Israel is saved by the LORD with <mark>everlasting salvation</mark> and will never be put to shame. Those who rely on idols end in shame because what they entrusted their lives and future to cannot save them.", "Did Israel face no more hardships after returning from Babylon? Not at all—they still lived under empires and endured much suffering. Therefore, God's promised everlasting salvation <mark>goes far beyond temporary political liberation or a change of circumstances</mark>. It is not a promise of a trouble-free life, but <mark>a word of hope that no hardship can ever overturn God's ultimate salvation</mark>.", "God's purpose does not end with solving the problem right in front of us; it is to reveal His glory through us and accomplish eternal salvation. We focus on today's trouble, while God holds a far larger and deeper purpose. Therefore, <mark>we must never judge God's whole plan by the single scene we are living through now.</mark>"], "points": ["Am I so fixed on changing immediate circumstances that I lose sight of God's unshakable everlasting salvation?"]}, {"title": "Application · Trusting the Way of the Cross as We Await Christ's Return", "paragraphs": ["Connect today's two questions to the cross of Jesus Christ. In Matthew 16, Peter confessed Jesus as the Christ, yet refused to accept that He must suffer and die. He believed Jesus was the Messiah, but could not accept <mark>the Messiah's chosen way of salvation</mark>. Why did God choose the cross? To bear our sins and <mark>reveal both His righteousness and His love together</mark>. The cross that looked like defeat was God's way of saving us, the resurrection proved death cannot stop that salvation, and Jesus will come again to make all things new and complete His saving purpose.", "How should we live today as people who trust the cross and resurrection and await His return? First, <mark>trust God's methods</mark>. Pray over finances, health, children, and church, yet lay down the insistence that God must work your way. Second, <mark>participate in God's purpose</mark>. At home, work, and church, open your heart to revealing God's love and righteousness rather than pushing through your own will.", "Third, <mark>live faithfully today with our eyes on everlasting salvation</mark>. Grounded in resurrection hope, Paul urges us to stand firm and abound in the work of the Lord (1 Corinthians 15). Waiting for Christ's return does not mean abandoning today to stare only at the future, but <mark>living faithfully in the life entrusted to us today with eternal hope</mark>.", "Even if we cannot understand all of God's ways, <mark>through the cross we know His love, through the resurrection we trust His saving power, and through His promise to return we can entrust our future to Him.</mark> May today be a blessed day of trusting the God who works beyond our thoughts and living worthy of His eternal saving purpose."], "points": ["I will surrender one plan I've clung to and faithfully carry out one act of obedience today in eternal hope."]}], "s3heading": "Check Myself Today", "checks": [{"key": "c1", "text": "I trusted the righteous God instead of insisting on my expected person, method, or timing."}, {"key": "c2", "text": "I prayed not to force my own will, but to entrust my life to God."}, {"key": "c3", "text": "When God's work felt unseen, I held onto the character He has already revealed in His Word."}, {"key": "c4", "text": "With eternal hope, I obeyed faithfully in the place entrusted to me today."}], "s4heading": "One-Line Reflection", "memoHint": "What method or plan of mine am I still struggling to entrust to God today?", "memoPlaceholder": "One sentence is enough.", "s5heading": "One Action Today", "pills": [{"key": "act1", "label": "Release My Method", "value": "Over one urgent prayer request, lay down your own solution and pray, \"I trust Your righteous way\""}, {"key": "act2", "label": "Ask Humbly", "value": "Instead of arguing over something you don't understand, pray humbly, \"Teach me Your will\""}, {"key": "act3", "label": "Trust the Unseen", "value": "Read Isaiah 45:15 in a hard moment and confess that God is still working behind the scenes"}, {"key": "act4", "label": "Show Love & Righteousness", "value": "At home, work, or church, let go of insisting on your way and show God's goodness to one person"}, {"key": "act5", "label": "Be Faithful Today", "value": "In hope of Christ's return, joyfully finish one small duty or act of obedience you've put off"}], "s6heading": "Today's Prayer", "prayers": [{"key": "p1", "tag": "Thanks", "text": "Thank You, God, for accomplishing righteousness and salvation beyond my understanding, for promising everlasting salvation through the cross and resurrection, and for working faithfully even where I cannot see."}, {"key": "p2", "tag": "Repent", "text": "I repent of deciding Your methods and timing in advance, of arguing and resisting when You work differently, and of treating prayer as a way to push my own will."}, {"key": "p3", "tag": "Ask", "text": "Help me trust Your righteous character to the end even when I cannot understand every way, and live faithfully today with eternal hope."}], "s7heading": "My Prayer Requests", "pr1Label": "For myself", "pr1Placeholder": "One line", "pr2Label": "For my group · neighbors", "pr2Placeholder": "So we can pray for one another", "actWhoPlaceholder": "To whom · when · how (e.g., call ○○ this evening)", "footer": "Rejoice always · Pray without ceasing · Give thanks in all circumstances", "ui": {"bgmIdle": "🎵 Reflection Music ", "bgmPlaying": "🎵 Playing ", "bgmTapToPlay": "🎵 Tap to play ", "fontLabel": "Text", "copyBtn": "📋 Copy to Share", "shareBtn": "Share", "toastMusicFail": "Couldn't load the music file", "toastCopied": "Copied! Paste it in your group chat", "toastLinkCopied": "Link copied", "savedPrefix": "Auto-saved on this device · ", "loadedPrev": "Loaded your previous entry", "shareText": "Join today's QT with me", "copyHeader": "QT share", "copyCheck": "Checked", "copyAct": "Action", "copyPrayer": "Prayer", "copyPrayerReq": "Prayer requests", "copyMine": "Me", "copyGroup": "Group"}}, "tl": {"kicker": "Daily Bible QT", "date": "Disyembre 5, Sabado", "ref": "Isaias 45:8–17", "headline": "Makapagtitiwala Ka ba sa Diyos Kahit Hindi Mo<br>Maunawaan ang Kanyang mga Paraan?", "videoLabel": "Pakinggan ang 10-Minutong Mensahe Ngayon", "videoSub": "Daily Bible QT · Isaias 45:8-17", "s1heading": "Salita Ngayon", "verse": "\"Tunay na Ikaw ay Diyos na nagkukubli ng Iyong sarili,<br>O Diyos ng Israel, na Tagapagligtas.\"", "verseRef": "Isaias 45:15", "s2heading": "5 Minutong Buod", "cards": [{"title": "Panimula · Makapagtitiwala ba Ako Kahit Hindi Kumilos ang Diyos sa Paraan Ko?", "paragraphs": ["Taimtim tayong nananalangin na kumilos ang Diyos sa ating buhay at simbahan. Ngunit madalas tayong nananalangin nang <mark>naitakda na sa ating puso kung paano Siya dapat kumilos</mark>—may napili na tayong pinakamabuting tao, pinakamakatuwirang paraan, at tamang panahon. Madaling magpasalamat at magtiwala kapag ganoon ang nangyari, ngunit makapagtitiwala pa rin ba tayo kung hindi Siya kumilos sa paraan at panahong inaasahan natin?", "Sa nakaraang talata, sinabi ng Diyos na ililigtas Niya ang Israel sa pamamagitan ng dayuhang haring si Ciro. Sa talata ngayon, lumilitaw ang saloobin ng taong nahihirapang tanggapin ang gayong plano. Maaaring umasa ang Israel ng pinunong tulad ni Moises, ngunit ginamit ng Diyos ang isang dayuhang haring hindi man lang nakakikilala sa Kanya. <mark>Iba ang pag-asa sa bagong gawa ng Diyos sa pagtanggap sa Kanyang paraan kapag Siya'y kumikilos na.</mark> Tayo man ay nananalangin para sa bagong gawa ng Diyos ngunit lumalaban kapag gumamit Siya ng hindi inaasahang tao at paraan.", "Dalhin ang dalawang tanong ngayon. Una, <mark>bakit ganoon ang paraan ng pagkilos ng Diyos? (t.8–13)</mark>. Ikalawa, <mark>ano ang layunin ng Diyos sa gayong pagkilos? (t.14–17)</mark>."], "points": ["Makapagtitiwala ba ako sa Diyos kahit hindi Siya kumilos sa paraan at panahong inaasahan ko?"]}, {"title": "45:8–10 · Ang Diyos na Magpapalayok na Lumilikha ng Katuwiran at Kaligtasan", "paragraphs": ["Nagsisimula ang talata 8 sa magandang larawang patula: umuulan ng katuwiran mula sa langit, at sabay na sumisibol ang kaligtasan at katuwiran mula sa lupa. Gaya ng ulang nagpapasibol ng buhay sa tuyong lupa, natutupad ang kaligtasan kapag inihahayag ng Diyos ang Kanyang katuwiran. Sa talata 7, ipinahayag ng Diyos ang Kanyang soberanya sa liwanag at kadiliman, kapayapaan at kapahamakan; sa talata 8, ipinapakita ang bunga nito—<mark>katuwiran at kaligtasan</mark> na Siya Mismo ang lumikha. Makapagtitiwala tayo sa soberanya ng Diyos <mark>hindi lamang dahil Siya'y makapangyarihan, kundi dahil Siya'y matuwid</mark>.", "Sa talata 9, biglang nagbago ang tono: sa aba ng nakikipagtalo sa kanyang Lumikha. Ang 'makipagtalo' (Hebreong <i>rib</i>) ay nangangahulugang makipagdebate at hatulan ang ginagawa ng iba. Tinatanong ng luwad ang magpapalayok—'Ano ang ginagawa mo? Wala kang mga kamay!' (t.9)—at kinukuwestiyon ng anak ang kanyang mga magulang (t.10). Iisa ang saloobin ng dalawa: <mark>sinusubukang hatulan at kontrolin ang kapangyarihan ng nagbigay ng iyong buhay</mark>.", "Mali bang magtanong sa Diyos? Hindi. Tapat na inilapit nina Job at Habacuc ang kanilang sakit at tanong sa Diyos. Ngunit <mark>iba ang pagtatanong upang malaman ang kalooban ng Diyos sa pag-uutos na sundin Niya ang ating kalooban</mark>. Ang malalim na pagkakilala sa Kasulatan ay hindi pagkulong sa Diyos sa ating kaalaman, kundi pagpapakumbaba sa harap ng Kanyang Salita."], "points": ["Nagtatanong ba ako upang malaman ang kalooban ng Diyos, o nakikipagtalo upang sundin Niya ang kalooban ko?"]}, {"title": "45:11–13 · Kaligtasang Ibinangon sa Katuwiran ng Kamay na Naglatag ng Langit", "paragraphs": ["Sa talata 11, ipinakilala ng Diyos ang sarili bilang Banal ng Israel at Lumikha nila, at sinaway nang may balintuna ang taong nagtatangkang mag-utos sa Kanya tungkol sa Kanyang mga anak at gawa ng Kanyang mga kamay. Kahanga-hangang biyaya ang maging anak ng Diyos, ngunit <mark>hindi ito nagbibigay sa atin ng karapatang utusan ang Diyos na sundin ang ating kalooban.</mark>", "Sa talata 12, sinabi ng Diyos na ginawa Niya ang lupa at ang tao, at <mark>inilatag ng Kanyang sariling mga kamay ang mga langit</mark>. Sa talata 9, pinintasan ng tao ang magpapalayok na walang kamay; dito sumagot ang Diyos na ang mga kamay ring iyon ang naglatag ng langit. Tandaan natin kung sino ang tinatangka nating utusan. <mark>Ang panalangin ay hindi kasangkapan upang pasunurin ang Diyos sa atin, kundi gawa ng pananampalatayang nagpapaubaya ng ating buhay sa Kanya.</mark>", "Sa talata 13 ibinigay ang tiyak na sagot: <mark>ibinangon ng Diyos si Ciro sa katuwiran</mark>, at palalayain niya ang mga bihag nang walang bayad o suhol. Hindi ibig sabihing matuwid ang lahat ng ginawa ni Ciro, kundi <mark>matuwid ang pasya at layunin ng Diyos sa paggamit sa kanya</mark>. Kapag hindi natin maunawaan ang paraan ng Diyos, ang dapat nating panghawakan ay hindi hula sa Kanyang paraan kundi <mark>ang Kanyang matuwid na katangian</mark>. Ang tunay na pananampalataya ay pagtitiwala kung sino ang Diyos kahit hindi natin maunawaan ang lahat ng Kanyang paraan."], "points": ["Ang panalangin ko ba ay pagtatangkang pasunurin ang Diyos, o pagpapaubaya ng buhay ko sa Kanya?"]}, {"title": "45:14–15 · Ang Pagpapahayag ng mga Bansa at ang Diyos na Nagkukubli", "paragraphs": ["Sa talata 14, lumalapit sa Israel ang mga taga-Egipto, Cus, at Seba dala ang kanilang yaman, at ipinapahayag na nasa Israel ang Diyos at wala nang ibang diyos. Bagaman gumamit ng sinaunang larawan ng pananakop, ang mahalaga rito ay hindi ang pampulitikang kataasan ng Israel kundi <mark>ang pagpapahayag ng pananampalataya ng mga bansa</mark>. Napakagandang pagbaligtad: sa talata 13 iniligtas ng Diyos ang Israel sa pamamagitan ng dayuhang hari, at sa talata 14 sa pamamagitan ng kaligtasan ng Israel ay kinikilala ng mga bansa ang Diyos. Gayundin ang layunin ng biyayang ibinibigay sa atin: <mark>upang makilala ng iba ang Diyos sa pamamagitan natin</mark>.", "Karapat-dapat pagnilayan nang malalim ang talata 15: <mark>\"Tunay na Ikaw ay Diyos na nagkukubli ng Iyong sarili, O Diyos ng Israel, na Tagapagligtas.\"</mark> Hindi ito nangangahulugang walang ginagawa ang Diyos; ito ay <mark>pagkamangha sa Diyos na kumikilos nang higit sa pang-unawa ng tao</mark>. Sa mata ng tao, tila pagbangon lamang ito ng Persia at pagbagsak ng Babilonia, ngunit sa gitna ng kasaysayan ay tinutupad ng Diyos ang Kanyang plano ng kaligtasan.", "Sa talata 19, ipinahayag ng Diyos na hindi Siya nagsalita sa lihim. Malinaw Niyang inihayag ang Kanyang katangian at layunin sa Kanyang Salita, bagaman hindi Niya ipinaliliwanag ang bawat hakbang. <mark>Ang hindi pagkakita sa pagkilos ng Diyos ay hindi patunay na hindi Siya kumikilos.</mark> Kapag tila hindi Siya nakikita, panghawakan natin ang Diyos na naghayag na ng Kanyang sarili sa Salita."], "points": ["Kahit hindi ko nakikita ang pagkilos ng Diyos, pinanghahawakan ko ba ang katangiang inihayag Niya sa Kanyang Salita?"]}, {"title": "45:16–17 · Kahihiyan ng mga Diyus-diyusan at Walang Hanggang Kaligtasan", "paragraphs": ["Malinaw na pinaghahambing ng talata 16 at 17 ang dalawang kahihinatnan. Mapapahiya ang mga gumagawa ng diyus-diyusan, ngunit ipinangako sa Israel ang <mark>walang hanggang kaligtasan</mark> nang hindi mapapahiya kailanman. Mapapahiya ang umaasa sa mga diyus-diyusan dahil hindi sila kayang iligtas ng pinagkatiwalaan nila ng kanilang buhay at kinabukasan.", "Hindi na ba nakaranas ng hirap ang Israel matapos bumalik mula sa Babilonia? Hindi—nanatili pa rin sila sa ilalim ng iba't ibang imperyo at dumanas ng maraming pagsubok. Kaya ang walang hanggang kaligtasang ipinangako ng Diyos ay <mark>higit pa sa pansamantalang paglaya o pagbabago ng kalagayan</mark>. Hindi ito pangakong walang hirap ang buhay, kundi <mark>pangako ng pag-asa na walang hirap na makasisira sa sukdulang kaligtasan ng Diyos</mark>.", "Hindi nagtatapos ang layunin ng Diyos sa paglutas ng problemang nasa harap natin; layunin Niyang ihayag ang Kanyang kaluwalhatian sa pamamagitan natin at tuparin ang walang hanggang kaligtasan. Kaya <mark>huwag nating hatulan ang buong plano ng Diyos batay sa iisang eksenang nararanasan natin ngayon.</mark>"], "points": ["Nakatuon lang ba ako sa pagbabago ng kalagayan ngayon kaya nakakaligtaan ko ang walang hanggang kaligtasan?"]}, {"title": "Pagsasabuhay · Nagtitiwala sa Paraan ng Krus Habang Naghihintay sa Pagbabalik ni Cristo", "paragraphs": ["Iugnay ang dalawang tanong ngayon sa krus ni Jesu-Cristo. Sa Mateo 16, ipinahayag ni Pedro na si Jesus ang Cristo, ngunit hindi niya matanggap na Siya'y magdurusa at mamamatay. Naniwala siyang si Jesus ang Mesiyas, ngunit hindi niya matanggap <mark>ang paraan ng kaligtasang pinili ng Mesiyas</mark>. Bakit ginamit ng Diyos ang krus? Upang pasanin ang ating kasalanan at <mark>sabay na ihayag ang Kanyang katuwiran at pag-ibig</mark>. Ang krus na tila kabiguan ang naging paraan ng Diyos, pinatunayan ng muling pagkabuhay na hindi ito mapipigilan ng kamatayan, at babalik si Jesus upang gawing bago ang lahat at lubusin ang Kanyang layunin.", "Paano tayo dapat mamuhay ngayon habang nagtitiwala sa krus at muling pagkabuhay at naghihintay sa Kanyang pagbabalik? Una, <mark>magtiwala sa paraan ng Diyos</mark>. Ipanalangin ang pananalapi, kalusugan, mga anak, at simbahan, ngunit bitawan ang paggigiit na dapat Siyang kumilos sa paraang gusto mo. Ikalawa, <mark>makibahagi sa layunin ng Diyos</mark>. Sa tahanan, trabaho, at simbahan, buksan ang puso upang ihayag ang pag-ibig at katuwiran ng Diyos sa halip na ipilit ang sariling gusto.", "Ikatlo, <mark>mamuhay nang tapat ngayon habang nakatingin sa walang hanggang kaligtasan</mark>. Dahil sa pag-asa ng muling pagkabuhay, hinihikayat tayo ni Pablo na maging matatag at lalong magsikap sa gawain ng Panginoon (1 Corinto 15). Ang paghihintay sa pagbabalik ni Jesus ay hindi pagtalikod sa kasalukuyan, kundi <mark>tapat na pamumuhay ngayon nang may walang hanggang pag-asa</mark>.", "Kahit hindi natin maunawaan ang lahat ng paraan ng Diyos, <mark>sa krus nakikilala natin ang Kanyang pag-ibig, sa muling pagkabuhay pinagtitiwalaan natin ang Kanyang kapangyarihang magligtas, at sa pangako ng Kanyang pagbabalik ipinagkakatiwala natin ang ating kinabukasan.</mark> Maging pinagpalang araw nawa ito ng pagtitiwala sa Diyos na kumikilos nang higit sa ating isip."], "points": ["Isusuko ko sa Panginoon ang isang planong pinanghahawakan ko at tapat na tutuparin ang isang pagsunod ngayon nang may walang hanggang pag-asa."]}], "s3heading": "Suriin Ko ang Sarili Ngayon", "checks": [{"key": "c1", "text": "Nagtiwala ako sa matuwid na Diyos sa halip na ipilit ang inaasahan kong tao, paraan, o panahon."}, {"key": "c2", "text": "Nanalangin ako hindi upang ipilit ang sariling kalooban, kundi upang ipagkatiwala ang buhay ko sa Diyos."}, {"key": "c3", "text": "Kahit tila hindi nakikita ang pagkilos ng Diyos, pinanghawakan ko ang katangiang inihayag Niya sa Kanyang Salita."}, {"key": "c4", "text": "Nang may walang hanggang pag-asa, tapat akong sumunod sa tungkuling ipinagkatiwala sa akin ngayon."}], "s4heading": "Isang-Linyang Pagninilay", "memoHint": "Anong paraan o plano ko ang hindi ko pa rin maipagkatiwala sa Diyos ngayon?", "memoPlaceholder": "Sapat na ang isang pangungusap.", "s5heading": "Isang Gawain Ngayon", "pills": [{"key": "act1", "label": "Bitawan ang Paraan Ko", "value": "Sa isang kahilingan sa panalangin, bitawan ang sariling solusyon at manalangin ng \"Nagtitiwala ako sa Iyong matuwid na paraan\""}, {"key": "act2", "label": "Magtanong nang Mapagpakumbaba", "value": "Sa halip na makipagtalo sa hindi nauunawaan, manalangin nang may kababaang-loob ng \"Ituro Mo ang Iyong kalooban\""}, {"key": "act3", "label": "Magtiwala Kahit Hindi Nakikita", "value": "Basahin ang Isaias 45:15 sa gitna ng hirap at ipahayag na kumikilos pa rin ang Diyos sa hindi nakikita"}, {"key": "act4", "label": "Ihayag ang Pag-ibig at Katuwiran", "value": "Sa tahanan, trabaho, o simbahan, bitawan ang sariling gusto at ipakita ang kabutihan ng Diyos sa isang tao"}, {"key": "act5", "label": "Maging Tapat Ngayon", "value": "Sa pag-asa ng pagbabalik ni Cristo, masayang tapusin ang isang maliit na tungkulin o pagsunod na ipinagpaliban"}], "s6heading": "Panalangin Ngayon", "prayers": [{"key": "p1", "tag": "Pasasalamat", "text": "Salamat, Diyos, sa pagtupad ng katuwiran at kaligtasan nang higit sa aking pang-unawa, sa pangako ng walang hanggang kaligtasan sa pamamagitan ng krus at muling pagkabuhay, at sa tapat Mong pagkilos kahit hindi ko nakikita."}, {"key": "p2", "tag": "Pagsisisi", "text": "Pinagsisisihan ko ang pagtatakda nang maaga ng Iyong paraan at panahon, ang pakikipagtalo kapag iba ang Iyong pagkilos, at ang paggamit ng panalangin upang ipilit ang sarili kong kalooban."}, {"key": "p3", "tag": "Kahilingan", "text": "Tulungan Mo akong magtiwala sa Iyong matuwid na katangian hanggang wakas kahit hindi ko maunawaan ang lahat ng paraan, at mamuhay nang tapat ngayon nang may walang hanggang pag-asa."}], "s7heading": "Aking mga Kahilingan sa Panalangin", "pr1Label": "Para sa akin", "pr1Placeholder": "Isang linya", "pr2Label": "Para sa grupo · kapwa", "pr2Placeholder": "Upang makapanalangin tayo sa isa't isa", "actWhoPlaceholder": "Kanino · kailan · paano (hal., tawagan si ○○ ngayong gabi)", "footer": "Magalak kayong lagi · Manalangin kayong walang tigil · Magpasalamat kayo sa lahat ng bagay", "ui": {"bgmIdle": "🎵 Musika sa Pagninilay ", "bgmPlaying": "🎵 Tumutugtog ", "bgmTapToPlay": "🎵 Pindutin para tumugtog ", "fontLabel": "Font", "copyBtn": "📋 Kopyahin para Ibahagi", "shareBtn": "Ibahagi", "toastMusicFail": "Hindi ma-load ang music file", "toastCopied": "Nakopya! I-paste sa inyong group chat", "toastLinkCopied": "Nakopya ang link", "savedPrefix": "Awtomatikong na-save sa device na ito · ", "loadedPrev": "Na-load ang dati mong sagot", "shareText": "Sumali sa QT natin ngayon", "copyHeader": "QT sharing", "copyCheck": "Nasuri", "copyAct": "Gawain", "copyPrayer": "Panalangin", "copyPrayerReq": "Mga kahilingan", "copyMine": "Ako", "copyGroup": "Grupo"}}};
+const KEY='qt-2026-12-05';
+const LANGKEY='qt-lang';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+let LANG = ls.get(LANGKEY) || 'ko';
+
+// 글자 크기
+$$('.fs button').forEach(b=>b.onclick=()=>{document.documentElement.className=b.dataset.f;$$('.fs button').forEach(x=>x.classList.toggle('on',x===b));ls.set('qt-font',b.dataset.f)});
+const f=ls.get('qt-font');if(f!==null){document.documentElement.className=f;$$('.fs button').forEach(x=>x.classList.toggle('on',x.dataset.f===f))}
+
+// 배경음악
+const au=$('#audio'),bb=$('#bgm');au.volume=0.35;
+function bgmUI(on){bb.classList.toggle('on',on);$('#bgmLabel').textContent=on?CONTENT[LANG].ui.bgmPlaying:CONTENT[LANG].ui.bgmIdle}
+bb.onclick=async()=>{if(au.paused){try{await au.play();bgmUI(true);ls.set('qt-bgm','1')}catch(e){toast(CONTENT[LANG].ui.toastMusicFail)}}else{au.pause();bgmUI(false);ls.set('qt-bgm','0')}};
+au.onerror=()=>{bb.style.display='none'};
+
+// 영상 링크 없으면 숨김
+if($('#video').getAttribute('href')==='VIDEO_URL')$('#video').style.display='none';
+
+function actToggle(){$('#actDetail').classList.toggle('on',!!$('input[name=act]:checked'))}
+
+function state(){return{
+  c:$$('input[name=c]:checked').map(i=>i.value),
+  memo:$('#memo').value.trim(),
+  act:($('input[name=act]:checked')||{}).value||'', actWho:$('#actWho').value.trim(),
+  p:$$('input[name=p]:checked').map(i=>i.value),
+  pr1:$('#pr1').value.trim(), pr2:$('#pr2').value.trim()
+}}
+function save(){const s=state();ls.set(KEY,JSON.stringify(s));
+  $('#saved').textContent=CONTENT[LANG].ui.savedPrefix+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
+function load(){
+  const s=JSON.parse(ls.get(KEY)||'null');if(!s)return;
+  $$('input[name=c]').forEach(i=>i.checked=s.c.includes(i.value));
+  $('#memo').value=s.memo||'';if(s.act)($$('input[name=act]').find(i=>i.value===s.act)||{}).checked=true;
+  $('#actWho').value=s.actWho||'';$$('input[name=p]').forEach(i=>i.checked=(s.p||[]).includes(i.value));
+  $('#pr1').value=s.pr1||'';$('#pr2').value=s.pr2||'';
+  $('#saved').textContent=CONTENT[LANG].ui.loadedPrev}
+
+function bindDynamicEvents(){
+  document.removeEventListener('input',save);document.removeEventListener('change',changeHandler);
+  document.addEventListener('input',save);document.addEventListener('change',changeHandler);
+}
+function changeHandler(){actToggle();save()}
+
+function render(lang){
+  LANG = lang; ls.set(LANGKEY, lang);
+  const c = CONTENT[lang];
+  $$('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+
+  $('#dateEl').textContent = c.date;
+  $('#refEl').textContent = c.ref;
+  $('#headlineEl').innerHTML = c.headline;
+  $('#videoLabelEl').textContent = c.videoLabel;
+  $('#videoSubEl').textContent = c.videoSub;
+  $('#s1heading').textContent = c.s1heading;
+  $('#verseEl').innerHTML = c.verse;
+  $('#verseRefEl').textContent = c.verseRef;
+  $('#s2heading').textContent = c.s2heading;
+
+  $('#cardsContainer').innerHTML = c.cards.map(card=>{
+    const paras = card.paragraphs.map(p=>`<p>${p}</p>`).join('');
+    const points = (card.points||[]).map(p=>`<div class="point">${p}</div>`).join('');
+    return `<div class="card"><b class="t">${card.title}</b>${paras}${points}</div>`;
+  }).join('');
+
+  $('#s3heading').textContent = c.s3heading;
+  $('#checklistContainer').innerHTML = c.checks.map(ch=>
+    `<label class="chk"><input type="checkbox" name="c" value="${ch.key}"><span>${ch.text}</span></label>`
+  ).join('');
+
+  $('#s4heading').textContent = c.s4heading;
+  $('#memoHintEl').textContent = c.memoHint;
+  $('#memo').placeholder = c.memoPlaceholder;
+
+  $('#s5heading').textContent = c.s5heading;
+  $('#pillsContainer').innerHTML = c.pills.map(p=>
+    `<label><input type="radio" name="act" value="${p.key}">${p.label}</label>`
+  ).join('');
+  $('#actWho').placeholder = c.actWhoPlaceholder;
+
+  $('#s6heading').textContent = c.s6heading;
+  $('#prayerContainer').innerHTML = c.prayers.map(p=>
+    `<label class="chk"><input type="checkbox" name="p" value="${p.key}"><span><em class="tag">${p.tag}</em>${p.text}</span></label>`
+  ).join('');
+
+  $('#s7heading').textContent = c.s7heading;
+  $('#pr1LabelEl').textContent = c.pr1Label; $('#pr1').placeholder = c.pr1Placeholder;
+  $('#pr2LabelEl').textContent = c.pr2Label; $('#pr2').placeholder = c.pr2Placeholder;
+
+  $('#footerEl').textContent = c.footer;
+
+  $('#fontLabel').textContent = c.ui.fontLabel;
+  $('#copy').textContent = c.ui.copyBtn;
+  $('#share').textContent = c.ui.shareBtn;
+  bgmUI(!au.paused);
+
+  bindDynamicEvents();
+  load();
+  actToggle();
+}
+
+$$('#langsw button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+
+render(LANG);
+
+$('#copy').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const s=state();
+  const checkMap={}; c.checks.forEach(ch=>checkMap[ch.key]=ch.text);
+  const actMap={}; c.pills.forEach(p=>actMap[p.key]=p.label);
+  const prayerMap={}; c.prayers.forEach(p=>prayerMap[p.key]=p.tag);
+  const L=[`📖 ${c.date} ${c.ref} ${c.ui.copyHeader}`,`✅ ${c.ui.copyCheck} ${s.c.length}/${c.checks.length}`];
+  if(s.memo)L.push(`💭 ${s.memo}`);
+  if(s.act)L.push(`🙏 ${c.ui.copyAct}: ${actMap[s.act]||s.act}`+(s.actWho?` — ${s.actWho}`:''));
+  if(s.p.length)L.push(`🕯 ${c.ui.copyPrayer}: ${s.p.map(k=>prayerMap[k]||k).join('·')}`);
+  if(s.pr1||s.pr2)L.push(`🕊 ${c.ui.copyPrayerReq}`+(s.pr1?`\n  ${c.ui.copyMine} — ${s.pr1}`:'')+(s.pr2?`\n  ${c.ui.copyGroup} — ${s.pr2}`:''));
+  const txt=L.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(c.ui.toastCopied)}catch(e){prompt('',txt)}
+};
+$('#share').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const d={title:document.title,text:c.ui.shareText,url:location.href};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);toast(c.ui.toastLinkCopied)}catch(e){prompt('',location.href)}}
+};
+</script>
+
+</body>
+</html>
