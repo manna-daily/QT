@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>만나 큐티</title>
+<meta property="og:title" content="12/6(주일) 큐티 · 이사야 45:18–25">
+<meta property="og:description" content="진정한 복은 환경의 변화가 아니라 삶의 목적을 발견하는 것입니다">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3eee5; --ink0:#1f1a14; --gold:#c9a25a; --ink:#2b241c; --ink2:#6b5f4e; --line:#d9cfbc;
+    --sun:#c8772a; --sun2:#f0b26a; --card:#fffaf0; --sky:#3f6d8e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:clamp(15px,4.1vw,18px)}
+  html.f1{font-size:clamp(13.5px,3.6vw,16px)} html.f3{font-size:clamp(17px,4.8vw,21px)}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;
+    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 3px)}
+  .wrap{max-width:560px;margin:0 auto;padding:.8rem 1.1rem 4rem}
+  h1,h2,blockquote.key{font-family:'Gowun Batang',serif}
+
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem .6rem;font-size:.8rem;color:var(--ink2);padding:0 .1rem}
+  .topRight{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+  .bgm{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+  .bgm.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+  .bgm.on .bar{display:inline-flex;gap:2px;align-items:flex-end;height:.8rem}
+  .bgm .bar{display:none}
+  .bgm .bar i{width:2px;background:#fff;animation:eq .8s ease-in-out infinite}
+  .bgm .bar i:nth-child(2){animation-delay:.2s}.bgm .bar i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+  .langsw{display:inline-flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.15rem}
+  .langsw button{font:inherit;font-size:.8rem;background:transparent;border:0;border-radius:999px;padding:.2rem .55rem;color:var(--ink2);cursor:pointer;line-height:1.3}
+  .langsw button.on{background:var(--sun);color:#fff}
+  .fs button{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.15rem .55rem;margin-left:.25rem;color:var(--ink2);cursor:pointer}
+  .fs button.on{background:var(--sun);color:#fff;border-color:var(--sun)}
+  .fs b:nth-child(2){font-size:.75rem}.fs b:nth-child(3){font-size:.95rem}.fs b:nth-child(4){font-size:1.15rem}
+
+  header{position:relative;margin:.9rem -1.1rem 0;padding:5.5rem 1.4rem 1.6rem;text-align:left;color:#f5efe3;
+    background:#3a2d21 url(header.jpg) center 22%/cover no-repeat;border-radius:0 0 26px 26px;overflow:hidden;min-height:17rem;display:flex;flex-direction:column;justify-content:flex-end}
+  header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,12,0) 0%,rgba(25,18,12,.05) 35%,rgba(35,24,14,.55) 70%,rgba(35,24,14,.82) 100%)}
+  header>*{position:relative}
+  .kicker{font-size:.7rem;letter-spacing:.28em;color:#f3d79a;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;align-items:center;gap:.6rem}
+  .kicker::before{content:'';width:1.4rem;height:1px;background:#f3d79a;opacity:.9}
+  .date{font-size:.85rem;margin-top:.45rem;color:#efe6d6;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .ref{display:inline-block;margin:.6rem 0 0;padding:.2rem .8rem;border:1px solid rgba(243,215,154,.65);border-radius:999px;font-size:.8rem;color:#f3d79a;background:rgba(25,18,12,.45);backdrop-filter:blur(3px)}
+  h1{font-size:1.55rem;line-height:1.4;margin:.8rem 0 0;font-weight:700;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.4)}
+  h1::after{display:none}
+
+  .name{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1rem;margin-top:1.2rem}
+  .name label{font-size:.9rem;color:var(--ink2);white-space:nowrap}
+  .name input{flex:1;font:inherit;font-size:1rem;border:0;border-bottom:1px solid var(--line);background:transparent;padding:.2rem;color:var(--ink)}
+  .name input:focus{outline:0;border-color:var(--sun)}
+
+  .video{display:flex;align-items:center;gap:.8rem;background:#2b241c;color:#fff;border-radius:14px;padding:.8rem 1rem;margin-top:1.2rem;text-decoration:none}
+  .video .play{width:2.4rem;height:2.4rem;border-radius:50%;background:#e33;display:flex;align-items:center;justify-content:center;flex:none}
+  .video .play::after{content:'';border-left:.8rem solid #fff;border-top:.5rem solid transparent;border-bottom:.5rem solid transparent;margin-left:.2rem}
+  .video small{display:block;opacity:.7;font-size:.8rem}
+
+  section{margin-top:2rem}
+  h2{font-size:1.15rem;color:var(--sun);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+  h2 .n{font-size:.75rem;background:var(--sun);color:#fff;border-radius:50%;width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-family:sans-serif;flex:none}
+
+  blockquote.key{background:var(--card);border-left:5px solid var(--sun);padding:1rem 1.1rem;border-radius:0 12px 12px 0;font-size:1.05rem;line-height:1.8}
+  blockquote.key small{display:block;margin-top:.5rem;color:var(--ink2);font-family:'Gowun Dodum';font-size:.85rem}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.7rem;overflow:hidden}
+  .card b.t{color:var(--sun);display:block;margin-bottom:.25rem}
+  mark{background:linear-gradient(transparent 45%,#ffd88f 45%);color:inherit;font-weight:700;padding:0 .1em}
+  .point{margin-top:.7rem;background:#fff3df;border:1px dashed var(--sun);border-radius:10px;padding:.6rem .8rem;font-size:.95rem;font-weight:700;color:#7a4a14;display:flex;gap:.5rem;align-items:flex-start}
+  .point::before{content:'★';color:var(--sun);flex:none}
+  .card p{font-size:.95rem;margin-bottom:.6rem}.card p:last-child{margin-bottom:0}
+
+  label.chk{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer;transition:.2s}
+  label.chk:has(input:checked){background:#fff3df;border-color:var(--sun)}
+  label.chk input{width:1.4rem;height:1.4rem;margin-top:.2rem;accent-color:var(--sun);flex:none}
+  label.chk span{font-size:.98rem}
+  label.chk .tag{display:inline-block;font-size:.75rem;background:var(--sun2);color:#5a3a12;border-radius:6px;padding:0 .4rem;margin-right:.3rem;vertical-align:middle}
+
+  textarea,input.line{width:100%;font:inherit;font-size:1rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+  textarea{min-height:100px;resize:vertical}
+  textarea:focus,input.line:focus{outline:2px solid var(--sun2)}
+  .hint{font-size:.85rem;color:var(--ink2);margin:0 0 .5rem}
+  .field{margin-bottom:.8rem}
+  .field label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:.3rem}
+
+  .pill{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pill label{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer}
+  .pill label:has(input:checked){background:var(--sun);color:#fff;border-color:var(--sun)}
+  .pill input{display:none}
+  #actDetail{display:none;margin-top:.7rem}
+  #actDetail.on{display:block}
+
+  .actions{position:fixed;bottom:0;left:0;right:0;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:.45rem .8rem calc(.45rem + env(safe-area-inset-bottom));display:flex;gap:.5rem;justify-content:center}
+  button.b{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer;white-space:nowrap;line-height:1.3}
+  .b1{background:var(--sun);color:#fff;flex:1;max-width:240px}
+  .b2{background:#fff;border:1px solid var(--line)!important;color:var(--ink2)}
+  .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1}
+  .done{font-size:.85rem;color:var(--ink2);text-align:center;margin-top:1.5rem}
+  footer{text-align:center;font-size:.8rem;color:var(--ink2);margin-top:2.5rem;font-family:'Gowun Batang',serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <button class="bgm" id="bgm"><span id="bgmLabel">🎵 묵상 음악 </span> <span class="bar"><i></i><i></i><i></i></span></button>
+  <div class="topRight">
+    <span class="langsw" id="langsw">
+      <button data-lang="ko">한국어</button><button data-lang="en">English</button><button data-lang="tl">Tagalog</button>
+    </span>
+    <span class="fs"><span id="fontLabel">글자</span> <button data-f="f1"><b>가</b></button><button data-f="" class="on"><b>가</b></button><button data-f="f3"><b>가</b></button></span>
+  </div>
+</div>
+
+<header>
+  <div class="kicker" id="kickerEl">Daily Bible QT</div>
+  <div class="date" id="dateEl"></div>
+  <div class="ref" id="refEl"></div>
+  <h1 id="headlineEl"></h1>
+</header>
+
+<a class="video" id="video" href="VIDEO_URL" target="_blank">
+  <div class="play"></div>
+  <div><span id="videoLabelEl"></span><small id="videoSubEl"></small></div>
+</a>
+
+<section>
+  <h2><span class="n">1</span><span id="s1heading"></span></h2>
+  <blockquote class="key">
+    <span id="verseEl"></span>
+    <small id="verseRefEl"></small>
+  </blockquote>
+</section>
+
+<section>
+  <h2><span class="n">2</span><span id="s2heading"></span></h2>
+  <div id="cardsContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">3</span><span id="s3heading"></span></h2>
+  <div id="checklistContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span><span id="s4heading"></span></h2>
+  <p class="hint" id="memoHintEl"></p>
+  <textarea id="memo" placeholder=""></textarea>
+</section>
+
+<section>
+  <h2><span class="n">5</span><span id="s5heading"></span></h2>
+  <div class="pill" id="pillsContainer"></div>
+  <div id="actDetail">
+    <input class="line" id="actWho" placeholder="">
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span><span id="s6heading"></span></h2>
+  <div id="prayerContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span><span id="s7heading"></span></h2>
+  <div class="field"><label id="pr1LabelEl"></label><input class="line" id="pr1" placeholder=""></div>
+  <div class="field"><label id="pr2LabelEl"></label><input class="line" id="pr2" placeholder=""></div>
+  <p class="done" id="saved"></p>
+</section>
+
+<footer id="footerEl"></footer>
+</div>
+
+<div class="actions">
+  <button class="b b1" id="copy"></button>
+  <button class="b b2" id="share"></button>
+</div>
+<audio id="audio" src="bgm.mp3" loop preload="none"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTENT = {"ko": {"kicker": "Daily Bible QT", "date": "12월 6일 주일", "ref": "이사야 45장 18절–25절", "headline": "진정한 복은 환경의 변화가 아니라<br>삶의 목적을 발견하는 것입니다", "videoLabel": "오늘의 10분 말씀 듣기", "videoSub": "매일성경 큐티 · 이사야 45:18-25", "s1heading": "오늘의 말씀", "verse": "\"땅의 모든 끝이여<br>내게로 돌이켜 구원을 받으라<br>나는 하나님이라 다른 이가 없느니라\"", "verseRef": "이사야 45:22", "s2heading": "5분 요약", "cards": [{"title": "들어가며 · 진정한 복은 환경이 아니라 창조의 목적을 발견하는 것입니다", "paragraphs": ["사람에게 살아갈 목적이 있다는 것은 참 귀한 일입니다. 조국의 독립을 위해 재산과 안락함, 심지어 생명까지 바쳤던 독립운동가들은 자신의 생명보다 더 귀하게 여기는 목적이 있었기에 어려움을 만나도 삶의 방향을 잃지 않았습니다. 그렇다면 하나님이 우리를 목적을 가지고 창조하셨고, 우리가 그 목적 안에서 삶의 이유를 발견한다면 얼마나 복된 삶이겠습니까?", "앞선 본문에서 하나님은 고레스를 통해 이스라엘을 구원하시겠다고 말씀하셨는데, 오늘 본문은 그 구원의 더 큰 목적을 보여 줍니다. 이스라엘의 구원을 통해 <mark>온 세상이 하나님을 알고 그분의 구원에 참여하게 하시는 것</mark>입니다. 아브라함을 부르신 것도(창 12장), 이스라엘을 택하신 것도, 오늘 우리가 예수 그리스도를 믿게 된 것도 모두 <mark>목적이 있는 은혜</mark>입니다.", "우리는 흔히 건강하고 경제적으로 안정된 삶을 복이라 생각합니다. 물론 감사한 일입니다. 하지만 건강이 나빠지고 나이가 들어 예전처럼 일할 수 없게 된다면 삶의 가치도 줄어드는 것일까요? 아닙니다. 하나님이 주신 삶의 목적은 환경이나 육체적 능력에만 달려 있지 않기 때문입니다. <mark>진정한 복은 내가 원하는 환경을 갖추는 데 있지 않고, 하나님이 나를 창조하신 목적을 발견해 포기하지 않고 살아가는 데 있습니다.</mark>"], "points": ["환경이나 능력이 달라져도 흔들리지 않을 하나님의 창조 목적을 붙들고 살아가고 있습니까?"]}, {"title": "45:18–19 · 헛되이 창조하지 않으신 하나님, 목적이 있는 존재", "paragraphs": ["18절은 앞선 17절의 영원한 구원 약속과 이어집니다. 하나님이 영원한 구원을 약속하실 수 있는 이유는 온 세상의 창조주이시기 때문입니다. 특히 하나님은 땅을 <mark>'헛되이'(히브리어 <i>토후</i>, 공허함·황폐함·무의미함)</mark> 창조하지 않으셨고, 사람이 거주하도록 목적을 가지고 지으셨다고 말씀하십니다. 이사야 43장 7절과 21절이 말하듯 하나님은 자기 영광과 찬송을 위해 우리를 지으셨습니다. <mark>우리가 무엇을 얼마나 성취했느냐에 앞서, 누구에 의해 그리고 무엇을 위해 지음받았느냐가 중요합니다.</mark>", "19절에서도 같은 단어 <i>토후</i>(헛되이)가 다시 쓰입니다. 하나님은 세상을 헛되이 창조하지 않으셨고(18절), 야곱의 자손에게 자신을 헛되이 찾으라고 말씀하지도 않으셨습니다(19절). 하나님은 우리를 목적 없이 창조하지 않으셨으며, 그 목적을 알 수 없도록 내버려 두지도 않으십니다.", "15절에서는 하나님을 '숨어 계시는 분'이라 고백했지만, 19절에서 하나님은 은밀한 곳에서 말씀하지 않으셨다고 선언하십니다. 하나님의 모든 섭리와 앞으로 일어날 일을 다 알 수는 없지만, <mark>우리가 무엇을 위해 살아가야 하는지는 말씀을 통해 분명히 알 수 있습니다.</mark> 직업과 역할, 건강과 능력은 변할 수 있어도 하나님을 사랑하고 영광을 돌리는 목적은 변함없이 남아 있습니다."], "points": ["성취나 역할이 아니라, 나를 지으신 분과 창조 목적에서 내 삶의 가치를 찾고 있습니까?"]}, {"title": "45:20–21 · 내가 짊어져야 할 우상인가, 나를 품으시는 참 하나님인가", "paragraphs": ["20절에서 하나님은 열방 가운데 피난한 자들을 부르시며, 나무 우상을 가지고 다니며 구원하지 못하는 신에게 기도하는 어리석음을 지적하십니다. 여기에는 아이러니한 모순이 있습니다. <mark>자신을 지켜 줄 것이라 믿는 우상을 오히려 사람들이 짊어지고 다니며 보호하고 있는 셈</mark>입니다. 이어지는 46장에서도 인간은 우상을 짊어지지만 하나님은 자기 백성을 품고 다니시는 분으로 대조됩니다.", "오늘 우리의 모습도 크게 다르지 않을 수 있습니다. 돈, 직업, 사회적 지위, 자녀의 성공, 다른 사람의 인정에서 삶의 이유와 행복을 찾습니다. 물론 그것들 자체가 잘못된 것은 아닙니다. 그러나 <mark>하나님이 누리며 베풀라고 주신 선물을 삶의 궁극적 목적으로 삼을 때, 그 선물은 오히려 우리가 짊어져야 할 무거운 짐이 됩니다.</mark> 돈을 잃으면 살 이유를 잃고, 인정을 잃으면 행복까지 무너지기 때문입니다.", "21절의 법정 장면에서 하나님은 누가 오래전부터 이를 선언하고 이루었는지 물으시며, 자신을 <mark>공의를 행하며 구원을 베푸시는 유일한 하나님</mark>으로 소개하십니다. 우상은 인간이 만든 것이기에 존재의 목적을 책임질 수 없지만, 우리를 창조하신 하나님은 죄로 목적을 잃은 우리를 구원하시고 다시 그 목적 안에서 살도록 인도하십니다."], "points": ["하나님이 주신 선물(돈·일·인정·자녀)을 삶의 궁극적 목적으로 삼아 무겁게 짊어지고 있지는 않습니까?"]}, {"title": "45:22–23 · 땅의 모든 끝을 향한 구원의 초청과 주권", "paragraphs": ["22절은 오늘 본문의 중요한 반전입니다. 우상숭배자의 어리석음을 지적하신 하나님은 심판 선언으로 끝내지 않으시고 이렇게 부르십니다. <mark>\"땅의 모든 끝이여 내게로 돌이켜 구원을 받으라 나는 하나님이라 다른 이가 없느니라.\"</mark> '돌이키다'(히브리어 <i>파나</i>)는 얼굴과 방향을 돌린다는 뜻입니다. 구원하지 못하는 대상을 바라보던 시선을 이제 참된 구원자께로 돌리라는 초청입니다.", "이 초청의 대상은 이스라엘만이 아니라 땅끝의 모든 사람입니다. 하나님이 이스라엘을 구원하시고 오늘 우리를 예수님 안에서 구원하신 목적도 우리만 복을 누리게 하려는 것이 아니라, <mark>우리의 삶을 통해 다른 사람들도 하나님을 발견하게 하려는 것</mark>입니다. 구원의 은혜는 우리에게만 머물러서는 안 됩니다.", "23절에서 하나님은 자신을 두고 맹세하시며 모든 무릎이 꿇고 모든 혀가 맹세할 것이라 선언하십니다. 모두가 자동으로 구원받는다는 뜻은 아닙니다(24절에서 대적자는 수치를 당합니다). 중요한 것은 언젠가 주권을 인정하는 데 그치지 않고, <mark>오늘 하나님을 나의 주님으로 인정하며 사랑하고, 내 목적보다 하나님의 목적을 더 귀하게 여기며 살아가는 것</mark>입니다."], "points": ["내가 이루고 싶은 목적보다, 하나님이 나를 통해 이루기 원하시는 구원의 목적을 더 귀하게 여기고 있습니까?"]}, {"title": "45:24–25 · 여호와께 있는 의와 힘, 하나님을 자랑하는 삶", "paragraphs": ["24절과 25절은 <mark>의와 힘이 오직 여호와께 있으며</mark>, 이스라엘 자손이 여호와로 말미암아 의롭다 함을 얻고 자랑하게 될 것이라 말씀합니다. 이스라엘은 자신의 능력과 의로움으로 바벨론에서 구원받은 것이 아니라, 죄로 심판을 겪던 백성이었습니다. 그러므로 그들이 자랑해야 할 것은 자신의 성취가 아니라 <mark>자신들을 구원하신 하나님</mark>입니다.", "특별히 하나님 안에 '의'뿐 아니라 <mark>'힘'도 있다</mark>는 사실에 주목하십시오. 하나님은 우리에게 살아갈 목적만 던져 주시는 분이 아니라, <mark>그 목적에 합당하게 살아갈 힘도 함께 공급하시는 분</mark>입니다.", "그 힘은 언제나 건강하고 왕성하게 활동할 수 있는 육체적 능력만을 뜻하지 않습니다. <mark>어려움과 연약함 가운데서도 하나님을 신뢰하고, 다른 사람을 사랑하며, 하나님께 영광을 돌릴 수 있는 영적인 힘</mark>입니다. 이 목적을 내 삶의 목적으로 삼을 때 우리 삶은 자신만을 위한 삶보다 훨씬 깊은 의미를 갖게 됩니다."], "points": ["나의 능력과 성취를 자랑하고 있습니까, 아니면 내게 의와 영적인 힘을 공급하시는 하나님을 자랑하고 있습니까?"]}, {"title": "적용 · 아버지의 뜻을 양식 삼으신 예수님처럼, 어떤 환경에서도 목적을 향해", "paragraphs": ["예수님의 삶을 생각해 보십시오. 요한복음 4장에서 예수님은 자신을 보내신 분의 뜻을 행하며 그 일을 온전히 이루는 것이 자신의 양식이라 말씀하셨습니다. 그 분명한 목적이 있었기에 사람들의 인정에 삶을 맡기지 않으셨고, 고난과 십자가 앞에서도 포기하지 않으셨습니다. 빌립보서 2장은 오늘 23절 말씀과 연결되어, 모든 무릎이 예수 이름 앞에 꿇고 모든 입이 예수 그리스도를 주라 시인하여 하나님 아버지께 영광을 돌리게 될 것을 선포합니다.", "우리는 살아가며 젊음을 잃고, 건강을 잃고, 오랫동안 해 오던 일을 더 이상 못 하게 될 때도 만납니다. 그러나 <mark>그것이 우리가 살아가야 할 목적까지 사라졌다는 뜻은 아닙니다.</mark> 바울은 우리의 겉사람은 낡아지나 속사람은 날로 새로워진다고 고백했습니다(고후 4장). 육체는 나이가 들어도 하나님을 사랑하는 마음은 더욱 깊어질 수 있습니다.", "이전처럼 많은 일을 하지 못하더라도 <mark>다른 사람을 위해 기도할 수 있고, 따뜻한 말 한마디를 건넬 수 있으며, 하나님의 은혜를 증언할 수 있습니다.</mark> 강할 때는 건강한 모습으로, 연약할 때는 연약한 모습으로 하나님께 영광을 돌릴 수 있습니다. 슬픔과 고통 속에서도 하나님 안에서 살아갈 이유와 소망을 발견하는 것, 그것이 참 귀한 복이며 은혜입니다.", "오늘 스스로에게 물어보십시오. <mark>나는 무엇을 잃으면 살아갈 이유까지 잃어버릴 것이라 생각합니까?</mark> 진정한 복은 어려움이 사라지는 것이 아니라, 하나님이 나를 창조하고 구원하신 목적을 발견해 어떤 환경 속에서도 그 목적을 향해 걸어가는 것입니다. 오늘도 구원의 은혜를 전하며 하나님께 영광을 돌리는 복된 하루가 되기를 바랍니다."], "points": ["무엇을 잃으면 살아갈 이유까지 잃을지 돌아보고, 오늘의 자리에서 하나님의 목적을 드러내는 작은 순종 하나를 실천하겠습니다."]}], "s3heading": "오늘 나를 점검합니다", "checks": [{"key": "c1", "text": "환경이나 성취가 아니라 나를 창조하신 하나님의 목적에서 삶의 가치를 찾았다"}, {"key": "c2", "text": "돈·직업·인정 같은 선물을 삶의 궁극적 목적으로 삼아 짊어지지 않았다"}, {"key": "c3", "text": "나만 복을 누리는 데 그치지 않고 내 삶을 통해 다른 이가 하나님을 보기를 구했다"}, {"key": "c4", "text": "강할 때나 연약할 때나 하나님이 주시는 영적인 힘으로 주님께 영광을 돌리려 했다"}], "s4heading": "묵상 한 줄", "memoHint": "나는 무엇을 잃으면 살아갈 이유까지 잃어버릴 것이라 생각하며 붙들고 있습니까?", "memoPlaceholder": "한 문장이면 충분합니다.", "s5heading": "오늘 실천 하나", "pills": [{"key": "act1", "label": "선물과 목적 구별하기", "value": "요즘 나를 짓누르는 돈·일·인정에 대한 염려 하나를 적고 \"이것은 선물이지 삶의 목적이 아닙니다\"라고 고백하기"}, {"key": "act2", "label": "시선 돌리기(파나)", "value": "불안한 환경에서 시선을 돌려 이사야 45:22을 읽으며 참 구원자이신 하나님만 바라보기"}, {"key": "act3", "label": "따뜻한 말과 기도", "value": "오늘 한 사람에게 따뜻한 격려의 말을 건네고 그를 위해 진심으로 기도하기"}, {"key": "act4", "label": "은혜 증언하기", "value": "나만 누린 구원의 은혜를 가족이나 이웃 한 사람에게 자연스럽게 나누며 하나님을 자랑하기"}, {"key": "act5", "label": "연약함 속 감사", "value": "이전처럼 하지 못하는 영역이 있더라도 지금 내 자리에서 드릴 수 있는 감사와 찬송 한 가지 올리기"}], "s6heading": "오늘의 기도", "prayers": [{"key": "p1", "tag": "감사", "text": "저를 헛되이 창조하지 않으시고 분명한 목적 가운데 부르시며, 구원의 은혜뿐 아니라 그 목적대로 살아갈 영적인 힘까지 공급하시는 하나님께 감사드립니다."}, {"key": "p2", "tag": "회개", "text": "하나님이 주신 선물을 삶의 궁극적 목적으로 삼아 무겁게 짊어지고, 환경의 변화에 따라 삶의 가치와 방향을 쉽게 잃어버렸던 모습을 회개합니다."}, {"key": "p3", "tag": "간구", "text": "어떠한 환경과 연약함 속에서도 나를 창조하고 구원하신 하나님의 목적을 붙들게 하시고, 제 삶을 통해 다른 사람들도 주님을 발견하게 해 주십시오."}], "s7heading": "나의 기도제목", "pr1Label": "나를 위해", "pr1Placeholder": "한 줄", "pr2Label": "구역 · 이웃을 위해", "pr2Placeholder": "서로 기도해 드릴 수 있도록", "actWhoPlaceholder": "누구에게 · 언제 · 어떻게 (예: ○○에게 오늘 저녁 전화)", "footer": "항상 기뻐하라 · 쉬지 말고 기도하라 · 범사에 감사하라", "ui": {"bgmIdle": "🎵 묵상 음악 ", "bgmPlaying": "🎵 재생 중 ", "bgmTapToPlay": "🎵 눌러서 재생 ", "fontLabel": "글자", "copyBtn": "📋 나눔 복사", "shareBtn": "공유", "toastMusicFail": "음악 파일을 불러올 수 없습니다", "toastCopied": "복사됨! 카톡방에 붙여넣으세요", "toastLinkCopied": "링크 복사됨", "savedPrefix": "이 기기에 자동 저장됨 · ", "loadedPrev": "이전에 저장한 내용을 불러왔습니다", "shareText": "오늘 큐티 함께해요", "copyHeader": "나눔", "copyCheck": "점검", "copyAct": "실천", "copyPrayer": "기도", "copyPrayerReq": "기도제목", "copyMine": "나", "copyGroup": "구역"}}, "en": {"kicker": "Daily Bible QT", "date": "December 6, Sunday", "ref": "Isaiah 45:18–25", "headline": "True Blessing Is Not a Change of Circumstances,<br>but Discovering Life's Purpose", "videoLabel": "Listen to Today's 10-Minute Message", "videoSub": "Daily Bible QT · Isaiah 45:18-25", "s1heading": "Today's Word", "verse": "\"Turn to me and be saved,<br>all the ends of the earth!<br>For I am God, and there is no other.\"", "verseRef": "Isaiah 45:22", "s2heading": "5-Minute Summary", "cards": [{"title": "Introduction · True Blessing Is Discovering God's Purpose for Creating Us", "paragraphs": ["Having a purpose to live for is deeply precious. Independence activists who gave up comfort, wealth, and even their lives did not lose direction in hardship because they had a purpose more precious than life itself. How blessed, then, is a life created by God with purpose—when we discover our own purpose within His!", "In the previous passage, God promised to save Israel through Cyrus; today's passage reveals the greater purpose behind that salvation: <mark>that the whole world may know God and share in His salvation</mark>. Calling Abraham (Genesis 12), choosing Israel, and bringing us to faith in Jesus Christ are all <mark>grace with a purpose</mark>.", "We often think a blessed life means good health, financial stability, and no trouble. Those are gifts to be thankful for—yet if health declines or age keeps us from doing what we once did, does our life lose its worth? Not at all. Our God-given purpose does not depend solely on circumstances or physical strength. <mark>True blessing is not having the environment we want, but discovering the purpose for which God created us and living toward it without giving up.</mark>"], "points": ["Am I holding onto God's purpose for creating me—a purpose that stands firm even when circumstances or abilities change?"]}, {"title": "45:18–19 · The God Who Did Not Create in Vain", "paragraphs": ["Verse 18 connects to verse 17's promise of everlasting salvation: God can promise eternal salvation because He is the Creator of all. Notably, God did not create the earth <mark>\"in vain\" (Hebrew <i>tohu</i>—emptiness, wasteland, meaninglessness)</mark>, but formed it to be inhabited. As Isaiah 43:7 and 21 declare, God created us for His glory and praise. <mark>Before how much we have achieved, what matters most is by whom and for what we were made.</mark>", "Verse 19 repeats the very same Hebrew word <i>tohu</i> ('in vain'): God neither created the world in vain (v.18) nor told Jacob's offspring to seek Him in vain (v.19). God did not make us without purpose, nor did He leave us unable to know that purpose.", "In verse 15 God was confessed as 'a God who hides himself,' yet in verse 19 He declares He did not speak in secret. We cannot know every twist of providence or what tomorrow holds, yet <mark>through His Word we can clearly know what we are made to live for.</mark> Jobs, roles, health, and abilities may change, but the purpose of loving God and glorifying Him remains."], "points": ["Do I find my worth in my achievements and roles, or in the Creator who made me for His purpose?"]}, {"title": "45:20–21 · Idols We Must Carry vs. the True God Who Carries Us", "paragraphs": ["In verse 20, God summons the survivors of the nations and exposes the folly of those who carry wooden idols and pray to gods that cannot save. What an irony: <mark>people end up carrying and protecting the very gods they expect to protect them.</mark> In chapter 46 this contrast grows even clearer—humans carry idols, while God carries His people.", "Our lives today can look much the same. Some seek their reason to live in money, career, social status, their children's success, or others' approval. None of these are wrong in themselves, yet <mark>when we turn gifts God gave us to enjoy and share into our ultimate life purpose, those gifts become heavy burdens we must carry.</mark> Lose the money, job, or applause, and our reason to live collapses with them.", "In verse 21's courtroom scene, God asks who declared and fulfilled these things from of old, introducing Himself as <mark>a righteous God and a Savior—there is none besides Him</mark>. Man-made idols cannot secure our ultimate purpose, but the God who created us can redeem us from sin and restore us to live in His purpose."], "points": ["Have I turned God's gifts (money, work, recognition, family) into my ultimate purpose—and a heavy burden to carry?"]}, {"title": "45:22–23 · Salvation's Invitation to the Ends of the Earth", "paragraphs": ["Verse 22 brings a dramatic turn. After exposing the folly of idolatry, God does not stop at judgment; He calls out: <mark>\"Turn to me and be saved, all the ends of the earth! For I am God, and there is no other.\"</mark> 'Turn' (Hebrew <i>panah</i>) means turning one's face and direction—looking away from what cannot save toward the true Savior.", "This invitation is not for Israel alone, but for every person to the ends of the earth. Likewise, God did not save Israel—or us in Christ—simply so we could enjoy blessing by ourselves, but <mark>so that others might discover God through our lives</mark>. Saving grace must never stop with us.", "In verse 23, God swears by Himself that every knee shall bow and every tongue swear allegiance. This does not mean automatic universal salvation (v.24 warns that those who oppose Him will be put to shame). What matters is not merely acknowledging His sovereignty someday, but <mark>acknowledging and loving Him as Lord today, prizing His purpose above our own.</mark>"], "points": ["Do I prize the saving purpose God wants to accomplish through me more than the goals I want for myself?"]}, {"title": "45:24–25 · Righteousness and Strength in the LORD", "paragraphs": ["Verses 24 and 25 declare that <mark>only in the LORD are righteousness and strength</mark>, and in Him all Israel's offspring shall be justified and glory. Israel was not rescued from Babylon by its own merit or power—they were a people judged for sin. Therefore their boast is never their own achievement, but <mark>the God who saved them</mark>.", "Notice that in God there is not only righteousness, but also <mark>strength</mark>. God does not merely hand us a purpose to live for; <mark>He also supplies the strength to live worthy of that purpose.</mark>", "That strength does not mean constant youth or vigorous physical ability. It is <mark>the spiritual strength to trust God, love others, and glorify Him even in hardship and weakness.</mark> When we make His purpose our own, our lives gain a depth far beyond living only for ourselves."], "points": ["Am I boasting in my own abilities and achievements, or in the God who supplies my righteousness and spiritual strength?"]}, {"title": "Application · Like Jesus Who Lived for the Father's Will, Walk in Purpose in Every Season", "paragraphs": ["Consider the life of Jesus. In John 4, Jesus said His food was to do the will of Him who sent Him and to accomplish His work. Because of that clear purpose, He did not entrust Himself to human applause and did not turn back from suffering and the cross. Philippians 2 echoes Isaiah 45:23—every knee will bow at Jesus' name and every tongue confess Him as Lord, to the glory of God the Father.", "As we go through life, we may lose youth, health, or work we have done for decades. Yet <mark>that never means our purpose for living has disappeared.</mark> Paul wrote that though our outer self is wasting away, our inner self is being renewed day by day (2 Corinthians 4). Even as the body ages, love for God can grow ever deeper.", "Even when we cannot do as much as before, <mark>we can pray for others, offer a warm word, and testify to God's grace.</mark> In strength we glorify Him with strength; in weakness we glorify Him in weakness. Discovering hope and reason to live in God even amid sorrow and pain is a truly precious blessing.", "Ask yourself today: <mark>What do I think would rob me of my reason to live if I lost it?</mark> True blessing is not the removal of every hardship, but discovering the purpose for which God created and saved us and walking toward it in every circumstance. May today be a blessed day of sharing His saving grace and living for His glory."], "points": ["I will examine what I fear losing most, and practice one small act of obedience today that reflects God's purpose where I am."]}], "s3heading": "Check Myself Today", "checks": [{"key": "c1", "text": "I found my life's worth in God's purpose for creating me, not in circumstances or achievements."}, {"key": "c2", "text": "I did not turn God's gifts—money, career, or approval—into burdens I carry as my ultimate purpose."}, {"key": "c3", "text": "Rather than keeping grace to myself, I sought for others to see God through my life."}, {"key": "c4", "text": "Whether strong or weak, I sought to glorify God with the spiritual strength He supplies."}], "s4heading": "One-Line Reflection", "memoHint": "What am I clinging to, thinking I would lose my reason to live if I lost it?", "memoPlaceholder": "One sentence is enough.", "s5heading": "One Action Today", "pills": [{"key": "act1", "label": "Separate Gift from Purpose", "value": "Write down one worry about money, work, or approval and confess, \"This is a gift, not my ultimate purpose\""}, {"key": "act2", "label": "Turn My Gaze (Panah)", "value": "Turn your eyes from anxious circumstances, read Isaiah 45:22, and look to God your Savior"}, {"key": "act3", "label": "Warm Word & Prayer", "value": "Offer one warm word of encouragement to someone today and pray sincerely for them"}, {"key": "act4", "label": "Testify to Grace", "value": "Share a glimpse of God's saving grace with one family member or neighbor and boast in the LORD"}, {"key": "act5", "label": "Thanks in Weakness", "value": "Even where you can't do what you once did, offer one prayer of thanks and praise from where you are today"}], "s6heading": "Today's Prayer", "prayers": [{"key": "p1", "tag": "Thanks", "text": "Thank You, God, for not creating me in vain, for calling me with a clear purpose, and for supplying not only saving grace but also the spiritual strength to live for that purpose."}, {"key": "p2", "tag": "Repent", "text": "I repent of turning Your gifts into my ultimate purpose and carrying them as heavy burdens, and of letting changing circumstances shake my worth and direction."}, {"key": "p3", "tag": "Ask", "text": "Help me hold onto Your purpose in creating and saving me in every season and weakness, and let others discover You through my life."}], "s7heading": "My Prayer Requests", "pr1Label": "For myself", "pr1Placeholder": "One line", "pr2Label": "For my group · neighbors", "pr2Placeholder": "So we can pray for one another", "actWhoPlaceholder": "To whom · when · how (e.g., call ○○ this evening)", "footer": "Rejoice always · Pray without ceasing · Give thanks in all circumstances", "ui": {"bgmIdle": "🎵 Reflection Music ", "bgmPlaying": "🎵 Playing ", "bgmTapToPlay": "🎵 Tap to play ", "fontLabel": "Text", "copyBtn": "📋 Copy to Share", "shareBtn": "Share", "toastMusicFail": "Couldn't load the music file", "toastCopied": "Copied! Paste it in your group chat", "toastLinkCopied": "Link copied", "savedPrefix": "Auto-saved on this device · ", "loadedPrev": "Loaded your previous entry", "shareText": "Join today's QT with me", "copyHeader": "QT share", "copyCheck": "Checked", "copyAct": "Action", "copyPrayer": "Prayer", "copyPrayerReq": "Prayer requests", "copyMine": "Me", "copyGroup": "Group"}}, "tl": {"kicker": "Daily Bible QT", "date": "Disyembre 6, Linggo", "ref": "Isaias 45:18–25", "headline": "Ang Tunay na Pagpapala ay Hindi Pagbabago ng Kalagayan,<br>Kundi Pagtuklas sa Layunin ng Buhay", "videoLabel": "Pakinggan ang 10-Minutong Mensahe Ngayon", "videoSub": "Daily Bible QT · Isaias 45:18-25", "s1heading": "Salita Ngayon", "verse": "\"Bumalik kayo sa Akin at maligtas,<br>lahat ng mga dulo ng lupa!<br>Sapagkat Ako ang Diyos, at wala nang iba.\"", "verseRef": "Isaias 45:22", "s2heading": "5 Minutong Buod", "cards": [{"title": "Panimula · Ang Tunay na Pagpapala ay Pagtuklas sa Layunin ng Diyos sa Paglikha sa Atin", "paragraphs": ["Napakahalaga na ang tao ay may layuning ipinaglalaban sa buhay. Ang mga bayaning nag-alay ng yaman, ginhawa, at maging buhay para sa kalayaan ay hindi nawalan ng direksyon sa hirap dahil may layunin silang mas mahalaga pa kaysa sa sariling buhay. Gaano pa kaya kapag natuklasan natin ang ating layunin sa loob ng layunin ng Diyos na lumikha sa atin?", "Sa nakaraang talata, nangako ang Diyos na ililigtas ang Israel sa pamamagitan ni Ciro; ngayon ay ipinapakita ang mas malaking layunin nito: <mark>upang makilala ng buong mundo ang Diyos at makibahagi sa Kanyang kaligtasan</mark>. Ang pagtawag kay Abraham (Genesis 12), ang pagpili sa Israel, at ang ating pananampalataya kay Jesu-Cristo ay pawang <mark>biyayang may layunin</mark>.", "Madalas nating isipin na ang pinagpalang buhay ay malusog, matatag sa pananalapi, at walang hirap. Totoong dapat itong ipagpasalamat—ngunit kung humina ang kalusugan o tumanda na tayo at hindi na magawa ang dati, nababawasan ba ang halaga ng ating buhay? Hindi. Hindi nakasalalay lamang sa kalagayan o lakas ng katawan ang layuning ibinigay ng Diyos. <mark>Ang tunay na pagpapala ay hindi ang pagkakaroon ng kalagayang gusto natin, kundi ang pagtuklas sa layunin ng Diyos sa paglikha sa atin at pamumuhay patungo rito nang hindi sumusuko.</mark>"], "points": ["Pinanghahawakan ko ba ang layunin ng Diyos sa paglikha sa akin kahit magbago ang kalagayan o kakayahan ko?"]}, {"title": "45:18–19 · Ang Diyos na Hindi Lumikha nang Walang Kabuluhan", "paragraphs": ["Nakaugnay ang talata 18 sa pangako ng walang hanggang kaligtasan sa talata 17: maipapangako ito ng Diyos dahil Siya ang Lumikha ng lahat. Hindi Niya nilikha ang lupa nang <mark>\"walang kabuluhan\" (Hebreong <i>tohu</i>—kahungkagan, kawalan ng saysay)</mark>, kundi hinubog upang tirahan ng tao. Gaya ng sinasabi sa Isaias 43:7 at 21, nilikha tayo para sa Kanyang kaluwalhatian at papuri. <mark>Bago ang dami ng ating naabot, mas mahalaga kung sino ang lumikha sa atin at para saan tayo nilikha.</mark>", "Inuulit sa talata 19 ang salitang <i>tohu</i> ('walang kabuluhan'): hindi nilikha ng Diyos ang mundo nang walang kabuluhan (t.18) at hindi rin Niya sinabing hanapin Siya nang walang kabuluhan (t.19). Hindi Niya tayo nilikha nang walang layunin, at hindi Niya tayo pinababayaang walang alam dito.", "Sa talata 15, ipinahayag na ang Diyos ay nagkukubli, ngunit sa talata 19 ay sinabi Niyang hindi Siya nagsalita sa lihim. Hindi natin malalaman ang lahat ng mangyayari bukas, ngunit <mark>sa pamamagitan ng Kanyang Salita ay malinaw nating malalaman kung para saan tayo nabubuhay.</mark> Maaaring magbago ang trabaho, papel, at kalusugan, ngunit nananatili ang layuning ibigin at luwalhatiin ang Diyos."], "points": ["Sa mga naabot at papel ko ba hinahanap ang aking halaga, o sa Lumikha na may layunin para sa akin?"]}, {"title": "45:20–21 · Mga Diyus-diyusang Pinapasan Natin vs. ang Tunay na Diyos na Pumapasan sa Atin", "paragraphs": ["Sa talata 20, tinatawag ng Diyos ang mga nakaligtas mula sa mga bansa at inilalantad ang kahangalan ng mga nagdadala ng kahoy na diyus-diyusan at nananalangin sa diyos na hindi makapagliligtas. Nakakatawang kabalintunaan: <mark>pinapasan at pinoprotektahan ng tao ang mismong diyos na inaasahan nilang magpoprotekta sa kanila.</mark> Mas malinaw ito sa kabanata 46—pinapasan ng tao ang mga diyus-diyusan, ngunit dinadala ng Diyos ang Kanyang bayan.", "Maaaring ganito rin tayo ngayon. Hinahanap ng iba ang dahilan ng buhay sa pera, trabaho, posisyon, tagumpay ng mga anak, o pagkilala ng iba. Hindi masama ang mga ito sa sarili nila, ngunit <mark>kapag ginawa nating sukdulang layunin ang mga regalong ibinigay ng Diyos upang tamasahin at ibahagi, nagiging mabigat na pasanin ang mga ito.</mark> Kapag nawala ang pera, trabaho, o papuri, guguho rin ang dahilan nating mabuhay.", "Sa eksena ng hukuman sa talata 21, nagtatanong ang Diyos kung sino ang nagpahayag at tumupad nito mula pa noon, at ipinakilala ang sarili bilang <mark>matuwid na Diyos at Tagapagligtas—walang iba liban sa Kanya</mark>. Hindi kayang panagutan ng mga diyus-diyusang gawa ng tao ang layunin ng buhay, ngunit ang Diyos na lumikha sa atin ang tumutubos at nagbabalik sa atin sa Kanyang layunin."], "points": ["Ginawa ko na bang sukdulang layunin at mabigat na pasanin ang mga regalo ng Diyos (pera, trabaho, pagkilala, pamilya)?"]}, {"title": "45:22–23 · Paanyaya ng Kaligtasan sa Lahat ng Dulo ng Lupa", "paragraphs": ["Malaking pagliko ang talata 22. Matapos ilantad ang kahangalan ng pagsamba sa diyus-diyusan, hindi nagtatapos ang Diyos sa hatol; tumatawag Siya: <mark>\"Bumalik kayo sa Akin at maligtas, lahat ng mga dulo ng lupa! Sapagkat Ako ang Diyos, at wala nang iba.\"</mark> Ang 'bumalik' (Hebreong <i>panah</i>) ay nangangahulugang ibaling ang mukha at direksyon—mula sa hindi makapagliligtas patungo sa tunay na Tagapagligtas.", "Hindi lamang para sa Israel ang paanyayang ito, kundi para sa lahat ng tao sa dulo ng lupa. Gayundin, hindi tayo iniligtas ng Diyos upang sarilinin lang ang pagpapala, kundi <mark>upang makilala rin ng iba ang Diyos sa pamamagitan ng ating buhay</mark>. Hindi dapat tumigil sa atin ang biyayang nagliligtas.", "Sa talata 23, sumusumpa ang Diyos sa Kanyang sarili na luluhod ang bawat tuhod at susumpa ang bawat dila. Hindi ito nangangahulugang awtomatikong maliligtas ang lahat (t.24: mapapahiya ang kumakalaban sa Kanya). Ang mahalaga ay hindi lang ang pagkilala balang-araw, kundi <mark>ang pagkilala at pag-ibig sa Kanya bilang Panginoon ngayon, na inuuna ang Kanyang layunin higit sa sarili natin.</mark>"], "points": ["Mas pinahahalagahan ko ba ang layunin ng Diyos sa pamamagitan ko kaysa sa sarili kong mga layunin?"]}, {"title": "45:24–25 · Katuwiran at Lakas na Nasa PANGINOON", "paragraphs": ["Ipinapahayag ng talata 24 at 25 na <mark>sa PANGINOON lamang matatagpuan ang katuwiran at lakas</mark>, at sa Kanya pawawalang-sala at magmamalaki ang lahi ng Israel. Hindi iniligtas ang Israel mula sa Babilonia dahil sa sarili nilang galing o katuwiran—sila'y bayang hinatulan dahil sa kasalanan. Kaya ang dapat nilang ipagmalaki ay hindi ang sariling tagumpay, kundi <mark>ang Diyos na nagligtas sa kanila</mark>.", "Pansinin na nasa Diyos hindi lamang ang katuwiran kundi pati ang <mark>lakas</mark>. Hindi lamang Siya nagbibigay ng layunin upang ipamuhay; <mark>nagbibigay din Siya ng lakas upang mamuhay nang karapat-dapat sa layuning iyon.</mark>", "Hindi nangangahulugang laging malakas ang katawan ang lakas na ito. Ito ay <mark>espirituwal na lakas upang magtiwala sa Diyos, umibig sa kapwa, at magbigay ng kaluwalhatian sa Kanya kahit sa gitna ng hirap at kahinaan.</mark> Kapag ginawa nating sariling layunin ang Kanyang layunin, nagkakaroon ng mas malalim na kahulugan ang ating buhay."], "points": ["Ipinagmamalaki ko ba ang sarili kong kakayahan at tagumpay, o ang Diyos na nagbibigay ng katuwiran at espirituwal na lakas?"]}, {"title": "Pagsasabuhay · Gaya ni Jesus na Nabuhay para sa Kalooban ng Ama, Mamuhay nang May Layunin", "paragraphs": ["Pagnilayan ang buhay ni Jesus. Sa Juan 4, sinabi ni Jesus na ang Kanyang pagkain ay ang gawin ang kalooban ng nagsugo sa Kanya at tapusin ang Kanyang gawain. Dahil sa malinaw na layuning iyon, hindi Siya umasa sa papuri ng tao at hindi sumuko sa harap ng pagdurusa at krus. Iniuugnay ng Filipos 2 ang talata 23 ngayon—bawat tuhod ay luluhod sa pangalan ni Jesus at bawat dila ay magpapahayag na Siya ang Panginoon, sa kaluwalhatian ng Diyos Ama.", "Sa paglipas ng panahon, maaaring mawala ang kabataan, kalusugan, o ang trabahong matagal na nating ginagawa. Ngunit <mark>hindi ito nangangahulugang nawala na rin ang layunin ng ating buhay.</mark> Sinabi ni Pablo na bagaman nanghihina ang ating panlabas na pagkatao, araw-araw namang nababago ang ating panloob na pagkatao (2 Corinto 4). Tumanda man ang katawan, lalong lalalim ang pag-ibig sa Diyos.", "Kahit hindi na kasing dami ng dati ang magagawa natin, <mark>maaari pa rin tayong manalangin para sa iba, magbigay ng mainit na salita ng pagpapalakas, at magpatotoo sa biyaya ng Diyos.</mark> Sa kalakasan man o sa kahinaan, maaari nating luwalhatiin ang Diyos. Ang pagtuklas ng dahilan at pag-asa sa Diyos kahit sa gitna ng lungkot at sakit ay napakahalagang pagpapala.", "Tanungin ang sarili ngayon: <mark>Ano ang iniisip kong makaaalis ng dahilan kong mabuhay kung mawala ito?</mark> Ang tunay na pagpapala ay hindi ang pagkawala ng lahat ng hirap, kundi ang pagtuklas sa layunin ng Diyos sa paglikha at pagliligtas sa atin at paglakad patungo rito sa anumang kalagayan. Maging pinagpalang araw nawa ito ng pagbabahagi ng Kanyang biyaya."], "points": ["Susuriin ko kung ano ang kinatatakutan kong mawala, at tutuparin ko ngayon ang isang maliit na pagsunod na nagpapakita ng layunin ng Diyos."]}], "s3heading": "Suriin Ko ang Sarili Ngayon", "checks": [{"key": "c1", "text": "Hinanap ko ang halaga ng aking buhay sa layunin ng Diyos sa paglikha sa akin, hindi sa kalagayan o tagumpay."}, {"key": "c2", "text": "Hindi ko ginawang mabigat na pasanin o sukdulang layunin ang mga regalo tulad ng pera, trabaho, o pagkilala."}, {"key": "c3", "text": "Sa halip na sarilinin ang biyaya, hinangad kong makita ng iba ang Diyos sa pamamagitan ng aking buhay."}, {"key": "c4", "text": "Sa kalakasan man o kahinaan, sinikap kong luwalhatiin ang Diyos sa espirituwal na lakas na ibinibigay Niya."}], "s4heading": "Isang-Linyang Pagninilay", "memoHint": "Ano ang pinanghahawakan ko na iniisip kong mawawalan ako ng dahilang mabuhay kapag nawala ito?", "memoPlaceholder": "Sapat na ang isang pangungusap.", "s5heading": "Isang Gawain Ngayon", "pills": [{"key": "act1", "label": "Ihiwalay ang Regalo sa Layunin", "value": "Isulat ang isang alalahanin sa pera, trabaho, o pagkilala at ipahayag, \"Regalo ito, hindi ang sukdulang layunin ko\""}, {"key": "act2", "label": "Ibaling ang Tingin (Panah)", "value": "Ibaling ang tingin mula sa nakababalisa, basahin ang Isaias 45:22, at tumingin sa Diyos na Tagapagligtas"}, {"key": "act3", "label": "Mainit na Salita at Panalangin", "value": "Magbigay ng isang mainit na salita ng pagpapalakas sa isang tao ngayon at taimtim siyang ipanalangin"}, {"key": "act4", "label": "Magpatotoo sa Biyaya", "value": "Magbahagi ng biyayang nagliligtas sa isang kapamilya o kapitbahay at ipagmalaki ang PANGINOON"}, {"key": "act5", "label": "Pasasalamat sa Kahinaan", "value": "Kahit may hindi na magawa gaya noon, mag-alay ng isang pasasalamat at papuri mula sa kalagayan mo ngayon"}], "s6heading": "Panalangin Ngayon", "prayers": [{"key": "p1", "tag": "Pasasalamat", "text": "Salamat, Diyos, na hindi Mo ako nilikha nang walang kabuluhan, kundi tinawag Mo ako sa malinaw na layunin at binibigyan hindi lamang ng biyaya kundi pati espirituwal na lakas."}, {"key": "p2", "tag": "Pagsisisi", "text": "Pinagsisisihan ko ang paggawa ng Iyong mga regalo bilang sukdulang layunin at mabigat na pasanin, at ang pagpapayanig ng aking halaga at direksyon sa pagbabago ng kalagayan."}, {"key": "p3", "tag": "Kahilingan", "text": "Tulungan Mo akong panghawakan ang Iyong layunin sa paglikha at pagliligtas sa akin sa anumang kalagayan at kahinaan, upang makilala Ka rin ng iba sa pamamagitan ng aking buhay."}], "s7heading": "Aking mga Kahilingan sa Panalangin", "pr1Label": "Para sa akin", "pr1Placeholder": "Isang linya", "pr2Label": "Para sa grupo · kapwa", "pr2Placeholder": "Upang makapanalangin tayo sa isa't isa", "actWhoPlaceholder": "Kanino · kailan · paano (hal., tawagan si ○○ ngayong gabi)", "footer": "Magalak kayong lagi · Manalangin kayong walang tigil · Magpasalamat kayo sa lahat ng bagay", "ui": {"bgmIdle": "🎵 Musika sa Pagninilay ", "bgmPlaying": "🎵 Tumutugtog ", "bgmTapToPlay": "🎵 Pindutin para tumugtog ", "fontLabel": "Font", "copyBtn": "📋 Kopyahin para Ibahagi", "shareBtn": "Ibahagi", "toastMusicFail": "Hindi ma-load ang music file", "toastCopied": "Nakopya! I-paste sa inyong group chat", "toastLinkCopied": "Nakopya ang link", "savedPrefix": "Awtomatikong na-save sa device na ito · ", "loadedPrev": "Na-load ang dati mong sagot", "shareText": "Sumali sa QT natin ngayon", "copyHeader": "QT sharing", "copyCheck": "Nasuri", "copyAct": "Gawain", "copyPrayer": "Panalangin", "copyPrayerReq": "Mga kahilingan", "copyMine": "Ako", "copyGroup": "Grupo"}}};
+const KEY='qt-2026-12-06';
+const LANGKEY='qt-lang';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+let LANG = ls.get(LANGKEY) || 'ko';
+
+// 글자 크기
+$$('.fs button').forEach(b=>b.onclick=()=>{document.documentElement.className=b.dataset.f;$$('.fs button').forEach(x=>x.classList.toggle('on',x===b));ls.set('qt-font',b.dataset.f)});
+const f=ls.get('qt-font');if(f!==null){document.documentElement.className=f;$$('.fs button').forEach(x=>x.classList.toggle('on',x.dataset.f===f))}
+
+// 배경음악
+const au=$('#audio'),bb=$('#bgm');au.volume=0.35;
+function bgmUI(on){bb.classList.toggle('on',on);$('#bgmLabel').textContent=on?CONTENT[LANG].ui.bgmPlaying:CONTENT[LANG].ui.bgmIdle}
+bb.onclick=async()=>{if(au.paused){try{await au.play();bgmUI(true);ls.set('qt-bgm','1')}catch(e){toast(CONTENT[LANG].ui.toastMusicFail)}}else{au.pause();bgmUI(false);ls.set('qt-bgm','0')}};
+au.onerror=()=>{bb.style.display='none'};
+
+// 영상 링크 없으면 숨김
+if($('#video').getAttribute('href')==='VIDEO_URL')$('#video').style.display='none';
+
+function actToggle(){$('#actDetail').classList.toggle('on',!!$('input[name=act]:checked'))}
+
+function state(){return{
+  c:$$('input[name=c]:checked').map(i=>i.value),
+  memo:$('#memo').value.trim(),
+  act:($('input[name=act]:checked')||{}).value||'', actWho:$('#actWho').value.trim(),
+  p:$$('input[name=p]:checked').map(i=>i.value),
+  pr1:$('#pr1').value.trim(), pr2:$('#pr2').value.trim()
+}}
+function save(){const s=state();ls.set(KEY,JSON.stringify(s));
+  $('#saved').textContent=CONTENT[LANG].ui.savedPrefix+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
+function load(){
+  const s=JSON.parse(ls.get(KEY)||'null');if(!s)return;
+  $$('input[name=c]').forEach(i=>i.checked=s.c.includes(i.value));
+  $('#memo').value=s.memo||'';if(s.act)($$('input[name=act]').find(i=>i.value===s.act)||{}).checked=true;
+  $('#actWho').value=s.actWho||'';$$('input[name=p]').forEach(i=>i.checked=(s.p||[]).includes(i.value));
+  $('#pr1').value=s.pr1||'';$('#pr2').value=s.pr2||'';
+  $('#saved').textContent=CONTENT[LANG].ui.loadedPrev}
+
+function bindDynamicEvents(){
+  document.removeEventListener('input',save);document.removeEventListener('change',changeHandler);
+  document.addEventListener('input',save);document.addEventListener('change',changeHandler);
+}
+function changeHandler(){actToggle();save()}
+
+function render(lang){
+  LANG = lang; ls.set(LANGKEY, lang);
+  const c = CONTENT[lang];
+  $$('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+
+  $('#dateEl').textContent = c.date;
+  $('#refEl').textContent = c.ref;
+  $('#headlineEl').innerHTML = c.headline;
+  $('#videoLabelEl').textContent = c.videoLabel;
+  $('#videoSubEl').textContent = c.videoSub;
+  $('#s1heading').textContent = c.s1heading;
+  $('#verseEl').innerHTML = c.verse;
+  $('#verseRefEl').textContent = c.verseRef;
+  $('#s2heading').textContent = c.s2heading;
+
+  $('#cardsContainer').innerHTML = c.cards.map(card=>{
+    const paras = card.paragraphs.map(p=>`<p>${p}</p>`).join('');
+    const points = (card.points||[]).map(p=>`<div class="point">${p}</div>`).join('');
+    return `<div class="card"><b class="t">${card.title}</b>${paras}${points}</div>`;
+  }).join('');
+
+  $('#s3heading').textContent = c.s3heading;
+  $('#checklistContainer').innerHTML = c.checks.map(ch=>
+    `<label class="chk"><input type="checkbox" name="c" value="${ch.key}"><span>${ch.text}</span></label>`
+  ).join('');
+
+  $('#s4heading').textContent = c.s4heading;
+  $('#memoHintEl').textContent = c.memoHint;
+  $('#memo').placeholder = c.memoPlaceholder;
+
+  $('#s5heading').textContent = c.s5heading;
+  $('#pillsContainer').innerHTML = c.pills.map(p=>
+    `<label><input type="radio" name="act" value="${p.key}">${p.label}</label>`
+  ).join('');
+  $('#actWho').placeholder = c.actWhoPlaceholder;
+
+  $('#s6heading').textContent = c.s6heading;
+  $('#prayerContainer').innerHTML = c.prayers.map(p=>
+    `<label class="chk"><input type="checkbox" name="p" value="${p.key}"><span><em class="tag">${p.tag}</em>${p.text}</span></label>`
+  ).join('');
+
+  $('#s7heading').textContent = c.s7heading;
+  $('#pr1LabelEl').textContent = c.pr1Label; $('#pr1').placeholder = c.pr1Placeholder;
+  $('#pr2LabelEl').textContent = c.pr2Label; $('#pr2').placeholder = c.pr2Placeholder;
+
+  $('#footerEl').textContent = c.footer;
+
+  $('#fontLabel').textContent = c.ui.fontLabel;
+  $('#copy').textContent = c.ui.copyBtn;
+  $('#share').textContent = c.ui.shareBtn;
+  bgmUI(!au.paused);
+
+  bindDynamicEvents();
+  load();
+  actToggle();
+}
+
+$$('#langsw button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+
+render(LANG);
+
+$('#copy').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const s=state();
+  const checkMap={}; c.checks.forEach(ch=>checkMap[ch.key]=ch.text);
+  const actMap={}; c.pills.forEach(p=>actMap[p.key]=p.label);
+  const prayerMap={}; c.prayers.forEach(p=>prayerMap[p.key]=p.tag);
+  const L=[`📖 ${c.date} ${c.ref} ${c.ui.copyHeader}`,`✅ ${c.ui.copyCheck} ${s.c.length}/${c.checks.length}`];
+  if(s.memo)L.push(`💭 ${s.memo}`);
+  if(s.act)L.push(`🙏 ${c.ui.copyAct}: ${actMap[s.act]||s.act}`+(s.actWho?` — ${s.actWho}`:''));
+  if(s.p.length)L.push(`🕯 ${c.ui.copyPrayer}: ${s.p.map(k=>prayerMap[k]||k).join('·')}`);
+  if(s.pr1||s.pr2)L.push(`🕊 ${c.ui.copyPrayerReq}`+(s.pr1?`\n  ${c.ui.copyMine} — ${s.pr1}`:'')+(s.pr2?`\n  ${c.ui.copyGroup} — ${s.pr2}`:''));
+  const txt=L.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(c.ui.toastCopied)}catch(e){prompt('',txt)}
+};
+$('#share').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const d={title:document.title,text:c.ui.shareText,url:location.href};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);toast(c.ui.toastLinkCopied)}catch(e){prompt('',location.href)}}
+};
+</script>
+
+</body>
+</html>
