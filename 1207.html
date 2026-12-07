@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>만나 큐티</title>
+<meta property="og:title" content="12/7(월) 큐티 · 이사야 46:1–13">
+<meta property="og:description" content="당신은 삶의 짐을 홀로 짊어지고 있습니까, 하나님께 맡기고 있습니까?">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3eee5; --ink0:#1f1a14; --gold:#c9a25a; --ink:#2b241c; --ink2:#6b5f4e; --line:#d9cfbc;
+    --sun:#c8772a; --sun2:#f0b26a; --card:#fffaf0; --sky:#3f6d8e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:clamp(15px,4.1vw,18px)}
+  html.f1{font-size:clamp(13.5px,3.6vw,16px)} html.f3{font-size:clamp(17px,4.8vw,21px)}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;
+    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 3px)}
+  .wrap{max-width:560px;margin:0 auto;padding:.8rem 1.1rem 4rem}
+  h1,h2,blockquote.key{font-family:'Gowun Batang',serif}
+
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem .6rem;font-size:.8rem;color:var(--ink2);padding:0 .1rem}
+  .topRight{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+  .bgm{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+  .bgm.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+  .bgm.on .bar{display:inline-flex;gap:2px;align-items:flex-end;height:.8rem}
+  .bgm .bar{display:none}
+  .bgm .bar i{width:2px;background:#fff;animation:eq .8s ease-in-out infinite}
+  .bgm .bar i:nth-child(2){animation-delay:.2s}.bgm .bar i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+  .langsw{display:inline-flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.15rem}
+  .langsw button{font:inherit;font-size:.8rem;background:transparent;border:0;border-radius:999px;padding:.2rem .55rem;color:var(--ink2);cursor:pointer;line-height:1.3}
+  .langsw button.on{background:var(--sun);color:#fff}
+  .fs button{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.15rem .55rem;margin-left:.25rem;color:var(--ink2);cursor:pointer}
+  .fs button.on{background:var(--sun);color:#fff;border-color:var(--sun)}
+  .fs b:nth-child(2){font-size:.75rem}.fs b:nth-child(3){font-size:.95rem}.fs b:nth-child(4){font-size:1.15rem}
+
+  header{position:relative;margin:.9rem -1.1rem 0;padding:5.5rem 1.4rem 1.6rem;text-align:left;color:#f5efe3;
+    background:#3a2d21 url(header.jpg) center 22%/cover no-repeat;border-radius:0 0 26px 26px;overflow:hidden;min-height:17rem;display:flex;flex-direction:column;justify-content:flex-end}
+  header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,12,0) 0%,rgba(25,18,12,.05) 35%,rgba(35,24,14,.55) 70%,rgba(35,24,14,.82) 100%)}
+  header>*{position:relative}
+  .kicker{font-size:.7rem;letter-spacing:.28em;color:#f3d79a;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;align-items:center;gap:.6rem}
+  .kicker::before{content:'';width:1.4rem;height:1px;background:#f3d79a;opacity:.9}
+  .date{font-size:.85rem;margin-top:.45rem;color:#efe6d6;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .ref{display:inline-block;margin:.6rem 0 0;padding:.2rem .8rem;border:1px solid rgba(243,215,154,.65);border-radius:999px;font-size:.8rem;color:#f3d79a;background:rgba(25,18,12,.45);backdrop-filter:blur(3px)}
+  h1{font-size:1.55rem;line-height:1.4;margin:.8rem 0 0;font-weight:700;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.4)}
+  h1::after{display:none}
+
+  .name{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1rem;margin-top:1.2rem}
+  .name label{font-size:.9rem;color:var(--ink2);white-space:nowrap}
+  .name input{flex:1;font:inherit;font-size:1rem;border:0;border-bottom:1px solid var(--line);background:transparent;padding:.2rem;color:var(--ink)}
+  .name input:focus{outline:0;border-color:var(--sun)}
+
+  .video{display:flex;align-items:center;gap:.8rem;background:#2b241c;color:#fff;border-radius:14px;padding:.8rem 1rem;margin-top:1.2rem;text-decoration:none}
+  .video .play{width:2.4rem;height:2.4rem;border-radius:50%;background:#e33;display:flex;align-items:center;justify-content:center;flex:none}
+  .video .play::after{content:'';border-left:.8rem solid #fff;border-top:.5rem solid transparent;border-bottom:.5rem solid transparent;margin-left:.2rem}
+  .video small{display:block;opacity:.7;font-size:.8rem}
+
+  section{margin-top:2rem}
+  h2{font-size:1.15rem;color:var(--sun);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+  h2 .n{font-size:.75rem;background:var(--sun);color:#fff;border-radius:50%;width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-family:sans-serif;flex:none}
+
+  blockquote.key{background:var(--card);border-left:5px solid var(--sun);padding:1rem 1.1rem;border-radius:0 12px 12px 0;font-size:1.05rem;line-height:1.8}
+  blockquote.key small{display:block;margin-top:.5rem;color:var(--ink2);font-family:'Gowun Dodum';font-size:.85rem}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.7rem;overflow:hidden}
+  .card b.t{color:var(--sun);display:block;margin-bottom:.25rem}
+  mark{background:linear-gradient(transparent 45%,#ffd88f 45%);color:inherit;font-weight:700;padding:0 .1em}
+  .point{margin-top:.7rem;background:#fff3df;border:1px dashed var(--sun);border-radius:10px;padding:.6rem .8rem;font-size:.95rem;font-weight:700;color:#7a4a14;display:flex;gap:.5rem;align-items:flex-start}
+  .point::before{content:'★';color:var(--sun);flex:none}
+  .card p{font-size:.95rem;margin-bottom:.6rem}.card p:last-child{margin-bottom:0}
+
+  label.chk{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer;transition:.2s}
+  label.chk:has(input:checked){background:#fff3df;border-color:var(--sun)}
+  label.chk input{width:1.4rem;height:1.4rem;margin-top:.2rem;accent-color:var(--sun);flex:none}
+  label.chk span{font-size:.98rem}
+  label.chk .tag{display:inline-block;font-size:.75rem;background:var(--sun2);color:#5a3a12;border-radius:6px;padding:0 .4rem;margin-right:.3rem;vertical-align:middle}
+
+  textarea,input.line{width:100%;font:inherit;font-size:1rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+  textarea{min-height:100px;resize:vertical}
+  textarea:focus,input.line:focus{outline:2px solid var(--sun2)}
+  .hint{font-size:.85rem;color:var(--ink2);margin:0 0 .5rem}
+  .field{margin-bottom:.8rem}
+  .field label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:.3rem}
+
+  .pill{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pill label{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer}
+  .pill label:has(input:checked){background:var(--sun);color:#fff;border-color:var(--sun)}
+  .pill input{display:none}
+  #actDetail{display:none;margin-top:.7rem}
+  #actDetail.on{display:block}
+
+  .actions{position:fixed;bottom:0;left:0;right:0;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:.45rem .8rem calc(.45rem + env(safe-area-inset-bottom));display:flex;gap:.5rem;justify-content:center}
+  button.b{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer;white-space:nowrap;line-height:1.3}
+  .b1{background:var(--sun);color:#fff;flex:1;max-width:240px}
+  .b2{background:#fff;border:1px solid var(--line)!important;color:var(--ink2)}
+  .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1}
+  .done{font-size:.85rem;color:var(--ink2);text-align:center;margin-top:1.5rem}
+  footer{text-align:center;font-size:.8rem;color:var(--ink2);margin-top:2.5rem;font-family:'Gowun Batang',serif}
+</style>
+<div class="wrap">
+
+<div class="top">
+  <button class="bgm" id="bgm">🎵 <span id="bgmLabel">묵상 음악</span> <span class="bar"><i></i><i></i><i></i></span></button>
+  <div class="topRight">
+    <span class="langsw" id="langsw">
+      <button data-lang="ko">한국어</button><button data-lang="en">English</button><button data-lang="tl">Tagalog</button>
+    </span>
+    <span class="fs"><span id="fontLabel">글자</span> <button data-f="f1"><b>가</b></button><button data-f="" class="on"><b>가</b></button><button data-f="f3"><b>가</b></button></span>
+  </div>
+</div>
+
+<header>
+  <div class="kicker" id="kickerEl">Daily Bible QT</div>
+  <div class="date" id="dateEl"></div>
+  <div class="ref" id="refEl"></div>
+  <h1 id="headlineEl"></h1>
+</header>
+
+<a class="video" id="video" href="VIDEO_URL" target="_blank">
+  <div class="play"></div>
+  <div><span id="videoLabelEl"></span><small id="videoSubEl"></small></div>
+</a>
+
+<section>
+  <h2><span class="n">1</span><span id="s1heading"></span></h2>
+  <blockquote class="key">
+    <span id="verseEl"></span>
+    <small id="verseRefEl"></small>
+  </blockquote>
+</section>
+
+<section>
+  <h2><span class="n">2</span><span id="s2heading"></span></h2>
+  <div id="cardsContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">3</span><span id="s3heading"></span></h2>
+  <div id="checklistContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span><span id="s4heading"></span></h2>
+  <p class="hint" id="memoHintEl"></p>
+  <textarea id="memo" placeholder=""></textarea>
+</section>
+
+<section>
+  <h2><span class="n">5</span><span id="s5heading"></span></h2>
+  <div class="pill" id="pillsContainer"></div>
+  <div id="actDetail">
+    <input class="line" id="actWho" placeholder="">
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span><span id="s6heading"></span></h2>
+  <div id="prayerContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span><span id="s7heading"></span></h2>
+  <div class="field"><label id="pr1LabelEl"></label><input class="line" id="pr1" placeholder=""></div>
+  <div class="field"><label id="pr2LabelEl"></label><input class="line" id="pr2" placeholder=""></div>
+  <p class="done" id="saved"></p>
+</section>
+
+<footer id="footerEl"></footer>
+</div>
+
+<div class="actions">
+  <button class="b b1" id="copy"></button>
+  <button class="b b2" id="share"></button>
+</div>
+<audio id="audio" src="bgm.mp3" loop preload="none"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTENT = {"ko": {"kicker": "Daily Bible QT", "date": "12월 7일 월요일", "ref": "이사야 46장 1–13절", "headline": "삶의 짐을 홀로 짊어지고 있습니까,<br>하나님께 맡기고 있습니까?", "videoLabel": "오늘의 10분 말씀 듣기", "videoSub": "매일성경 큐티 · 이사야 46:1-13", "s1heading": "오늘의 말씀", "verse": "\"너희가 노년에 이르기까지 내가 그리하겠고<br>백발이 되기까지 내가 너희를 품을 것이라<br>내가 지었은즉 내가 업을 것이요 내가 품고 구하여 내리라\"", "verseRef": "이사야 46:4", "s2heading": "5분 요약", "cards": [{"title": "들어가며 · 나를 지켜 줄 것이 오히려 내가 지켜야 할 짐이 될 때", "paragraphs": ["앞선 45장에서는 하나님이 창조주이시며 구원자이심을 살펴보았습니다. 하나님은 목적을 가지고 우리를 창조하셨고, 오직 그분만이 우리를 구원하실 수 있습니다. 오늘 본문은 그 하나님이 우리와 어떤 관계를 맺고 계시는지 보여 줍니다. 앞에서 우리는 우상숭배의 모순을 보았습니다. 인간은 자신을 보호해 줄 우상을 만들지만, 정작 <mark>자신이 그 우상을 보호하고 짊어지고 다녀야</mark> 했습니다.", "오늘 우리의 삶에도 이런 모습이 있지 않을까요? 돈을 의지하지만 돈을 잃지 않으려고 불안해합니다. 성공을 의지하지만 성공한 사람이라는 이미지를 지키려고 끊임없이 자신을 증명해야 합니다. 사람들의 인정을 의지하지만 그 인정을 잃지 않으려고 삶을 남의 기대에 맞추기도 합니다. 그러다 어느 순간 <mark>그것을 누리기 위해서가 아니라 그것을 지키기 위해 살아가게</mark> 됩니다. 이것이 우상숭배의 중요한 특징입니다.", "그러나 참 하나님은 인간이 지탱해야만 존재하는 분이 아니라 <mark>인간의 존재를 붙들고 계시는 창조주</mark>이십니다. 더욱 감사한 것은 그분의 돌보심이 일시적인 도움이 아니라 지속적인 신실하심에 근거한다는 사실입니다. 그러므로 영적 성숙은 하나님이 필요 없을 만큼 강해지는 것이 아니라 <mark>하나님 없이는 살아갈 수 없다는 사실을 더 깊이 깨달아 가는 것</mark>입니다. 나는 나를 구원할 수 없는 것을 짊어지며 살고 있습니까, 아니면 나를 지으시고 끝까지 품으시는 하나님을 신뢰하며 살고 있습니까?"], "points": ["내가 의지하던 것이, 어느새 내가 지켜야 할 무거운 짐이 되어 있지는 않습니까?"]}, {"title": "1–2절 · 엎드러지고 구부러진 벨과 느보", "paragraphs": ["<mark>\"벨은 엎드러졌고 느보는 구부러졌도다 그들의 우상들은 짐승과 가축에게 실렸으니 너희가 떠메고 다니던 그것들이 피곤한 짐승의 무거운 짐이 되었도다\"</mark>(1절). 바벨론의 대표적인 두 신이 등장합니다. 벨은 바벨론의 최고 신으로 숭배받던 <mark>마르둑</mark>을 가리키고, 느보는 지혜와 기록에 관련된 신이었습니다. 바벨론 사람들은 이 신들이 나라를 보호하고 미래를 결정한다고 믿었습니다.", "그런데 그 신들이 <mark>엎드러지고 구부러집니다</mark>. 45장 23절에서 하나님은 모든 무릎이 자신 앞에 꿇게 될 것이라고 선언하셨는데, 이제 바벨론의 신들이 엎드러지고 있습니다. 한때 화려한 종교 행렬 속에 운반되던 신상들이 이제는 짐승조차 지치게 만드는 무거운 짐으로 묘사됩니다. 바벨론의 운명을 결정한다고 믿었던 신들이 <mark>자기 운명조차 결정하지 못하는 것</mark>입니다.", "<mark>\"그들은 구부러졌고 그들은 일제히 엎드러졌으므로 그 짐을 구하여 내지 못하고 자기도 잡혀 갔느니라\"</mark>(2절). 자신조차 구원할 수 없는 존재가 어떻게 자기를 의지하는 사람들을 구원할 수 있겠습니까? 여기에 우상숭배의 모순이 있습니다. <mark>나를 지켜 줄 것이라 믿었던 대상이 결국 내가 지켜 내야 하는 부담이 되는 것</mark>입니다."], "points": ["내가 의지하는 것이 나를 구원할 수 있는지, 오히려 나를 지치게 하는지 돌아보고 있습니까?"]}, {"title": "3–4절 · 태에서부터 백발까지 업고 품으시는 하나님", "paragraphs": ["3절부터 전혀 다른 장면이 펼쳐집니다. <mark>\"야곱의 집이여 이스라엘 집에 남은 모든 자여 내게 들을지어다 배에서 태어남으로부터 내게 안겼고 태에서 남으로부터 내게 업힌 너희여\"</mark>(3절). 하나님은 그들을 태에서부터 업고 품어 오셨다고 말씀하십니다. 특히 1절에서 짐승에게 우상을 <mark>싣는</mark> 모습과 3절에서 하나님이 백성을 <mark>업으시는</mark> 모습에 같은 히브리어 어근 '아마스'가 쓰입니다. <mark>우상은 피조물이 짊어져야 하지만, 하나님은 자신의 피조물을 짊어지시는 분</mark>입니다.", "<mark>\"너희가 노년에 이르기까지 내가 그리하겠고 백발이 되기까지 내가 너희를 품을 것이라 내가 지었은즉 내가 업을 것이요 내가 품고 구하여 내리라\"</mark>(4절). 하나님은 네 가지 행동을 말씀하십니다. <mark>내가 지었다, 내가 업겠다, 내가 품겠다, 내가 구하겠다.</mark> 이 모든 행동의 주체는 하나님이십니다. 이스라엘이 스스로 강해져서 여기까지 온 것이 아니라, 하나님이 품으셨기에 여기까지 올 수 있었습니다. 인간 부모는 자녀가 어릴 때 품고 다니지만, 세월이 흐르면 오히려 자녀가 연로한 부모를 돌봐야 할 때가 옵니다. 하나님과 우리의 관계는 그렇지 않습니다. <mark>우리가 나이 든다고 하나님도 늙으시는 것이 아니고, 우리의 능력이 약해진다고 하나님의 능력까지 약해지는 것도 아닙니다.</mark>", "물론 하나님이 우리를 품으신다는 것이 모든 고난을 없애 주신다는 뜻은 아닙니다. 이스라엘도 포로 생활이라는 고난을 겪었습니다. 그러나 하나님은 그 고난 가운데서도 백성을 버리지 않으셨고 구원 목적을 포기하지 않으셨습니다. 신앙의 성숙은 하나님을 의지하지 않아도 될 만큼 강해지는 것이 아니라, <mark>처음부터 지금까지 하나님의 은혜로 살아왔다는 사실을 더 깊이 깨달아 가는 것</mark>입니다. 우리가 하나님을 붙들기 전에 하나님이 먼저 우리를 붙들고 계셨습니다."], "points": ["지금까지의 내 삶을 돌아볼 때, 나를 업고 품어 오신 하나님의 손길이 보입니까?"]}, {"title": "5–7절 · 비교할 수 없는 하나님, 움직이지 못하는 우상", "paragraphs": ["<mark>\"너희가 나를 누구에 비기며 누구와 짝하며 누구와 비교하여 서로 같다 하겠느냐\"</mark>(5절). 바로 앞에서 하나님은 모태에서부터 백발까지 백성을 품으시는 분이라고 하셨습니다. 이 질문은 하나님이 우상보다 조금 더 강하시다는 뜻이 아닙니다. 하나님은 창조주이시고 우상은 인간이 만든 피조물입니다. <mark>존재의 근원부터 다르기에 비교 자체가 성립하지 않습니다.</mark>", "<mark>\"사람들이 주머니에서 금을 쏟아 내며 은을 저울에 달아 도금장이에게 주고 그것으로 신을 만들게 하고 그것에게 엎드려 경배하며 그것을 들어 어깨에 메어다가 그의 처소에 두면 그것이 서 있고 거기에서 능히 움직이지 못하며 그에게 부르짖어도 능히 응답하지 못하며 고난에서 구하여 내지도 못하느니라\"</mark>(6–7절). 우상을 만드는 데에도 인간의 재물이 필요하고 그것을 옮기는 데에도 인간의 노동이 필요합니다. 그런데 정작 인간에게 구원이 필요할 때에는 <mark>아무것도 해 줄 수 없습니다</mark>.", "하나님이 주신 재물과 능력, 직업과 인간관계는 감사히 누려야 할 선물입니다. 그러나 그 선물에 하나님만이 감당하실 역할을 맡기면 어떻게 될까요? 돈이 나의 미래를 완전히 책임져야 하고, 자녀의 성공이 나의 행복을 결정해야 하며, 사람들의 인정이 나의 존재 가치를 증명해야 한다면, 우리는 그것들을 지키려고 끊임없이 자신을 소모해야 합니다. <mark>하나님이 주신 선물이 오히려 무거운 삶의 짐이 되어 버리는 것</mark>입니다. 문제는 무엇을 가지고 있느냐만이 아니라 그것을 어느 자리에 두고 사느냐에 있습니다. 하나님의 자리에 다른 것을 올려놓으면, 그것은 우리를 지탱해 주지 못하고 우리가 끊임없이 짊어져야 하는 짐이 됩니다."], "points": ["하나님이 주신 선물에 하나님만이 감당하실 역할을 맡기고 있지는 않습니까?"]}, {"title": "8–11절 · 옛적 일을 기억하라, 내 뜻이 반드시 서리라", "paragraphs": ["<mark>\"너희 패역한 자들아 이 일을 기억하고 장부가 되라 이 일을 마음에 두라 너희는 옛적 일을 기억하라 나는 하나님이라 나 외에 다른 이가 없느니라\"</mark>(8–9절). 이스라엘은 하나님의 구원을 경험하지 못한 백성이 아니었습니다. 출애굽을 경험했고 광야에서 인도하심을 받았습니다. 그런데 바벨론의 강력한 권세 앞에서 구원의 약속을 신뢰하지 못하고 있었습니다. 그래서 하나님은 <mark>과거에 행하신 일을 기억하라</mark>고 명령하십니다.", "43장 18절에서는 '이전 일을 기억하지 말라' 하셨는데, 46장 9절에서는 '옛적 일을 기억하라' 하십니다. 모순일까요? 43장은 <mark>하나님의 새 역사를 과거의 방법으로 제한하지 말라</mark>는 것이고, 오늘 본문은 <mark>과거에 나타난 하나님의 신실하심을 기억하라</mark>는 것입니다. <mark>하나님의 일하시는 방법은 달라질 수 있지만 하나님의 성품은 변하지 않습니다.</mark> 우리는 믿음이 흔들릴 때 새로운 증거나 기적을 요구하지만, 하나님은 먼저 지금까지 우리에게 어떤 분이셨는지를 기억하게 하십니다.", "<mark>\"내가 시초부터 종말을 알리며… 나의 뜻이 설 것이니 내가 나의 모든 기뻐하는 것을 이루리라\"</mark>(10절). <mark>\"내가 동쪽에서 사나운 날짐승을 부르며 먼 나라에서 나의 뜻을 이룰 사람을 부를 것이라 내가 말하였은즉 반드시 이룰 것이요 계획하였은즉 반드시 시행하리라\"</mark>(11절). '사나운 날짐승'은 문맥상 이방 왕 고레스를 가리킵니다. 이스라엘이 기대한 방법과는 달랐을지 모르지만, 하나님은 그를 통해 구원 계획을 이루십니다. 7절과 11절을 비교해 보십시오. 7절에서는 우상에게 부르짖어도 응답하지 못하지만, 11절에서는 하나님이 <mark>말씀하신 것을 친히 이루겠다</mark>고 선언하십니다. 하나님을 의지한다는 것은 모든 일이 내 뜻대로 된다고 믿는 것이 아니라, 어떤 상황에서도 하나님이 자신의 의로운 뜻을 이루실 것을 믿는 것입니다."], "points": ["믿음이 흔들릴 때, 새로운 기적을 구하기 전에 지금까지 신실하셨던 하나님을 기억하고 있습니까?"]}, {"title": "12–13절 · 멀리 떠난 백성에게 가까이 오시는 구원", "paragraphs": ["마지막 두 절에는 놀라운 대조가 있습니다. <mark>\"마음이 완악하여 공의에서 멀리 떠난 너희여 내게 들으라\"</mark>(12절). 하나님은 이스라엘을 마음이 완악하고 공의에서 멀리 떠난 자들이라 부르십니다.", "그런데 13절에서는 <mark>\"내가 나의 공의를 가깝게 할 것인즉 그것이 멀지 아니하나니 나의 구원이 지체하지 아니할 것이라 내가 나의 영광인 이스라엘을 위하여 구원을 시온에 베풀리라\"</mark>고 하십니다. <mark>인간은 하나님의 공의에서 멀어졌지만, 하나님은 자신의 공의를 가까이 가져오십니다.</mark> 이스라엘이 신실했기 때문에 구원하시는 것이 아니라, 하나님이 약속에 신실하시기 때문에 구원하시는 것입니다.", "그렇다고 인간의 회개와 믿음이 필요 없다는 뜻은 아닙니다. 하나님은 완악한 백성에게 <mark>\"내게 들으라\"</mark>고 부르십니다. 먼저 다가오시는 하나님의 은혜에 믿음으로 응답하라는 것입니다. 그래서 하나님은 이 땅에 예수 그리스도를 보내 주셨고, 그 구원을 통해 시온을 회복하시며 자신의 영광을 나타내시겠다고 약속하십니다. 우리가 하나님을 끝까지 신뢰할 수 있는 이유는 우리의 신실함이 완전해서가 아니라 <mark>우리를 먼저 붙드신 하나님이 끝까지 신실하시기 때문</mark>입니다."], "points": ["하나님에게서 멀어진 나에게, 먼저 가까이 오시는 하나님의 은혜에 응답하고 있습니까?"]}, {"title": "적용 · 책임은 성실히, 결과와 미래는 하나님께", "paragraphs": ["마태복음 11장에서 예수님은 말씀하셨습니다. <mark>\"수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라\"</mark>(마 11:28). 오늘 본문에서 우상은 인간에게 무거운 짐이 되었습니다. 그런데 예수님은 무거운 짐을 지고 사는 인간에게 자신에게로 오라고 초청하십니다. 더욱이 예수님은 우리의 가장 근본적인 짐인 <mark>죄의 문제를 십자가에서 친히 담당하셨습니다</mark>.", "우리가 하나님께 가까이 갈 자격을 갖추었기 때문에 예수님이 오신 것이 아닙니다. <mark>우리가 아직 죄인 되었을 때</mark>(롬 5:8) 예수님이 먼저 우리에게 다가오셨습니다. 이것이 복음이고 하나님의 신실하심입니다. 그렇다면 예수님을 믿는 우리는 오늘 어떻게 살아야 할까요? <mark>내가 모든 것을 지켜야만 내 삶이 유지된다는 생각을 내려놓으십시오.</mark> 부모로서 자녀를 사랑하고 양육해야 하지만 자녀의 미래를 내가 모두 통제할 수는 없습니다. 직장과 교회에 맡겨진 일을 신실하게 감당해야 하지만 그 모든 결과를 내가 책임져야 하는 것은 아닙니다.", "하나님을 의지한다는 것은 책임을 포기하는 것이 아닙니다. <mark>맡기신 책임은 성실히 감당하되, 그 결과와 미래는 신실하신 하나님께 맡기는 것</mark>입니다. 오늘 내가 짊어지고 있는 가장 무거운 짐은 무엇입니까? 그것을 잃으면 내 삶도 무너질 것이라는 두려움 속에 살고 있지는 않습니까? 지금까지 나를 품으시고 인도하신 하나님의 신실하심을 잠시 묵상해 보십시오.", "<mark>우리의 육체는 늙어 가도 우리를 품으시는 하나님의 능력은 늙지 않습니다. 우리의 믿음은 흔들려도 하나님의 신실하심은 변하지 않습니다.</mark> 참된 믿음은 모든 짐을 감당할 만큼 강해지는 것이 아니라 나를 끝까지 품으시는 하나님께 내 삶을 맡기는 것입니다. 오늘도 우리를 먼저 붙드시고 끝까지 품으시는 하나님의 신실하심을 기억하며, 어떤 상황에서도 그분을 의지하는 복된 하루가 되기를 바랍니다."], "points": ["오늘 가장 무거운 짐 하나를 놓고, 책임은 성실히 감당하되 결과는 하나님께 맡기겠습니다."]}], "s3heading": "오늘 나를 점검합니다", "checks": [{"key": "c1", "text": "돈·성공·인정을 지키기 위해 불안하게 살고 있지 않은지 돌아보았다"}, {"key": "c2", "text": "지금까지 나를 업고 품어 오신 하나님의 신실하심을 기억하며 감사했다"}, {"key": "c3", "text": "맡겨진 책임은 성실히 감당하되 그 결과는 하나님께 맡겼다"}, {"key": "c4", "text": "하나님에게서 멀어진 마음을 돌이켜 먼저 다가오시는 은혜에 응답했다"}], "s4heading": "묵상 한 줄", "memoHint": "오늘 내가 홀로 짊어지고 있는 가장 무거운 짐은 무엇이며, 그것을 어떻게 하나님께 맡기겠습니까?", "memoPlaceholder": "한 문장이면 충분합니다.", "s5heading": "오늘 실천 하나", "pills": [{"key": "act1", "label": "짐 내려놓기", "value": "가장 무거운 짐 하나를 적고 \"책임은 제가, 결과는 주님께\"라고 기도하며 맡기기"}, {"key": "act2", "label": "신실하심 기억", "value": "지금까지 하나님이 나를 업고 품어 오신 순간 세 가지를 적고 감사하기"}, {"key": "act3", "label": "자리 바로잡기", "value": "하나님의 자리에 올려 둔 것(돈·성공·인정)이 무엇인지 점검하고 내려놓기"}, {"key": "act4", "label": "쉼으로 나아가기", "value": "마태복음 11:28을 읽고 오늘 잠시 멈춰 주님 앞에서 쉬는 시간 갖기"}, {"key": "act5", "label": "말씀 암송", "value": "이사야 46:4를 외우며 백발이 되기까지 품으시는 하나님을 기억하기"}], "s6heading": "오늘의 기도", "prayers": [{"key": "p1", "tag": "감사", "text": "태에서부터 저를 업으시고 백발이 되기까지 품으시며, 공의에서 멀리 떠난 저에게 먼저 가까이 오셔서 구원을 베푸시는 신실하신 하나님께 감사드립니다."}, {"key": "p2", "tag": "회개", "text": "저를 지켜 줄 것이라 믿고 돈과 성공과 사람의 인정을 하나님의 자리에 올려 두며, 그것들을 지키느라 지치고 불안하게 살아온 것을 회개합니다."}, {"key": "p3", "tag": "간구", "text": "맡기신 책임은 성실히 감당하되 그 결과와 미래는 주님께 맡기게 하시고, 무거운 짐을 진 채 주님께 나아가 참된 쉼을 누리게 해 주십시오."}], "s7heading": "나의 기도제목", "pr1Label": "나를 위해", "pr1Placeholder": "한 줄", "pr2Label": "구역 · 이웃을 위해", "pr2Placeholder": "서로 기도해 드릴 수 있도록", "actWhoPlaceholder": "누구에게 · 언제 · 어떻게 (예: ○○에게 오늘 저녁 전화)", "footer": "항상 기뻐하라 · 쉬지 말고 기도하라 · 범사에 감사하라", "ui": {"bgmIdle": "🎵 묵상 음악 ", "bgmPlaying": "🎵 재생 중 ", "bgmTapToPlay": "🎵 눌러서 재생 ", "fontLabel": "글자", "copyBtn": "📋 나눔 복사", "shareBtn": "공유", "toastMusicFail": "음악 파일을 불러올 수 없습니다", "toastCopied": "복사됨! 카톡방에 붙여넣으세요", "toastLinkCopied": "링크 복사됨", "savedPrefix": "이 기기에 자동 저장됨 · ", "loadedPrev": "이전에 저장한 내용을 불러왔습니다", "shareText": "오늘 큐티 함께해요", "copyHeader": "나눔", "copyCheck": "점검", "copyAct": "실천", "copyPrayer": "기도", "copyPrayerReq": "기도제목", "copyMine": "나", "copyGroup": "구역"}}, "en": {"kicker": "Daily Bible QT", "date": "December 7, Monday", "ref": "Isaiah 46:1–13", "headline": "Are You Carrying Life's Burdens Alone,<br>or Entrusting Them to God?", "videoLabel": "Listen to Today's 10-Minute Message", "videoSub": "Daily Bible QT · Isaiah 46:1-13", "s1heading": "Today's Word", "verse": "\"Even to your old age I am he, and to gray hairs I will carry you.<br>I have made, and I will bear;<br>I will carry and will save.\"", "verseRef": "Isaiah 46:4", "s2heading": "5-Minute Summary", "cards": [{"title": "Introduction · When What Should Protect Me Becomes a Burden I Must Protect", "paragraphs": ["In chapter 45 we saw that God is Creator and Savior. God created us with a purpose, and only He can save us. Today's passage shows what kind of relationship this God has with us. Earlier we saw the contradiction of idolatry: people make idols to protect them, yet <mark>they themselves must protect and carry those idols around</mark>.", "Isn't this true of our lives today? We rely on money, yet we are anxious about losing it. We rely on success, yet we must constantly prove ourselves to maintain the image of a successful person. We rely on others' approval, yet we shape our lives to their expectations so we won't lose it. At some point we find ourselves living <mark>not to enjoy these things, but to guard them</mark>. This is a key mark of idolatry.", "But the true God is not one who exists only because humans hold Him up; He is <mark>the Creator who holds up human existence</mark>. Even more gratefully, His care rests not on temporary help but on steady faithfulness. So spiritual maturity is not becoming so strong that we no longer need God, but <mark>realizing more deeply that we cannot live without Him</mark>. Am I carrying things that cannot save me, or trusting the God who made me and carries me to the end?"], "points": ["Has what I rely on quietly become a heavy burden I must guard?"]}, {"title": "Verses 1–2 · Bel Bows Down, Nebo Stoops", "paragraphs": ["<mark>\"Bel bows down; Nebo stoops; their idols are on beasts and livestock; these things you carry are borne as burdens on weary beasts\"</mark> (v.1). Two of Babylon's chief gods appear. Bel refers to <mark>Marduk</mark>, worshiped as Babylon's highest god, and Nebo was a god associated with wisdom and writing. The Babylonians believed these gods protected their nation and determined its future.", "Yet these gods <mark>bow down and stoop</mark>. In 45:23 God declared that every knee would bow before Him; now Babylon's gods are bowing. Statues once carried in splendid religious processions are now described as heavy loads that exhaust even beasts of burden. The gods believed to decide Babylon's fate <mark>cannot even decide their own</mark>.", "<mark>\"They stoop; they bow down together; they cannot save the burden, but themselves go into captivity\"</mark> (v.2). How can something that cannot save itself save those who depend on it? Here is the contradiction of idolatry: <mark>what I believed would protect me ends up being a burden I must protect</mark>."], "points": ["Am I examining whether what I rely on can save me—or whether it's wearing me out?"]}, {"title": "Verses 3–4 · The God Who Carries Us from the Womb to Gray Hairs", "paragraphs": ["From verse 3, a completely different scene unfolds: <mark>\"Listen to me, O house of Jacob, all the remnant of the house of Israel, who have been borne by me from before your birth, carried from the womb\"</mark> (v.3). God says He has carried His people from the womb. Notably, the same Hebrew root, <i>'amas</i>, is used for <mark>loading</mark> idols onto animals in verse 1 and for God <mark>carrying</mark> His people in verse 3. <mark>Idols must be carried by creatures, but God is the One who carries His creatures.</mark>", "<mark>\"Even to your old age I am he, and to gray hairs I will carry you. I have made, and I will bear; I will carry and will save\"</mark> (v.4). God speaks of four actions: <mark>I have made, I will bear, I will carry, I will save.</mark> God is the subject of them all. Israel did not get this far by becoming strong on its own; it got here because God carried it. Human parents carry their children when young, but as years pass, children must care for their aging parents. Our relationship with God is not like that. <mark>We may grow old, but God does not; our strength may weaken, but God's does not.</mark>", "Of course, God carrying us does not mean He removes all suffering. Israel too experienced the suffering of exile. But God did not abandon His people in that suffering or give up His saving purpose. Spiritual maturity is not becoming strong enough not to rely on God, but <mark>realizing more deeply that we have lived by God's grace from the beginning until now</mark>. Before we ever held on to God, God was already holding on to us."], "points": ["Looking back on my life, can I see the hand of God that has carried me all along?"]}, {"title": "Verses 5–7 · The Incomparable God and the Idol That Cannot Move", "paragraphs": ["<mark>\"To whom will you liken me and make me equal, and compare me, that we may be alike?\"</mark> (v.5). Just before, God said He carries His people from the womb to gray hairs. This question does not mean God is merely a bit stronger than idols. God is the Creator, and idols are creatures made by humans. <mark>They differ at the root of their being, so comparison itself is impossible.</mark>", "<mark>\"Those who lavish gold from the purse, and weigh out silver in the scales, hire a goldsmith, and he makes it into a god; then they fall down and worship! They lift it to their shoulders, they carry it, they set it in its place, and it stands there; it cannot move from its place. If one cries to it, it does not answer or save him from his trouble\"</mark> (vv.6–7). Making an idol requires human wealth, and moving it requires human labor. Yet when humans need salvation, <mark>it can do nothing</mark>.", "The wealth, abilities, work, and relationships God gives are gifts to enjoy with thanks. But what happens when we assign those gifts a role only God can fill? If money must fully secure my future, if my children's success must determine my happiness, if people's approval must prove my worth, then we must constantly wear ourselves out guarding them. <mark>God's gifts end up becoming heavy burdens.</mark> The problem is not only what we have, but where we place it. When we put something else in God's place, it does not hold us up; it becomes a burden we must keep carrying."], "points": ["Am I assigning God's gifts a role that only God Himself can fill?"]}, {"title": "Verses 8–11 · Remember the Former Things—My Counsel Shall Stand", "paragraphs": ["<mark>\"Remember this and stand firm, recall it to mind, you transgressors, remember the former things of old; for I am God, and there is no other\"</mark> (vv.8–9). Israel was not a people who had never experienced God's salvation. They had experienced the exodus and God's guidance in the wilderness. Yet before Babylon's mighty power they could not trust His promise of salvation. So God commands them to <mark>remember what He did in the past</mark>.", "In 43:18 He said, 'Remember not the former things,' yet in 46:9, 'Remember the former things of old.' Is this a contradiction? Chapter 43 means <mark>don't limit God's new work to past methods</mark>; today's passage means <mark>remember God's faithfulness shown in the past</mark>. <mark>God's ways of working may change, but His character does not.</mark> When our faith wavers we often ask for new evidence or miracles, but God first leads us to remember who He has been to us until now.", "<mark>\"declaring the end from the beginning… saying, 'My counsel shall stand, and I will accomplish all my purpose'\"</mark> (v.10). <mark>\"calling a bird of prey from the east, the man of my counsel from a far country. I have spoken, and I will bring it to pass; I have purposed, and I will do it\"</mark> (v.11). The 'bird of prey' refers in context to the foreign king Cyrus. It may have differed from the way Israel expected, but God accomplishes His saving plan through him. Compare verses 7 and 11: in verse 7, the idol cannot answer however much one cries to it; in verse 11, God declares that <mark>He Himself will bring about what He has spoken</mark>. Relying on God is not believing everything will go my way, but believing that in every situation God will accomplish His righteous purpose."], "points": ["When my faith wavers, do I remember God's faithfulness so far before asking for a new miracle?"]}, {"title": "Verses 12–13 · Salvation That Draws Near to a People Far Away", "paragraphs": ["The last two verses hold a striking contrast. <mark>\"Listen to me, you stubborn of heart, you who are far from righteousness\"</mark> (v.12). God calls Israel stubborn of heart and far from righteousness.", "Yet in verse 13 He says, <mark>\"I bring near my righteousness; it is not far off, and my salvation will not delay; I will put salvation in Zion, for Israel my glory.\"</mark> <mark>Humans have gone far from God's righteousness, but God brings His righteousness near.</mark> God does not save Israel because Israel was faithful, but because He is faithful to His promise.", "That does not mean repentance and faith are unnecessary. God calls the stubborn people, <mark>\"Listen to me.\"</mark> He invites them to respond in faith to the grace that comes to them first. That is why God sent Jesus Christ into the world, promising through that salvation to restore Zion and reveal His glory. We can trust God to the end not because our faithfulness is complete, but because <mark>the God who first held us is faithful to the end</mark>."], "points": ["Having drifted from God, am I responding to the grace that draws near to me first?"]}, {"title": "Application · Carry Your Responsibilities Faithfully; Entrust Outcomes and the Future to God", "paragraphs": ["In Matthew 11, Jesus said, <mark>\"Come to me, all who labor and are heavy laden, and I will give you rest\"</mark> (Matthew 11:28). In today's passage, idols became heavy burdens for people. But Jesus invites people weighed down with burdens to come to Him. What's more, Jesus Himself bore on the cross our most fundamental burden: <mark>the problem of sin</mark>.", "Jesus did not come because we were qualified to draw near to God. <mark>While we were still sinners</mark> (Romans 5:8), Jesus came to us first. This is the gospel and God's faithfulness. How then should we who believe in Jesus live today? <mark>Let go of the idea that your life holds together only if you guard everything.</mark> As parents we must love and raise our children, but we cannot control their entire future. We must faithfully carry out the work entrusted to us at work and church, but we are not responsible for every outcome.", "Relying on God is not abandoning responsibility. It is <mark>faithfully carrying the responsibilities He has given while entrusting the outcomes and future to the faithful God</mark>. What is the heaviest burden you are carrying today? Are you living in fear that if you lose it, your life will collapse? Take a moment to meditate on God's faithfulness in carrying and guiding you until now.", "<mark>Our bodies may grow old, but the power of the God who carries us does not. Our faith may waver, but God's faithfulness does not change.</mark> True faith is not becoming strong enough to bear every burden, but entrusting our lives to the God who carries us to the end. May today be a blessed day of remembering the faithfulness of the God who first held us and carries us to the end, and relying on Him in every circumstance."], "points": ["Over my heaviest burden today, I will carry my responsibilities faithfully and entrust the outcome to God."]}], "s3heading": "Check Myself Today", "checks": [{"key": "c1", "text": "I examined whether I'm living anxiously to guard money, success, or approval."}, {"key": "c2", "text": "I remembered with thanks God's faithfulness in carrying me until now."}, {"key": "c3", "text": "I carried my responsibilities faithfully but entrusted the outcomes to God."}, {"key": "c4", "text": "I turned my drifting heart back and responded to the grace that comes to me first."}], "s4heading": "One-Line Reflection", "memoHint": "What is the heaviest burden I'm carrying alone today, and how will I entrust it to God?", "memoPlaceholder": "One sentence is enough.", "s5heading": "One Action Today", "pills": [{"key": "act1", "label": "Lay Down a Burden", "value": "Write down your heaviest burden and entrust it, praying, \"The responsibility is mine; the outcome is Yours, Lord\""}, {"key": "act2", "label": "Remember His Faithfulness", "value": "Write down three moments when God carried you, and give thanks"}, {"key": "act3", "label": "Set Things in Their Place", "value": "Check what you've put in God's place (money, success, approval) and lay it down"}, {"key": "act4", "label": "Come to Rest", "value": "Read Matthew 11:28 and take time today to pause and rest before the Lord"}, {"key": "act5", "label": "Memorize the Word", "value": "Memorize Isaiah 46:4 and remember the God who carries you to gray hairs"}], "s6heading": "Today's Prayer", "prayers": [{"key": "p1", "tag": "Thanks", "text": "Thank You, faithful God, for carrying me from the womb and to gray hairs, and for drawing near first to bring salvation to me when I was far from righteousness."}, {"key": "p2", "tag": "Repent", "text": "I repent of putting money, success, and people's approval in Your place, believing they would protect me, and of living weary and anxious trying to guard them."}, {"key": "p3", "tag": "Ask", "text": "Help me faithfully carry the responsibilities You've given while entrusting the outcomes and future to You, and let me come to You with my heavy burdens and find true rest."}], "s7heading": "My Prayer Requests", "pr1Label": "For myself", "pr1Placeholder": "One line", "pr2Label": "For my group · neighbors", "pr2Placeholder": "So we can pray for one another", "actWhoPlaceholder": "To whom · when · how (e.g., call ○○ this evening)", "footer": "Rejoice always · Pray without ceasing · Give thanks in all circumstances", "ui": {"bgmIdle": "🎵 Reflection Music ", "bgmPlaying": "🎵 Playing ", "bgmTapToPlay": "🎵 Tap to play ", "fontLabel": "Text", "copyBtn": "📋 Copy to Share", "shareBtn": "Share", "toastMusicFail": "Couldn't load the music file", "toastCopied": "Copied! Paste it in your group chat", "toastLinkCopied": "Link copied", "savedPrefix": "Auto-saved on this device · ", "loadedPrev": "Loaded your previous entry", "shareText": "Join today's QT with me", "copyHeader": "QT share", "copyCheck": "Checked", "copyAct": "Action", "copyPrayer": "Prayer", "copyPrayerReq": "Prayer requests", "copyMine": "Me", "copyGroup": "Group"}}, "tl": {"kicker": "Daily Bible QT", "date": "Disyembre 7, Lunes", "ref": "Isaias 46:1–13", "headline": "Pinapasan Mo ba nang Mag-isa ang mga Pasanin sa Buhay,<br>o Ipinagkakatiwala Mo sa Diyos?", "videoLabel": "Pakinggan ang 10-Minutong Mensahe Ngayon", "videoSub": "Daily Bible QT · Isaias 46:1-13", "s1heading": "Salita Ngayon", "verse": "\"Hanggang sa inyong katandaan ay Ako nga, at hanggang sa pag-uban ay papasanin Ko kayo.<br>Ako ang gumawa, at Ako ang magdadala;<br>Ako ang papasan at magliligtas.\"", "verseRef": "Isaias 46:4", "s2heading": "5 Minutong Buod", "cards": [{"title": "Panimula · Kapag ang Dapat Mag-ingat sa Akin ay Naging Pasaning Dapat Kong Ingatan", "paragraphs": ["Sa kabanata 45, nakita natin na ang Diyos ay Manlilikha at Tagapagligtas. Nilikha tayo ng Diyos na may layunin, at Siya lamang ang makapagliligtas sa atin. Ipinapakita ng talata ngayon kung anong uri ng relasyon mayroon ang Diyos na ito sa atin. Kanina ay nakita natin ang kontradiksyon ng pagsamba sa diyus-diyusan: gumagawa ang tao ng mga diyus-diyusan upang ingatan sila, ngunit <mark>sila mismo ang dapat mag-ingat at magpasan sa mga diyus-diyusang iyon</mark>.", "Hindi ba't ganito rin sa ating buhay ngayon? Umaasa tayo sa pera, ngunit nababalisa tayong mawala ito. Umaasa tayo sa tagumpay, ngunit kailangan nating patuloy na patunayan ang sarili upang mapanatili ang larawan ng isang matagumpay na tao. Umaasa tayo sa pagsang-ayon ng iba, ngunit iniaangkop natin ang ating buhay sa kanilang inaasahan upang hindi ito mawala. Sa isang punto, natatagpuan natin ang ating sarili na namumuhay <mark>hindi upang tamasahin ang mga bagay na ito, kundi upang bantayan ang mga ito</mark>. Ito ay isang pangunahing tanda ng pagsamba sa diyus-diyusan.", "Ngunit ang tunay na Diyos ay hindi umiiral lamang dahil inaalalayan Siya ng tao; Siya <mark>ang Manlilikhang umaalalay sa pag-iral ng tao</mark>. Lalo pang nakapagpapasalamat, ang Kanyang pag-aalaga ay nakasalalay hindi sa pansamantalang tulong kundi sa patuloy na katapatan. Kaya ang espirituwal na pagkahinog ay hindi ang pagiging napakalakas upang hindi na kailanganin ang Diyos, kundi <mark>ang mas malalim na pagkatanto na hindi tayo mabubuhay nang wala Siya</mark>. Pinapasan ko ba ang mga bagay na hindi makapagliligtas sa akin, o nagtitiwala ako sa Diyos na gumawa sa akin at pumapasan sa akin hanggang wakas?"], "points": ["Ang inaasahan ko ba ay tahimik na naging mabigat na pasaning dapat kong bantayan?"]}, {"title": "Talata 1–2 · Yumuyukod si Bel, Nakayuko si Nebo", "paragraphs": ["<mark>\"Yumuyukod si Bel; nakayuko si Nebo; ang kanilang mga diyus-diyusan ay nasa mga hayop at alagang hayop; ang mga bagay na ito na inyong pinapasan ay dinadala bilang pasanin ng mga pagod na hayop\"</mark> (t.1). Lumitaw ang dalawa sa pangunahing diyos ng Babilonia. Si Bel ay tumutukoy kay <mark>Marduk</mark>, na sinasamba bilang pinakamataas na diyos ng Babilonia, at si Nebo ay diyos na nauugnay sa karunungan at pagsulat. Naniniwala ang mga taga-Babilonia na iniingatan ng mga diyos na ito ang kanilang bansa at itinatakda ang kinabukasan nito.", "Gayunman, ang mga diyos na ito ay <mark>yumuyukod at nakayuko</mark>. Sa 45:23, ipinahayag ng Diyos na ang bawat tuhod ay luluhod sa harap Niya; ngayon ay yumuyukod na ang mga diyos ng Babilonia. Ang mga rebultong dating dinadala sa magagarang relihiyosong prusisyon ay inilalarawan na ngayon bilang mabibigat na kargang nagpapagod kahit sa mga hayop na pasanin. Ang mga diyos na pinaniniwalaang nagtatakda ng kapalaran ng Babilonia ay <mark>hindi man lang maitakda ang sarili nilang kapalaran</mark>.", "<mark>\"Sila'y nakayuko; sila'y sama-samang yumuyukod; hindi nila mailigtas ang pasanin, kundi sila mismo ay nabibihag\"</mark> (t.2). Paano maililigtas ng isang bagay na hindi makapagligtas sa sarili ang mga umaasa rito? Narito ang kontradiksyon ng pagsamba sa diyus-diyusan: <mark>ang inakala kong mag-iingat sa akin ay nauuwi sa pagiging pasaning dapat kong ingatan</mark>."], "points": ["Sinusuri ko ba kung ang inaasahan ko ay makapagliligtas sa akin—o pinapagod ako nito?"]}, {"title": "Talata 3–4 · Ang Diyos na Pumapasan sa Atin mula sa Sinapupunan hanggang sa Pag-uban", "paragraphs": ["Mula sa talata 3, isang ganap na naiibang tagpo ang lumalabas: <mark>\"Makinig kayo sa Akin, O sambahayan ni Jacob, ang lahat ng nalabi sa sambahayan ng Israel, na pinasan Ko bago pa kayo isinilang, dinala mula sa sinapupunan\"</mark> (t.3). Sinasabi ng Diyos na pinasan Niya ang Kanyang bayan mula sa sinapupunan. Kapansin-pansin, iisang ugat na Hebreo, <i>'amas</i>, ang ginamit sa <mark>pagkarga</mark> ng mga diyus-diyusan sa mga hayop sa talata 1 at sa <mark>pagpasan</mark> ng Diyos sa Kanyang bayan sa talata 3. <mark>Ang mga diyus-diyusan ay dapat pasanin ng mga nilikha, ngunit ang Diyos ang pumapasan sa Kanyang mga nilikha.</mark>", "<mark>\"Hanggang sa inyong katandaan ay Ako nga, at hanggang sa pag-uban ay papasanin Ko kayo. Ako ang gumawa, at Ako ang magdadala; Ako ang papasan at magliligtas\"</mark> (t.4). Apat na gawa ang binabanggit ng Diyos: <mark>Ako ang gumawa, Ako ang magdadala, Ako ang papasan, Ako ang magliligtas.</mark> Ang Diyos ang paksa ng lahat ng ito. Hindi nakarating ang Israel hanggang dito dahil lumakas ito sa sarili; nakarating ito dahil pinasan ito ng Diyos. Pinapasan ng mga magulang ang kanilang mga anak kapag bata pa, ngunit sa paglipas ng panahon, ang mga anak naman ang dapat mag-alaga sa kanilang tumatandang magulang. Hindi ganoon ang relasyon natin sa Diyos. <mark>Maaari tayong tumanda, ngunit hindi tumatanda ang Diyos; maaaring humina ang ating lakas, ngunit hindi humihina ang sa Diyos.</mark>", "Siyempre, ang pagpasan sa atin ng Diyos ay hindi nangangahulugang inaalis Niya ang lahat ng paghihirap. Ang Israel din ay dumanas ng paghihirap ng pagkabihag. Ngunit hindi pinabayaan ng Diyos ang Kanyang bayan sa paghihirap na iyon o isinuko ang Kanyang layunin ng kaligtasan. Ang espirituwal na pagkahinog ay hindi ang pagiging napakalakas upang hindi na umasa sa Diyos, kundi <mark>ang mas malalim na pagkatanto na nabuhay tayo sa biyaya ng Diyos mula sa simula hanggang ngayon</mark>. Bago pa natin hinawakan ang Diyos, hawak na Niya tayo."], "points": ["Sa pagbabalik-tanaw sa aking buhay, nakikita ko ba ang kamay ng Diyos na pumapasan sa akin sa lahat ng panahon?"]}, {"title": "Talata 5–7 · Ang Walang Kapantay na Diyos at ang Diyus-diyusang Hindi Makagalaw", "paragraphs": ["<mark>\"Kanino ninyo Ako ihahambing at ipapantay, at itutulad, upang kami'y magkapareho?\"</mark> (t.5). Kanina lamang, sinabi ng Diyos na pinapasan Niya ang Kanyang bayan mula sa sinapupunan hanggang sa pag-uban. Hindi nangangahulugan ang tanong na ito na ang Diyos ay mas malakas lamang nang kaunti kaysa sa mga diyus-diyusan. Ang Diyos ay ang Manlilikha, at ang mga diyus-diyusan ay mga nilikhang gawa ng tao. <mark>Magkaiba sila sa mismong ugat ng kanilang pag-iral, kaya imposible ang paghahambing.</mark>", "<mark>\"Ang mga nagbubuhos ng ginto mula sa supot, at tumitimbang ng pilak sa timbangan, ay umuupa ng panday-ginto, at ginagawa niya itong diyos; pagkatapos ay nagpapatirapa sila at sumasamba! Itinataas nila ito sa kanilang balikat, pinapasan nila ito, inilalagay nila ito sa kanyang lugar, at doon ito nakatayo; hindi ito makaalis sa kanyang lugar. Kung may dumaing dito, hindi ito sumasagot o nagliligtas sa kanya mula sa kanyang kagipitan\"</mark> (t.6–7). Ang paggawa ng diyus-diyusan ay nangangailangan ng kayamanan ng tao, at ang paglilipat dito ay nangangailangan ng paggawa ng tao. Gayunman, kapag kailangan ng tao ang kaligtasan, <mark>wala itong magagawa</mark>.", "Ang kayamanan, kakayahan, trabaho, at mga relasyong ibinibigay ng Diyos ay mga kaloob na dapat tamasahin nang may pasasalamat. Ngunit ano ang mangyayari kapag ibinigay natin sa mga kaloob na iyon ang papel na ang Diyos lamang ang makagagampan? Kung dapat ganap na tiyakin ng pera ang aking kinabukasan, kung dapat itakda ng tagumpay ng aking mga anak ang aking kaligayahan, kung dapat patunayan ng pagsang-ayon ng tao ang aking halaga, kung gayon ay dapat nating patuloy na pagurin ang ating sarili sa pagbabantay sa mga ito. <mark>Ang mga kaloob ng Diyos ay nauuwi sa pagiging mabibigat na pasanin.</mark> Ang problema ay hindi lamang kung ano ang mayroon tayo, kundi kung saan natin ito inilalagay. Kapag inilagay natin ang iba sa lugar ng Diyos, hindi tayo nito inaalalayan; nagiging pasanin itong dapat nating patuloy na dalhin."], "points": ["Ibinibigay ko ba sa mga kaloob ng Diyos ang papel na ang Diyos lamang Mismo ang makagagampan?"]}, {"title": "Talata 8–11 · Alalahanin ang mga Naunang Bagay—Mananatili ang Aking Payo", "paragraphs": ["<mark>\"Alalahanin ninyo ito at tumayo nang matatag, isaisip ninyo ito, kayong mga suwail, alalahanin ninyo ang mga naunang bagay noong una; sapagkat Ako ang Diyos, at wala nang iba\"</mark> (t.8–9). Ang Israel ay hindi bayang hindi pa nakaranas ng kaligtasan ng Diyos. Naranasan nila ang exodo at ang paggabay ng Diyos sa ilang. Gayunman, sa harap ng makapangyarihang kapangyarihan ng Babilonia, hindi sila makapagtiwala sa Kanyang pangako ng kaligtasan. Kaya iniuutos ng Diyos na <mark>alalahanin nila ang Kanyang ginawa noon</mark>.", "Sa 43:18 ay sinabi Niya, 'Huwag na ninyong alalahanin ang mga naunang bagay,' ngunit sa 46:9, 'Alalahanin ninyo ang mga naunang bagay noong una.' Kontradiksyon ba ito? Ang kabanata 43 ay nangangahulugang <mark>huwag limitahan ang bagong gawa ng Diyos sa mga dating paraan</mark>; ang talata ngayon ay nangangahulugang <mark>alalahanin ang katapatan ng Diyos na ipinakita noon</mark>. <mark>Maaaring magbago ang mga paraan ng pagkilos ng Diyos, ngunit hindi nagbabago ang Kanyang pagkatao.</mark> Kapag umuuga ang ating pananampalataya, madalas tayong humihingi ng bagong patunay o himala, ngunit inaakay muna tayo ng Diyos na alalahanin kung sino Siya sa atin hanggang ngayon.", "<mark>\"ipinahahayag ang wakas mula sa simula… na sinasabi, 'Mananatili ang Aking payo, at isasakatuparan Ko ang lahat ng Aking layunin'\"</mark> (t.10). <mark>\"tumatawag ng ibong mandaragit mula sa silangan, ang tao ng Aking payo mula sa malayong lupain. Nagsalita Ako, at isasakatuparan Ko ito; nilayon Ko, at gagawin Ko ito\"</mark> (t.11). Ang 'ibong mandaragit' ay tumutukoy, ayon sa konteksto, sa dayuhang haring si Ciro. Maaaring iba ito sa inaasahan ng Israel, ngunit isinasakatuparan ng Diyos ang Kanyang plano ng kaligtasan sa pamamagitan niya. Ihambing ang talata 7 at 11: sa talata 7, hindi makasagot ang diyus-diyusan gaano man ito daingan; sa talata 11, ipinahahayag ng Diyos na <mark>Siya Mismo ang magsasakatuparan ng Kanyang sinabi</mark>. Ang pag-asa sa Diyos ay hindi paniniwalang mangyayari ang lahat ayon sa gusto ko, kundi paniniwalang sa bawat kalagayan ay isasakatuparan ng Diyos ang Kanyang matuwid na layunin."], "points": ["Kapag umuuga ang aking pananampalataya, inaalala ko ba ang katapatan ng Diyos hanggang ngayon bago humingi ng bagong himala?"]}, {"title": "Talata 12–13 · Kaligtasang Lumalapit sa Bayang Malayo", "paragraphs": ["May kapansin-pansing pagkakaiba ang huling dalawang talata. <mark>\"Makinig kayo sa Akin, kayong matitigas ang puso, kayong malayo sa katuwiran\"</mark> (t.12). Tinatawag ng Diyos ang Israel na matigas ang puso at malayo sa katuwiran.", "Gayunman, sa talata 13 ay sinasabi Niya, <mark>\"Inilalapit Ko ang Aking katuwiran; hindi ito malayo, at ang Aking kaligtasan ay hindi maaantala; ilalagay Ko ang kaligtasan sa Zion, para sa Israel na Aking kaluwalhatian.\"</mark> <mark>Lumayo ang tao sa katuwiran ng Diyos, ngunit inilalapit ng Diyos ang Kanyang katuwiran.</mark> Hindi inililigtas ng Diyos ang Israel dahil tapat ang Israel, kundi dahil tapat Siya sa Kanyang pangako.", "Hindi ito nangangahulugang hindi na kailangan ang pagsisisi at pananampalataya. Tinatawag ng Diyos ang matitigas na bayan, <mark>\"Makinig kayo sa Akin.\"</mark> Inaanyayahan Niya silang tumugon sa pananampalataya sa biyayang unang lumalapit sa kanila. Kaya isinugo ng Diyos si Jesu-Cristo sa mundo, nangangakong sa pamamagitan ng kaligtasang iyon ay ibabalik Niya ang Zion at ihahayag ang Kanyang kaluwalhatian. Makapagtitiwala tayo sa Diyos hanggang wakas hindi dahil ganap ang ating katapatan, kundi dahil <mark>ang Diyos na unang humawak sa atin ay tapat hanggang wakas</mark>."], "points": ["Bilang lumayo sa Diyos, tumutugon ba ako sa biyayang unang lumalapit sa akin?"]}, {"title": "Pagsasabuhay · Pasanin nang Tapat ang Iyong mga Pananagutan; Ipagkatiwala sa Diyos ang Kalalabasan at Kinabukasan", "paragraphs": ["Sa Mateo 11, sinabi ni Jesus, <mark>\"Lumapit kayo sa Akin, kayong lahat na nahihirapan at nabibigatan, at bibigyan Ko kayo ng kapahingahan\"</mark> (Mateo 11:28). Sa talata ngayon, naging mabibigat na pasanin ng tao ang mga diyus-diyusan. Ngunit inaanyayahan ni Jesus ang mga taong nabibigatan sa pasanin na lumapit sa Kanya. Higit pa rito, pinasan Mismo ni Jesus sa krus ang ating pinakapangunahing pasanin: <mark>ang problema ng kasalanan</mark>.", "Hindi dumating si Jesus dahil tayo'y karapat-dapat na lumapit sa Diyos. <mark>Noong tayo'y mga makasalanan pa</mark> (Roma 5:8), si Jesus ang unang lumapit sa atin. Ito ang ebanghelyo at ang katapatan ng Diyos. Paano kung gayon dapat mamuhay ngayon tayong mga naniniwala kay Jesus? <mark>Bitawan ang ideyang mananatiling buo ang iyong buhay kung babantayan mo lamang ang lahat.</mark> Bilang mga magulang, dapat nating mahalin at palakihin ang ating mga anak, ngunit hindi natin makokontrol ang kanilang buong kinabukasan. Dapat nating tapat na gampanan ang gawaing ipinagkatiwala sa atin sa trabaho at iglesya, ngunit hindi tayo ang mananagot sa bawat kalalabasan.", "Ang pag-asa sa Diyos ay hindi pagtalikod sa pananagutan. Ito ay <mark>tapat na pagpasan sa mga pananagutang ibinigay Niya habang ipinagkakatiwala ang kalalabasan at kinabukasan sa tapat na Diyos</mark>. Ano ang pinakamabigat na pasaning dala mo ngayon? Namumuhay ka ba sa takot na kapag nawala ito, guguho ang iyong buhay? Maglaan ng sandali upang pagnilayan ang katapatan ng Diyos sa pagpasan at paggabay sa iyo hanggang ngayon.", "<mark>Maaaring tumanda ang ating katawan, ngunit hindi tumatanda ang kapangyarihan ng Diyos na pumapasan sa atin. Maaaring umuga ang ating pananampalataya, ngunit hindi nagbabago ang katapatan ng Diyos.</mark> Ang tunay na pananampalataya ay hindi ang pagiging sapat na malakas upang pasanin ang bawat pasanin, kundi ang pagkakatiwala ng ating buhay sa Diyos na pumapasan sa atin hanggang wakas. Maging pinagpalang araw nawa ito ng pag-alala sa katapatan ng Diyos na unang humawak sa atin at pumapasan sa atin hanggang wakas, at pag-asa sa Kanya sa bawat kalagayan."], "points": ["Sa aking pinakamabigat na pasanin ngayon, tapat kong pasasanin ang aking mga pananagutan at ipagkakatiwala sa Diyos ang kalalabasan."]}], "s3heading": "Suriin Ko ang Sarili Ngayon", "checks": [{"key": "c1", "text": "Sinuri ko kung namumuhay ako nang balisa upang bantayan ang pera, tagumpay, o pagsang-ayon."}, {"key": "c2", "text": "Naalala ko nang may pasasalamat ang katapatan ng Diyos sa pagpasan sa akin hanggang ngayon."}, {"key": "c3", "text": "Tapat kong pinasan ang aking mga pananagutan ngunit ipinagkatiwala ko sa Diyos ang kalalabasan."}, {"key": "c4", "text": "Ibinalik ko ang aking lumayong puso at tumugon sa biyayang unang lumalapit sa akin."}], "s4heading": "Isang-Linyang Pagninilay", "memoHint": "Ano ang pinakamabigat na pasaning dala ko nang mag-isa ngayon, at paano ko ito ipagkakatiwala sa Diyos?", "memoPlaceholder": "Sapat na ang isang pangungusap.", "s5heading": "Isang Gawain Ngayon", "pills": [{"key": "act1", "label": "Ibaba ang Pasanin", "value": "Isulat ang iyong pinakamabigat na pasanin at ipagkatiwala ito, nananalangin, \"Akin ang pananagutan; Iyo ang kalalabasan, Panginoon\""}, {"key": "act2", "label": "Alalahanin ang Katapatan", "value": "Isulat ang tatlong sandali kung kailan ka pinasan ng Diyos, at magpasalamat"}, {"key": "act3", "label": "Ilagay sa Tamang Lugar", "value": "Suriin kung ano ang inilagay mo sa lugar ng Diyos (pera, tagumpay, pagsang-ayon) at ibaba ito"}, {"key": "act4", "label": "Lumapit sa Kapahingahan", "value": "Basahin ang Mateo 11:28 at maglaan ng oras ngayon upang huminto at magpahinga sa harap ng Panginoon"}, {"key": "act5", "label": "Isaulo ang Salita", "value": "Isaulo ang Isaias 46:4 at alalahanin ang Diyos na pumapasan sa iyo hanggang sa pag-uban"}], "s6heading": "Panalangin Ngayon", "prayers": [{"key": "p1", "tag": "Pasasalamat", "text": "Salamat, tapat na Diyos, sa pagpasan sa akin mula sa sinapupunan at hanggang sa pag-uban, at sa unang paglapit upang magdala ng kaligtasan sa akin noong ako'y malayo sa katuwiran."}, {"key": "p2", "tag": "Pagsisisi", "text": "Pinagsisisihan ko ang paglalagay ng pera, tagumpay, at pagsang-ayon ng tao sa Iyong lugar, sa paniniwalang iingatan nila ako, at ang pamumuhay nang pagod at balisa sa pagsisikap na bantayan sila."}, {"key": "p3", "tag": "Kahilingan", "text": "Tulungan Mo akong tapat na pasanin ang mga pananagutang ibinigay Mo habang ipinagkakatiwala sa Iyo ang kalalabasan at kinabukasan, at hayaan Mong lumapit ako sa Iyo dala ang aking mabibigat na pasanin at makasumpong ng tunay na kapahingahan."}], "s7heading": "Aking mga Kahilingan sa Panalangin", "pr1Label": "Para sa akin", "pr1Placeholder": "Isang linya", "pr2Label": "Para sa grupo · kapwa", "pr2Placeholder": "Upang makapanalangin tayo sa isa't isa", "actWhoPlaceholder": "Kanino · kailan · paano (hal., tawagan si ○○ ngayong gabi)", "footer": "Magalak kayong lagi · Manalangin kayong walang tigil · Magpasalamat kayo sa lahat ng bagay", "ui": {"bgmIdle": "🎵 Musika sa Pagninilay ", "bgmPlaying": "🎵 Tumutugtog ", "bgmTapToPlay": "🎵 Pindutin para tumugtog ", "fontLabel": "Font", "copyBtn": "📋 Kopyahin para Ibahagi", "shareBtn": "Ibahagi", "toastMusicFail": "Hindi ma-load ang music file", "toastCopied": "Nakopya! I-paste sa inyong group chat", "toastLinkCopied": "Nakopya ang link", "savedPrefix": "Awtomatikong na-save sa device na ito · ", "loadedPrev": "Na-load ang dati mong sagot", "shareText": "Sumali sa QT natin ngayon", "copyHeader": "QT sharing", "copyCheck": "Nasuri", "copyAct": "Gawain", "copyPrayer": "Panalangin", "copyPrayerReq": "Mga kahilingan", "copyMine": "Ako", "copyGroup": "Grupo"}}};
+const KEY='qt-2026-12-07';
+const LANGKEY='qt-lang';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+let LANG = ls.get(LANGKEY) || 'ko';
+
+// 글자 크기
+$$('.fs button').forEach(b=>b.onclick=()=>{document.documentElement.className=b.dataset.f;$$('.fs button').forEach(x=>x.classList.toggle('on',x===b));ls.set('qt-font',b.dataset.f)});
+const f=ls.get('qt-font');if(f!==null){document.documentElement.className=f;$$('.fs button').forEach(x=>x.classList.toggle('on',x.dataset.f===f))}
+
+// 배경음악
+const au=$('#audio'),bb=$('#bgm');au.volume=0.35;
+function bgmUI(on){bb.classList.toggle('on',on);$('#bgmLabel').textContent=on?CONTENT[LANG].ui.bgmPlaying:CONTENT[LANG].ui.bgmIdle}
+bb.onclick=async()=>{if(au.paused){try{await au.play();bgmUI(true);ls.set('qt-bgm','1')}catch(e){toast(CONTENT[LANG].ui.toastMusicFail)}}else{au.pause();bgmUI(false);ls.set('qt-bgm','0')}};
+au.onerror=()=>{bb.style.display='none'};
+
+// 영상 링크 없으면 숨김
+if($('#video').getAttribute('href')==='VIDEO_URL')$('#video').style.display='none';
+
+function actToggle(){$('#actDetail').classList.toggle('on',!!$('input[name=act]:checked'))}
+
+function state(){return{
+  c:$$('input[name=c]:checked').map(i=>i.value),
+  memo:$('#memo').value.trim(),
+  act:($('input[name=act]:checked')||{}).value||'', actWho:$('#actWho').value.trim(),
+  p:$$('input[name=p]:checked').map(i=>i.value),
+  pr1:$('#pr1').value.trim(), pr2:$('#pr2').value.trim()
+}}
+function save(){const s=state();ls.set(KEY,JSON.stringify(s));
+  $('#saved').textContent=CONTENT[LANG].ui.savedPrefix+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
+function load(){
+  const s=JSON.parse(ls.get(KEY)||'null');if(!s)return;
+  $$('input[name=c]').forEach(i=>i.checked=s.c.includes(i.value));
+  $('#memo').value=s.memo||'';if(s.act)($$('input[name=act]').find(i=>i.value===s.act)||{}).checked=true;
+  $('#actWho').value=s.actWho||'';$$('input[name=p]').forEach(i=>i.checked=(s.p||[]).includes(i.value));
+  $('#pr1').value=s.pr1||'';$('#pr2').value=s.pr2||'';
+  $('#saved').textContent=CONTENT[LANG].ui.loadedPrev}
+
+function bindDynamicEvents(){
+  document.removeEventListener('input',save);document.removeEventListener('change',changeHandler);
+  document.addEventListener('input',save);document.addEventListener('change',changeHandler);
+}
+function changeHandler(){actToggle();save()}
+
+function render(lang){
+  LANG = lang; ls.set(LANGKEY, lang);
+  const c = CONTENT[lang];
+  $$('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+
+  $('#dateEl').textContent = c.date;
+  $('#refEl').textContent = c.ref;
+  $('#headlineEl').innerHTML = c.headline;
+  $('#videoLabelEl').textContent = c.videoLabel;
+  $('#videoSubEl').textContent = c.videoSub;
+  $('#s1heading').textContent = c.s1heading;
+  $('#verseEl').innerHTML = c.verse;
+  $('#verseRefEl').textContent = c.verseRef;
+  $('#s2heading').textContent = c.s2heading;
+
+  $('#cardsContainer').innerHTML = c.cards.map(card=>{
+    const paras = card.paragraphs.map(p=>`<p>${p}</p>`).join('');
+    const points = (card.points||[]).map(p=>`<div class="point">${p}</div>`).join('');
+    return `<div class="card"><b class="t">${card.title}</b>${paras}${points}</div>`;
+  }).join('');
+
+  $('#s3heading').textContent = c.s3heading;
+  $('#checklistContainer').innerHTML = c.checks.map(ch=>
+    `<label class="chk"><input type="checkbox" name="c" value="${ch.key}"><span>${ch.text}</span></label>`
+  ).join('');
+
+  $('#s4heading').textContent = c.s4heading;
+  $('#memoHintEl').textContent = c.memoHint;
+  $('#memo').placeholder = c.memoPlaceholder;
+
+  $('#s5heading').textContent = c.s5heading;
+  $('#pillsContainer').innerHTML = c.pills.map(p=>
+    `<label><input type="radio" name="act" value="${p.key}">${p.label}</label>`
+  ).join('');
+  $('#actWho').placeholder = c.actWhoPlaceholder;
+
+  $('#s6heading').textContent = c.s6heading;
+  $('#prayerContainer').innerHTML = c.prayers.map(p=>
+    `<label class="chk"><input type="checkbox" name="p" value="${p.key}"><span><em class="tag">${p.tag}</em>${p.text}</span></label>`
+  ).join('');
+
+  $('#s7heading').textContent = c.s7heading;
+  $('#pr1LabelEl').textContent = c.pr1Label; $('#pr1').placeholder = c.pr1Placeholder;
+  $('#pr2LabelEl').textContent = c.pr2Label; $('#pr2').placeholder = c.pr2Placeholder;
+
+  $('#footerEl').textContent = c.footer;
+
+  $('#fontLabel').textContent = c.ui.fontLabel;
+  $('#copy').textContent = c.ui.copyBtn;
+  $('#share').textContent = c.ui.shareBtn;
+  bgmUI(!au.paused);
+
+  bindDynamicEvents();
+  load();
+  actToggle();
+}
+
+$$('#langsw button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+
+render(LANG);
+
+$('#copy').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const s=state();
+  const checkMap={}; c.checks.forEach(ch=>checkMap[ch.key]=ch.text);
+  const actMap={}; c.pills.forEach(p=>actMap[p.key]=p.label);
+  const prayerMap={}; c.prayers.forEach(p=>prayerMap[p.key]=p.tag);
+  const L=[`📖 ${c.date} ${c.ref} ${c.ui.copyHeader}`,`✅ ${c.ui.copyCheck} ${s.c.length}/${c.checks.length}`];
+  if(s.memo)L.push(`💭 ${s.memo}`);
+  if(s.act)L.push(`🙏 ${c.ui.copyAct}: ${actMap[s.act]||s.act}`+(s.actWho?` — ${s.actWho}`:''));
+  if(s.p.length)L.push(`🕯 ${c.ui.copyPrayer}: ${s.p.map(k=>prayerMap[k]||k).join('·')}`);
+  if(s.pr1||s.pr2)L.push(`🕊 ${c.ui.copyPrayerReq}`+(s.pr1?`\n  ${c.ui.copyMine} — ${s.pr1}`:'')+(s.pr2?`\n  ${c.ui.copyGroup} — ${s.pr2}`:''));
+  const txt=L.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(c.ui.toastCopied)}catch(e){prompt('',txt)}
+};
+$('#share').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const d={title:document.title,text:c.ui.shareText,url:location.href};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);toast(c.ui.toastLinkCopied)}catch(e){prompt('',location.href)}}
+};
+</script>
+
+</body>
+</html>
