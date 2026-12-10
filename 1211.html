@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>만나 큐티</title>
+<meta property="og:title" content="12/11(금) 큐티 · 이사야 49:1–13">
+<meta property="og:description" content="우리의 능력으로 해결할 수 없는 문제, 왜 예수님이 필요한가?">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3eee5; --ink0:#1f1a14; --gold:#c9a25a; --ink:#2b241c; --ink2:#6b5f4e; --line:#d9cfbc;
+    --sun:#c8772a; --sun2:#f0b26a; --card:#fffaf0; --sky:#3f6d8e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:clamp(15px,4.1vw,18px)}
+  html.f1{font-size:clamp(13.5px,3.6vw,16px)} html.f3{font-size:clamp(17px,4.8vw,21px)}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;
+    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 3px)}
+  .wrap{max-width:560px;margin:0 auto;padding:.8rem 1.1rem 4rem}
+  h1,h2,blockquote.key{font-family:'Gowun Batang',serif}
+
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem .6rem;font-size:.8rem;color:var(--ink2);padding:0 .1rem}
+  .topRight{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+  .bgm{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+  .bgm.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+  .bgm.on .bar{display:inline-flex;gap:2px;align-items:flex-end;height:.8rem}
+  .bgm .bar{display:none}
+  .bgm .bar i{width:2px;background:#fff;animation:eq .8s ease-in-out infinite}
+  .bgm .bar i:nth-child(2){animation-delay:.2s}.bgm .bar i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+  .langsw{display:inline-flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.15rem}
+  .langsw button{font:inherit;font-size:.8rem;background:transparent;border:0;border-radius:999px;padding:.2rem .55rem;color:var(--ink2);cursor:pointer;line-height:1.3}
+  .langsw button.on{background:var(--sun);color:#fff}
+  .fs button{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.15rem .55rem;margin-left:.25rem;color:var(--ink2);cursor:pointer}
+  .fs button.on{background:var(--sun);color:#fff;border-color:var(--sun)}
+  .fs b:nth-child(2){font-size:.75rem}.fs b:nth-child(3){font-size:.95rem}.fs b:nth-child(4){font-size:1.15rem}
+
+  header{position:relative;margin:.9rem -1.1rem 0;padding:5.5rem 1.4rem 1.6rem;text-align:left;color:#f5efe3;
+    background:#3a2d21 url(header.jpg) center 22%/cover no-repeat;border-radius:0 0 26px 26px;overflow:hidden;min-height:17rem;display:flex;flex-direction:column;justify-content:flex-end}
+  header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,12,0) 0%,rgba(25,18,12,.05) 35%,rgba(35,24,14,.55) 70%,rgba(35,24,14,.82) 100%)}
+  header>*{position:relative}
+  .kicker{font-size:.7rem;letter-spacing:.28em;color:#f3d79a;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;align-items:center;gap:.6rem}
+  .kicker::before{content:'';width:1.4rem;height:1px;background:#f3d79a;opacity:.9}
+  .date{font-size:.85rem;margin-top:.45rem;color:#efe6d6;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .ref{display:inline-block;margin:.6rem 0 0;padding:.2rem .8rem;border:1px solid rgba(243,215,154,.65);border-radius:999px;font-size:.8rem;color:#f3d79a;background:rgba(25,18,12,.45);backdrop-filter:blur(3px)}
+  h1{font-size:1.55rem;line-height:1.4;margin:.8rem 0 0;font-weight:700;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.4)}
+  h1::after{display:none}
+
+  .name{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1rem;margin-top:1.2rem}
+  .name label{font-size:.9rem;color:var(--ink2);white-space:nowrap}
+  .name input{flex:1;font:inherit;font-size:1rem;border:0;border-bottom:1px solid var(--line);background:transparent;padding:.2rem;color:var(--ink)}
+  .name input:focus{outline:0;border-color:var(--sun)}
+
+  .video{display:flex;align-items:center;gap:.8rem;background:#2b241c;color:#fff;border-radius:14px;padding:.8rem 1rem;margin-top:1.2rem;text-decoration:none}
+  .video .play{width:2.4rem;height:2.4rem;border-radius:50%;background:#e33;display:flex;align-items:center;justify-content:center;flex:none}
+  .video .play::after{content:'';border-left:.8rem solid #fff;border-top:.5rem solid transparent;border-bottom:.5rem solid transparent;margin-left:.2rem}
+  .video small{display:block;opacity:.7;font-size:.8rem}
+
+  section{margin-top:2rem}
+  h2{font-size:1.15rem;color:var(--sun);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+  h2 .n{font-size:.75rem;background:var(--sun);color:#fff;border-radius:50%;width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-family:sans-serif;flex:none}
+
+  blockquote.key{background:var(--card);border-left:5px solid var(--sun);padding:1rem 1.1rem;border-radius:0 12px 12px 0;font-size:1.05rem;line-height:1.8}
+  blockquote.key small{display:block;margin-top:.5rem;color:var(--ink2);font-family:'Gowun Dodum';font-size:.85rem}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.7rem;overflow:hidden}
+  .card b.t{color:var(--sun);display:block;margin-bottom:.25rem}
+  mark{background:linear-gradient(transparent 45%,#ffd88f 45%);color:inherit;font-weight:700;padding:0 .1em}
+  .point{margin-top:.7rem;background:#fff3df;border:1px dashed var(--sun);border-radius:10px;padding:.6rem .8rem;font-size:.95rem;font-weight:700;color:#7a4a14;display:flex;gap:.5rem;align-items:flex-start}
+  .point::before{content:'★';color:var(--sun);flex:none}
+  .card p{font-size:.95rem;margin-bottom:.6rem}.card p:last-child{margin-bottom:0}
+
+  label.chk{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer;transition:.2s}
+  label.chk:has(input:checked){background:#fff3df;border-color:var(--sun)}
+  label.chk input{width:1.4rem;height:1.4rem;margin-top:.2rem;accent-color:var(--sun);flex:none}
+  label.chk span{font-size:.98rem}
+  label.chk .tag{display:inline-block;font-size:.75rem;background:var(--sun2);color:#5a3a12;border-radius:6px;padding:0 .4rem;margin-right:.3rem;vertical-align:middle}
+
+  textarea,input.line{width:100%;font:inherit;font-size:1rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+  textarea{min-height:100px;resize:vertical}
+  textarea:focus,input.line:focus{outline:2px solid var(--sun2)}
+  .hint{font-size:.85rem;color:var(--ink2);margin:0 0 .5rem}
+  .field{margin-bottom:.8rem}
+  .field label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:.3rem}
+
+  .pill{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pill label{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer}
+  .pill label:has(input:checked){background:var(--sun);color:#fff;border-color:var(--sun)}
+  .pill input{display:none}
+  #actDetail{display:none;margin-top:.7rem}
+  #actDetail.on{display:block}
+
+  .actions{position:fixed;bottom:0;left:0;right:0;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:.45rem .8rem calc(.45rem + env(safe-area-inset-bottom));display:flex;gap:.5rem;justify-content:center}
+  button.b{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer;white-space:nowrap;line-height:1.3}
+  .b1{background:var(--sun);color:#fff;flex:1;max-width:240px}
+  .b2{background:#fff;border:1px solid var(--line)!important;color:var(--ink2)}
+  .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1}
+  .done{font-size:.85rem;color:var(--ink2);text-align:center;margin-top:1.5rem}
+  footer{text-align:center;font-size:.8rem;color:var(--ink2);margin-top:2.5rem;font-family:'Gowun Batang',serif}
+</style>
+<div class="wrap">
+
+<div class="top">
+  <button class="bgm" id="bgm">🎵 <span id="bgmLabel">묵상 음악</span> <span class="bar"><i></i><i></i><i></i></span></button>
+  <div class="topRight">
+    <span class="langsw" id="langsw">
+      <button data-lang="ko">한국어</button><button data-lang="en">English</button><button data-lang="tl">Tagalog</button>
+    </span>
+    <span class="fs"><span id="fontLabel">글자</span> <button data-f="f1"><b>가</b></button><button data-f="" class="on"><b>가</b></button><button data-f="f3"><b>가</b></button></span>
+  </div>
+</div>
+
+<header>
+  <div class="kicker" id="kickerEl">Daily Bible QT</div>
+  <div class="date" id="dateEl"></div>
+  <div class="ref" id="refEl"></div>
+  <h1 id="headlineEl"></h1>
+</header>
+
+<a class="video" id="video" href="VIDEO_URL" target="_blank">
+  <div class="play"></div>
+  <div><span id="videoLabelEl"></span><small id="videoSubEl"></small></div>
+</a>
+
+<section>
+  <h2><span class="n">1</span><span id="s1heading"></span></h2>
+  <blockquote class="key">
+    <span id="verseEl"></span>
+    <small id="verseRefEl"></small>
+  </blockquote>
+</section>
+
+<section>
+  <h2><span class="n">2</span><span id="s2heading"></span></h2>
+  <div id="cardsContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">3</span><span id="s3heading"></span></h2>
+  <div id="checklistContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span><span id="s4heading"></span></h2>
+  <p class="hint" id="memoHintEl"></p>
+  <textarea id="memo" placeholder=""></textarea>
+</section>
+
+<section>
+  <h2><span class="n">5</span><span id="s5heading"></span></h2>
+  <div class="pill" id="pillsContainer"></div>
+  <div id="actDetail">
+    <input class="line" id="actWho" placeholder="">
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span><span id="s6heading"></span></h2>
+  <div id="prayerContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span><span id="s7heading"></span></h2>
+  <div class="field"><label id="pr1LabelEl"></label><input class="line" id="pr1" placeholder=""></div>
+  <div class="field"><label id="pr2LabelEl"></label><input class="line" id="pr2" placeholder=""></div>
+  <p class="done" id="saved"></p>
+</section>
+
+<footer id="footerEl"></footer>
+</div>
+
+<div class="actions">
+  <button class="b b1" id="copy"></button>
+  <button class="b b2" id="share"></button>
+</div>
+<audio id="audio" src="bgm.mp3" loop preload="none"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTENT = {"ko": {"kicker": "Daily Bible QT", "date": "12월 11일 금요일", "ref": "이사야 49장 1–13절", "headline": "우리의 능력으로 해결할 수 없는 문제,<br>왜 예수님이 필요한가?", "videoLabel": "오늘의 10분 말씀 듣기", "videoSub": "매일성경 큐티 · 이사야 49:1-13", "s1heading": "오늘의 말씀", "verse": "\"네가 나의 종이 되어 야곱의 지파들을 일으키며<br>이스라엘 중에 보전된 자를 돌아오게 할 것은 매우 쉬운 일이라<br>내가 또 너를 이방의 빛으로 삼아 나의 구원을 베풀어서 땅 끝까지 이르게 하리라\"", "verseRef": "이사야 49:6", "s2heading": "5분 요약", "cards": [{"title": "들어가며 · 바벨론에서 나와도 해결되지 않는 문제", "paragraphs": ["이사야서를 <mark>'구약의 복음서'</mark>라고 부르기도 합니다. 인간의 철저한 한계를 보여 주는 동시에, 그런 인간을 포기하지 않으시고 자신의 열심으로 구원하시는 하나님을 보여 주기 때문입니다. 앞선 48장에서 하나님은 이스라엘이 과거에도 현재에도 말씀을 듣지 않는다고 책망하셨습니다. 그러나 포기하지 않으시고, 이방 왕 고레스를 통해 바벨론에서 벗어나 고향으로 돌아갈 길을 열어 주셨습니다.", "그런데 문제가 있습니다. <mark>바벨론에서 돌아온다고 해서 하나님과의 관계까지 회복되는 것은 아닙니다.</mark> 고레스는 이스라엘을 고향으로 돌아오게 할 수 있었지만, 죄로 인해 하나님을 떠난 그들의 마음까지 돌이킬 수는 없었습니다. 그렇다면 하나님은 이 중심 문제를 어떻게 해결하실까요? 오늘 본문에서 하나님은 <mark>자신이 준비하신 종</mark>을 소개하십니다. 결론부터 말하면, 이 종의 사명은 <mark>예수 그리스도 안에서 성취됩니다</mark>.", "이스라엘은 말씀을 듣지 않았지만 하나님은 말씀을 전할 종을 준비하십니다. 이스라엘은 사명을 감당하지 못했지만 그 종은 이스라엘의 사명을 이루고 <mark>열방의 빛</mark>이 됩니다. 그런데 그 종을 통한 구원의 방법은 세상 눈에는 실패처럼 보입니다. 우리도 우리 능력으로 많은 문제를 해결할 수 있지만, <mark>죄와 죽음의 문제를 해결하고 스스로 하나님께 돌아갈 수는 없습니다</mark>. 그래서 우리에게는 예수님이 절대적으로 필요합니다. 오늘 왜 우리에게 예수님이 그토록 필요한지, 그리고 나는 그 예수님과 동행하며 살고 있는지 돌아보기를 바랍니다."], "points": ["나는 환경의 변화만 구하고 있습니까, 하나님께 돌아가는 근본적인 구원을 구하고 있습니까?"]}, {"title": "1–2절 · 태에서부터 부르시고, 입을 칼같이 만드신 종", "paragraphs": ["42장에서는 하나님이 자신의 종을 소개하셨다면, 오늘 본문에서는 <mark>종이 직접 자신의 이야기를 들려줍니다</mark>. <mark>\"섬들아 내게 들으라 먼 곳 백성들아 귀를 기울이라\"</mark>(1절). 48장에서 하나님은 이스라엘에게 반복해서 \"들으라\"고 하셨는데, 이제는 종이 온 세상을 향해 들으라고 말합니다. 그리고 <mark>\"여호와께서 태에서부터 나를 부르셨고 내 어머니의 복중에서부터 내 이름을 기억하셨으며\"</mark>라고 고백합니다.", "이것은 종의 사명이 우연히 시작된 것이 아니라 <mark>하나님이 이미 정하신 목적에서 시작되었다</mark>는 뜻입니다. 인간이 자신의 죄와 한계를 깨닫기 전부터, 하나님은 인간을 구원하실 계획을 가지고 계셨습니다. 2절에서 하나님은 <mark>\"내 입을 날카로운 칼 같이 만드시고… 나를 갈고 닦은 화살로 만드사\"</mark> 종을 준비하십니다. 중요한 것은 칼이 종의 손에 들려 있는 것이 아니라 <mark>종의 입이 칼과 같다</mark>는 사실입니다. 고레스는 군사적인 힘으로 바벨론을 무너뜨렸지만, 여호와의 종은 말씀으로 하나님의 뜻을 나타냅니다.", "또한 하나님은 그 종을 <mark>\"그의 손 그늘에 숨기시며… 그의 화살통에 감추시고\"</mark> 계십니다. 하나님이 종을 보호하시며 정하신 때를 위해 준비하신다는 뜻입니다. <mark>하나님의 구원은 인간의 실패에 대한 즉흥적인 대처가 아닙니다.</mark> 하나님이 오래전부터 준비하시고 이루어 가시는 역사입니다. 우리가 넘어지기 전부터 하나님은 이미 우리를 위한 구원자를 준비하고 계셨습니다."], "points": ["내가 나의 죄와 한계를 깨닫기 전부터, 하나님이 이미 구원을 준비하고 계셨음을 믿습니까?"]}, {"title": "3–4절 · \"내가 헛되이 수고하였다\" 그러나 판단은 여호와께", "paragraphs": ["3절에서 하나님은 종을 <mark>\"내 영광을 네 속에 나타낼 이스라엘\"</mark>이라 부르십니다. 그런데 조금 이상하지 않습니까? 5–6절에서 그 종은 이스라엘을 하나님께 돌아오게 하는 사명을 받습니다. 어떻게 이스라엘이라 불리는 종이 이스라엘을 회복시킬 수 있을까요? 이것은 <mark>종이 이스라엘의 사명을 대표하고 완수하는 존재</mark>라는 의미로 이해할 수 있습니다. 이스라엘은 하나님의 영광을 나타내고 열방을 하나님께 인도하도록 부름받았지만, 자신들조차 말씀에 순종하지 못했습니다. 그러나 하나님은 목적을 포기하지 않으시고 그들이 이루지 못한 사명을 완수할 종을 세우십니다. 그 사명을 이루신 분이 예수 그리스도이십니다.", "그런데 4절에서 뜻밖의 말씀이 나옵니다. <mark>\"그러나 나는 말하기를 내가 헛되이 수고하였으며 무익하게 공연히 내 힘을 다하였다 하였도다\"</mark>. 하나님이 직접 부르시고 준비하신 종이라면 계속 성공해야 할 것 같은데, 오히려 수고가 헛되었다고 탄식합니다. '헛되이, 무익하게, 공연히'라는 세 표현이 겹쳐, 힘을 다했는데도 아무 결과가 없는 것처럼 보이는 상황을 그립니다. 그러나 종은 거기서 결론짓지 않습니다. <mark>\"참으로 나에 대한 판단이 여호와께 있고 나의 보응이 나의 하나님께 있느니라\"</mark>. 40장 27절에서 이스라엘은 \"내 길은 여호와께 숨겨졌다\"고 불평했지만, 종은 수고가 헛된 것처럼 보이는 순간에도 <mark>최종 판단을 하나님께 맡깁니다</mark>.", "우리도 자녀를 양육하며, 직장생활을 하며, 교회를 섬기며 모든 수고가 헛되었다고 느낄 때가 많습니다. 물론 잘못된 선택과 불순종으로 인한 실패도 있습니다. 그런 실패는 인정하고 돌이켜야 합니다. 그러나 말씀에 순종하며 걸어가는 길에서 기대한 결과를 얻지 못했다고 해서 하나님의 뜻까지 실패했다고 판단해서는 안 됩니다. <mark>우리가 실패라고 느끼는 순간이 하나님께서 실패하신 순간은 아닙니다.</mark> 믿음은 눈앞의 결과보다 우리를 부르신 하나님을 신뢰하는 것입니다."], "points": ["수고가 헛되다고 느껴지는 일 앞에서, 최종 판단을 하나님께 맡기고 있습니까?"]}, {"title": "5–6절 · 하나님께 돌아오게 하고, 이방의 빛이 되리라", "paragraphs": ["5절은 종이 무엇을 위해 부름받았는지 분명히 보여 줍니다. <mark>\"야곱을 그에게로 돌아오게 하시며 이스라엘을 그에게로 모이게 하시는 이\"</mark>. 48장에서 하나님은 \"바벨론에서 나오라\"고 하셨지만, 오늘 본문에서는 종을 통해 이스라엘을 <mark>하나님께 돌아오게</mark> 하십니다. 이 둘은 구별되어야 합니다. <mark>바벨론에서 나오는 것과 하나님께 돌아오는 것은 같지 않습니다.</mark> 우리도 마찬가지입니다. 어려움이 해결되고 건강을 회복하고 관계의 문제가 풀린다고 해서 하나님과의 관계까지 회복되는 것은 아닙니다. 우리에게는 환경의 변화보다 더 근본적인 구원, <mark>죄로 인해 하나님을 떠난 우리를 하나님께 돌아오게 하시는 구원자</mark>가 필요합니다.", "또한 4절에서 종은 \"내 힘을 다하였다\"고 고백했지만, 5절에서는 <mark>\"나의 하나님은 나의 힘이 되셨도다\"</mark>라고 고백합니다. <mark>내 힘이 소진되었다는 사실이 하나님께서 이루실 일까지 끝났다는 뜻은 아닙니다.</mark> 6절에서 하나님은 종이 이스라엘만 회복시키는 것은 \"매우 쉬운 일\", 곧 작은 일이라고 하십니다. 이스라엘의 회복이 중요하지 않다는 뜻이 아니라, 하나님의 구원 목적이 그보다 훨씬 크다는 것입니다. 하나님은 종을 <mark>이방의 빛</mark>으로 삼아 구원이 <mark>땅 끝까지</mark> 이르게 하십니다. 창세기 12장에서 아브라함에게 약속하신 모든 민족을 향한 복과 연결됩니다.", "본문은 종이 구원을 전달하는 존재를 넘어 <mark>하나님의 구원 자체가 되는 존재</mark>라는 의미로도 읽을 수 있습니다. 여기에 예수님과 일반 선지자의 차이가 있습니다. 선지자는 하나님이 구원하신다는 사실을 전합니다. 그러나 예수님은 자신의 삶과 죽음과 부활로 그 구원을 직접 이루십니다. 그래서 예수님은 길을 가르쳐 주신 데 그치지 않고 <mark>\"내가 곧 길이요 진리요 생명이니\"</mark>(요 14:6)라고 선언하셨습니다."], "points": ["내 힘이 다했다고 느낄 때, \"나의 하나님은 나의 힘이 되셨도다\"라고 고백하고 있습니까?"]}, {"title": "7–8절 · 멸시받는 종, 그러나 왕들이 일어서리라", "paragraphs": ["이처럼 놀라운 사명을 받은 종이 7절에서는 <mark>\"사람에게 멸시를 당하는 자, 백성에게 미움을 받는 자\"</mark>로 나타납니다. 하나님이 귀하게 여기시는 종을 세상은 천하게 여겼습니다. 그러나 하나님은 마침내 <mark>\"왕들이 보고 일어서며 고관들이 경배하리니\"</mark>라고 말씀하십니다. 그 이유가 무엇입니까? <mark>\"이는 너를 택한 바 신실한 여호와… 로 말미암음이니라\"</mark>. 종을 선택하신 하나님이 신실하시기 때문입니다.", "이것은 예수님의 십자가와 부활을 떠올리게 합니다. 세상은 예수님을 거부하고 십자가에 못 박았습니다. 세상의 눈으로 보면 완전한 실패처럼 보였습니다. 그러나 <mark>바로 그 십자가를 통해 하나님의 구원이 이루어졌고</mark>, 하나님은 예수님을 죽음 가운데서 다시 살리셨습니다. 우리가 신뢰해야 할 분은 세상의 성공을 약속하시는 분이 아니라, <mark>세상이 실패라고 판단한 십자가로 구원을 이루시고 죽음까지 이기신 예수 그리스도</mark>이십니다.", "8절에서 하나님은 <mark>\"은혜의 때에 내가 네게 응답하였고 구원의 날에 내가 너를 도왔도다… 너를 백성의 언약으로 삼으며\"</mark>라고 하십니다. 종은 언약을 설명하는 사람이 아니라 <mark>백성의 언약 자체</mark>로 세워집니다. 이스라엘은 하나님의 언약을 반복해서 어겼지만, 하나님은 종을 통해 그 관계를 회복시키십니다. 예수님도 마지막 만찬에서 <mark>\"내 피로 세우는 새 언약\"</mark>(눅 22:20)을 말씀하셨습니다. 우리가 하나님과의 관계를 회복할 수 있는 이유는 우리가 완전해졌기 때문이 아니라, 예수 그리스도께서 그 관계를 회복시키셨기 때문입니다. 예수님은 하나님께 돌아가는 방법을 알려 주시는 분이 아니라 <mark>우리가 하나님께 돌아갈 수 있는 길 자체</mark>이십니다. 그래서 우리는 예수님과 동행해야 합니다."], "points": ["세상이 실패라 부른 십자가에서 하나님의 구원을 보며, 나의 실패도 다시 바라보고 있습니까?"]}, {"title": "9–13절 · 갇힌 자여 나오라, 긍휼히 여기는 이가 인도하리라", "paragraphs": ["9절에서 하나님은 <mark>\"잡혀 있는 자에게 이르기를 나오라 하며 흑암에 있는 자에게 나타나라\"</mark> 하십니다. 바벨론 포로 생활을 떠올리게 하지만, 그보다 더 깊은 구원, 곧 <mark>죄와 어둠 가운데 갇혀 있던 사람들이 하나님께 돌아오는 구원</mark>을 바라보게 합니다. 그런데 하나님은 그들을 자유롭게 하신 뒤 홀로 내버려 두지 않으십니다. 목자가 양 떼를 먹이듯 그들을 돌보십니다. 예수님이 우리 죄를 용서하시는 것으로 그분의 사역이 끝나는 것이 아닙니다. 우리가 새로운 삶을 살아가도록 함께하십니다.", "하나님은 그들을 먹이시고 보호하시며 <mark>\"샘물 근원으로 인도\"</mark>하십니다. 왜 그렇게 하실까요? 10절은 그 이유가 <mark>\"그들을 긍휼히 여기는 이가 그들을 이끌\"</mark>기 때문이라고 말합니다. 46장에서 하나님은 백발이 되기까지 자기 백성을 품고 업으시겠다고 하셨습니다. 우리의 구원은 하나님의 능력만이 아니라 <mark>우리를 향한 그분의 깊은 사랑</mark>을 보여 주는 사건입니다. 11절에서 하나님은 <mark>\"내가 나의 모든 산을 길로 삼고 나의 대로를 돋우리니\"</mark>라고 하십니다. 인간에게 산은 넘기 어려운 장애물이지만, 하나님은 그 산도 \"나의 산\"이라고 하십니다. 물론 삶의 모든 장애물이 즉시 사라진다는 뜻은 아닙니다. 그러나 <mark>길에 어려움이 있다는 사실이 하나님께서 우리를 인도하지 않으신다는 증거는 아닙니다</mark>.", "12절에서는 북쪽과 서쪽, 먼 곳에서 사람들이 돌아옵니다. 1절에서 종이 먼 백성들에게 들으라고 했는데, 이제 먼 곳에서 사람들이 돌아오는 장면이 나타납니다. 6절에서 약속하신 땅 끝까지 이르는 구원입니다. 하나님의 구원은 특정 민족이나 지역에 제한되지 않으며, 오늘 우리도 그 은혜에 참여한 사람들입니다. 13절은 <mark>\"하늘이여 노래하라 땅이여 기뻐하라 산들이여 즐거이 노래하라 여호와께서 그의 백성을 위로하셨은즉\"</mark>으로 끝납니다. 40장은 \"내 백성을 위로하라\"로 시작했습니다. <mark>하나님의 위로는 단지 \"괜찮다\"는 말이 아니라, 우리를 위해 구원자를 준비하시고 그를 통해 실제로 구원하시는 위로</mark>입니다."], "points": ["앞길의 산 같은 어려움을, 하나님이 나를 인도하지 않으신다는 증거로 여기고 있지는 않습니까?"]}, {"title": "적용 · 내가 실패해도 예수님은 실패하지 않으십니다", "paragraphs": ["다시 묻습니다. 왜 우리에게 예수님이 필요할까요? 우리는 노력으로 삶의 환경을 바꿀 수 있고, 지식과 경험으로 많은 문제를 해결할 수 있습니다. 그러나 <mark>자신의 죄를 해결할 수 없고, 죽음을 이길 수 없으며, 자기 의로 하나님과의 관계를 회복할 수 없습니다</mark>. 그래서 예수님이 반드시 필요합니다. 베드로전서 3장 18절은 <mark>\"그리스도께서도 단번에 죄를 위하여 죽으사 의인으로서 불의한 자를 대신하셨으니 이는 우리를 하나님 앞으로 인도하려 하심이라\"</mark>고 말씀합니다. 바로 오늘 본문 5절에서 본 여호와의 종의 사명입니다.", "예수님은 단지 우리의 문제를 해결해 주시려고 오신 분이 아니라, <mark>우리를 하나님께 돌아오게 하시려고 오신 분</mark>입니다. 우리는 그분과 함께 살면서도 여전히 연약함과 실패를 경험합니다. 그러나 기억하십시오. <mark>내가 실패했다고 예수님까지 실패하신 것은 아닙니다. 내가 연약하다고 예수님의 능력까지 약해지는 것은 아닙니다. 내가 앞길을 모른다고 예수님도 그 길을 모르시는 것은 아닙니다.</mark>", "우리의 소망은 실패하지 않는 내 삶에 있지 않고, <mark>이미 십자가와 부활로 죄와 죽음을 이기신 예수 그리스도께</mark> 있습니다. 그러므로 오늘 하루의 가치를 내가 무엇을 이루었는가로만 판단하지 않기를 바랍니다. 오히려 이렇게 물어보십시오. <mark>나는 오늘 예수님과 동행했는가? 나의 능력보다 예수님의 능력을 신뢰했는가? 나는 예수님을 통해 하나님께 더 가까이 나아가고 있는가?</mark>", "예수님은 우리가 어려울 때에만 필요한 분이 아닙니다. <mark>우리의 참된 생명을 위해 필요한 분이며, 구원받은 이후에도 매 순간 함께 살아가야 할 분</mark>입니다. 오늘도 죽음을 이기신 예수 그리스도 안에서 소망을 발견하며, 그분과 동행하는 하루가 되기를 바랍니다."], "points": ["오늘 하루를 성과가 아니라 \"예수님과 동행했는가\"로 돌아보겠습니다."]}], "s3heading": "오늘 나를 점검합니다", "checks": [{"key": "c1", "text": "내 능력으로 죄와 죽음의 문제를 해결할 수 없음을 인정하고 예수님을 의지했다"}, {"key": "c2", "text": "수고가 헛되다고 느껴질 때 최종 판단을 하나님께 맡겼다"}, {"key": "c3", "text": "환경의 변화보다 하나님께 돌아가는 것을 더 구했다"}, {"key": "c4", "text": "오늘 하루를 성과가 아니라 예수님과의 동행으로 돌아보았다"}], "s4heading": "묵상 한 줄", "memoHint": "내가 실패라고 느끼는 그 자리에서, 예수님은 무엇을 이루고 계실까요?", "memoPlaceholder": "한 문장이면 충분합니다.", "s5heading": "오늘 실천 하나", "pills": [{"key": "act1", "label": "판단 맡기기", "value": "헛되다고 느껴지는 수고 하나를 적고 \"나에 대한 판단이 여호와께 있습니다\"라고 기도하기"}, {"key": "act2", "label": "근본 구원 구하기", "value": "오늘 기도에서 환경의 변화와 함께 하나님께 더 가까이 가기를 구하기"}, {"key": "act3", "label": "힘 되시는 하나님", "value": "지쳐 있는 일 앞에서 \"나의 하나님은 나의 힘이 되셨도다\"(49:5)를 고백하기"}, {"key": "act4", "label": "동행 점검", "value": "잠들기 전 \"오늘 나는 예수님과 동행했는가?\" 세 가지 질문으로 하루 돌아보기"}, {"key": "act5", "label": "말씀 암송", "value": "베드로전서 3:18을 외우며 나를 하나님 앞으로 인도하신 예수님 묵상하기"}], "s6heading": "오늘의 기도", "prayers": [{"key": "p1", "tag": "감사", "text": "제가 죄와 한계를 깨닫기 전부터 구원자를 준비하시고, 세상이 실패라 부른 십자가로 저를 하나님 앞으로 인도하신 예수님께 감사드립니다."}, {"key": "p2", "tag": "회개", "text": "환경의 변화만 구하며 하나님께 돌아가는 일을 소홀히 했고, 기대한 결과가 없을 때 하나님의 뜻까지 실패했다고 판단했던 것을 회개합니다."}, {"key": "p3", "tag": "간구", "text": "제 힘이 다할 때 주님이 저의 힘이 되어 주시고, 오늘 하루를 성과가 아니라 예수님과의 동행으로 살아가게 해 주십시오."}], "s7heading": "나의 기도제목", "pr1Label": "나를 위해", "pr1Placeholder": "한 줄", "pr2Label": "구역 · 이웃을 위해", "pr2Placeholder": "서로 기도해 드릴 수 있도록", "actWhoPlaceholder": "누구에게 · 언제 · 어떻게 (예: ○○에게 오늘 저녁 전화)", "footer": "항상 기뻐하라 · 쉬지 말고 기도하라 · 범사에 감사하라", "ui": {"bgmIdle": "🎵 묵상 음악 ", "bgmPlaying": "🎵 재생 중 ", "bgmTapToPlay": "🎵 눌러서 재생 ", "fontLabel": "글자", "copyBtn": "📋 나눔 복사", "shareBtn": "공유", "toastMusicFail": "음악 파일을 불러올 수 없습니다", "toastCopied": "복사됨! 카톡방에 붙여넣으세요", "toastLinkCopied": "링크 복사됨", "savedPrefix": "이 기기에 자동 저장됨 · ", "loadedPrev": "이전에 저장한 내용을 불러왔습니다", "shareText": "오늘 큐티 함께해요", "copyHeader": "나눔", "copyCheck": "점검", "copyAct": "실천", "copyPrayer": "기도", "copyPrayerReq": "기도제목", "copyMine": "나", "copyGroup": "구역"}}, "en": {"kicker": "Daily Bible QT", "date": "December 11, Friday", "ref": "Isaiah 49:1–13", "headline": "Problems Our Strength Can't Solve:<br>Why Do We Need Jesus?", "videoLabel": "Listen to Today's 10-Minute Message", "videoSub": "Daily Bible QT · Isaiah 49:1-13", "s1heading": "Today's Word", "verse": "\"It is too light a thing that you should be my servant to raise up the tribes of Jacob<br>and to bring back the preserved of Israel; I will make you as a light for the nations,<br>that my salvation may reach to the end of the earth.\"", "verseRef": "Isaiah 49:6", "s2heading": "5-Minute Summary", "cards": [{"title": "Introduction · A Problem Not Solved by Leaving Babylon", "paragraphs": ["Isaiah is sometimes called <mark>'the gospel of the Old Testament.'</mark> It shows humanity's utter limits and, at the same time, a God who does not give up on such people but saves them by His own zeal. In chapter 48 God rebuked Israel for not listening to His word, past or present. Yet He did not give up; through the foreign king Cyrus He opened a way out of Babylon and back home.", "But there is a problem: <mark>returning from Babylon does not mean the relationship with God is restored.</mark> Cyrus could bring Israel home, but he could not turn back hearts that had left God because of sin. So how does God solve this central problem? In today's passage God introduces <mark>the Servant He has prepared</mark>. To give the conclusion first: this Servant's mission is <mark>fulfilled in Jesus Christ</mark>.", "Israel did not listen, but God prepares a Servant to deliver His word. Israel failed its mission, but the Servant fulfills Israel's mission and becomes <mark>a light to the nations</mark>. Yet the way of salvation through this Servant looks like failure in the world's eyes. We too can solve many problems by our abilities, but <mark>we cannot solve sin and death or return to God on our own</mark>. That is why we absolutely need Jesus. Let's reflect today on why we need Jesus so much—and whether we are walking with Him."], "points": ["Am I seeking only a change of circumstances, or the deeper salvation of returning to God?"]}, {"title": "Verses 1–2 · Called from the Womb, a Mouth Like a Sharp Sword", "paragraphs": ["If in chapter 42 God introduced His Servant, in today's passage <mark>the Servant tells His own story</mark>: <mark>\"Listen to me, O coastlands, and give attention, you peoples from afar\"</mark> (v.1). In chapter 48 God repeatedly told Israel to listen; now the Servant calls the whole world to listen. And He confesses, <mark>\"The LORD called me from the womb, from the body of my mother he named my name.\"</mark>", "This means the Servant's mission did not begin by chance but <mark>from a purpose God had already set</mark>. Before humans ever realized their sin and limits, God already had a plan to save them. In verse 2 God prepares the Servant: <mark>\"He made my mouth like a sharp sword… he made me a polished arrow.\"</mark> Note that the sword is not in the Servant's hand; <mark>His mouth is like a sword</mark>. Cyrus toppled Babylon by military might, but the Servant of the LORD reveals God's will by the word.", "God also <mark>\"hid me in the shadow of his hand… in his quiver he hid me away.\"</mark> This means God protects the Servant and prepares Him for the appointed time. <mark>God's salvation is not an improvised reaction to human failure.</mark> It is a work God has long prepared and is bringing to completion. Before we ever stumbled, God had already prepared a Savior for us."], "points": ["Do I believe God had already prepared salvation before I even realized my sin and limits?"]}, {"title": "Verses 3–4 · \"I Have Labored in Vain\"—Yet My Right Is with the LORD", "paragraphs": ["In verse 3 God calls the Servant <mark>\"Israel, in whom I will be glorified.\"</mark> Isn't that a little strange? In verses 5–6 the Servant is given the mission of bringing Israel back to God. How can a servant called Israel restore Israel? It can be understood to mean that <mark>the Servant represents and completes Israel's mission</mark>. Israel was called to reveal God's glory and lead the nations to Him, but could not even obey His word itself. Yet God did not abandon His purpose; He raised up a Servant to complete what they could not. The One who fulfilled that mission is Jesus Christ.", "Then verse 4 brings an unexpected word: <mark>\"But I said, 'I have labored in vain; I have spent my strength for nothing and vanity.'\"</mark> One called and prepared by God Himself should keep succeeding, it seems—yet He laments that His labor was in vain. Three overlapping expressions of futility paint a situation where all one's strength seems to bring no result. But the Servant does not end there: <mark>\"yet surely my right is with the LORD, and my recompense with my God.\"</mark> In 40:27 Israel complained, \"My way is hidden from the LORD,\" but the Servant, even when His labor seems wasted, <mark>entrusts the final judgment to God</mark>.", "We too often feel all our labor was in vain—raising children, working, serving the church. Of course, some failures come from wrong choices and disobedience; those we must admit and turn from. But if we walk in obedience and don't get the result we hoped for, we must not conclude that God's will has failed. <mark>The moment we feel we've failed is not the moment God has failed.</mark> Faith trusts the God who called us more than the results before our eyes."], "points": ["Facing labor that feels wasted, am I entrusting the final judgment to God?"]}, {"title": "Verses 5–6 · Bringing Them Back to God, a Light to the Nations", "paragraphs": ["Verse 5 makes clear what the Servant was called for: <mark>\"to bring Jacob back to him; and that Israel might be gathered to him.\"</mark> In chapter 48 God said, \"Go out from Babylon,\" but here He brings Israel <mark>back to Himself</mark> through the Servant. These must be distinguished: <mark>coming out of Babylon and returning to God are not the same.</mark> So it is for us. Solving hardships, regaining health, or mending relationships does not automatically restore our relationship with God. We need a salvation deeper than changed circumstances—<mark>a Savior who brings us, who left God because of sin, back to Him</mark>.", "In verse 4 the Servant said, \"I have spent my strength,\" but in verse 5 He confesses, <mark>\"my God has become my strength.\"</mark> <mark>The fact that my strength is exhausted does not mean what God will accomplish is over.</mark> In verse 6 God says it is \"too light a thing\"—a small thing—for the Servant only to restore Israel. That doesn't mean Israel's restoration is unimportant, but that God's saving purpose is far bigger. God makes the Servant <mark>a light for the nations</mark> so His salvation reaches <mark>to the end of the earth</mark>—connecting to the blessing for all nations promised to Abraham in Genesis 12.", "The text can also be read to mean that the Servant is not just a messenger of salvation but <mark>God's salvation itself</mark>. Here lies the difference between Jesus and an ordinary prophet. A prophet announces that God saves. But Jesus accomplishes that salvation directly through His life, death, and resurrection. That is why Jesus did not merely show us the way but declared, <mark>\"I am the way, and the truth, and the life\"</mark> (John 14:6)."], "points": ["When I feel my strength is gone, do I confess, \"My God has become my strength\"?"]}, {"title": "Verses 7–8 · The Despised Servant—Yet Kings Shall Rise", "paragraphs": ["The Servant given such an amazing mission appears in verse 7 as <mark>\"one deeply despised, abhorred by the nation.\"</mark> The world looked down on the Servant God treasured. Yet God says, <mark>\"Kings shall see and arise; princes, and they shall prostrate themselves.\"</mark> Why? <mark>\"because of the LORD, who is faithful… who has chosen you.\"</mark> Because the God who chose the Servant is faithful.", "This brings to mind the cross and resurrection of Jesus. The world rejected Jesus and nailed Him to a cross. In the world's eyes it looked like complete failure. But <mark>through that very cross God's salvation was accomplished</mark>, and God raised Jesus from the dead. The One we must trust is not one who promises worldly success, but <mark>Jesus Christ, who accomplished salvation through the cross the world called failure and conquered even death</mark>.", "In verse 8 God says, <mark>\"In a time of favor I have answered you; in a day of salvation I have helped you… and give you as a covenant to the people.\"</mark> The Servant is set not as one who explains the covenant but as <mark>the covenant itself</mark>. Israel broke God's covenant repeatedly, but God restores the relationship through His Servant. At the Last Supper Jesus spoke of <mark>\"the new covenant in my blood\"</mark> (Luke 22:20). We can be restored to God not because we became perfect, but because Jesus Christ restored that relationship for us. Jesus does not merely tell us how to return to God; <mark>He is Himself the way by which we return</mark>. That is why we must walk with Him."], "points": ["Seeing God's salvation in the cross the world called failure, am I looking at my own failures anew?"]}, {"title": "Verses 9–13 · \"Come Out, You Prisoners\"—He Who Has Pity Will Lead Them", "paragraphs": ["In verse 9 God says <mark>\"to the prisoners, 'Come out,' to those who are in darkness, 'Appear.'\"</mark> It recalls the Babylonian exile but points to a deeper salvation: <mark>people imprisoned in sin and darkness returning to God</mark>. And after freeing them, God does not leave them alone. Like a shepherd feeding his flock, He cares for them. Jesus' work does not end with forgiving our sins; He is with us so we can live a new life.", "God feeds and protects them and leads them <mark>\"by springs of water.\"</mark> Why? Verse 10 says it is because <mark>\"he who has pity on them will lead them.\"</mark> In chapter 46 God said He would carry His people even to gray hairs. Our salvation shows not only God's power but <mark>His deep love for us</mark>. In verse 11 God says, <mark>\"I will make all my mountains a road, and my highways shall be raised up.\"</mark> To humans mountains are hard obstacles, but God calls even them \"my mountains.\" Of course, this doesn't mean every obstacle disappears at once. But <mark>difficulty on the road is not evidence that God is not leading us</mark>.", "In verse 12 people return from the north, the west, and far away. In verse 1 the Servant called distant peoples to listen; now people come from afar—the salvation to the end of the earth promised in verse 6. God's salvation is not limited to a particular nation or region, and we today share in that grace. Verse 13 ends, <mark>\"Sing for joy, O heavens, and exult, O earth; break forth, O mountains, into singing! For the LORD has comforted his people.\"</mark> Chapter 40 began with \"Comfort my people.\" <mark>God's comfort is not merely saying \"It's okay,\" but preparing a Savior for us and actually saving us through Him.</mark>"], "points": ["Am I treating the mountains ahead as proof that God isn't leading me?"]}, {"title": "Application · Even When I Fail, Jesus Does Not Fail", "paragraphs": ["Let's ask again: why do we need Jesus? We can change our circumstances by effort and solve many problems with knowledge and experience. But <mark>we cannot solve our own sin, cannot conquer death, and cannot restore our relationship with God by our own righteousness</mark>. That is why we absolutely need Jesus. 1 Peter 3:18 says, <mark>\"Christ also suffered once for sins, the righteous for the unrighteous, that he might bring us to God.\"</mark> This is exactly the Servant's mission we saw in verse 5.", "Jesus did not come merely to solve our problems, but <mark>to bring us back to God</mark>. Even living with Him, we still experience weakness and failure. But remember: <mark>my failing does not mean Jesus has failed. My weakness does not weaken His power. My not knowing the road ahead does not mean He doesn't know it.</mark>", "Our hope is not in a life without failure, but in <mark>Jesus Christ, who has already conquered sin and death through the cross and resurrection</mark>. So don't judge the worth of today only by what you accomplished. Instead, ask: <mark>Did I walk with Jesus today? Did I trust His power more than mine? Am I drawing nearer to God through Jesus?</mark>", "Jesus is not someone we need only in hard times. <mark>He is the One we need for true life, the One we must live with every moment even after we are saved.</mark> May today be a day of finding hope in Jesus Christ, who conquered death, and walking with Him."], "points": ["I will look back on today not by results, but by \"Did I walk with Jesus?\""]}], "s3heading": "Check Myself Today", "checks": [{"key": "c1", "text": "I admitted I can't solve sin and death by my own strength and relied on Jesus."}, {"key": "c2", "text": "When my labor felt wasted, I entrusted the final judgment to God."}, {"key": "c3", "text": "I sought returning to God more than a change of circumstances."}, {"key": "c4", "text": "I reviewed today not by results but by my walk with Jesus."}], "s4heading": "One-Line Reflection", "memoHint": "In the very place I feel I've failed, what might Jesus be accomplishing?", "memoPlaceholder": "One sentence is enough.", "s5heading": "One Action Today", "pills": [{"key": "act1", "label": "Entrust the Verdict", "value": "Write down one labor that feels wasted and pray, \"My right is with the LORD\""}, {"key": "act2", "label": "Seek Deeper Salvation", "value": "In today's prayer, ask not only for changed circumstances but to draw nearer to God"}, {"key": "act3", "label": "God My Strength", "value": "Facing something that wears you out, confess, \"My God has become my strength\" (49:5)"}, {"key": "act4", "label": "Check My Walk", "value": "Before sleep, review the day with three questions: \"Did I walk with Jesus today?\""}, {"key": "act5", "label": "Memorize the Word", "value": "Memorize 1 Peter 3:18 and meditate on Jesus who brought you to God"}], "s6heading": "Today's Prayer", "prayers": [{"key": "p1", "tag": "Thanks", "text": "Thank You, Jesus, that a Savior was prepared before I ever knew my sin and limits, and that through the cross the world called failure You brought me to God."}, {"key": "p2", "tag": "Repent", "text": "I repent of seeking only changed circumstances while neglecting to return to God, and of concluding Your will had failed when I didn't get the results I expected."}, {"key": "p3", "tag": "Ask", "text": "When my strength is spent, be my strength, Lord, and help me live today not by results but by walking with Jesus."}], "s7heading": "My Prayer Requests", "pr1Label": "For myself", "pr1Placeholder": "One line", "pr2Label": "For my group · neighbors", "pr2Placeholder": "So we can pray for one another", "actWhoPlaceholder": "To whom · when · how (e.g., call ○○ this evening)", "footer": "Rejoice always · Pray without ceasing · Give thanks in all circumstances", "ui": {"bgmIdle": "🎵 Reflection Music ", "bgmPlaying": "🎵 Playing ", "bgmTapToPlay": "🎵 Tap to play ", "fontLabel": "Text", "copyBtn": "📋 Copy to Share", "shareBtn": "Share", "toastMusicFail": "Couldn't load the music file", "toastCopied": "Copied! Paste it in your group chat", "toastLinkCopied": "Link copied", "savedPrefix": "Auto-saved on this device · ", "loadedPrev": "Loaded your previous entry", "shareText": "Join today's QT with me", "copyHeader": "QT share", "copyCheck": "Checked", "copyAct": "Action", "copyPrayer": "Prayer", "copyPrayerReq": "Prayer requests", "copyMine": "Me", "copyGroup": "Group"}}, "tl": {"kicker": "Daily Bible QT", "date": "Disyembre 11, Biyernes", "ref": "Isaias 49:1–13", "headline": "Mga Problemang Hindi Kayang Lutasin ng Ating Lakas:<br>Bakit Kailangan Natin si Jesus?", "videoLabel": "Pakinggan ang 10-Minutong Mensahe Ngayon", "videoSub": "Daily Bible QT · Isaias 49:1-13", "s1heading": "Salita Ngayon", "verse": "\"Napakagaan na bagay na ikaw ay maging Aking lingkod upang ibangon ang mga lipi ni Jacob<br>at ibalik ang mga iningatan ng Israel; gagawin kitang ilaw sa mga bansa,<br>upang ang Aking kaligtasan ay umabot hanggang sa dulo ng lupa.\"", "verseRef": "Isaias 49:6", "s2heading": "5 Minutong Buod", "cards": [{"title": "Panimula · Isang Problemang Hindi Nalulutas ng Pag-alis sa Babilonia", "paragraphs": ["Kung minsan ay tinatawag ang Isaias na <mark>'ebanghelyo ng Lumang Tipan.'</mark> Ipinapakita nito ang lubos na hangganan ng tao at, kasabay nito, ang Diyos na hindi sumusuko sa gayong mga tao kundi inililigtas sila sa pamamagitan ng Kanyang sariling sigasig. Sa kabanata 48, sinaway ng Diyos ang Israel dahil hindi sila nakikinig sa Kanyang salita, noon man o ngayon. Ngunit hindi Siya sumuko; sa pamamagitan ng dayuhang haring si Ciro, binuksan Niya ang daan palabas ng Babilonia at pauwi.", "Ngunit may problema: <mark>ang pagbabalik mula sa Babilonia ay hindi nangangahulugang naibalik na ang relasyon sa Diyos.</mark> Naiuwi ni Ciro ang Israel, ngunit hindi niya maibabalik ang mga pusong lumayo sa Diyos dahil sa kasalanan. Kung gayon, paano lulutasin ng Diyos ang pangunahing problemang ito? Sa talata ngayon, ipinakikilala ng Diyos <mark>ang Lingkod na Kanyang inihanda</mark>. Upang sabihin na agad ang konklusyon: ang misyon ng Lingkod na ito ay <mark>natupad kay Jesu-Cristo</mark>.", "Hindi nakinig ang Israel, ngunit naghahanda ang Diyos ng Lingkod upang ihatid ang Kanyang salita. Nabigo ang Israel sa kanilang misyon, ngunit tinutupad ng Lingkod ang misyon ng Israel at nagiging <mark>ilaw sa mga bansa</mark>. Gayunman, ang paraan ng pagliligtas sa pamamagitan ng Lingkod na ito ay mukhang kabiguan sa paningin ng mundo. Tayo rin ay nakalulutas ng maraming problema sa ating kakayahan, ngunit <mark>hindi natin malulutas ang kasalanan at kamatayan o makababalik sa Diyos nang mag-isa</mark>. Kaya lubos nating kailangan si Jesus. Pagnilayan natin ngayon kung bakit lubos nating kailangan si Jesus—at kung lumalakad ba tayo kasama Niya."], "points": ["Pagbabago lamang ba ng kalagayan ang hinahanap ko, o ang mas malalim na kaligtasan ng pagbabalik sa Diyos?"]}, {"title": "Talata 1–2 · Tinawag Mula sa Sinapupunan, Bibig na Gaya ng Matalim na Tabak", "paragraphs": ["Kung sa kabanata 42 ay ipinakilala ng Diyos ang Kanyang Lingkod, sa talata ngayon ay <mark>ang Lingkod Mismo ang nagkukuwento ng Kanyang kasaysayan</mark>: <mark>\"Makinig kayo sa Akin, O mga baybayin, at magbigay-pansin kayo, mga bayan mula sa malayo\"</mark> (t.1). Sa kabanata 48, paulit-ulit na sinabi ng Diyos sa Israel na makinig; ngayon ay tinatawag ng Lingkod ang buong mundo na makinig. At ipinahahayag Niya, <mark>\"Tinawag Ako ng PANGINOON mula sa sinapupunan, mula sa katawan ng Aking ina ay binanggit Niya ang Aking pangalan.\"</mark>", "Nangangahulugan ito na ang misyon ng Lingkod ay hindi nagsimula nang nagkataon kundi <mark>mula sa layuning itinakda na ng Diyos</mark>. Bago pa napagtanto ng tao ang kanilang kasalanan at hangganan, may plano na ang Diyos na iligtas sila. Sa talata 2, inihahanda ng Diyos ang Lingkod: <mark>\"Ginawa Niyang gaya ng matalim na tabak ang Aking bibig… ginawa Niya Akong makinis na palaso.\"</mark> Pansinin na ang tabak ay wala sa kamay ng Lingkod; <mark>ang Kanyang bibig ang gaya ng tabak</mark>. Ibinagsak ni Ciro ang Babilonia sa lakas-militar, ngunit inihahayag ng Lingkod ng PANGINOON ang kalooban ng Diyos sa pamamagitan ng salita.", "Gayundin, <mark>\"itinago Niya Ako sa lilim ng Kanyang kamay… sa Kanyang lalagyan ng palaso ay itinago Niya Ako.\"</mark> Nangangahulugan ito na iniingatan ng Diyos ang Lingkod at inihahanda Siya para sa itinakdang panahon. <mark>Ang kaligtasan ng Diyos ay hindi biglaang tugon sa kabiguan ng tao.</mark> Ito ay gawaing matagal nang inihanda ng Diyos at Kanyang tinutupad. Bago pa tayo nadapa, naghanda na ang Diyos ng Tagapagligtas para sa atin."], "points": ["Naniniwala ba ako na inihanda na ng Diyos ang kaligtasan bago ko pa napagtanto ang aking kasalanan at hangganan?"]}, {"title": "Talata 3–4 · \"Nagpagal Ako nang Walang Kabuluhan\"—Ngunit ang Aking Katarungan ay Nasa PANGINOON", "paragraphs": ["Sa talata 3, tinatawag ng Diyos ang Lingkod na <mark>\"Israel, na sa iyo Ako ay luluwalhatiin.\"</mark> Hindi ba medyo kakaiba ito? Sa talata 5–6, binibigyan ang Lingkod ng misyong ibalik ang Israel sa Diyos. Paano maibabalik ng isang lingkod na tinatawag na Israel ang Israel? Maaari itong unawain na <mark>kinakatawan at tinutupad ng Lingkod ang misyon ng Israel</mark>. Tinawag ang Israel upang ihayag ang kaluwalhatian ng Diyos at akayin ang mga bansa sa Kanya, ngunit hindi man lang nila nasunod ang Kanyang salita. Gayunman, hindi isinuko ng Diyos ang Kanyang layunin; nagbangon Siya ng Lingkod upang tuparin ang hindi nila nagawa. Ang tumupad sa misyong iyon ay si Jesu-Cristo.", "Pagkatapos ay may hindi inaasahang salita sa talata 4: <mark>\"Ngunit sinabi Ko, 'Nagpagal Ako nang walang kabuluhan; ginugol Ko ang Aking lakas nang walang napala at walang saysay.'\"</mark> Ang isang tinawag at inihanda ng Diyos Mismo ay dapat patuloy na magtagumpay, tila—ngunit nananaghoy Siyang nawalan ng saysay ang Kanyang pagpapagal. Tatlong nagpapatong na pananalita ng kawalang-saysay ang naglalarawan ng kalagayang tila walang bunga ang buong lakas na ibinigay. Ngunit hindi doon nagtatapos ang Lingkod: <mark>\"gayunma'y tiyak na ang Aking katarungan ay nasa PANGINOON, at ang Aking gantimpala ay nasa Aking Diyos.\"</mark> Sa 40:27, nagreklamo ang Israel, \"Nakatago ang aking daan sa PANGINOON,\" ngunit ang Lingkod, kahit tila nasayang ang pagpapagal, ay <mark>ipinagkakatiwala sa Diyos ang huling paghatol</mark>.", "Tayo rin ay madalas makadama na nasayang ang lahat ng ating pagpapagal—sa pagpapalaki ng anak, sa trabaho, sa paglilingkod sa iglesya. Siyempre, may mga kabiguang mula sa maling pagpili at pagsuway; dapat nating aminin at talikuran ang mga iyon. Ngunit kung lumalakad tayo sa pagsunod at hindi natin nakuha ang inaasahang resulta, hindi natin dapat ipasyang nabigo ang kalooban ng Diyos. <mark>Ang sandaling nadarama nating nabigo tayo ay hindi ang sandaling nabigo ang Diyos.</mark> Ang pananampalataya ay nagtitiwala sa Diyos na tumawag sa atin nang higit sa mga resultang nasa harap ng ating mga mata."], "points": ["Sa harap ng pagpapagal na tila nasasayang, ipinagkakatiwala ko ba sa Diyos ang huling paghatol?"]}, {"title": "Talata 5–6 · Ibinabalik Sila sa Diyos, Ilaw sa mga Bansa", "paragraphs": ["Nililinaw ng talata 5 kung para saan tinawag ang Lingkod: <mark>\"upang ibalik ang Jacob sa Kanya; at upang ang Israel ay matipon sa Kanya.\"</mark> Sa kabanata 48, sinabi ng Diyos, \"Lumabas kayo sa Babilonia,\" ngunit dito ay ibinabalik Niya ang Israel <mark>sa Kanyang sarili</mark> sa pamamagitan ng Lingkod. Dapat itong pagkaibahin: <mark>ang paglabas sa Babilonia at ang pagbabalik sa Diyos ay hindi magkapareho.</mark> Ganoon din sa atin. Ang paglutas ng kahirapan, paggaling, o pag-aayos ng relasyon ay hindi awtomatikong nagpapanumbalik ng ating relasyon sa Diyos. Kailangan natin ng kaligtasang mas malalim kaysa sa pagbabago ng kalagayan—<mark>isang Tagapagligtas na nagbabalik sa atin, na lumayo sa Diyos dahil sa kasalanan, pabalik sa Kanya</mark>.", "Sa talata 4, sinabi ng Lingkod, \"Ginugol Ko ang Aking lakas,\" ngunit sa talata 5 ay ipinahahayag Niya, <mark>\"ang Aking Diyos ang naging Aking lakas.\"</mark> <mark>Ang pagkaubos ng aking lakas ay hindi nangangahulugang tapos na ang gagawin ng Diyos.</mark> Sa talata 6, sinasabi ng Diyos na \"napakagaan na bagay\"—maliit na bagay—kung ibabalik lamang ng Lingkod ang Israel. Hindi ibig sabihing hindi mahalaga ang panunumbalik ng Israel, kundi mas malaki pa ang layunin ng Diyos na magligtas. Ginagawa ng Diyos ang Lingkod na <mark>ilaw sa mga bansa</mark> upang ang Kanyang kaligtasan ay umabot <mark>hanggang sa dulo ng lupa</mark>—kaugnay ng pagpapala sa lahat ng bansa na ipinangako kay Abraham sa Genesis 12.", "Maaari ring basahin ang talata na ang Lingkod ay hindi lamang tagapaghatid ng kaligtasan kundi <mark>ang kaligtasan Mismo ng Diyos</mark>. Narito ang pagkakaiba ni Jesus at ng karaniwang propeta. Ipinahahayag ng propeta na nagliligtas ang Diyos. Ngunit tuwirang tinutupad ni Jesus ang kaligtasang iyon sa pamamagitan ng Kanyang buhay, kamatayan, at muling pagkabuhay. Kaya hindi lamang itinuro ni Jesus ang daan kundi ipinahayag, <mark>\"Ako ang daan, at ang katotohanan, at ang buhay\"</mark> (Juan 14:6)."], "points": ["Kapag nadarama kong ubos na ang aking lakas, ipinahahayag ko ba, \"Ang aking Diyos ang naging aking lakas\"?"]}, {"title": "Talata 7–8 · Ang Hinamak na Lingkod—Ngunit Babangon ang mga Hari", "paragraphs": ["Ang Lingkod na binigyan ng gayong kamangha-manghang misyon ay lumilitaw sa talata 7 bilang <mark>\"lubhang hinamak, kinasuklaman ng bansa.\"</mark> Minaliit ng mundo ang Lingkod na pinahahalagahan ng Diyos. Gayunman, sinasabi ng Diyos, <mark>\"Makikita ito ng mga hari at sila'y babangon; ng mga prinsipe, at sila'y magpapatirapa.\"</mark> Bakit? <mark>\"dahil sa PANGINOON, na tapat… na pumili sa iyo.\"</mark> Dahil tapat ang Diyos na pumili sa Lingkod.", "Ipinaaalala nito ang krus at muling pagkabuhay ni Jesus. Tinanggihan ng mundo si Jesus at ipinako Siya sa krus. Sa paningin ng mundo, mukha itong ganap na kabiguan. Ngunit <mark>sa mismong krus na iyon natupad ang kaligtasan ng Diyos</mark>, at muling binuhay ng Diyos si Jesus mula sa mga patay. Ang dapat nating pagtiwalaan ay hindi isang nangangako ng tagumpay sa mundo, kundi <mark>si Jesu-Cristo, na tumupad ng kaligtasan sa pamamagitan ng krus na tinawag ng mundo na kabiguan at nagtagumpay maging sa kamatayan</mark>.", "Sa talata 8, sinasabi ng Diyos, <mark>\"Sa panahon ng biyaya ay sinagot kita; sa araw ng kaligtasan ay tinulungan kita… at ibibigay kita bilang tipan sa bayan.\"</mark> Ang Lingkod ay itinatalaga hindi bilang tagapagpaliwanag ng tipan kundi bilang <mark>ang tipan Mismo</mark>. Paulit-ulit na sinira ng Israel ang tipan ng Diyos, ngunit ibinabalik ng Diyos ang relasyon sa pamamagitan ng Kanyang Lingkod. Sa Huling Hapunan, binanggit ni Jesus ang <mark>\"bagong tipan sa Aking dugo\"</mark> (Lucas 22:20). Maibabalik tayo sa Diyos hindi dahil naging perpekto tayo, kundi dahil ibinalik ni Jesu-Cristo ang relasyong iyon para sa atin. Hindi lamang sinasabi ni Jesus kung paano bumalik sa Diyos; <mark>Siya Mismo ang daan ng ating pagbabalik</mark>. Kaya dapat tayong lumakad kasama Niya."], "points": ["Habang nakikita ang kaligtasan ng Diyos sa krus na tinawag ng mundo na kabiguan, tinitingnan ko bang muli ang sarili kong mga kabiguan?"]}, {"title": "Talata 9–13 · \"Lumabas Kayo, Mga Bilanggo\"—Aakayin Sila ng Nahahabag sa Kanila", "paragraphs": ["Sa talata 9, sinasabi ng Diyos <mark>\"sa mga bilanggo, 'Lumabas kayo,' sa mga nasa kadiliman, 'Magpakita kayo.'\"</mark> Ipinaaalala nito ang pagkabihag sa Babilonia ngunit tumuturo sa mas malalim na kaligtasan: <mark>ang mga taong nakabilanggo sa kasalanan at kadiliman na bumabalik sa Diyos</mark>. At matapos silang palayain, hindi sila pinababayaang mag-isa ng Diyos. Gaya ng pastol na nagpapakain sa kawan, inaalagaan Niya sila. Hindi nagtatapos ang gawain ni Jesus sa pagpapatawad ng ating kasalanan; kasama natin Siya upang makapamuhay tayo ng bagong buhay.", "Pinakakain at iniingatan sila ng Diyos at inaakay sila <mark>\"sa mga bukal ng tubig.\"</mark> Bakit? Sinasabi ng talata 10 na ito ay dahil <mark>\"ang nahahabag sa kanila ang aakay sa kanila.\"</mark> Sa kabanata 46, sinabi ng Diyos na papasanin Niya ang Kanyang bayan hanggang sa pag-uban. Ipinapakita ng ating kaligtasan hindi lamang ang kapangyarihan ng Diyos kundi <mark>ang Kanyang malalim na pag-ibig sa atin</mark>. Sa talata 11, sinasabi ng Diyos, <mark>\"Gagawin Kong daan ang lahat ng Aking bundok, at itataas ang Aking mga lansangan.\"</mark> Para sa tao, mahirap na hadlang ang mga bundok, ngunit tinatawag pa ng Diyos ang mga ito na \"Aking mga bundok.\" Siyempre, hindi ibig sabihin nito na agad mawawala ang bawat hadlang. Ngunit <mark>ang hirap sa daan ay hindi patunay na hindi tayo inaakay ng Diyos</mark>.", "Sa talata 12, may mga bumabalik mula sa hilaga, sa kanluran, at mula sa malayo. Sa talata 1, tinawag ng Lingkod ang malalayong bayan na makinig; ngayon ay dumarating ang mga tao mula sa malayo—ang kaligtasan hanggang sa dulo ng lupa na ipinangako sa talata 6. Hindi limitado ang kaligtasan ng Diyos sa isang tiyak na bansa o rehiyon, at tayo ngayon ay kabahagi ng biyayang iyon. Nagtatapos ang talata 13, <mark>\"Umawit kayo sa kagalakan, O kalangitan, at magalak ka, O lupa; sumigaw kayo sa pag-awit, O mga bundok! Sapagkat inaliw ng PANGINOON ang Kanyang bayan.\"</mark> Nagsimula ang kabanata 40 sa \"Aliwin ninyo ang Aking bayan.\" <mark>Ang aliw ng Diyos ay hindi lamang pagsasabing \"Ayos lang,\" kundi paghahanda ng Tagapagligtas para sa atin at tunay na pagliligtas sa atin sa pamamagitan Niya.</mark>"], "points": ["Itinuturing ko ba ang mga bundok sa unahan bilang patunay na hindi ako inaakay ng Diyos?"]}, {"title": "Pagsasabuhay · Kahit Ako'y Mabigo, Hindi Nabibigo si Jesus", "paragraphs": ["Magtanong tayong muli: bakit natin kailangan si Jesus? Mababago natin ang ating kalagayan sa pagsisikap at malulutas ang maraming problema sa kaalaman at karanasan. Ngunit <mark>hindi natin malulutas ang sarili nating kasalanan, hindi natin matatalo ang kamatayan, at hindi natin maibabalik ang relasyon sa Diyos sa sarili nating katuwiran</mark>. Kaya lubos nating kailangan si Jesus. Sinasabi ng 1 Pedro 3:18, <mark>\"Si Cristo man ay nagdusa nang minsan dahil sa mga kasalanan, ang matuwid para sa mga di-matuwid, upang tayo'y madala Niya sa Diyos.\"</mark> Ito mismo ang misyon ng Lingkod na nakita natin sa talata 5.", "Hindi dumating si Jesus upang lutasin lamang ang ating mga problema, kundi <mark>upang ibalik tayo sa Diyos</mark>. Kahit namumuhay kasama Niya, nararanasan pa rin natin ang kahinaan at kabiguan. Ngunit tandaan: <mark>ang aking pagkabigo ay hindi nangangahulugang nabigo si Jesus. Ang aking kahinaan ay hindi nagpapahina sa Kanyang kapangyarihan. Ang hindi ko pagkaalam sa daan sa unahan ay hindi nangangahulugang hindi Niya ito alam.</mark>", "Ang ating pag-asa ay wala sa buhay na walang kabiguan, kundi kay <mark>Jesu-Cristo, na nagtagumpay na laban sa kasalanan at kamatayan sa pamamagitan ng krus at muling pagkabuhay</mark>. Kaya huwag hatulan ang halaga ng araw na ito ayon lamang sa iyong nagawa. Sa halip, itanong: <mark>Lumakad ba ako kasama si Jesus ngayon? Nagtiwala ba ako sa Kanyang kapangyarihan nang higit sa akin? Lumalapit ba ako sa Diyos sa pamamagitan ni Jesus?</mark>", "Si Jesus ay hindi lamang kailangan natin sa mahihirap na panahon. <mark>Siya ang kailangan natin para sa tunay na buhay, ang Siyang dapat nating makasama sa bawat sandali kahit naligtas na tayo.</mark> Nawa'y maging araw ito ng paghahanap ng pag-asa kay Jesu-Cristo, na nagtagumpay sa kamatayan, at ng paglakad kasama Niya."], "points": ["Babalikan ko ang araw na ito hindi ayon sa resulta, kundi ayon sa \"Lumakad ba ako kasama si Jesus?\""]}], "s3heading": "Suriin Ko ang Sarili Ngayon", "checks": [{"key": "c1", "text": "Inamin kong hindi ko malulutas ang kasalanan at kamatayan sa sarili kong lakas at umasa ako kay Jesus."}, {"key": "c2", "text": "Nang tila nasayang ang aking pagpapagal, ipinagkatiwala ko sa Diyos ang huling paghatol."}, {"key": "c3", "text": "Hinanap ko ang pagbabalik sa Diyos nang higit sa pagbabago ng kalagayan."}, {"key": "c4", "text": "Binalikan ko ang araw na ito hindi ayon sa resulta kundi ayon sa aking paglakad kasama si Jesus."}], "s4heading": "Isang-Linyang Pagninilay", "memoHint": "Sa mismong lugar na nadarama kong nabigo ako, ano kaya ang tinutupad ni Jesus?", "memoPlaceholder": "Sapat na ang isang pangungusap.", "s5heading": "Isang Gawain Ngayon", "pills": [{"key": "act1", "label": "Ipagkatiwala ang Hatol", "value": "Isulat ang isang pagpapagal na tila nasasayang at ipanalangin, \"Ang aking katarungan ay nasa PANGINOON\""}, {"key": "act2", "label": "Hanapin ang Mas Malalim na Kaligtasan", "value": "Sa panalangin ngayon, hilingin hindi lamang ang pagbabago ng kalagayan kundi ang paglapit sa Diyos"}, {"key": "act3", "label": "Diyos na Aking Lakas", "value": "Sa harap ng nakapapagod na bagay, ipahayag, \"Ang aking Diyos ang naging aking lakas\" (49:5)"}, {"key": "act4", "label": "Suriin ang Paglakad", "value": "Bago matulog, balikan ang araw sa tatlong tanong: \"Lumakad ba ako kasama si Jesus ngayon?\""}, {"key": "act5", "label": "Isaulo ang Salita", "value": "Isaulo ang 1 Pedro 3:18 at pagnilayan si Jesus na nagdala sa iyo sa Diyos"}], "s6heading": "Panalangin Ngayon", "prayers": [{"key": "p1", "tag": "Pasasalamat", "text": "Salamat, Jesus, na may Tagapagligtas na inihanda bago ko pa nalaman ang aking kasalanan at hangganan, at na sa pamamagitan ng krus na tinawag ng mundo na kabiguan ay dinala Mo ako sa Diyos."}, {"key": "p2", "tag": "Pagsisisi", "text": "Pinagsisisihan ko ang paghahanap lamang ng pagbabago ng kalagayan habang pinababayaan ang pagbabalik sa Diyos, at ang pagpapasyang nabigo ang Iyong kalooban nang hindi ko nakuha ang inaasahang resulta."}, {"key": "p3", "tag": "Kahilingan", "text": "Kapag ubos na ang aking lakas, maging Ikaw ang aking lakas, Panginoon, at tulungan Mo akong mamuhay ngayon hindi ayon sa resulta kundi sa paglakad kasama si Jesus."}], "s7heading": "Aking mga Kahilingan sa Panalangin", "pr1Label": "Para sa akin", "pr1Placeholder": "Isang linya", "pr2Label": "Para sa grupo · kapwa", "pr2Placeholder": "Upang makapanalangin tayo sa isa't isa", "actWhoPlaceholder": "Kanino · kailan · paano (hal., tawagan si ○○ ngayong gabi)", "footer": "Magalak kayong lagi · Manalangin kayong walang tigil · Magpasalamat kayo sa lahat ng bagay", "ui": {"bgmIdle": "🎵 Musika sa Pagninilay ", "bgmPlaying": "🎵 Tumutugtog ", "bgmTapToPlay": "🎵 Pindutin para tumugtog ", "fontLabel": "Font", "copyBtn": "📋 Kopyahin para Ibahagi", "shareBtn": "Ibahagi", "toastMusicFail": "Hindi ma-load ang music file", "toastCopied": "Nakopya! I-paste sa inyong group chat", "toastLinkCopied": "Nakopya ang link", "savedPrefix": "Awtomatikong na-save sa device na ito · ", "loadedPrev": "Na-load ang dati mong sagot", "shareText": "Sumali sa QT natin ngayon", "copyHeader": "QT sharing", "copyCheck": "Nasuri", "copyAct": "Gawain", "copyPrayer": "Panalangin", "copyPrayerReq": "Mga kahilingan", "copyMine": "Ako", "copyGroup": "Grupo"}}};
+const KEY='qt-2026-12-11';
+const LANGKEY='qt-lang';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+let LANG = ls.get(LANGKEY) || 'ko';
+
+// 글자 크기
+$$('.fs button').forEach(b=>b.onclick=()=>{document.documentElement.className=b.dataset.f;$$('.fs button').forEach(x=>x.classList.toggle('on',x===b));ls.set('qt-font',b.dataset.f)});
+const f=ls.get('qt-font');if(f!==null){document.documentElement.className=f;$$('.fs button').forEach(x=>x.classList.toggle('on',x.dataset.f===f))}
+
+// 배경음악
+const au=$('#audio'),bb=$('#bgm');au.volume=0.35;
+function bgmUI(on){bb.classList.toggle('on',on);$('#bgmLabel').textContent=on?CONTENT[LANG].ui.bgmPlaying:CONTENT[LANG].ui.bgmIdle}
+bb.onclick=async()=>{if(au.paused){try{await au.play();bgmUI(true);ls.set('qt-bgm','1')}catch(e){toast(CONTENT[LANG].ui.toastMusicFail)}}else{au.pause();bgmUI(false);ls.set('qt-bgm','0')}};
+au.onerror=()=>{bb.style.display='none'};
+
+// 영상 링크 없으면 숨김
+if($('#video').getAttribute('href')==='VIDEO_URL')$('#video').style.display='none';
+
+function actToggle(){$('#actDetail').classList.toggle('on',!!$('input[name=act]:checked'))}
+
+function state(){return{
+  c:$$('input[name=c]:checked').map(i=>i.value),
+  memo:$('#memo').value.trim(),
+  act:($('input[name=act]:checked')||{}).value||'', actWho:$('#actWho').value.trim(),
+  p:$$('input[name=p]:checked').map(i=>i.value),
+  pr1:$('#pr1').value.trim(), pr2:$('#pr2').value.trim()
+}}
+function save(){const s=state();ls.set(KEY,JSON.stringify(s));
+  $('#saved').textContent=CONTENT[LANG].ui.savedPrefix+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
+function load(){
+  const s=JSON.parse(ls.get(KEY)||'null');if(!s)return;
+  $$('input[name=c]').forEach(i=>i.checked=s.c.includes(i.value));
+  $('#memo').value=s.memo||'';if(s.act)($$('input[name=act]').find(i=>i.value===s.act)||{}).checked=true;
+  $('#actWho').value=s.actWho||'';$$('input[name=p]').forEach(i=>i.checked=(s.p||[]).includes(i.value));
+  $('#pr1').value=s.pr1||'';$('#pr2').value=s.pr2||'';
+  $('#saved').textContent=CONTENT[LANG].ui.loadedPrev}
+
+function bindDynamicEvents(){
+  document.removeEventListener('input',save);document.removeEventListener('change',changeHandler);
+  document.addEventListener('input',save);document.addEventListener('change',changeHandler);
+}
+function changeHandler(){actToggle();save()}
+
+function render(lang){
+  LANG = lang; ls.set(LANGKEY, lang);
+  const c = CONTENT[lang];
+  $$('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+
+  $('#dateEl').textContent = c.date;
+  $('#refEl').textContent = c.ref;
+  $('#headlineEl').innerHTML = c.headline;
+  $('#videoLabelEl').textContent = c.videoLabel;
+  $('#videoSubEl').textContent = c.videoSub;
+  $('#s1heading').textContent = c.s1heading;
+  $('#verseEl').innerHTML = c.verse;
+  $('#verseRefEl').textContent = c.verseRef;
+  $('#s2heading').textContent = c.s2heading;
+
+  $('#cardsContainer').innerHTML = c.cards.map(card=>{
+    const paras = card.paragraphs.map(p=>`<p>${p}</p>`).join('');
+    const points = (card.points||[]).map(p=>`<div class="point">${p}</div>`).join('');
+    return `<div class="card"><b class="t">${card.title}</b>${paras}${points}</div>`;
+  }).join('');
+
+  $('#s3heading').textContent = c.s3heading;
+  $('#checklistContainer').innerHTML = c.checks.map(ch=>
+    `<label class="chk"><input type="checkbox" name="c" value="${ch.key}"><span>${ch.text}</span></label>`
+  ).join('');
+
+  $('#s4heading').textContent = c.s4heading;
+  $('#memoHintEl').textContent = c.memoHint;
+  $('#memo').placeholder = c.memoPlaceholder;
+
+  $('#s5heading').textContent = c.s5heading;
+  $('#pillsContainer').innerHTML = c.pills.map(p=>
+    `<label><input type="radio" name="act" value="${p.key}">${p.label}</label>`
+  ).join('');
+  $('#actWho').placeholder = c.actWhoPlaceholder;
+
+  $('#s6heading').textContent = c.s6heading;
+  $('#prayerContainer').innerHTML = c.prayers.map(p=>
+    `<label class="chk"><input type="checkbox" name="p" value="${p.key}"><span><em class="tag">${p.tag}</em>${p.text}</span></label>`
+  ).join('');
+
+  $('#s7heading').textContent = c.s7heading;
+  $('#pr1LabelEl').textContent = c.pr1Label; $('#pr1').placeholder = c.pr1Placeholder;
+  $('#pr2LabelEl').textContent = c.pr2Label; $('#pr2').placeholder = c.pr2Placeholder;
+
+  $('#footerEl').textContent = c.footer;
+
+  $('#fontLabel').textContent = c.ui.fontLabel;
+  $('#copy').textContent = c.ui.copyBtn;
+  $('#share').textContent = c.ui.shareBtn;
+  bgmUI(!au.paused);
+
+  bindDynamicEvents();
+  load();
+  actToggle();
+}
+
+$$('#langsw button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+
+render(LANG);
+
+$('#copy').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const s=state();
+  const checkMap={}; c.checks.forEach(ch=>checkMap[ch.key]=ch.text);
+  const actMap={}; c.pills.forEach(p=>actMap[p.key]=p.label);
+  const prayerMap={}; c.prayers.forEach(p=>prayerMap[p.key]=p.tag);
+  const L=[`📖 ${c.date} ${c.ref} ${c.ui.copyHeader}`,`✅ ${c.ui.copyCheck} ${s.c.length}/${c.checks.length}`];
+  if(s.memo)L.push(`💭 ${s.memo}`);
+  if(s.act)L.push(`🙏 ${c.ui.copyAct}: ${actMap[s.act]||s.act}`+(s.actWho?` — ${s.actWho}`:''));
+  if(s.p.length)L.push(`🕯 ${c.ui.copyPrayer}: ${s.p.map(k=>prayerMap[k]||k).join('·')}`);
+  if(s.pr1||s.pr2)L.push(`🕊 ${c.ui.copyPrayerReq}`+(s.pr1?`\n  ${c.ui.copyMine} — ${s.pr1}`:'')+(s.pr2?`\n  ${c.ui.copyGroup} — ${s.pr2}`:''));
+  const txt=L.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(c.ui.toastCopied)}catch(e){prompt('',txt)}
+};
+$('#share').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const d={title:document.title,text:c.ui.shareText,url:location.href};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);toast(c.ui.toastLinkCopied)}catch(e){prompt('',location.href)}}
+};
+</script>
+
+</body>
+</html>
