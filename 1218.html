@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>만나 큐티</title>
+<meta property="og:title" content="12/18(금) 큐티 · 이사야 55:1–13">
+<meta property="og:description" content="나는 무엇에 목말라 하고 무엇으로 채우며 살아가고 있습니까?">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3eee5; --ink0:#1f1a14; --gold:#c9a25a; --ink:#2b241c; --ink2:#6b5f4e; --line:#d9cfbc;
+    --sun:#c8772a; --sun2:#f0b26a; --card:#fffaf0; --sky:#3f6d8e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:clamp(15px,4.1vw,18px)}
+  html.f1{font-size:clamp(13.5px,3.6vw,16px)} html.f3{font-size:clamp(17px,4.8vw,21px)}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;
+    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 3px)}
+  .wrap{max-width:560px;margin:0 auto;padding:.8rem 1.1rem 4rem}
+  h1,h2,blockquote.key{font-family:'Gowun Batang',serif}
+
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem .6rem;font-size:.8rem;color:var(--ink2);padding:0 .1rem}
+  .topRight{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+  .bgm{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+  .bgm.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+  .bgm.on .bar{display:inline-flex;gap:2px;align-items:flex-end;height:.8rem}
+  .bgm .bar{display:none}
+  .bgm .bar i{width:2px;background:#fff;animation:eq .8s ease-in-out infinite}
+  .bgm .bar i:nth-child(2){animation-delay:.2s}.bgm .bar i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+  .langsw{display:inline-flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.15rem}
+  .langsw button{font:inherit;font-size:.8rem;background:transparent;border:0;border-radius:999px;padding:.2rem .55rem;color:var(--ink2);cursor:pointer;line-height:1.3}
+  .langsw button.on{background:var(--sun);color:#fff}
+  .fs button{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.15rem .55rem;margin-left:.25rem;color:var(--ink2);cursor:pointer}
+  .fs button.on{background:var(--sun);color:#fff;border-color:var(--sun)}
+  .fs b:nth-child(2){font-size:.75rem}.fs b:nth-child(3){font-size:.95rem}.fs b:nth-child(4){font-size:1.15rem}
+
+  header{position:relative;margin:.9rem -1.1rem 0;padding:5.5rem 1.4rem 1.6rem;text-align:left;color:#f5efe3;
+    background:#3a2d21 url(header.jpg) center 22%/cover no-repeat;border-radius:0 0 26px 26px;overflow:hidden;min-height:17rem;display:flex;flex-direction:column;justify-content:flex-end}
+  header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,12,0) 0%,rgba(25,18,12,.05) 35%,rgba(35,24,14,.55) 70%,rgba(35,24,14,.82) 100%)}
+  header>*{position:relative}
+  .kicker{font-size:.7rem;letter-spacing:.28em;color:#f3d79a;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;align-items:center;gap:.6rem}
+  .kicker::before{content:'';width:1.4rem;height:1px;background:#f3d79a;opacity:.9}
+  .date{font-size:.85rem;margin-top:.45rem;color:#efe6d6;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .ref{display:inline-block;margin:.6rem 0 0;padding:.2rem .8rem;border:1px solid rgba(243,215,154,.65);border-radius:999px;font-size:.8rem;color:#f3d79a;background:rgba(25,18,12,.45);backdrop-filter:blur(3px)}
+  h1{font-size:1.55rem;line-height:1.4;margin:.8rem 0 0;font-weight:700;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.4)}
+  h1::after{display:none}
+
+  .name{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1rem;margin-top:1.2rem}
+  .name label{font-size:.9rem;color:var(--ink2);white-space:nowrap}
+  .name input{flex:1;font:inherit;font-size:1rem;border:0;border-bottom:1px solid var(--line);background:transparent;padding:.2rem;color:var(--ink)}
+  .name input:focus{outline:0;border-color:var(--sun)}
+
+  .video{display:flex;align-items:center;gap:.8rem;background:#2b241c;color:#fff;border-radius:14px;padding:.8rem 1rem;margin-top:1.2rem;text-decoration:none}
+  .video .play{width:2.4rem;height:2.4rem;border-radius:50%;background:#e33;display:flex;align-items:center;justify-content:center;flex:none}
+  .video .play::after{content:'';border-left:.8rem solid #fff;border-top:.5rem solid transparent;border-bottom:.5rem solid transparent;margin-left:.2rem}
+  .video small{display:block;opacity:.7;font-size:.8rem}
+
+  section{margin-top:2rem}
+  h2{font-size:1.15rem;color:var(--sun);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+  h2 .n{font-size:.75rem;background:var(--sun);color:#fff;border-radius:50%;width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-family:sans-serif;flex:none}
+
+  blockquote.key{background:var(--card);border-left:5px solid var(--sun);padding:1rem 1.1rem;border-radius:0 12px 12px 0;font-size:1.05rem;line-height:1.8}
+  blockquote.key small{display:block;margin-top:.5rem;color:var(--ink2);font-family:'Gowun Dodum';font-size:.85rem}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.7rem;overflow:hidden}
+  .card b.t{color:var(--sun);display:block;margin-bottom:.25rem}
+  mark{background:linear-gradient(transparent 45%,#ffd88f 45%);color:inherit;font-weight:700;padding:0 .1em}
+  .point{margin-top:.7rem;background:#fff3df;border:1px dashed var(--sun);border-radius:10px;padding:.6rem .8rem;font-size:.95rem;font-weight:700;color:#7a4a14;display:flex;gap:.5rem;align-items:flex-start}
+  .point::before{content:'★';color:var(--sun);flex:none}
+  .card p{font-size:.95rem;margin-bottom:.6rem}.card p:last-child{margin-bottom:0}
+
+  label.chk{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer;transition:.2s}
+  label.chk:has(input:checked){background:#fff3df;border-color:var(--sun)}
+  label.chk input{width:1.4rem;height:1.4rem;margin-top:.2rem;accent-color:var(--sun);flex:none}
+  label.chk span{font-size:.98rem}
+  label.chk .tag{display:inline-block;font-size:.75rem;background:var(--sun2);color:#5a3a12;border-radius:6px;padding:0 .4rem;margin-right:.3rem;vertical-align:middle}
+
+  textarea,input.line{width:100%;font:inherit;font-size:1rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+  textarea{min-height:100px;resize:vertical}
+  textarea:focus,input.line:focus{outline:2px solid var(--sun2)}
+  .hint{font-size:.85rem;color:var(--ink2);margin:0 0 .5rem}
+  .field{margin-bottom:.8rem}
+  .field label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:.3rem}
+
+  .pill{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pill label{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer}
+  .pill label:has(input:checked){background:var(--sun);color:#fff;border-color:var(--sun)}
+  .pill input{display:none}
+  #actDetail{display:none;margin-top:.7rem}
+  #actDetail.on{display:block}
+
+  .actions{position:fixed;bottom:0;left:0;right:0;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:.45rem .8rem calc(.45rem + env(safe-area-inset-bottom));display:flex;gap:.5rem;justify-content:center}
+  button.b{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer;white-space:nowrap;line-height:1.3}
+  .b1{background:var(--sun);color:#fff;flex:1;max-width:240px}
+  .b2{background:#fff;border:1px solid var(--line)!important;color:var(--ink2)}
+  .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1}
+  .done{font-size:.85rem;color:var(--ink2);text-align:center;margin-top:1.5rem}
+  footer{text-align:center;font-size:.8rem;color:var(--ink2);margin-top:2.5rem;font-family:'Gowun Batang',serif}
+</style>
+<div class="wrap">
+
+<div class="top">
+  <button class="bgm" id="bgm">🎵 <span id="bgmLabel">묵상 음악</span> <span class="bar"><i></i><i></i><i></i></span></button>
+  <div class="topRight">
+    <span class="langsw" id="langsw">
+      <button data-lang="ko">한국어</button><button data-lang="en">English</button><button data-lang="tl">Tagalog</button>
+    </span>
+    <span class="fs"><span id="fontLabel">글자</span> <button data-f="f1"><b>가</b></button><button data-f="" class="on"><b>가</b></button><button data-f="f3"><b>가</b></button></span>
+  </div>
+</div>
+
+<header>
+  <div class="kicker" id="kickerEl">Daily Bible QT</div>
+  <div class="date" id="dateEl"></div>
+  <div class="ref" id="refEl"></div>
+  <h1 id="headlineEl"></h1>
+</header>
+
+<a class="video" id="video" href="VIDEO_URL" target="_blank">
+  <div class="play"></div>
+  <div><span id="videoLabelEl"></span><small id="videoSubEl"></small></div>
+</a>
+
+<section>
+  <h2><span class="n">1</span><span id="s1heading"></span></h2>
+  <blockquote class="key">
+    <span id="verseEl"></span>
+    <small id="verseRefEl"></small>
+  </blockquote>
+</section>
+
+<section>
+  <h2><span class="n">2</span><span id="s2heading"></span></h2>
+  <div id="cardsContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">3</span><span id="s3heading"></span></h2>
+  <div id="checklistContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span><span id="s4heading"></span></h2>
+  <p class="hint" id="memoHintEl"></p>
+  <textarea id="memo" placeholder=""></textarea>
+</section>
+
+<section>
+  <h2><span class="n">5</span><span id="s5heading"></span></h2>
+  <div class="pill" id="pillsContainer"></div>
+  <div id="actDetail">
+    <input class="line" id="actWho" placeholder="">
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span><span id="s6heading"></span></h2>
+  <div id="prayerContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span><span id="s7heading"></span></h2>
+  <div class="field"><label id="pr1LabelEl"></label><input class="line" id="pr1" placeholder=""></div>
+  <div class="field"><label id="pr2LabelEl"></label><input class="line" id="pr2" placeholder=""></div>
+  <p class="done" id="saved"></p>
+</section>
+
+<footer id="footerEl"></footer>
+</div>
+
+<div class="actions">
+  <button class="b b1" id="copy"></button>
+  <button class="b b2" id="share"></button>
+</div>
+<audio id="audio" src="bgm.mp3" loop preload="none"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTENT = {"ko": {"kicker": "Daily Bible QT", "date": "12월 18일 금요일", "ref": "이사야 55장 1–13절", "headline": "나는 무엇에 목말라 하고<br>무엇으로 채우며 살아가고 있습니까?", "videoLabel": "오늘의 10분 말씀 듣기", "videoSub": "매일성경 큐티 · 이사야 55:1-13", "s1heading": "오늘의 말씀", "verse": "\"오호라 너희 모든 목마른 자들아 물로 나아오라<br>돈 없는 자도 오라 너희는 와서 사 먹되<br>돈 없이, 값 없이 와서 포도주와 젖을 사라\"", "verseRef": "이사야 55:1", "s2heading": "5분 요약", "cards": [{"title": "들어가며 · 잔치는 준비되었고, 값은 지불되었습니다", "paragraphs": ["53장부터의 흐름을 정리하면 이렇습니다. <mark>53장에서는 여호와의 종이 값을 지불하셨고, 54장에서는 하나님이 사랑과 화평의 언약을 주셨으며, 55장에서는 우리를 그 은혜로 초청하십니다.</mark> 이 흐름을 큰 잔치에 비유할 수 있습니다. 음식이 준비되었고, 값도 지불되었고, 잔치의 문도 활짝 열렸습니다. 이제 초청받은 사람들이 그 잔치에 참여해야 합니다. 아무리 풍성한 음식이 준비되어 있어도 <mark>참여하지 않는 사람은 그 풍성함을 누릴 수 없습니다</mark>.", "여기서 세상의 가치와 성경의 가치가 어떻게 다른지 보입니다. <mark>세상은 우리가 무엇을 가지고 출발하느냐에 집중하지만, 성경은 하나님이 우리에게 무엇을 주시는가에 집중합니다.</mark> 세상은 얼마나 열심히 사느냐를 중요하게 여기지만, 성경은 무엇을 위해 사느냐는 방향을 더 중요하게 여깁니다. 세상은 무엇을 얻고 누리느냐에 집중하지만, 성경은 하나님과 어떤 관계를 맺으며 사느냐에 집중합니다. 그래서 우리 삶에는 <mark>올바른 목마름과 올바른 채움</mark>이 있어야 합니다. 나이가 들수록 단 음식을 조심하게 되듯, 몸이 원하는 대로 채우는 것이 반드시 유익한 것은 아닙니다. 영적인 삶도 마찬가지입니다. <mark>내가 원하는 것을 채우는 것과 내게 정말 필요한 것을 채우는 것은 전혀 다른 문제</mark>입니다.", "예수님도 <mark>\"사람이 떡으로만 살 것이 아니요 하나님의 입으로부터 나오는 모든 말씀으로 살 것이라\"</mark>(마 4:4)고 하셨습니다. 오늘 본문에서 하나님은 놀랍게도 돈이 없는 사람에게도 나오라고 하시며, 값없이 먹고 마시라고 하십니다. 그러나 값없이 주어졌다고 해서 아무 대가가 없었던 것은 아닙니다. <mark>53장에서 예수님이 생명을 내어 주심으로 우리가 지불할 수 없던 그 값을 대신 지불하셨습니다.</mark> 그렇다면 하나님이 이미 생명의 잔치를 준비하시고 값없이 오라 초청하시는데, 우리는 왜 여전히 하나님이 아닌 것들로 갈증을 채우려 할까요? 오늘 내가 무엇에 목말라하고, 무엇으로 그 목마름을 채우며 사는지 돌아보기를 바랍니다."], "points": ["하나님이 이미 차려 놓으신 잔치 앞에서, 나는 다른 곳에서 갈증을 채우고 있지는 않습니까?"]}, {"title": "1–2절 · \"오호라 목마른 자들아, 돈 없는 자도 오라\"", "paragraphs": ["1절은 히브리어 감탄사 <mark>'호이'</mark>로 시작합니다. 개역개정은 <mark>\"오호라\"</mark>로 옮겼습니다. 사람들의 주의를 끌기 위해 큰 소리로 부르는 표현으로, 시장에서 장사하는 사람이 손님을 부르는 모습과 비슷합니다. 그런데 일반 장사꾼과 결정적인 차이가 있습니다. 하나님은 <mark>\"돈 없는 자도 오라… 돈 없이, 값 없이 와서 포도주와 젖을 사라\"</mark>고 하십니다.", "물은 생명을, 포도주는 기쁨을, 젖은 풍성함을 떠올리게 합니다. 하나님은 우리가 살아가는 데 필요한 <mark>참된 생명과 기쁨과 풍성함을 값없이</mark> 주시겠다고 하십니다. <mark>구원의 출발점은 내가 무엇을 가지고 있느냐가 아니라 하나님이 무엇을 주시느냐에 있습니다.</mark> 빈손으로 와도 된다는 것, 이것이 복음의 초청입니다.", "그런데 2절에서 중요한 질문이 나옵니다. <mark>\"너희가 어찌하여 양식이 아닌 것을 위하여 은을 달아 주며 배부르게 하지 못할 것을 위하여 수고하느냐\"</mark>. 사람들은 만족하기 위해 열심히 삽니다. 더 많이 소유하고, 더 인정받고, 더 좋은 환경을 갖추려고 애씁니다. 그런 노력 자체가 잘못은 아닙니다. 그러나 <mark>하나님과의 관계에서만 얻을 수 있는 만족을 다른 것으로 대신하려 할 때</mark> 반드시 문제가 생깁니다. 참된 생명을 줄 수 없는 것을 위해 삶 전체를 쓰는 것만큼 안타까운 일은 없습니다. 그래서 하나님은 <mark>\"내게 듣고 들을지어다 그리하면 너희가 좋은 것을 먹을 것이며\"</mark>라고 하시며, 참된 채움이 어디서 시작되는지 알려 주십니다."], "points": ["나는 배부르게 하지 못할 것을 위해, 삶의 시간과 힘을 쏟고 있지는 않습니까?"]}, {"title": "3–5절 · 내게로 나아와 들으라, 영원한 언약", "paragraphs": ["1절에서는 <mark>\"물로 나아오라\"</mark>고 하셨는데, 3절에서는 <mark>\"내게로 나아와 들으라 그리하면 너희의 영혼이 살리라\"</mark>고 하십니다. 이것이 참 중요합니다. <mark>하나님은 좋은 것을 주시는 데서 멈추지 않고, 자신과의 관계로 우리를 초청하십니다.</mark> 선물보다 선물을 주시는 분께로 나아오라는 것입니다.", "그리고 <mark>\"내가 너희를 위하여 영원한 언약을 맺으리니 곧 다윗에게 허락한 확실한 은혜이니라\"</mark>고 약속하십니다. 다윗의 왕조는 무너진 것처럼 보였습니다. 이스라엘은 심판받았고 예루살렘은 파괴되었으며 나라가 사라졌습니다. 그러나 <mark>인간의 실패가 하나님의 신실하심을 실패하게 만들지는 못합니다.</mark> 사도행전 13장 34절에서 바울은 이 말씀을 인용하며 예수 그리스도의 부활과 연결합니다. 하나님이 다윗에게 주신 약속이 예수님을 통해 성취되었다는 것입니다.", "4–5절에서는 그 언약의 복이 열방에까지 확장됩니다. <mark>\"네가 알지 못하는 나라를 네가 부를 것이며 너를 알지 못하는 나라가 네게로 달려올 것은\"</mark>. 하나님의 은혜는 나의 만족에서 끝나지 않고, <mark>나의 삶을 통해 다른 사람들도 하나님을 발견하게 하는 사명</mark>으로 이어집니다. 우리가 얼마나 열심히 사는가만큼 중요한 것은 무엇을 위해 사는가입니다. <mark>참된 채움은 하나님이 주시는 것만을 얻는 데 있지 않고, 하나님 자신과의 관계를 누리는 데 있습니다.</mark>"], "points": ["나는 하나님의 선물만 구합니까, 선물을 주시는 하나님께로 나아갑니까?"]}, {"title": "6–7절 · 만날 만한 때에 찾으라, 돌아오라", "paragraphs": ["6절은 <mark>\"너희는 여호와를 만날 만한 때에 찾으라 가까이 계실 때에 그를 부르라\"</mark>고 말씀합니다. 하나님이 이미 우리를 초청하고 계시니, <mark>그 초청에 대한 응답을 미루지 말라</mark>는 것입니다. 은혜의 문이 열려 있을 때 들어가야 합니다.", "7절은 하나님을 참으로 찾는다는 것이 무엇인지 설명합니다. <mark>\"악인은 그의 길을, 불의한 자는 그의 생각을 버리고 여호와께로 돌아오라\"</mark>. 여기서 '돌아오다'는 히브리어 <mark>'슈브'</mark>입니다. 잘못된 행동을 후회하는 것에 그치지 않고 <mark>삶의 방향을 하나님께로 돌이키는 것</mark>입니다. 왜 하나님은 길뿐 아니라 생각까지 버리라고 하실까요? <mark>생각과 가치관이 달라지지 않으면 삶의 방향도 달라지기 어렵기 때문</mark>입니다. 잘못된 목마름을 계속 품고 있으면 잘못된 방법으로 갈증을 채우려 할 것입니다. 그래서 하나님은 우리가 무엇을 추구하는지부터 돌아보게 하십니다.", "하나님께 돌아오는 사람에게 어떤 일이 일어납니까? <mark>\"그리하면 그가 긍휼히 여기시리라 우리 하나님께로 돌아오라 그가 너그럽게 용서하시리라\"</mark>. 우리가 회개함으로 구원의 값을 지불하는 것이 아닙니다. <mark>예수님이 이미 값을 지불하셨기에, 우리는 용서의 은혜를 믿고 하나님께 돌아갈 수 있는 것</mark>입니다. 돌아오는 자를 너그럽게 용서하시는 하나님이 지금 기다리고 계십니다."], "points": ["내가 버려야 할 것은 잘못된 '길'만입니까, 그 길을 만든 '생각'까지입니까?"]}, {"title": "8–9절 · 하늘이 땅보다 높음 같이", "paragraphs": ["8–9절은 우리가 잘 아는 말씀입니다. <mark>\"이는 내 생각이 너희의 생각과 다르며 내 길은 너희의 길과 다름이니라… 하늘이 땅보다 높음 같이 내 길은 너희의 길보다 높으며 내 생각은 너희의 생각보다 높음이니라\"</mark>. 그런데 이 말씀은 바로 앞 7절의 <mark>회개와 용서의 문맥</mark>에서 이해해야 합니다.", "첫째, <mark>우리의 죄악된 생각과 길은 하나님의 거룩한 생각과 길과 다릅니다</mark>. 그러므로 자기 판단만 고집하지 말고 하나님의 말씀 앞에 정직하게 서서 변화되어야 합니다. 둘째, <mark>하나님이 죄인을 용서하시는 은혜는 인간의 생각을 뛰어넘습니다</mark>. 사람은 자기 죄가 너무 커서 용서받을 수 없다고 생각할 수 있습니다. 그러나 하나님은 여호와의 종을 통해 죄의 문제를 해결하시고 우리를 다시 받아 주실 길을 마련하셨습니다. 이것이 인간의 생각을 뛰어넘는 하나님의 은혜입니다.", "<mark>하나님의 은혜는 우리를 있는 모습 그대로 초청하시지만, 그 모습 그대로 계속 살도록 내버려 두시지는 않습니다.</mark> 결국 참된 회개는 자신의 잘못된 목마름과 삶의 방향을 내려놓고 하나님의 길로 돌아가는 것입니다. \"내 죄는 너무 커서 안 된다\"는 생각도, \"내 방식이 옳다\"는 생각도, 하늘보다 높은 하나님의 생각 앞에 내려놓아야 합니다."], "points": ["\"내 죄는 너무 크다\" 혹은 \"내 방식이 옳다\"는 생각을, 하나님의 높은 생각 앞에 내려놓고 있습니까?"]}, {"title": "10–13절 · 내 입에서 나가는 말도 헛되이 돌아오지 아니하리라", "paragraphs": ["10절에는 <mark>비와 눈의 비유</mark>가 나옵니다. 비와 눈이 하늘에서 내려와 메마른 땅을 적시고, 싹이 나게 하며, <mark>\"파종하는 자에게는 종자를 주며 먹는 자에게는 양식을\"</mark> 줍니다. 11절은 <mark>\"내 입에서 나가는 말도 헛되이 내게로 되돌아오지 아니하고 나의 기뻐하는 뜻을 이루며 내가 보낸 일에 형통함이니라\"</mark>고 선언합니다. 40장 8절은 하나님의 말씀이 영원히 선다고 했고, 40–55장을 마무리하는 오늘 본문은 그 말씀이 반드시 하나님이 목적하신 일을 이룬다고 선언합니다.", "여기서 중요한 것은 <mark>누구의 목적을 이루느냐</mark>입니다. 하나님의 말씀은 우리가 원하는 것을 반드시 이루어 주겠다는 약속이 아니라, <mark>하나님이 기뻐하시는 뜻을 이루는 능력</mark>입니다. 비가 메마른 땅을 적셔 생명을 자라게 하듯, 말씀은 영적으로 목마른 우리를 회복시키고 새로운 삶의 열매를 맺게 합니다. 그러므로 말씀을 묵상할 때 \"하나님, 말씀을 통해 제게 무엇을 주시겠습니까?\"만이 아니라 <mark>\"하나님, 말씀을 통해 제 안에 무엇을 이루기 원하십니까?\"</mark>라고 물어야 합니다.", "12절은 <mark>\"너희는 기쁨으로 나아가며 평안히 인도함을 받을 것이요 산들과 언덕들이 너희 앞에서 노래를 발하고 들의 모든 나무가 손뼉을 칠 것이며\"</mark>라고 합니다. <mark>53장에서 종의 희생으로 평화가 이루어졌고, 54장에서 그 평화가 언약으로 확증되었으며, 55장에서 백성은 그 평화를 실제로 누리며 새 길을 걸어갑니다.</mark> 13절에서는 <mark>\"잣나무는 가시나무를 대신하여 나며 화석류는 찔레를 대신하여 날 것이라\"</mark>고 합니다. 창세기 3장에서 죄로 저주받은 땅을 떠올리게 합니다. 하나님의 구원은 황폐해진 인간의 삶을 넘어 온 세계가 새롭게 되는 미래를 바라보게 하며, 그 모든 회복은 <mark>\"여호와의 이름이 되며 영원한 표징\"</mark>이 됩니다. <mark>말씀을 묵상하는 목적은 말씀을 내 목마름에 맞추는 것이 아니라, 말씀으로 내 목마름이 변화되고 하나님이 원하시는 삶으로 채워지는 데</mark> 있습니다."], "points": ["말씀을 펼 때, \"무엇을 주시겠습니까\"만이 아니라 \"제 안에 무엇을 이루기 원하십니까\"를 묻습니까?"]}, {"title": "적용 · 올바른 목마름, 올바른 채움", "paragraphs": ["요한복음 4장에서 예수님은 사마리아 여인을 만나셨습니다. 그 여인은 물을 길으러 우물에 나왔지만, 예수님은 <mark>\"내가 주는 물을 마시는 자는 영원히 목마르지 아니하리니\"</mark>(4:14)라며 다시 목마르지 않을 생수를 말씀하셨습니다. 요한복음 6장에서는 오병이어의 기적을 경험한 사람들이 다시 찾아오자 <mark>\"썩을 양식을 위하여 일하지 말고 영생하도록 있는 양식을 위하여 하라\"</mark>(6:27)고 하시며, 자신이 생명의 떡이라고 선언하셨습니다.", "그리고 요한복음 4장 34절에서 예수님은 <mark>\"나의 양식은 나를 보내신 이의 뜻을 행하며 그의 일을 온전히 이루는 이것이니라\"</mark>고 하셨습니다. <mark>이것이 예수님이 보여 주신 올바른 목마름과 올바른 채움</mark>입니다. 예수님은 아버지의 뜻에 목말라하셨고, 그 뜻을 이루는 것으로 채워지셨습니다.", "그렇다면 우리는 어떻습니까? 오늘 세 가지 질문으로 자신을 돌아보십시오. <mark>나는 평소 무엇을 가장 간절히 원하며 살고 있습니까? 나는 무엇으로 마음의 갈증을 채우고 있습니까? 나는 말씀을 통해 내 뜻이 이루어지기를 원합니까, 하나님의 뜻이 내 안에서 이루어지기를 원합니까?</mark> 하나님은 이미 생명의 잔치를 준비하셨습니다. 예수님이 그 값을 지불하셨고, 하나님은 값없이 나오라고 하십니다. 이제 우리가 그 초청에 응답할 차례입니다.", "<mark>목마름은 하나님을 갈망하는 것입니다. 채움은 하나님과의 관계 안에서 그분의 말씀과 뜻으로 삶을 채워 가는 것입니다.</mark> 그리고 참된 만족은 내가 원하는 모든 것을 얻는 데 있지 않고, <mark>참된 생명을 주시는 하나님과 함께 살아가는 데</mark> 있습니다. 오늘도 사라질 것들로 영원한 갈증을 채우려 하지 말고, 생명의 근원이신 예수 그리스도를 목말라하며 그분 안에서 참된 만족을 누리는 하루가 되기를 바랍니다."], "points": ["오늘 사라질 것 대신, 생명의 근원이신 예수님께로 나아가 내 갈증을 채우겠습니다."]}], "s3heading": "오늘 나를 점검합니다", "checks": [{"key": "c1", "text": "배부르게 하지 못할 것보다 하나님과의 관계로 갈증을 채우려 했다"}, {"key": "c2", "text": "하나님의 선물보다 선물을 주시는 하나님께 나아갔다"}, {"key": "c3", "text": "잘못된 길뿐 아니라 그 길을 만든 생각까지 하나님께 돌이켰다"}, {"key": "c4", "text": "말씀을 통해 내 뜻이 아니라 하나님의 뜻이 이루어지기를 구했다"}], "s4heading": "묵상 한 줄", "memoHint": "나는 요즘 무엇에 가장 목말라하며, 그것을 무엇으로 채우고 있습니까?", "memoPlaceholder": "한 문장이면 충분합니다.", "s5heading": "오늘 실천 하나", "pills": [{"key": "act1", "label": "갈증 점검", "value": "요즘 내가 가장 많이 시간과 돈을 쓰는 곳을 적고, 그것이 참된 양식인지 돌아보기"}, {"key": "act2", "label": "선물보다 주인", "value": "오늘 기도 시간에 구하는 것 없이 하나님 자신을 찬양하는 시간 갖기"}, {"key": "act3", "label": "생각 돌이키기", "value": "자꾸 같은 잘못으로 이끄는 생각 하나를 찾아 말씀으로 바꾸기"}, {"key": "act4", "label": "말씀 앞의 질문", "value": "말씀을 읽을 때 \"제 안에 무엇을 이루기 원하십니까?\"라고 묻고 적기"}, {"key": "act5", "label": "말씀 암송", "value": "이사야 55:11을 외우며 말씀이 헛되이 돌아오지 않음을 신뢰하기"}], "s6heading": "오늘의 기도", "prayers": [{"key": "p1", "tag": "감사", "text": "예수님이 대신 값을 지불하시고 생명의 잔치를 준비하셔서, 돈 없는 저도 값없이 나아오라 불러 주신 하나님의 은혜에 감사드립니다."}, {"key": "p2", "tag": "회개", "text": "배부르게 하지 못할 것을 위해 시간과 힘을 쏟았고, 하나님의 선물만 구하며 정작 하나님께는 나아가지 않았던 것을 회개합니다."}, {"key": "p3", "tag": "간구", "text": "제 목마름이 주님을 향하게 하시고, 주님의 말씀과 뜻으로 제 삶이 채워지며, 말씀이 제 안에서 주님이 기뻐하시는 뜻을 이루게 해 주십시오."}], "s7heading": "나의 기도제목", "pr1Label": "나를 위해", "pr1Placeholder": "한 줄", "pr2Label": "구역 · 이웃을 위해", "pr2Placeholder": "서로 기도해 드릴 수 있도록", "actWhoPlaceholder": "누구에게 · 언제 · 어떻게 (예: ○○에게 오늘 저녁 전화)", "footer": "항상 기뻐하라 · 쉬지 말고 기도하라 · 범사에 감사하라", "ui": {"bgmIdle": "🎵 묵상 음악 ", "bgmPlaying": "🎵 재생 중 ", "bgmTapToPlay": "🎵 눌러서 재생 ", "fontLabel": "글자", "copyBtn": "📋 나눔 복사", "shareBtn": "공유", "toastMusicFail": "음악 파일을 불러올 수 없습니다", "toastCopied": "복사됨! 카톡방에 붙여넣으세요", "toastLinkCopied": "링크 복사됨", "savedPrefix": "이 기기에 자동 저장됨 · ", "loadedPrev": "이전에 저장한 내용을 불러왔습니다", "shareText": "오늘 큐티 함께해요", "copyHeader": "나눔", "copyCheck": "점검", "copyAct": "실천", "copyPrayer": "기도", "copyPrayerReq": "기도제목", "copyMine": "나", "copyGroup": "구역"}}, "en": {"kicker": "Daily Bible QT", "date": "December 18, Friday", "ref": "Isaiah 55:1–13", "headline": "What Am I Thirsting For,<br>and What Am I Filling Myself With?", "videoLabel": "Listen to Today's 10-Minute Message", "videoSub": "Daily Bible QT · Isaiah 55:1-13", "s1heading": "Today's Word", "verse": "\"Come, everyone who thirsts, come to the waters;<br>and he who has no money, come, buy and eat!<br>Come, buy wine and milk without money and without price.\"", "verseRef": "Isaiah 55:1", "s2heading": "5-Minute Summary", "cards": [{"title": "Introduction · The Feast Is Ready, the Price Is Paid", "paragraphs": ["Here is the flow from chapter 53 on: <mark>in chapter 53 the Servant of the LORD paid the price; in chapter 54 God gave His covenant of love and peace; and in chapter 55 He invites us into that grace.</mark> We can picture this as a great feast. The food is ready, the price is paid, and the doors of the feast are wide open. Now those invited must come in. However abundant the food, <mark>those who don't come cannot enjoy its abundance</mark>.", "Here we see how the world's values differ from the Bible's. <mark>The world focuses on what we start out with; the Bible focuses on what God gives us.</mark> The world values how hard we work; the Bible values more the direction—what we live for. The world focuses on what we get and enjoy; the Bible focuses on what kind of relationship we have with God. So our lives need <mark>the right thirst and the right filling</mark>. Just as we learn to be careful with sweets as we get older, filling ourselves with whatever our bodies crave isn't always good for us. Spiritual life is the same. <mark>Filling ourselves with what we want and filling ourselves with what we truly need are entirely different things.</mark>", "Jesus said, <mark>\"Man shall not live by bread alone, but by every word that comes from the mouth of God\"</mark> (Matt. 4:4). Remarkably, in today's passage God calls even those without money to come, and to eat and drink without price. But just because it's given freely doesn't mean it cost nothing. <mark>In chapter 53, Jesus gave His life and paid the price we could never pay.</mark> So if God has already prepared the feast of life and invites us to come freely, why do we still try to quench our thirst with things other than God? Today, reflect on what you thirst for and what you're filling that thirst with."], "points": ["Before the feast God has already prepared, am I trying to quench my thirst elsewhere?"]}, {"title": "Verses 1–2 · \"Come, Everyone Who Thirsts; He Who Has No Money, Come\"", "paragraphs": ["Verse 1 begins with the Hebrew exclamation <mark><i>hoy</i></mark>—\"Ho!\" or \"Come!\" It's a loud call to get people's attention, like a market vendor calling out to customers. But there's a decisive difference from an ordinary vendor. God says, <mark>\"He who has no money, come… buy wine and milk without money and without price.\"</mark>", "Water suggests life, wine joy, and milk abundance. God promises to give us <mark>true life, joy, and abundance freely</mark>—all we need to live. <mark>The starting point of salvation is not what I have, but what God gives.</mark> You may come empty-handed—this is the invitation of the gospel.", "But verse 2 raises an important question: <mark>\"Why do you spend your money for that which is not bread, and your labor for that which does not satisfy?\"</mark> People work hard to be satisfied—to own more, be recognized more, and have better circumstances. Such effort isn't wrong in itself. But <mark>when we try to replace the satisfaction that can only come from a relationship with God with other things</mark>, problems surely follow. Nothing is sadder than spending one's whole life on what cannot give true life. So God says, <mark>\"Listen diligently to me, and eat what is good,\"</mark> showing us where true filling begins."], "points": ["Am I pouring my time and strength into what cannot satisfy?"]}, {"title": "Verses 3–5 · Come to Me and Hear; an Everlasting Covenant", "paragraphs": ["In verse 1 God said, <mark>\"Come to the waters,\"</mark> but in verse 3 He says, <mark>\"Incline your ear, and come to me; hear, that your soul may live.\"</mark> This is very important. <mark>God doesn't stop at giving good things; He invites us into a relationship with Himself.</mark> Come not just to the gift, but to the Giver.", "And He promises, <mark>\"I will make with you an everlasting covenant, my steadfast, sure love for David.\"</mark> David's dynasty seemed to have collapsed. Israel had been judged, Jerusalem destroyed, the nation gone. But <mark>human failure cannot make God's faithfulness fail.</mark> In Acts 13:34 Paul quotes this verse and connects it to the resurrection of Jesus Christ: God's promise to David was fulfilled through Jesus.", "In verses 4–5, the blessing of that covenant extends to the nations: <mark>\"Behold, you shall call a nation that you do not know, and a nation that did not know you shall run to you.\"</mark> God's grace doesn't end with my satisfaction; it leads to <mark>a mission in which others discover God through my life</mark>. As important as how hard we live is what we live for. <mark>True filling lies not only in obtaining what God gives, but in enjoying a relationship with God Himself.</mark>"], "points": ["Do I seek only God's gifts, or do I come to the God who gives them?"]}, {"title": "Verses 6–7 · Seek Him While He May Be Found; Return", "paragraphs": ["Verse 6 says, <mark>\"Seek the LORD while he may be found; call upon him while he is near.\"</mark> Since God is already inviting us, <mark>don't put off responding to His invitation</mark>. We must enter while the door of grace is open.", "Verse 7 explains what truly seeking God means: <mark>\"let the wicked forsake his way, and the unrighteous man his thoughts; let him return to the LORD.\"</mark> 'Return' here is the Hebrew <mark><i>shuv</i></mark>. It is not merely regretting wrong actions, but <mark>turning the direction of one's life toward God</mark>. Why does God tell us to forsake not only our ways but even our thoughts? <mark>Because if our thinking and values don't change, the direction of our lives is unlikely to change.</mark> If we keep a wrong thirst, we'll try to quench it in wrong ways. So God first makes us look at what we are pursuing.", "What happens to those who return to God? <mark>\"that he may have compassion on him, and to our God, for he will abundantly pardon.\"</mark> We don't pay the price of salvation by repenting. <mark>Because Jesus has already paid the price, we can trust the grace of forgiveness and return to God.</mark> The God who abundantly pardons those who return is waiting right now."], "points": ["Must I forsake only my wrong 'ways,' or also the 'thoughts' that produced them?"]}, {"title": "Verses 8–9 · As the Heavens Are Higher Than the Earth", "paragraphs": ["Verses 8–9 are familiar: <mark>\"For my thoughts are not your thoughts, neither are your ways my ways… For as the heavens are higher than the earth, so are my ways higher than your ways and my thoughts than your thoughts.\"</mark> But these words must be understood in the context of <mark>repentance and forgiveness</mark> in verse 7 just before.", "First, <mark>our sinful thoughts and ways differ from God's holy thoughts and ways</mark>. So we must not insist on our own judgment but stand honestly before God's word and be changed. Second, <mark>God's grace in forgiving sinners surpasses human thinking</mark>. People may think their sin is too great to be forgiven. But God has dealt with the problem of sin through the Servant of the LORD and prepared a way to receive us again. This is God's grace beyond human thought.", "<mark>God's grace invites us just as we are, but does not leave us to keep living just as we are.</mark> True repentance, in the end, is laying down our wrong thirst and life's direction and returning to God's way. Both the thought \"My sin is too great\" and the thought \"My way is right\" must be laid down before God's thoughts, higher than the heavens."], "points": ["Am I laying down thoughts like \"My sin is too great\" or \"My way is right\" before God's higher thoughts?"]}, {"title": "Verses 10–13 · My Word Shall Not Return to Me Empty", "paragraphs": ["Verse 10 gives <mark>the image of rain and snow</mark>. They come down from heaven, water the dry earth, make it sprout, and give <mark>\"seed to the sower and bread to the eater.\"</mark> Verse 11 declares, <mark>\"so shall my word be that goes out from my mouth; it shall not return to me empty, but it shall accomplish that which I purpose, and shall succeed in the thing for which I sent it.\"</mark> Isaiah 40:8 said God's word stands forever; today's passage, concluding chapters 40–55, declares that this word will surely accomplish what God purposes.", "What matters here is <mark>whose purpose it accomplishes</mark>. God's word is not a promise that it will surely do what we want, but <mark>the power that accomplishes what God delights in</mark>. Just as rain waters the dry earth and makes life grow, the word restores us in our spiritual thirst and makes us bear the fruit of a new life. So when we meditate on the word, we should ask not only, \"God, what will You give me through Your word?\" but also <mark>\"God, what do You want to accomplish in me through Your word?\"</mark>", "Verse 12 says, <mark>\"For you shall go out in joy and be led forth in peace; the mountains and the hills before you shall break forth into singing, and all the trees of the field shall clap their hands.\"</mark> <mark>In chapter 53 peace was made through the Servant's sacrifice; in chapter 54 that peace was confirmed as a covenant; in chapter 55 the people actually enjoy that peace and walk a new road.</mark> Verse 13 says, <mark>\"Instead of the thorn shall come up the cypress; instead of the brier shall come up the myrtle.\"</mark> This recalls the ground cursed because of sin in Genesis 3. God's salvation looks beyond restoring ruined human lives to a future when the whole world is made new, and all that restoration becomes <mark>\"a memorial, an everlasting sign\"</mark> to the LORD. <mark>The purpose of meditating on the word is not to fit the word to my thirst, but for my thirst to be changed by the word and filled with the life God desires.</mark>"], "points": ["When I open the word, do I ask not only \"What will You give?\" but \"What do You want to accomplish in me?\""]}, {"title": "Application · The Right Thirst, the Right Filling", "paragraphs": ["In John 4 Jesus met the Samaritan woman. She came to the well for water, but Jesus spoke of living water that would quench thirst forever: <mark>\"whoever drinks of the water that I will give him will never be thirsty again\"</mark> (4:14). In John 6, when people who had experienced the feeding of the five thousand came looking for Him again, He said, <mark>\"Do not work for the food that perishes, but for the food that endures to eternal life\"</mark> (6:27), and declared that He is the bread of life.", "And in John 4:34 Jesus said, <mark>\"My food is to do the will of him who sent me and to accomplish his work.\"</mark> <mark>This is the right thirst and the right filling Jesus showed us.</mark> He thirsted for the Father's will and was filled by accomplishing it.", "What about us? Examine yourself today with three questions: <mark>What do I most earnestly desire in daily life? What am I filling my heart's thirst with? Through the word, do I want my will to be done, or God's will to be done in me?</mark> God has already prepared the feast of life. Jesus paid the price, and God says, come freely. Now it's our turn to answer that invitation.", "<mark>Thirst is longing for God. Filling is filling our lives with His word and will within our relationship with Him.</mark> And true satisfaction is not in getting everything I want, but <mark>in living with the God who gives true life</mark>. May today be a day when we don't try to quench an eternal thirst with things that will pass away, but thirst for Jesus Christ, the source of life, and enjoy true satisfaction in Him."], "points": ["Instead of what will pass away, today I will come to Jesus, the source of life, to quench my thirst."]}], "s3heading": "Check Myself Today", "checks": [{"key": "c1", "text": "I tried to quench my thirst through my relationship with God rather than with what can't satisfy."}, {"key": "c2", "text": "I came to the God who gives, more than to His gifts."}, {"key": "c3", "text": "I turned to God not only my wrong ways but also the thoughts behind them."}, {"key": "c4", "text": "Through the word, I sought not my will but God's will to be done."}], "s4heading": "One-Line Reflection", "memoHint": "What am I thirsting for most these days, and what am I filling it with?", "memoPlaceholder": "One sentence is enough.", "s5heading": "One Action Today", "pills": [{"key": "act1", "label": "Check My Thirst", "value": "Write down where you spend the most time and money lately, and ask whether it is true bread"}, {"key": "act2", "label": "The Giver over the Gift", "value": "In today's prayer time, spend time praising God Himself without asking for anything"}, {"key": "act3", "label": "Turn My Thoughts", "value": "Find one thought that keeps leading you into the same wrong, and replace it with the word"}, {"key": "act4", "label": "A Question Before the Word", "value": "When reading Scripture, ask and write down, \"What do You want to accomplish in me?\""}, {"key": "act5", "label": "Memorize the Word", "value": "Memorize Isaiah 55:11 and trust that His word never returns empty"}], "s6heading": "Today's Prayer", "prayers": [{"key": "p1", "tag": "Thanks", "text": "Thank You, God, that Jesus paid the price and prepared the feast of life, so that You call even me, who has no money, to come freely."}, {"key": "p2", "tag": "Repent", "text": "I repent of spending my time and strength on what cannot satisfy, and of seeking only Your gifts while not coming to You Yourself."}, {"key": "p3", "tag": "Ask", "text": "Turn my thirst toward You, fill my life with Your word and will, and let Your word accomplish in me what pleases You."}], "s7heading": "My Prayer Requests", "pr1Label": "For myself", "pr1Placeholder": "One line", "pr2Label": "For my group · neighbors", "pr2Placeholder": "So we can pray for one another", "actWhoPlaceholder": "To whom · when · how (e.g., call ○○ this evening)", "footer": "Rejoice always · Pray without ceasing · Give thanks in all circumstances", "ui": {"bgmIdle": "🎵 Reflection Music ", "bgmPlaying": "🎵 Playing ", "bgmTapToPlay": "🎵 Tap to play ", "fontLabel": "Text", "copyBtn": "📋 Copy to Share", "shareBtn": "Share", "toastMusicFail": "Couldn't load the music file", "toastCopied": "Copied! Paste it in your group chat", "toastLinkCopied": "Link copied", "savedPrefix": "Auto-saved on this device · ", "loadedPrev": "Loaded your previous entry", "shareText": "Join today's QT with me", "copyHeader": "QT share", "copyCheck": "Checked", "copyAct": "Action", "copyPrayer": "Prayer", "copyPrayerReq": "Prayer requests", "copyMine": "Me", "copyGroup": "Group"}}, "tl": {"kicker": "Daily Bible QT", "date": "Disyembre 18, Biyernes", "ref": "Isaias 55:1–13", "headline": "Ano ang Aking Kinauuhawan,<br>at Ano ang Ipinanpupuno Ko sa Aking Sarili?", "videoLabel": "Pakinggan ang 10-Minutong Mensahe Ngayon", "videoSub": "Daily Bible QT · Isaias 55:1-13", "s1heading": "Salita Ngayon", "verse": "\"Halikayo, kayong lahat na nauuhaw, pumunta kayo sa tubig;<br>at kayong walang salapi, halikayo, bumili at kumain!<br>Halikayo, bumili ng alak at gatas nang walang salapi at walang bayad.\"", "verseRef": "Isaias 55:1", "s2heading": "5 Minutong Buod", "cards": [{"title": "Panimula · Handa na ang Piging, Bayad na ang Halaga", "paragraphs": ["Ito ang daloy mula sa kabanata 53: <mark>sa kabanata 53, binayaran ng Lingkod ng PANGINOON ang halaga; sa kabanata 54, ibinigay ng Diyos ang Kanyang tipan ng pag-ibig at kapayapaan; at sa kabanata 55, inaanyayahan Niya tayo sa biyayang iyon.</mark> Maihahalintulad ito sa isang malaking piging. Handa na ang pagkain, bayad na ang halaga, at bukas na bukas ang mga pinto ng piging. Ngayon ay dapat pumasok ang mga inanyayahan. Gaano man kasagana ang pagkain, <mark>ang hindi pumapasok ay hindi matatamasa ang kasaganaang iyon</mark>.", "Dito ay nakikita natin kung paano nagkakaiba ang pagpapahalaga ng mundo at ng Biblia. <mark>Nakatuon ang mundo sa kung ano ang dala natin sa simula; nakatuon ang Biblia sa kung ano ang ibinibigay ng Diyos sa atin.</mark> Pinahahalagahan ng mundo kung gaano tayo kasipag; mas pinahahalagahan ng Biblia ang direksyon—kung para saan tayo namumuhay. Nakatuon ang mundo sa kung ano ang nakukuha at natatamasa natin; nakatuon ang Biblia sa uri ng relasyon natin sa Diyos. Kaya kailangan ng ating buhay ang <mark>tamang pagkauhaw at tamang pagpuno</mark>. Gaya ng pag-iingat natin sa matatamis habang tumatanda, hindi laging mabuti ang punuin ang sarili ng anumang hinahangad ng katawan. Ganoon din ang espirituwal na buhay. <mark>Magkaibang-magkaiba ang pagpuno sa sarili ng gusto natin at ang pagpuno ng tunay nating kailangan.</mark>", "Sinabi ni Jesus, <mark>\"Hindi lamang sa tinapay mabubuhay ang tao, kundi sa bawat salitang lumalabas sa bibig ng Diyos\"</mark> (Mateo 4:4). Kamangha-mangha, sa talata ngayon ay tinatawag ng Diyos kahit ang mga walang salapi na lumapit, kumain, at uminom nang walang bayad. Ngunit hindi ibig sabihin na dahil libre ay wala itong halaga. <mark>Sa kabanata 53, ibinigay ni Jesus ang Kanyang buhay at binayaran ang halagang hindi natin kailanman kayang bayaran.</mark> Kung gayon, kung inihanda na ng Diyos ang piging ng buhay at inaanyayahan tayong lumapit nang libre, bakit sinisikap pa rin nating pawiin ang ating uhaw sa mga bagay na hindi Diyos? Ngayon, pagnilayan kung ano ang iyong kinauuhawan at kung ano ang ipinanpupuno mo sa uhaw na iyon."], "points": ["Sa harap ng piging na inihanda na ng Diyos, sinisikap ko bang pawiin ang aking uhaw sa ibang lugar?"]}, {"title": "Talata 1–2 · \"Halikayo, Lahat ng Nauuhaw; Kayong Walang Salapi, Halikayo\"", "paragraphs": ["Nagsisimula ang talata 1 sa salitang Hebreong <mark><i>hoy</i></mark>—\"Oy!\" o \"Halikayo!\" Malakas itong tawag upang makuha ang pansin ng mga tao, gaya ng tindero sa palengke na tumatawag sa mga mamimili. Ngunit may mapagpasyang pagkakaiba sa karaniwang tindero. Sinasabi ng Diyos, <mark>\"Kayong walang salapi, halikayo… bumili ng alak at gatas nang walang salapi at walang bayad.\"</mark>", "Ang tubig ay nagpapaalala ng buhay, ang alak ng kagalakan, at ang gatas ng kasaganaan. Nangangako ang Diyos na ibibigay nang libre ang <mark>tunay na buhay, kagalakan, at kasaganaan</mark>—lahat ng kailangan natin upang mabuhay. <mark>Ang simula ng kaligtasan ay hindi kung ano ang mayroon ako, kundi kung ano ang ibinibigay ng Diyos.</mark> Maaari kang lumapit nang walang dala—ito ang paanyaya ng ebanghelyo.", "Ngunit may mahalagang tanong ang talata 2: <mark>\"Bakit ninyo ginugugol ang inyong salapi sa hindi tinapay, at ang inyong pagpapagal sa hindi nakabubusog?\"</mark> Nagsisikap ang mga tao upang masiyahan—upang magkaroon ng mas marami, makilala nang higit, at magkaroon ng mas mabuting kalagayan. Hindi mali ang gayong pagsisikap sa sarili nito. Ngunit <mark>kapag sinisikap nating palitan ng ibang bagay ang kasiyahang sa relasyon lamang sa Diyos makukuha</mark>, tiyak na may problemang susunod. Walang mas nakalulungkot kaysa gugulin ang buong buhay sa hindi makapagbibigay ng tunay na buhay. Kaya sinasabi ng Diyos, <mark>\"Makinig kayong mabuti sa Akin, at kumain ng mabuti,\"</mark> ipinapakita kung saan nagsisimula ang tunay na pagpuno."], "points": ["Ibinubuhos ko ba ang aking oras at lakas sa hindi nakabubusog?"]}, {"title": "Talata 3–5 · Lumapit Kayo sa Akin at Makinig; Walang-hanggang Tipan", "paragraphs": ["Sa talata 1, sinabi ng Diyos, <mark>\"Pumunta kayo sa tubig,\"</mark> ngunit sa talata 3 ay sinasabi Niya, <mark>\"Ikiling ninyo ang inyong tainga, at lumapit sa Akin; makinig, upang mabuhay ang inyong kaluluwa.\"</mark> Napakahalaga nito. <mark>Hindi tumitigil ang Diyos sa pagbibigay ng mabubuting bagay; inaanyayahan Niya tayo sa relasyon sa Kanya Mismo.</mark> Lumapit hindi lamang sa kaloob, kundi sa Nagbibigay.", "At nangangako Siya, <mark>\"Gagawa Ako ng walang-hanggang tipan sa inyo, ang Aking tapat at tiyak na pag-ibig kay David.\"</mark> Tila gumuho na ang dinastiya ni David. Hinatulan ang Israel, nawasak ang Jerusalem, nawala ang bansa. Ngunit <mark>hindi kayang pabigoin ng kabiguan ng tao ang katapatan ng Diyos.</mark> Sa Gawa 13:34, sinipi ni Pablo ang talatang ito at iniugnay sa muling pagkabuhay ni Jesu-Cristo: natupad kay Jesus ang pangako ng Diyos kay David.", "Sa talata 4–5, umaabot sa mga bansa ang pagpapala ng tipang iyon: <mark>\"Narito, tatawag ka ng bansang hindi mo kilala, at ang bansang hindi nakakikilala sa iyo ay tatakbo sa iyo.\"</mark> Hindi nagtatapos ang biyaya ng Diyos sa aking kasiyahan; humahantong ito sa <mark>misyon kung saan natutuklasan ng iba ang Diyos sa pamamagitan ng aking buhay</mark>. Kasinghalaga ng kung gaano tayo kasipag ang kung para saan tayo namumuhay. <mark>Ang tunay na pagpuno ay wala lamang sa pagkuha ng ibinibigay ng Diyos, kundi sa pagtatamasa ng relasyon sa Diyos Mismo.</mark>"], "points": ["Ang mga kaloob lamang ba ng Diyos ang hinahanap ko, o lumalapit ako sa Diyos na nagbibigay ng mga ito?"]}, {"title": "Talata 6–7 · Hanapin Siya Habang Maaari Siyang Matagpuan; Bumalik", "paragraphs": ["Sinasabi ng talata 6, <mark>\"Hanapin ang PANGINOON habang Siya'y maaaring matagpuan; tumawag sa Kanya habang Siya'y malapit.\"</mark> Dahil inaanyayahan na tayo ng Diyos, <mark>huwag ipagpaliban ang pagtugon sa Kanyang paanyaya</mark>. Dapat tayong pumasok habang bukas ang pinto ng biyaya.", "Ipinaliliwanag ng talata 7 kung ano ang tunay na paghahanap sa Diyos: <mark>\"iwan ng masama ang kanyang daan, at ng di-matuwid ang kanyang mga isipin; bumalik siya sa PANGINOON.\"</mark> Ang 'bumalik' dito ay ang Hebreong <mark><i>shuv</i></mark>. Hindi lamang ito pagsisisi sa maling gawa, kundi <mark>pagbaling ng direksyon ng buhay sa Diyos</mark>. Bakit sinasabi ng Diyos na iwan hindi lamang ang ating mga daan kundi pati ang ating mga isipin? <mark>Dahil kung hindi nagbabago ang ating pag-iisip at pagpapahalaga, malamang hindi rin magbabago ang direksyon ng ating buhay.</mark> Kung patuloy tayong may maling pagkauhaw, sisikapin nating pawiin ito sa maling paraan. Kaya pinatitingin muna tayo ng Diyos sa kung ano ang ating hinahabol.", "Ano ang nangyayari sa mga bumabalik sa Diyos? <mark>\"upang kahabagan Niya siya, at sa ating Diyos, sapagkat Siya'y saganang magpapatawad.\"</mark> Hindi natin binabayaran ang halaga ng kaligtasan sa pagsisisi. <mark>Dahil binayaran na ni Jesus ang halaga, makapagtitiwala tayo sa biyaya ng kapatawaran at makababalik sa Diyos.</mark> Ang Diyos na saganang nagpapatawad sa mga bumabalik ay naghihintay ngayon."], "points": ["Ang maling 'daan' lamang ba ang dapat kong iwan, o pati ang mga 'isipin' na lumikha nito?"]}, {"title": "Talata 8–9 · Gaya ng Kalangitang Mas Mataas Kaysa sa Lupa", "paragraphs": ["Pamilyar ang talata 8–9: <mark>\"Sapagkat ang Aking mga isipin ay hindi ninyo mga isipin, ni ang inyong mga daan ay Aking mga daan… Sapagkat gaya ng kalangitang mas mataas kaysa sa lupa, gayon ang Aking mga daan ay mas mataas kaysa sa inyong mga daan at ang Aking mga isipin kaysa sa inyong mga isipin.\"</mark> Ngunit dapat itong unawain sa konteksto ng <mark>pagsisisi at kapatawaran</mark> sa talata 7 bago nito.", "Una, <mark>ang ating makasalanang isipin at daan ay naiiba sa banal na isipin at daan ng Diyos</mark>. Kaya hindi natin dapat igiit ang sariling paghatol kundi tumayo nang tapat sa harap ng salita ng Diyos at magbago. Ikalawa, <mark>ang biyaya ng Diyos sa pagpapatawad sa mga makasalanan ay lampas sa isip ng tao</mark>. Maaaring isipin ng tao na napakalaki ng kanyang kasalanan upang mapatawad. Ngunit nilutas ng Diyos ang problema ng kasalanan sa pamamagitan ng Lingkod ng PANGINOON at naghanda ng daan upang tanggapin tayong muli. Ito ang biyaya ng Diyos na lampas sa isip ng tao.", "<mark>Inaanyayahan tayo ng biyaya ng Diyos kung ano tayo, ngunit hindi tayo hinahayaang manatiling namumuhay kung ano tayo.</mark> Ang tunay na pagsisisi, sa huli, ay pagbitaw sa ating maling pagkauhaw at direksyon ng buhay at pagbabalik sa daan ng Diyos. Parehong ang isiping \"Napakalaki ng aking kasalanan\" at ang isiping \"Tama ang aking paraan\" ay dapat ibaba sa harap ng mga isipin ng Diyos na mas mataas kaysa sa kalangitan."], "points": ["Ibinababa ko ba ang mga isiping \"Napakalaki ng aking kasalanan\" o \"Tama ang aking paraan\" sa harap ng mas mataas na isipin ng Diyos?"]}, {"title": "Talata 10–13 · Hindi Babalik sa Akin nang Walang Bunga ang Aking Salita", "paragraphs": ["Ibinibigay ng talata 10 ang <mark>larawan ng ulan at niyebe</mark>. Bumababa ang mga ito mula sa langit, dinidilig ang tuyong lupa, pinasisibol ito, at nagbibigay ng <mark>\"binhi sa manghahasik at tinapay sa kumakain.\"</mark> Ipinahahayag ng talata 11, <mark>\"gayon ang Aking salitang lumalabas sa Aking bibig; hindi ito babalik sa Akin nang walang bunga, kundi tutuparin nito ang Aking layunin, at magtatagumpay sa bagay na pinagsuguan Ko rito.\"</mark> Sinabi ng Isaias 40:8 na ang salita ng Diyos ay nananatili magpakailanman; ipinahahayag ng talata ngayon, na nagtatapos sa kabanata 40–55, na tiyak na tutuparin ng salitang iyon ang layunin ng Diyos.", "Ang mahalaga rito ay <mark>kaninong layunin ang tinutupad nito</mark>. Ang salita ng Diyos ay hindi pangakong tiyak nitong gagawin ang gusto natin, kundi <mark>kapangyarihang tumutupad sa kinalulugdan ng Diyos</mark>. Gaya ng ulang dumidilig sa tuyong lupa at nagpapalago ng buhay, ibinabalik tayo ng salita sa ating espirituwal na pagkauhaw at pinamumunga tayo ng bagong buhay. Kaya kapag nagninilay tayo sa salita, dapat nating itanong hindi lamang, \"Diyos, ano ang ibibigay Mo sa akin sa pamamagitan ng Iyong salita?\" kundi pati <mark>\"Diyos, ano ang nais Mong tuparin sa akin sa pamamagitan ng Iyong salita?\"</mark>", "Sinasabi ng talata 12, <mark>\"Sapagkat lalabas kayo sa kagalakan at aakayin sa kapayapaan; ang mga bundok at burol sa harap ninyo ay aawit, at ang lahat ng punungkahoy sa parang ay papalakpak.\"</mark> <mark>Sa kabanata 53, nagawa ang kapayapaan sa pamamagitan ng sakripisyo ng Lingkod; sa kabanata 54, pinagtibay ang kapayapaang iyon bilang tipan; sa kabanata 55, tunay na natatamasa ng bayan ang kapayapaang iyon at lumalakad sa bagong daan.</mark> Sinasabi ng talata 13, <mark>\"Sa halip na tinik ay tutubo ang sipres; sa halip na dawag ay tutubo ang mirto.\"</mark> Ipinaaalala nito ang lupang isinumpa dahil sa kasalanan sa Genesis 3. Tumitingin ang kaligtasan ng Diyos lampas sa pagpapanumbalik ng nasirang buhay ng tao tungo sa hinaharap kung kailan gagawing bago ang buong mundo, at ang lahat ng panunumbalik na iyon ay magiging <mark>\"alaala, walang-hanggang tanda\"</mark> sa PANGINOON. <mark>Ang layunin ng pagninilay sa salita ay hindi iangkop ang salita sa aking uhaw, kundi mabago ng salita ang aking uhaw at mapuno ng buhay na nais ng Diyos.</mark>"], "points": ["Kapag binubuksan ko ang salita, itinatanong ko ba hindi lamang \"Ano ang ibibigay Mo?\" kundi \"Ano ang nais Mong tuparin sa akin?\""]}, {"title": "Pagsasabuhay · Ang Tamang Pagkauhaw, ang Tamang Pagpuno", "paragraphs": ["Sa Juan 4, nakilala ni Jesus ang babaeng Samaritana. Pumunta siya sa balon para sa tubig, ngunit nagsalita si Jesus tungkol sa tubig na buhay na papawi ng uhaw magpakailanman: <mark>\"ang sinumang uminom ng tubig na ibibigay Ko sa kanya ay hindi na muling mauuhaw\"</mark> (4:14). Sa Juan 6, nang muling maghanap sa Kanya ang mga taong nakaranas ng pagpapakain sa limang libo, sinabi Niya, <mark>\"Huwag kayong magpagal para sa pagkaing nasisira, kundi para sa pagkaing nananatili hanggang buhay na walang hanggan\"</mark> (6:27), at ipinahayag na Siya ang tinapay ng buhay.", "At sa Juan 4:34, sinabi ni Jesus, <mark>\"Ang Aking pagkain ay gawin ang kalooban ng nagsugo sa Akin at tapusin ang Kanyang gawain.\"</mark> <mark>Ito ang tamang pagkauhaw at tamang pagpuno na ipinakita ni Jesus.</mark> Nauhaw Siya sa kalooban ng Ama at napuno sa pagtupad nito.", "Paano tayo? Suriin ang sarili ngayon sa tatlong tanong: <mark>Ano ang pinakataimtim kong hinahangad sa araw-araw? Ano ang ipinanpupuno ko sa uhaw ng aking puso? Sa pamamagitan ng salita, nais ko bang mangyari ang aking kalooban, o ang kalooban ng Diyos sa akin?</mark> Inihanda na ng Diyos ang piging ng buhay. Binayaran ni Jesus ang halaga, at sinasabi ng Diyos, lumapit nang libre. Ngayon ay tayo naman ang tutugon sa paanyayang iyon.", "<mark>Ang pagkauhaw ay pananabik sa Diyos. Ang pagpuno ay pagpupuno sa ating buhay ng Kanyang salita at kalooban sa loob ng ating relasyon sa Kanya.</mark> At ang tunay na kasiyahan ay wala sa pagkuha ng lahat ng gusto ko, kundi <mark>sa pamumuhay kasama ng Diyos na nagbibigay ng tunay na buhay</mark>. Nawa'y maging araw ito na hindi natin sinisikap pawiin ang walang-hanggang uhaw sa mga bagay na lilipas, kundi nauuhaw kay Jesu-Cristo, ang bukal ng buhay, at natatamasa ang tunay na kasiyahan sa Kanya."], "points": ["Sa halip na ang lilipas, lalapit ako ngayon kay Jesus, ang bukal ng buhay, upang pawiin ang aking uhaw."]}], "s3heading": "Suriin Ko ang Sarili Ngayon", "checks": [{"key": "c1", "text": "Sinikap kong pawiin ang aking uhaw sa relasyon sa Diyos sa halip na sa hindi nakabubusog."}, {"key": "c2", "text": "Lumapit ako sa Diyos na nagbibigay, higit sa Kanyang mga kaloob."}, {"key": "c3", "text": "Ibinaling ko sa Diyos hindi lamang ang aking maling daan kundi pati ang mga isiping nasa likod nito."}, {"key": "c4", "text": "Sa pamamagitan ng salita, hinangad ko na hindi ang aking kalooban kundi ang kalooban ng Diyos ang mangyari."}], "s4heading": "Isang-Linyang Pagninilay", "memoHint": "Ano ang pinakakinauuhawan ko ngayon, at ano ang ipinanpupuno ko rito?", "memoPlaceholder": "Sapat na ang isang pangungusap.", "s5heading": "Isang Gawain Ngayon", "pills": [{"key": "act1", "label": "Suriin ang Aking Uhaw", "value": "Isulat kung saan mo pinakagumugugol ng oras at pera kamakailan, at itanong kung ito ba ay tunay na tinapay"}, {"key": "act2", "label": "Ang Nagbibigay Higit sa Kaloob", "value": "Sa oras ng panalangin ngayon, maglaan ng panahon sa pagpupuri sa Diyos Mismo nang walang hinihingi"}, {"key": "act3", "label": "Ibaling ang Aking mga Isipin", "value": "Hanapin ang isang isiping paulit-ulit na umaakay sa iyo sa parehong pagkakamali, at palitan ito ng salita"}, {"key": "act4", "label": "Tanong Bago ang Salita", "value": "Sa pagbabasa ng Kasulatan, itanong at isulat, \"Ano ang nais Mong tuparin sa akin?\""}, {"key": "act5", "label": "Isaulo ang Salita", "value": "Isaulo ang Isaias 55:11 at magtiwalang hindi kailanman babalik nang walang bunga ang Kanyang salita"}], "s6heading": "Panalangin Ngayon", "prayers": [{"key": "p1", "tag": "Pasasalamat", "text": "Salamat, Diyos, na binayaran ni Jesus ang halaga at inihanda ang piging ng buhay, kaya tinatawag Mo kahit ako, na walang salapi, na lumapit nang libre."}, {"key": "p2", "tag": "Pagsisisi", "text": "Pinagsisisihan ko ang paggugol ng aking oras at lakas sa hindi nakabubusog, at ang paghahanap lamang ng Iyong mga kaloob habang hindi lumalapit sa Iyo Mismo."}, {"key": "p3", "tag": "Kahilingan", "text": "Ibaling Mo sa Iyo ang aking uhaw, punuin Mo ang aking buhay ng Iyong salita at kalooban, at hayaang tuparin ng Iyong salita sa akin ang kinalulugdan Mo."}], "s7heading": "Aking mga Kahilingan sa Panalangin", "pr1Label": "Para sa akin", "pr1Placeholder": "Isang linya", "pr2Label": "Para sa grupo · kapwa", "pr2Placeholder": "Upang makapanalangin tayo sa isa't isa", "actWhoPlaceholder": "Kanino · kailan · paano (hal., tawagan si ○○ ngayong gabi)", "footer": "Magalak kayong lagi · Manalangin kayong walang tigil · Magpasalamat kayo sa lahat ng bagay", "ui": {"bgmIdle": "🎵 Musika sa Pagninilay ", "bgmPlaying": "🎵 Tumutugtog ", "bgmTapToPlay": "🎵 Pindutin para tumugtog ", "fontLabel": "Font", "copyBtn": "📋 Kopyahin para Ibahagi", "shareBtn": "Ibahagi", "toastMusicFail": "Hindi ma-load ang music file", "toastCopied": "Nakopya! I-paste sa inyong group chat", "toastLinkCopied": "Nakopya ang link", "savedPrefix": "Awtomatikong na-save sa device na ito · ", "loadedPrev": "Na-load ang dati mong sagot", "shareText": "Sumali sa QT natin ngayon", "copyHeader": "QT sharing", "copyCheck": "Nasuri", "copyAct": "Gawain", "copyPrayer": "Panalangin", "copyPrayerReq": "Mga kahilingan", "copyMine": "Ako", "copyGroup": "Grupo"}}};
+const KEY='qt-2026-12-18';
+const LANGKEY='qt-lang';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+let LANG = ls.get(LANGKEY) || 'ko';
+
+// 글자 크기
+$$('.fs button').forEach(b=>b.onclick=()=>{document.documentElement.className=b.dataset.f;$$('.fs button').forEach(x=>x.classList.toggle('on',x===b));ls.set('qt-font',b.dataset.f)});
+const f=ls.get('qt-font');if(f!==null){document.documentElement.className=f;$$('.fs button').forEach(x=>x.classList.toggle('on',x.dataset.f===f))}
+
+// 배경음악
+const au=$('#audio'),bb=$('#bgm');au.volume=0.35;
+function bgmUI(on){bb.classList.toggle('on',on);$('#bgmLabel').textContent=on?CONTENT[LANG].ui.bgmPlaying:CONTENT[LANG].ui.bgmIdle}
+bb.onclick=async()=>{if(au.paused){try{await au.play();bgmUI(true);ls.set('qt-bgm','1')}catch(e){toast(CONTENT[LANG].ui.toastMusicFail)}}else{au.pause();bgmUI(false);ls.set('qt-bgm','0')}};
+au.onerror=()=>{bb.style.display='none'};
+
+// 영상 링크 없으면 숨김
+if($('#video').getAttribute('href')==='VIDEO_URL')$('#video').style.display='none';
+
+function actToggle(){$('#actDetail').classList.toggle('on',!!$('input[name=act]:checked'))}
+
+function state(){return{
+  c:$$('input[name=c]:checked').map(i=>i.value),
+  memo:$('#memo').value.trim(),
+  act:($('input[name=act]:checked')||{}).value||'', actWho:$('#actWho').value.trim(),
+  p:$$('input[name=p]:checked').map(i=>i.value),
+  pr1:$('#pr1').value.trim(), pr2:$('#pr2').value.trim()
+}}
+function save(){const s=state();ls.set(KEY,JSON.stringify(s));
+  $('#saved').textContent=CONTENT[LANG].ui.savedPrefix+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
+function load(){
+  const s=JSON.parse(ls.get(KEY)||'null');if(!s)return;
+  $$('input[name=c]').forEach(i=>i.checked=s.c.includes(i.value));
+  $('#memo').value=s.memo||'';if(s.act)($$('input[name=act]').find(i=>i.value===s.act)||{}).checked=true;
+  $('#actWho').value=s.actWho||'';$$('input[name=p]').forEach(i=>i.checked=(s.p||[]).includes(i.value));
+  $('#pr1').value=s.pr1||'';$('#pr2').value=s.pr2||'';
+  $('#saved').textContent=CONTENT[LANG].ui.loadedPrev}
+
+function bindDynamicEvents(){
+  document.removeEventListener('input',save);document.removeEventListener('change',changeHandler);
+  document.addEventListener('input',save);document.addEventListener('change',changeHandler);
+}
+function changeHandler(){actToggle();save()}
+
+function render(lang){
+  LANG = lang; ls.set(LANGKEY, lang);
+  const c = CONTENT[lang];
+  $$('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+
+  $('#dateEl').textContent = c.date;
+  $('#refEl').textContent = c.ref;
+  $('#headlineEl').innerHTML = c.headline;
+  $('#videoLabelEl').textContent = c.videoLabel;
+  $('#videoSubEl').textContent = c.videoSub;
+  $('#s1heading').textContent = c.s1heading;
+  $('#verseEl').innerHTML = c.verse;
+  $('#verseRefEl').textContent = c.verseRef;
+  $('#s2heading').textContent = c.s2heading;
+
+  $('#cardsContainer').innerHTML = c.cards.map(card=>{
+    const paras = card.paragraphs.map(p=>`<p>${p}</p>`).join('');
+    const points = (card.points||[]).map(p=>`<div class="point">${p}</div>`).join('');
+    return `<div class="card"><b class="t">${card.title}</b>${paras}${points}</div>`;
+  }).join('');
+
+  $('#s3heading').textContent = c.s3heading;
+  $('#checklistContainer').innerHTML = c.checks.map(ch=>
+    `<label class="chk"><input type="checkbox" name="c" value="${ch.key}"><span>${ch.text}</span></label>`
+  ).join('');
+
+  $('#s4heading').textContent = c.s4heading;
+  $('#memoHintEl').textContent = c.memoHint;
+  $('#memo').placeholder = c.memoPlaceholder;
+
+  $('#s5heading').textContent = c.s5heading;
+  $('#pillsContainer').innerHTML = c.pills.map(p=>
+    `<label><input type="radio" name="act" value="${p.key}">${p.label}</label>`
+  ).join('');
+  $('#actWho').placeholder = c.actWhoPlaceholder;
+
+  $('#s6heading').textContent = c.s6heading;
+  $('#prayerContainer').innerHTML = c.prayers.map(p=>
+    `<label class="chk"><input type="checkbox" name="p" value="${p.key}"><span><em class="tag">${p.tag}</em>${p.text}</span></label>`
+  ).join('');
+
+  $('#s7heading').textContent = c.s7heading;
+  $('#pr1LabelEl').textContent = c.pr1Label; $('#pr1').placeholder = c.pr1Placeholder;
+  $('#pr2LabelEl').textContent = c.pr2Label; $('#pr2').placeholder = c.pr2Placeholder;
+
+  $('#footerEl').textContent = c.footer;
+
+  $('#fontLabel').textContent = c.ui.fontLabel;
+  $('#copy').textContent = c.ui.copyBtn;
+  $('#share').textContent = c.ui.shareBtn;
+  bgmUI(!au.paused);
+
+  bindDynamicEvents();
+  load();
+  actToggle();
+}
+
+$$('#langsw button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+
+render(LANG);
+
+$('#copy').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const s=state();
+  const checkMap={}; c.checks.forEach(ch=>checkMap[ch.key]=ch.text);
+  const actMap={}; c.pills.forEach(p=>actMap[p.key]=p.label);
+  const prayerMap={}; c.prayers.forEach(p=>prayerMap[p.key]=p.tag);
+  const L=[`📖 ${c.date} ${c.ref} ${c.ui.copyHeader}`,`✅ ${c.ui.copyCheck} ${s.c.length}/${c.checks.length}`];
+  if(s.memo)L.push(`💭 ${s.memo}`);
+  if(s.act)L.push(`🙏 ${c.ui.copyAct}: ${actMap[s.act]||s.act}`+(s.actWho?` — ${s.actWho}`:''));
+  if(s.p.length)L.push(`🕯 ${c.ui.copyPrayer}: ${s.p.map(k=>prayerMap[k]||k).join('·')}`);
+  if(s.pr1||s.pr2)L.push(`🕊 ${c.ui.copyPrayerReq}`+(s.pr1?`\n  ${c.ui.copyMine} — ${s.pr1}`:'')+(s.pr2?`\n  ${c.ui.copyGroup} — ${s.pr2}`:''));
+  const txt=L.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(c.ui.toastCopied)}catch(e){prompt('',txt)}
+};
+$('#share').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const d={title:document.title,text:c.ui.shareText,url:location.href};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);toast(c.ui.toastLinkCopied)}catch(e){prompt('',location.href)}}
+};
+</script>
+
+</body>
+</html>
