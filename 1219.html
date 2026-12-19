@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>만나 큐티</title>
+<meta property="og:title" content="12/19(토) 큐티 · 이사야 56:1–8">
+<meta property="og:description" content="은혜로 구원받은 우리는 어떻게 살아야 할까요?">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3eee5; --ink0:#1f1a14; --gold:#c9a25a; --ink:#2b241c; --ink2:#6b5f4e; --line:#d9cfbc;
+    --sun:#c8772a; --sun2:#f0b26a; --card:#fffaf0; --sky:#3f6d8e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:clamp(15px,4.1vw,18px)}
+  html.f1{font-size:clamp(13.5px,3.6vw,16px)} html.f3{font-size:clamp(17px,4.8vw,21px)}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;
+    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 3px)}
+  .wrap{max-width:560px;margin:0 auto;padding:.8rem 1.1rem 4rem}
+  h1,h2,blockquote.key{font-family:'Gowun Batang',serif}
+
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem .6rem;font-size:.8rem;color:var(--ink2);padding:0 .1rem}
+  .topRight{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+  .bgm{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+  .bgm.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+  .bgm.on .bar{display:inline-flex;gap:2px;align-items:flex-end;height:.8rem}
+  .bgm .bar{display:none}
+  .bgm .bar i{width:2px;background:#fff;animation:eq .8s ease-in-out infinite}
+  .bgm .bar i:nth-child(2){animation-delay:.2s}.bgm .bar i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+  .langsw{display:inline-flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.15rem}
+  .langsw button{font:inherit;font-size:.8rem;background:transparent;border:0;border-radius:999px;padding:.2rem .55rem;color:var(--ink2);cursor:pointer;line-height:1.3}
+  .langsw button.on{background:var(--sun);color:#fff}
+  .fs button{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.15rem .55rem;margin-left:.25rem;color:var(--ink2);cursor:pointer}
+  .fs button.on{background:var(--sun);color:#fff;border-color:var(--sun)}
+  .fs b:nth-child(2){font-size:.75rem}.fs b:nth-child(3){font-size:.95rem}.fs b:nth-child(4){font-size:1.15rem}
+
+  header{position:relative;margin:.9rem -1.1rem 0;padding:5.5rem 1.4rem 1.6rem;text-align:left;color:#f5efe3;
+    background:#3a2d21 url(header.jpg) center 22%/cover no-repeat;border-radius:0 0 26px 26px;overflow:hidden;min-height:17rem;display:flex;flex-direction:column;justify-content:flex-end}
+  header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,12,0) 0%,rgba(25,18,12,.05) 35%,rgba(35,24,14,.55) 70%,rgba(35,24,14,.82) 100%)}
+  header>*{position:relative}
+  .kicker{font-size:.7rem;letter-spacing:.28em;color:#f3d79a;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;align-items:center;gap:.6rem}
+  .kicker::before{content:'';width:1.4rem;height:1px;background:#f3d79a;opacity:.9}
+  .date{font-size:.85rem;margin-top:.45rem;color:#efe6d6;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .ref{display:inline-block;margin:.6rem 0 0;padding:.2rem .8rem;border:1px solid rgba(243,215,154,.65);border-radius:999px;font-size:.8rem;color:#f3d79a;background:rgba(25,18,12,.45);backdrop-filter:blur(3px)}
+  h1{font-size:1.55rem;line-height:1.4;margin:.8rem 0 0;font-weight:700;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.4)}
+  h1::after{display:none}
+
+  .name{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1rem;margin-top:1.2rem}
+  .name label{font-size:.9rem;color:var(--ink2);white-space:nowrap}
+  .name input{flex:1;font:inherit;font-size:1rem;border:0;border-bottom:1px solid var(--line);background:transparent;padding:.2rem;color:var(--ink)}
+  .name input:focus{outline:0;border-color:var(--sun)}
+
+  .video{display:flex;align-items:center;gap:.8rem;background:#2b241c;color:#fff;border-radius:14px;padding:.8rem 1rem;margin-top:1.2rem;text-decoration:none}
+  .video .play{width:2.4rem;height:2.4rem;border-radius:50%;background:#e33;display:flex;align-items:center;justify-content:center;flex:none}
+  .video .play::after{content:'';border-left:.8rem solid #fff;border-top:.5rem solid transparent;border-bottom:.5rem solid transparent;margin-left:.2rem}
+  .video small{display:block;opacity:.7;font-size:.8rem}
+
+  section{margin-top:2rem}
+  h2{font-size:1.15rem;color:var(--sun);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+  h2 .n{font-size:.75rem;background:var(--sun);color:#fff;border-radius:50%;width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-family:sans-serif;flex:none}
+
+  blockquote.key{background:var(--card);border-left:5px solid var(--sun);padding:1rem 1.1rem;border-radius:0 12px 12px 0;font-size:1.05rem;line-height:1.8}
+  blockquote.key small{display:block;margin-top:.5rem;color:var(--ink2);font-family:'Gowun Dodum';font-size:.85rem}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.7rem;overflow:hidden}
+  .card b.t{color:var(--sun);display:block;margin-bottom:.25rem}
+  mark{background:linear-gradient(transparent 45%,#ffd88f 45%);color:inherit;font-weight:700;padding:0 .1em}
+  .point{margin-top:.7rem;background:#fff3df;border:1px dashed var(--sun);border-radius:10px;padding:.6rem .8rem;font-size:.95rem;font-weight:700;color:#7a4a14;display:flex;gap:.5rem;align-items:flex-start}
+  .point::before{content:'★';color:var(--sun);flex:none}
+  .card p{font-size:.95rem;margin-bottom:.6rem}.card p:last-child{margin-bottom:0}
+
+  label.chk{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer;transition:.2s}
+  label.chk:has(input:checked){background:#fff3df;border-color:var(--sun)}
+  label.chk input{width:1.4rem;height:1.4rem;margin-top:.2rem;accent-color:var(--sun);flex:none}
+  label.chk span{font-size:.98rem}
+  label.chk .tag{display:inline-block;font-size:.75rem;background:var(--sun2);color:#5a3a12;border-radius:6px;padding:0 .4rem;margin-right:.3rem;vertical-align:middle}
+
+  textarea,input.line{width:100%;font:inherit;font-size:1rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+  textarea{min-height:100px;resize:vertical}
+  textarea:focus,input.line:focus{outline:2px solid var(--sun2)}
+  .hint{font-size:.85rem;color:var(--ink2);margin:0 0 .5rem}
+  .field{margin-bottom:.8rem}
+  .field label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:.3rem}
+
+  .pill{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pill label{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer}
+  .pill label:has(input:checked){background:var(--sun);color:#fff;border-color:var(--sun)}
+  .pill input{display:none}
+  #actDetail{display:none;margin-top:.7rem}
+  #actDetail.on{display:block}
+
+  .actions{position:fixed;bottom:0;left:0;right:0;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:.45rem .8rem calc(.45rem + env(safe-area-inset-bottom));display:flex;gap:.5rem;justify-content:center}
+  button.b{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer;white-space:nowrap;line-height:1.3}
+  .b1{background:var(--sun);color:#fff;flex:1;max-width:240px}
+  .b2{background:#fff;border:1px solid var(--line)!important;color:var(--ink2)}
+  .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1}
+  .done{font-size:.85rem;color:var(--ink2);text-align:center;margin-top:1.5rem}
+  footer{text-align:center;font-size:.8rem;color:var(--ink2);margin-top:2.5rem;font-family:'Gowun Batang',serif}
+</style>
+<div class="wrap">
+
+<div class="top">
+  <button class="bgm" id="bgm">🎵 <span id="bgmLabel">묵상 음악</span> <span class="bar"><i></i><i></i><i></i></span></button>
+  <div class="topRight">
+    <span class="langsw" id="langsw">
+      <button data-lang="ko">한국어</button><button data-lang="en">English</button><button data-lang="tl">Tagalog</button>
+    </span>
+    <span class="fs"><span id="fontLabel">글자</span> <button data-f="f1"><b>가</b></button><button data-f="" class="on"><b>가</b></button><button data-f="f3"><b>가</b></button></span>
+  </div>
+</div>
+
+<header>
+  <div class="kicker" id="kickerEl">Daily Bible QT</div>
+  <div class="date" id="dateEl"></div>
+  <div class="ref" id="refEl"></div>
+  <h1 id="headlineEl"></h1>
+</header>
+
+<a class="video" id="video" href="VIDEO_URL" target="_blank">
+  <div class="play"></div>
+  <div><span id="videoLabelEl"></span><small id="videoSubEl"></small></div>
+</a>
+
+<section>
+  <h2><span class="n">1</span><span id="s1heading"></span></h2>
+  <blockquote class="key">
+    <span id="verseEl"></span>
+    <small id="verseRefEl"></small>
+  </blockquote>
+</section>
+
+<section>
+  <h2><span class="n">2</span><span id="s2heading"></span></h2>
+  <div id="cardsContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">3</span><span id="s3heading"></span></h2>
+  <div id="checklistContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span><span id="s4heading"></span></h2>
+  <p class="hint" id="memoHintEl"></p>
+  <textarea id="memo" placeholder=""></textarea>
+</section>
+
+<section>
+  <h2><span class="n">5</span><span id="s5heading"></span></h2>
+  <div class="pill" id="pillsContainer"></div>
+  <div id="actDetail">
+    <input class="line" id="actWho" placeholder="">
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span><span id="s6heading"></span></h2>
+  <div id="prayerContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span><span id="s7heading"></span></h2>
+  <div class="field"><label id="pr1LabelEl"></label><input class="line" id="pr1" placeholder=""></div>
+  <div class="field"><label id="pr2LabelEl"></label><input class="line" id="pr2" placeholder=""></div>
+  <p class="done" id="saved"></p>
+</section>
+
+<footer id="footerEl"></footer>
+</div>
+
+<div class="actions">
+  <button class="b b1" id="copy"></button>
+  <button class="b b2" id="share"></button>
+</div>
+<audio id="audio" src="bgm.mp3" loop preload="none"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTENT = {"ko": {"kicker": "Daily Bible QT", "date": "12월 19일 토요일", "ref": "이사야 56장 1–8절", "headline": "은혜로 구원받은 우리는<br>어떻게 살아야 할까요?", "videoLabel": "오늘의 10분 말씀 듣기", "videoSub": "매일성경 큐티 · 이사야 56:1-8", "s1heading": "오늘의 말씀", "verse": "\"내가 곧 그들을 나의 성산으로 인도하여 기도하는 내 집에서 그들을 기쁘게 할 것이며<br>그들의 번제와 희생을 나의 제단에서 기꺼이 받게 되리니<br>이는 내 집은 만민이 기도하는 집이라 일컬음이 될 것임이라\"", "verseRef": "이사야 56:7", "s2heading": "5분 요약", "cards": [{"title": "들어가며 · 은혜는 과거를 용서하고, 현재를 바꾸고, 목적을 줍니다", "paragraphs": ["55장에서 하나님은 모든 목마른 사람을 값없는 구원의 은혜로 초청하셨습니다. 오늘 56장에서는 <mark>그 은혜를 받은 백성이 이제 어떻게 살아야 하는지</mark>를 말씀하십니다. 본문의 핵심은 두 가지입니다. 첫째, <mark>구원은 값없이 주어진 은혜이지만, 그 은혜를 받은 사람은 의로운 삶으로 응답해야 합니다</mark>. 둘째, <mark>하나님의 백성은 자신들만을 위한 닫힌 공동체가 아니라, 모든 민족이 하나님을 알고 예배하도록 부름받은 공동체</mark>입니다.", "이 두 가지는 서로 다른 주제가 아닙니다. 하나님은 자신의 의와 거룩함을 나타내는 백성을 세우시고, <mark>그 공동체를 통해 모든 민족이 하나님께 나오기를</mark> 원하시기 때문입니다. 우리는 하나님의 은혜를 무엇이라고 생각합니까? 받아야 할 형벌에서 벗어나 영원한 생명을 얻는 것만으로 생각합니까? <mark>하나님의 은혜는 우리의 과거를 용서할 뿐 아니라, 현재의 삶을 변화시키고 새로운 삶의 목적을 부여합니다.</mark> 우리는 이제 하나님이 기뻐하시는 뜻을 따라 살며, 하나님을 모르는 사람들에게 그분의 좋으심을 드러낼 사명을 받은 사람들입니다.", "그런데 우리는 때때로 하나님의 은혜를 구하면서도 <mark>그 은혜에 합당하게 사는 일에는 무관심</mark>합니다. 또 자신은 은혜로 받아들여졌으면서도, 다른 사람을 바라볼 때는 <mark>자신의 기준과 편견</mark>을 사용합니다. 오늘 본문을 통해 점검해 보십시오. 나는 하나님의 좋으심을 드러내고 있습니까, 아니면 나의 모습 때문에 하나님께 나오려는 사람들이 오히려 멀어지고 있지는 않습니까?"], "points": ["나는 은혜를 구하는 만큼, 그 은혜에 합당하게 살고 있습니까?"]}, {"title": "1절 · 정의를 지키며 의를 행하라, 나의 구원이 가까이 왔으니", "paragraphs": ["1절에서 하나님은 <mark>\"너희는 정의를 지키며 의를 행하라\"</mark>고 명령하십니다. 그리고 그 이유를 말씀하십니다. <mark>\"이는 나의 구원이 가까이 왔고 나의 공의가 나타날 것임이라\"</mark>. 흥미롭게도 사람이 행해야 할 '의'와 하나님이 나타내실 '공의'에 <mark>같은 히브리어 '체다카'</mark>가 쓰였습니다. 하나님은 자신의 의를 나타내어 백성을 구원하시고, 그 구원을 받은 백성에게 의로운 삶을 요구하십니다.", "여기서 반드시 <mark>순서</mark>를 기억해야 합니다. <mark>하나님은 우리가 의롭게 살기 때문에 구원하신 것이 아닙니다. 하나님이 먼저 우리를 구원하셨기 때문에 우리는 의롭게 살아야 하는 것입니다.</mark> 에베소서 2장에서 바울은 이 관계를 이렇게 설명합니다. <mark>\"너희는 그 은혜에 의하여 믿음으로 말미암아 구원을 받았으니… 우리는 그가 만드신 바라 그리스도 예수 안에서 선한 일을 위하여 지으심을 받은 자니\"</mark>(엡 2:8–10). 선한 행위로 구원받은 것은 아니지만, 선한 일을 위해 구원받은 사람들입니다.", "또 하나님은 <mark>구원이 가까이 왔다</mark>고 말씀하십니다. 이것은 오늘 우리의 모습과도 이어집니다. 우리는 십자가와 부활로 이미 구원의 은혜를 받았지만, 여전히 죄와 불의가 있는 세상에서 살며 예수님의 다시 오심을 기다립니다. 그러므로 <mark>구원의 완성을 기다리는 사람은 미래의 소망을 핑계로 현재의 책임을 소홀히 하는 사람이 아니라, 그 미래를 소망하기에 오늘 하나님의 뜻에 순종하는 사람</mark>입니다."], "points": ["나는 '구원받았으니 됐다'에 머물러 있습니까, '구원받았으니 의롭게 살겠다'로 나아가고 있습니까?"]}, {"title": "2절 · 예배와 일상은 나뉘지 않습니다", "paragraphs": ["2절은 복 있는 사람의 두 가지 특징을 말합니다. <mark>\"안식일을 지켜 더럽히지 아니하며 그의 손을 금하여 모든 악을 행하지 아니하여야 하나니 이와 같이 하는 사람… 은 복이 있느니라\"</mark>. 하나는 <mark>예배의 영역</mark>이고, 다른 하나는 <mark>일상생활의 영역</mark>입니다. 그런데 하나님은 이 둘을 분리하지 않으십니다.", "이스라엘에게 안식일은 두 가지를 기억하는 날이었습니다. <mark>하나님이 자신들을 창조하셨다는 사실과, 애굽의 종살이에서 구원하셨다는 사실</mark>입니다. 따라서 안식일은 단지 일을 하지 않는 날이 아니라 <mark>내 시간과 삶의 주인이 하나님이심을 인정하는 날</mark>이었습니다. 그런데 이사야 1장에서 하나님은 안식일을 지키는 이스라엘을 책망하셨습니다. 겉으로는 하나님을 예배하면서 실제 삶에서는 정의와 의를 실천하지 않았기 때문입니다. <mark>하나님은 예배당 안의 모습과 밖의 모습이 다른 신앙을 원하지 않으십니다.</mark>", "우리는 어떻습니까? 주일에는 하나님을 주인이라 고백하면서 일상에서는 내가 주인이 되어 살고 있지는 않습니까? 하나님께 받은 용서를 기억하면서 다른 사람을 용서하는 데는 인색하지 않습니까? 받은 은혜에 감사하면서 다른 사람에게 은혜를 베푸는 데는 무관심하지 않습니까? <mark>하나님을 예배한다는 것은 그분의 성품을 삶에서 닮아 가는 것</mark>입니다. <mark>하나님의 은혜는 순종하지 않아도 되는 이유가 아니라, 순종하며 살아야 할 이유이자 그렇게 살아갈 수 있는 능력</mark>입니다. 이것이 복음입니다."], "points": ["주일의 고백과 월요일의 삶이, 같은 주인을 섬기고 있습니까?"]}, {"title": "3절 · \"나는 갈라내질 것이다\", \"나는 마른 나무다\"라고 말하지 말라", "paragraphs": ["3절에는 두 부류의 사람이 등장합니다. <mark>이방인과 고자</mark>입니다. 이방인은 민족적 출신 때문에 하나님의 백성에게서 분리될 것을 두려워했습니다. <mark>\"여호와께서 나를 그의 백성 중에서 반드시 갈라내시리라\"</mark>. 고자는 자신을 <mark>\"마른 나무\"</mark>라고 표현합니다. 고대 사회에서 자녀는 자신의 이름과 가문의 미래를 잇는 중요한 존재였는데, 고자는 자녀를 낳을 수 없었고 신명기 23장의 여호와의 총회 참여 제한과도 관련되어 있었습니다.", "이 두 사람에게는 공통된 두려움이 있었습니다. <mark>자신들이 하나님의 공동체에 온전히 속하지 못할 것이라는 두려움</mark>입니다. 한 사람은 출신 때문에, 다른 한 사람은 몸의 조건 때문에 스스로를 바깥 사람으로 여겼습니다. 그런데 하나님은 그들에게 <mark>\"그렇게 말하지 말라\"</mark>고 하십니다.", "우리 주변에도 \"나 같은 사람이 무슨…\", \"나는 저 공동체에 어울리지 않아\"라고 생각하는 사람들이 있습니다. 혹은 나 자신이 그런 생각을 품고 있을 수도 있습니다. 그러나 <mark>하나님은 인간적인 조건으로 스스로를 배제하는 사람들에게 먼저 다가와 \"그렇게 말하지 말라\"고 하시는 분</mark>입니다. 그리고 우리 공동체가 혹시 누군가에게 그런 말을 하게 만들고 있지는 않은지도 돌아보아야 합니다."], "points": ["나는 누군가를, 혹은 나 자신을 '바깥 사람'으로 여기고 있지는 않습니까?"]}, {"title": "4–5절 · 내가 기뻐하는 일을 선택하는 자에게 영원한 이름을", "paragraphs": ["4절에서 하나님은 하나님의 백성의 중요한 특징을 말씀하십니다. <mark>\"나의 안식일을 지키며 내가 기뻐하는 일을 선택하며 나의 언약을 굳게 잡는\"</mark> 것입니다. 특히 <mark>\"내가 기뻐하는 일을 선택하며\"</mark>라는 표현을 기억하십시오. 신앙생활은 하나님이 내가 원하는 것을 이루어 주시기를 바라는 데서 시작할 수 있습니다. 그러나 <mark>신앙의 성숙은 하나님이 기뻐하시는 일을 내가 선택하는 데까지 나아가는 것</mark>입니다.", "하나님은 그들의 인간적인 조건보다 <mark>그들이 하나님과 어떤 관계를 맺고 사는지</mark>를 중요하게 여기셨습니다. 그리고 5절에서 놀라운 약속을 주십니다. <mark>\"내가 내 집에서, 내 성 안에서 아들이나 딸보다 나은 기념물과 이름을 주며 영원한 이름을 주어 끊어지지 아니하게 할 것이며\"</mark>. 자녀로 이름을 이을 수 없던 사람에게, 하나님이 친히 끊어지지 않는 이름을 주시겠다는 것입니다.", "사무엘하 18장에서 압살롬은 자기 이름을 남기려고 스스로 기념비를 세웠습니다. 그러나 오늘 본문에서는 <mark>하나님이 친히 영원한 이름을 주십니다</mark>. 이것이 세상이 주는 정체성과 하나님이 주시는 정체성의 차이입니다. <mark>세상은 내가 무엇을 이루었는가로 나의 가치를 증명하려 하지만, 하나님 안에서는 내가 누구에게 속해 있는가로 나의 가치를 발견합니다.</mark> 우리가 세상에 무엇을 남기는가보다 더 중요한 것은 <mark>우리가 영원히 누구에게 속해 있는가</mark>입니다."], "points": ["나는 내가 이룬 것으로 가치를 증명하려 합니까, 누구에게 속했는가로 가치를 발견합니까?"]}, {"title": "6–8절 · 내 집은 만민이 기도하는 집이라", "paragraphs": ["6절은 하나님께 연합한 이방인들의 특징을 설명합니다. <mark>\"나 여호와와 연합하여 섬기며 나 여호와의 이름을 사랑하며 나의 종이 되며\"</mark>. 그들은 하나님의 복만 얻으려고 나오는 사람들이 아니라 <mark>하나님 자신을 사랑하고 섬기기를 원하는 사람들</mark>입니다. 7절에서 하나님은 그들을 <mark>\"나의 성산으로 인도하여 기도하는 내 집에서 그들을 기쁘게 할 것이며 그들의 번제와 희생을 나의 제단에서 기꺼이 받게 되리니\"</mark>라고 약속하십니다. 이방인은 마지못해 허락받은 사람들이 아니라 <mark>하나님이 기쁨으로 받아 주시는 사람들</mark>입니다. 그리고 선언하십니다. <mark>\"내 집은 만민이 기도하는 집이라 일컬음이 될 것임이라\"</mark>. 우리는 이 말씀이 예수 그리스도를 통해 성취되었음을 알고 있습니다.", "하나님이 왜 이스라엘을 선택하셨는지 다시 기억해야 합니다. 창세기 12장에서 하나님은 아브라함을 통해 <mark>땅의 모든 족속이 복을 받을 것</mark>이라 약속하셨습니다. 이스라엘을 선택하신 것은 그들만 은혜를 누리게 하려는 것이 아니라, <mark>그들을 통해 모든 민족이 하나님을 발견하게 하시려는 것</mark>이었습니다. 오늘 교회도 마찬가지입니다. 교회에는 두 가지 위험이 있습니다. 하나는 <mark>세상과 구별되지 않고 똑같아지는 것</mark>, 다른 하나는 <mark>세상 사람들을 무조건 배제하는 것</mark>입니다. 하나님의 백성은 거룩해야 하지만, 그 거룩함이 다른 사람을 향한 우월감이나 배제의 근거가 되어서는 안 됩니다. <mark>교회가 세상과 구별되어야 하는 이유는 세상을 밀어내기 위해서가 아니라, 세상에 하나님을 드러내기 위해서</mark>입니다.", "8절에서 하나님은 <mark>\"내가 이미 모은 백성 외에 또 모아 그에게 속하게 하리라\"</mark>고 하십니다. <mark>하나님의 모으시는 사역은 아직 끝나지 않았습니다.</mark> 교회는 누구를 위해 존재합니까? 이미 구원받은 사람들이 함께 예배하고 은혜를 누리는 것도 중요하지만, <mark>아직 하나님을 모르는 사람들이 하나님께 나오도록 섬기는 것</mark>도 교회의 중요한 존재 목적입니다. 우리가 익숙함과 편안함만 추구하며, 하나님이 받아들이기 원하시는 사람들을 문화적 차이나 인간적 기준으로 밀어내고 있지는 않은지 진지하게 돌아보아야 합니다. 은혜로 받아들여진 사람은 그 은혜를 특권으로만 누리지 않고, 다른 사람도 누리도록 섬기는 사람입니다."], "points": ["나의 거룩함은 사람을 밀어내는 벽입니까, 하나님을 보여 주는 창입니까?"]}, {"title": "적용 · 너희 빛이 사람 앞에 비치게 하라", "paragraphs": ["예수님은 마태복음 5장 16절에서 말씀하셨습니다. <mark>\"이같이 너희 빛이 사람 앞에 비치게 하여 그들로 너희 착한 행실을 보고 하늘에 계신 너희 아버지께 영광을 돌리게 하라\"</mark>. 여기에는 오늘 본문의 두 핵심이 모두 담겨 있습니다. 하나는 <mark>하나님의 백성으로서 선한 삶을 사는 것</mark>, 다른 하나는 <mark>그 삶을 통해 다른 사람들이 하나님을 발견하게 하는 것</mark>입니다.", "또한 예수님은 성전을 정결하게 하시면서 오늘 본문을 인용하셨습니다. <mark>\"내 집은 만민이 기도하는 집이라 칭함을 받으리라고 하지 아니하였느냐\"</mark>(막 11:17). 하나님의 백성이 거룩하게 사는 목적도, 하나님의 공동체가 존재하는 목적도 결국 <mark>하나님을 드러내는 데</mark> 있습니다. 성전이 장사하는 곳이 되어 이방인이 기도할 자리를 잃었을 때 예수님이 분노하셨던 것처럼, 우리 공동체가 누군가가 하나님께 나아오는 길을 막고 있지는 않은지 돌아보아야 합니다.", "우리는 <mark>자격을 갖추었기 때문에 하나님께 받아들여진 사람들이 아닙니다</mark>. 예수 그리스도의 희생과 하나님의 은혜로 전적으로 받아들여진 사람들입니다. 그렇다면 이제 그 은혜에 합당하게 사는 법을 배워야 하고, 받은 은혜를 다른 사람에게도 베풀며 살아야 합니다. 오늘 두 가지 질문을 기억하십시오. <mark>나의 삶에는 하나님께 받은 은혜가 어떤 열매로 나타나고 있습니까? 나를 통해 다른 사람들은 하나님의 좋으심을 발견하고 있습니까?</mark>", "<mark>우리는 의롭게 살아서 하나님의 백성이 된 사람들이 아니라, 하나님의 백성이 되었기에 의롭게 살아가는 사람들입니다.</mark> 그리고 그 삶을 통해 다른 사람들도 하나님께 나아오도록 부름받은 사람들입니다. 오늘도 받은 은혜가 내 삶의 열매로 드러나고, 그 열매를 통해 누군가가 하나님의 좋으심을 맛보는 하루가 되기를 바랍니다."], "points": ["오늘 내 삶을 통해, 누군가가 하나님의 좋으심을 발견하도록 한 가지 선한 일을 하겠습니다."]}], "s3heading": "오늘 나를 점검합니다", "checks": [{"key": "c1", "text": "구원받았기 때문에 의롭게 살아야 한다는 순서를 기억했다"}, {"key": "c2", "text": "예배의 자리와 일상의 자리에서 같은 주인을 섬겼다"}, {"key": "c3", "text": "내가 원하는 일보다 하나님이 기뻐하시는 일을 선택했다"}, {"key": "c4", "text": "나의 기준과 편견으로 누군가를 밀어내지 않았다"}], "s4heading": "묵상 한 줄", "memoHint": "나를 통해 다른 사람들은 하나님의 좋으심을 발견하고 있습니까, 오히려 멀어지고 있습니까?", "memoPlaceholder": "한 문장이면 충분합니다.", "s5heading": "오늘 실천 하나", "pills": [{"key": "act1", "label": "주일과 월요일", "value": "예배 때 고백한 것 한 가지를 정해 오늘 일상에서 그대로 실천하기"}, {"key": "act2", "label": "받은 용서 나누기", "value": "내가 용서받은 것을 떠올리며 누군가의 작은 잘못을 너그럽게 넘기기"}, {"key": "act3", "label": "기뻐하시는 일 선택", "value": "오늘 선택의 순간마다 \"주님이 기뻐하시는 것은 무엇일까?\" 묻고 고르기"}, {"key": "act4", "label": "바깥 사람 환영하기", "value": "공동체 안에서 소외되거나 낯선 사람 한 명에게 먼저 다가가 환영하기"}, {"key": "act5", "label": "말씀 암송", "value": "마태복음 5:16을 외우며 내 빛이 하나님을 드러내도록 기도하기"}], "s6heading": "오늘의 기도", "prayers": [{"key": "p1", "tag": "감사", "text": "자격 없는 저를 예수님의 희생으로 받아 주시고, 끊어지지 않는 영원한 이름을 주시며, 만민이 기도하는 집으로 저를 불러 주신 하나님께 감사드립니다."}, {"key": "p2", "tag": "회개", "text": "은혜는 구하면서 은혜에 합당하게 살지 않았고, 예배와 일상이 달랐으며, 제 기준과 편견으로 다른 사람을 밀어냈던 것을 회개합니다."}, {"key": "p3", "tag": "간구", "text": "하나님이 기뻐하시는 일을 선택하게 하시고, 제 삶의 빛이 사람들 앞에 비쳐 그들이 하늘 아버지께 영광을 돌리게 해 주십시오."}], "s7heading": "나의 기도제목", "pr1Label": "나를 위해", "pr1Placeholder": "한 줄", "pr2Label": "구역 · 이웃을 위해", "pr2Placeholder": "서로 기도해 드릴 수 있도록", "actWhoPlaceholder": "누구에게 · 언제 · 어떻게 (예: ○○에게 오늘 저녁 전화)", "footer": "항상 기뻐하라 · 쉬지 말고 기도하라 · 범사에 감사하라", "ui": {"bgmIdle": "🎵 묵상 음악 ", "bgmPlaying": "🎵 재생 중 ", "bgmTapToPlay": "🎵 눌러서 재생 ", "fontLabel": "글자", "copyBtn": "📋 나눔 복사", "shareBtn": "공유", "toastMusicFail": "음악 파일을 불러올 수 없습니다", "toastCopied": "복사됨! 카톡방에 붙여넣으세요", "toastLinkCopied": "링크 복사됨", "savedPrefix": "이 기기에 자동 저장됨 · ", "loadedPrev": "이전에 저장한 내용을 불러왔습니다", "shareText": "오늘 큐티 함께해요", "copyHeader": "나눔", "copyCheck": "점검", "copyAct": "실천", "copyPrayer": "기도", "copyPrayerReq": "기도제목", "copyMine": "나", "copyGroup": "구역"}}, "en": {"kicker": "Daily Bible QT", "date": "December 19, Saturday", "ref": "Isaiah 56:1–8", "headline": "How Should We, Saved by Grace,<br>Now Live?", "videoLabel": "Listen to Today's 10-Minute Message", "videoSub": "Daily Bible QT · Isaiah 56:1-8", "s1heading": "Today's Word", "verse": "\"These I will bring to my holy mountain, and make them joyful in my house of prayer;<br>their burnt offerings and their sacrifices will be accepted on my altar;<br>for my house shall be called a house of prayer for all peoples.\"", "verseRef": "Isaiah 56:7", "s2heading": "5-Minute Summary", "cards": [{"title": "Introduction · Grace Forgives the Past, Changes the Present, and Gives Purpose", "paragraphs": ["In chapter 55 God invited all who thirst into the free grace of salvation. In chapter 56 He tells <mark>how the people who received that grace should now live</mark>. The passage has two key points. First, <mark>salvation is grace given freely, but those who receive it must respond with righteous lives</mark>. Second, <mark>God's people are not a closed community for themselves, but a community called so that all nations may know and worship God</mark>.", "These are not two separate themes. God raises up a people who display His righteousness and holiness, and desires that <mark>through that community all nations will come to Him</mark>. What do we think God's grace is? Only escaping the punishment we deserve and gaining eternal life? <mark>God's grace not only forgives our past but transforms our present and gives us a new purpose in life.</mark> We are now people who live according to God's pleasing will, with a mission to show His goodness to those who do not know Him.", "Yet sometimes we ask for God's grace while being <mark>indifferent to living worthy of it</mark>. And though we ourselves were accepted by grace, when we look at others we use <mark>our own standards and prejudices</mark>. Examine yourself through today's passage: Am I showing God's goodness, or is my life actually pushing away people who want to come to God?"], "points": ["As much as I ask for grace, am I living worthy of that grace?"]}, {"title": "Verse 1 · Keep Justice and Do Righteousness, for My Salvation Is Near", "paragraphs": ["In verse 1 God commands, <mark>\"Keep justice, and do righteousness,\"</mark> and gives the reason: <mark>\"for soon my salvation will come, and my righteousness be revealed.\"</mark> Interestingly, <mark>the same Hebrew word, <i>tsedaqah</i></mark>, is used for the righteousness people must do and the righteousness God will reveal. God reveals His righteousness to save His people, and asks those who received that salvation to live righteously.", "Here we must remember the <mark>order</mark>. <mark>God did not save us because we live righteously. We must live righteously because God first saved us.</mark> In Ephesians 2 Paul explains this relationship: <mark>\"For by grace you have been saved through faith… For we are his workmanship, created in Christ Jesus for good works\"</mark> (Eph. 2:8–10). We were not saved by good works, but we were saved for good works.", "God also says <mark>His salvation is near</mark>. This connects to our lives today. Through the cross and resurrection we have already received the grace of salvation, yet we still live in a world of sin and injustice, waiting for Jesus to return. So <mark>those who wait for salvation's completion are not people who neglect present responsibility on the excuse of future hope, but people who obey God's will today because they hope for that future</mark>."], "points": ["Am I stopping at \"I'm saved, that's enough,\" or moving on to \"I'm saved, so I will live righteously\"?"]}, {"title": "Verse 2 · Worship and Daily Life Are Not Separate", "paragraphs": ["Verse 2 names two marks of the blessed person: <mark>\"Blessed is the man who does this… who keeps the Sabbath, not profaning it, and keeps his hand from doing any evil.\"</mark> One is <mark>the realm of worship</mark>; the other is <mark>the realm of daily life</mark>. And God does not separate the two.", "For Israel, the Sabbath was a day to remember two things: <mark>that God created them, and that He saved them from slavery in Egypt</mark>. So the Sabbath was not merely a day of not working, but <mark>a day to acknowledge that God is Lord of my time and life</mark>. Yet in Isaiah 1 God rebuked Israel for keeping the Sabbath. Why? Outwardly they worshiped God, but in real life they did not practice His justice and righteousness. <mark>God does not want a faith that looks one way inside the sanctuary and another way outside.</mark>", "What about us? On Sunday we confess God as Lord—are we living as our own lords during the week? We remember the forgiveness we received—are we stingy in forgiving others? We give thanks for grace received—are we indifferent to showing grace to others? <mark>Worshiping God means becoming like Him in character in our lives.</mark> <mark>God's grace is not a reason we don't have to obey, but the reason we must live in obedience and the power to do so.</mark> This is the gospel."], "points": ["Are Sunday's confession and Monday's life serving the same Lord?"]}, {"title": "Verse 3 · Do Not Say \"I Will Be Separated\" or \"I Am a Dry Tree\"", "paragraphs": ["Verse 3 introduces two kinds of people: <mark>the foreigner and the eunuch</mark>. The foreigner feared being separated from God's people because of his ethnic origin: <mark>\"The LORD will surely separate me from his people.\"</mark> The eunuch calls himself <mark>\"a dry tree.\"</mark> In the ancient world, children carried on one's name and family's future, but a eunuch could have no children and was associated with the restriction on entering the assembly of the LORD in Deuteronomy 23.", "These two shared a common fear: <mark>that they would never fully belong to God's community</mark>. One because of his background, the other because of his bodily condition, each saw himself as an outsider. But God tells them, <mark>\"Do not say this.\"</mark>", "Around us, too, are people who think, \"Someone like me…?\" or \"I don't fit in that community.\" Or perhaps I harbor such thoughts myself. But <mark>God is the One who comes first to those who exclude themselves because of human conditions and says, \"Do not say that.\"</mark> And we must also ask whether our community is causing someone to say such things."], "points": ["Am I treating someone—or myself—as an 'outsider'?"]}, {"title": "Verses 4–5 · An Everlasting Name for Those Who Choose What Pleases Me", "paragraphs": ["In verse 4 God names key marks of His people: those <mark>\"who keep my Sabbaths, who choose the things that please me and hold fast my covenant.\"</mark> Remember especially <mark>\"who choose the things that please me.\"</mark> The life of faith may begin with hoping God will fulfill what I want. But <mark>spiritual maturity means going on to choose what pleases God</mark>.", "God valued <mark>what kind of relationship they had with Him</mark> more than their human conditions. And in verse 5 He gives an astonishing promise: <mark>\"I will give in my house and within my walls a monument and a name better than sons and daughters; I will give them an everlasting name that shall not be cut off.\"</mark> To those who could not carry on their name through children, God Himself will give a name that will never be cut off.", "In 2 Samuel 18 Absalom set up a monument for himself to preserve his name. But in today's passage, <mark>God Himself gives an everlasting name</mark>. This is the difference between the identity the world gives and the identity God gives. <mark>The world tries to prove my worth by what I have achieved; in God, I discover my worth by whom I belong to.</mark> More important than what we leave behind in the world is <mark>to whom we belong forever</mark>."], "points": ["Am I trying to prove my worth by what I've achieved, or discovering it by whom I belong to?"]}, {"title": "Verses 6–8 · My House Shall Be a House of Prayer for All Peoples", "paragraphs": ["Verse 6 describes the foreigners who join themselves to the LORD: <mark>\"to minister to him, to love the name of the LORD, and to be his servants.\"</mark> They don't come just to get God's blessings; they are <mark>people who want to love and serve God Himself</mark>. In verse 7 God promises, <mark>\"these I will bring to my holy mountain, and make them joyful in my house of prayer; their burnt offerings and their sacrifices will be accepted on my altar.\"</mark> Foreigners are not people reluctantly permitted, but <mark>people God joyfully receives</mark>. And He declares, <mark>\"for my house shall be called a house of prayer for all peoples.\"</mark> We know this was fulfilled through Jesus Christ.", "We must remember again why God chose Israel. In Genesis 12 God promised that through Abraham <mark>all the families of the earth would be blessed</mark>. He chose Israel not so they alone could enjoy grace, but <mark>so that through them all nations would discover God</mark>. The church today is the same. The church faces two dangers: one is <mark>becoming indistinguishable from the world</mark>; the other is <mark>excluding worldly people outright</mark>. God's people must be holy, but that holiness must never become grounds for superiority or exclusion. <mark>The church must be distinct from the world not to push the world away, but to show God to the world.</mark>", "In verse 8 God says, <mark>\"I will gather yet others to him besides those already gathered.\"</mark> <mark>God's gathering work is not yet finished.</mark> Who does the church exist for? Worshiping together and enjoying grace as those already saved matters, but <mark>serving so that people who don't yet know God may come to Him</mark> is also an essential purpose of the church. We must seriously ask whether, seeking only familiarity and comfort, we are pushing away the people God wants to receive because of cultural differences or human standards. Those accepted by grace don't enjoy it only as a privilege; they serve so others may enjoy it too."], "points": ["Is my holiness a wall that pushes people away, or a window that shows them God?"]}, {"title": "Application · Let Your Light Shine Before Others", "paragraphs": ["In Matthew 5:16 Jesus said, <mark>\"In the same way, let your light shine before others, so that they may see your good works and give glory to your Father who is in heaven.\"</mark> Both key points of today's passage are here: <mark>living a good life as God's people</mark>, and <mark>helping others discover God through that life</mark>.", "Jesus also quoted today's passage when He cleansed the temple: <mark>\"Is it not written, 'My house shall be called a house of prayer for all the nations'?\"</mark> (Mark 11:17). The purpose of God's people living holy lives and the purpose of God's community existing are ultimately <mark>to show God</mark>. Just as Jesus was angered when the temple became a marketplace and foreigners lost their place to pray, we must ask whether our community is blocking someone's way to God.", "We are <mark>not people accepted by God because we were qualified</mark>. We were wholly accepted by Jesus Christ's sacrifice and God's grace. So now we must learn to live worthy of that grace and share the grace we've received with others. Remember two questions today: <mark>What fruit is the grace I've received from God bearing in my life? Are others discovering God's goodness through me?</mark>", "<mark>We are not people who became God's people by living righteously, but people who live righteously because we became God's people.</mark> And we are called so that through that life others may also come to God. May today be a day when the grace we've received shows up as fruit in our lives, and through that fruit someone tastes God's goodness."], "points": ["Today I will do one good thing so that someone may discover God's goodness through my life."]}], "s3heading": "Check Myself Today", "checks": [{"key": "c1", "text": "I remembered the order: I must live righteously because I was saved."}, {"key": "c2", "text": "I served the same Lord in worship and in daily life."}, {"key": "c3", "text": "I chose what pleases God over what I wanted."}, {"key": "c4", "text": "I did not push anyone away with my standards and prejudices."}], "s4heading": "One-Line Reflection", "memoHint": "Are others discovering God's goodness through me, or being pushed away?", "memoPlaceholder": "One sentence is enough.", "s5heading": "One Action Today", "pills": [{"key": "act1", "label": "Sunday and Monday", "value": "Pick one thing you confessed in worship and live it out in daily life today"}, {"key": "act2", "label": "Share Forgiveness Received", "value": "Remembering how you've been forgiven, graciously let go of someone's small offense"}, {"key": "act3", "label": "Choose What Pleases Him", "value": "At each moment of choice today, ask \"What would please the Lord?\" and choose it"}, {"key": "act4", "label": "Welcome the Outsider", "value": "Reach out first and welcome one person who is left out or new in your community"}, {"key": "act5", "label": "Memorize the Word", "value": "Memorize Matthew 5:16 and pray that your light will show God"}], "s6heading": "Today's Prayer", "prayers": [{"key": "p1", "tag": "Thanks", "text": "Thank You, God, for accepting me, unworthy as I am, through Jesus' sacrifice, for giving me an everlasting name that will not be cut off, and for calling me into a house of prayer for all peoples."}, {"key": "p2", "tag": "Repent", "text": "I repent that I asked for grace but didn't live worthy of it, that my worship and daily life were different, and that I pushed others away with my standards and prejudices."}, {"key": "p3", "tag": "Ask", "text": "Help me choose what pleases You, and let the light of my life shine before others so that they give glory to our Father in heaven."}], "s7heading": "My Prayer Requests", "pr1Label": "For myself", "pr1Placeholder": "One line", "pr2Label": "For my group · neighbors", "pr2Placeholder": "So we can pray for one another", "actWhoPlaceholder": "To whom · when · how (e.g., call ○○ this evening)", "footer": "Rejoice always · Pray without ceasing · Give thanks in all circumstances", "ui": {"bgmIdle": "🎵 Reflection Music ", "bgmPlaying": "🎵 Playing ", "bgmTapToPlay": "🎵 Tap to play ", "fontLabel": "Text", "copyBtn": "📋 Copy to Share", "shareBtn": "Share", "toastMusicFail": "Couldn't load the music file", "toastCopied": "Copied! Paste it in your group chat", "toastLinkCopied": "Link copied", "savedPrefix": "Auto-saved on this device · ", "loadedPrev": "Loaded your previous entry", "shareText": "Join today's QT with me", "copyHeader": "QT share", "copyCheck": "Checked", "copyAct": "Action", "copyPrayer": "Prayer", "copyPrayerReq": "Prayer requests", "copyMine": "Me", "copyGroup": "Group"}}, "tl": {"kicker": "Daily Bible QT", "date": "Disyembre 19, Sabado", "ref": "Isaias 56:1–8", "headline": "Paano Tayo Dapat Mamuhay Ngayon,<br>Tayong Iniligtas ng Biyaya?", "videoLabel": "Pakinggan ang 10-Minutong Mensahe Ngayon", "videoSub": "Daily Bible QT · Isaias 56:1-8", "s1heading": "Salita Ngayon", "verse": "\"Dadalhin Ko sila sa Aking banal na bundok, at pasasayahin sila sa Aking bahay-dalanginan;<br>ang kanilang mga handog na sinusunog at mga hain ay tatanggapin sa Aking dambana;<br>sapagkat ang Aking bahay ay tatawaging bahay-dalanginan para sa lahat ng bayan.\"", "verseRef": "Isaias 56:7", "s2heading": "5 Minutong Buod", "cards": [{"title": "Panimula · Pinatatawad ng Biyaya ang Nakaraan, Binabago ang Kasalukuyan, at Nagbibigay ng Layunin", "paragraphs": ["Sa kabanata 55, inanyayahan ng Diyos ang lahat ng nauuhaw sa libreng biyaya ng kaligtasan. Sa kabanata 56, sinasabi Niya <mark>kung paano dapat mamuhay ngayon ang bayang tumanggap ng biyayang iyon</mark>. May dalawang susing punto ang talata. Una, <mark>ang kaligtasan ay biyayang ibinigay nang libre, ngunit ang mga tumanggap nito ay dapat tumugon sa matuwid na pamumuhay</mark>. Ikalawa, <mark>ang bayan ng Diyos ay hindi saradong komunidad para sa kanilang sarili, kundi komunidad na tinawag upang makilala at sambahin ng lahat ng bansa ang Diyos</mark>.", "Hindi ito dalawang magkahiwalay na paksa. Nagbabangon ang Diyos ng bayang nagpapakita ng Kanyang katuwiran at kabanalan, at nais Niyang <mark>sa pamamagitan ng komunidad na iyon ay lumapit sa Kanya ang lahat ng bansa</mark>. Ano sa palagay natin ang biyaya ng Diyos? Pagtakas lamang ba sa parusang nararapat sa atin at pagkakamit ng buhay na walang hanggan? <mark>Ang biyaya ng Diyos ay hindi lamang nagpapatawad sa ating nakaraan kundi binabago rin ang ating kasalukuyan at nagbibigay ng bagong layunin sa buhay.</mark> Tayo ngayon ay mga taong namumuhay ayon sa kalooban ng Diyos na nakalulugod sa Kanya, na may misyong ipakita ang Kanyang kabutihan sa mga hindi pa nakakikilala sa Kanya.", "Gayunman, kung minsan ay humihingi tayo ng biyaya ng Diyos habang <mark>walang pakialam sa pamumuhay nang karapat-dapat dito</mark>. At bagaman tayo mismo ay tinanggap sa pamamagitan ng biyaya, kapag tumitingin tayo sa iba ay ginagamit natin <mark>ang sarili nating pamantayan at pagkiling</mark>. Suriin ang sarili sa pamamagitan ng talata ngayon: Ipinapakita ko ba ang kabutihan ng Diyos, o itinutulak palayo ng aking buhay ang mga taong nais lumapit sa Diyos?"], "points": ["Gaya ng paghingi ko ng biyaya, namumuhay ba ako nang karapat-dapat sa biyayang iyon?"]}, {"title": "Talata 1 · Panatilihin ang Katarungan at Gawin ang Katuwiran, Sapagkat Malapit na ang Aking Kaligtasan", "paragraphs": ["Sa talata 1, nag-uutos ang Diyos, <mark>\"Panatilihin ang katarungan, at gawin ang katuwiran,\"</mark> at ibinibigay ang dahilan: <mark>\"sapagkat malapit nang dumating ang Aking kaligtasan, at mahahayag ang Aking katuwiran.\"</mark> Kawili-wili, <mark>iisang salitang Hebreo, <i>tsedaqah</i></mark>, ang ginamit para sa katuwirang dapat gawin ng tao at sa katuwirang ihahayag ng Diyos. Inihahayag ng Diyos ang Kanyang katuwiran upang iligtas ang Kanyang bayan, at hinihiling sa mga tumanggap ng kaligtasang iyon na mamuhay nang matuwid.", "Dito ay dapat nating tandaan ang <mark>pagkakasunod</mark>. <mark>Hindi tayo iniligtas ng Diyos dahil namumuhay tayo nang matuwid. Dapat tayong mamuhay nang matuwid dahil iniligtas muna tayo ng Diyos.</mark> Sa Efeso 2, ipinaliwanag ni Pablo ang ugnayang ito: <mark>\"Sapagkat sa biyaya kayo ay naligtas sa pamamagitan ng pananampalataya… Sapagkat tayo ay Kanyang gawa, nilikha kay Cristo Jesus para sa mabubuting gawa\"</mark> (Efeso 2:8–10). Hindi tayo naligtas ng mabubuting gawa, ngunit naligtas tayo para sa mabubuting gawa.", "Sinasabi rin ng Diyos na <mark>malapit na ang Kanyang kaligtasan</mark>. Kaugnay ito ng ating buhay ngayon. Sa pamamagitan ng krus at muling pagkabuhay, natanggap na natin ang biyaya ng kaligtasan, ngunit namumuhay pa rin tayo sa mundong may kasalanan at kawalang-katarungan, naghihintay sa pagbabalik ni Jesus. Kaya <mark>ang mga naghihintay sa ganap na kaligtasan ay hindi mga taong nagpapabaya sa kasalukuyang pananagutan dahil sa pag-asa sa hinaharap, kundi mga taong sumusunod sa kalooban ng Diyos ngayon dahil umaasa sila sa hinaharap na iyon</mark>."], "points": ["Tumitigil ba ako sa \"Ligtas na ako, sapat na iyon,\" o nagpapatuloy sa \"Ligtas na ako, kaya mamumuhay ako nang matuwid\"?"]}, {"title": "Talata 2 · Hindi Magkahiwalay ang Pagsamba at ang Araw-araw na Buhay", "paragraphs": ["Binabanggit ng talata 2 ang dalawang tanda ng taong pinagpala: <mark>\"Mapalad ang taong gumagawa nito… na nag-iingat sa Sabbath at hindi ito nilalapastangan, at pinipigilan ang kanyang kamay sa paggawa ng anumang masama.\"</mark> Ang isa ay <mark>ang larangan ng pagsamba</mark>; ang isa naman ay <mark>ang larangan ng araw-araw na buhay</mark>. At hindi pinaghihiwalay ng Diyos ang dalawa.", "Para sa Israel, ang Sabbath ay araw ng pag-alala sa dalawang bagay: <mark>na nilikha sila ng Diyos, at na iniligtas Niya sila sa pagkaalipin sa Ehipto</mark>. Kaya ang Sabbath ay hindi lamang araw ng hindi pagtatrabaho, kundi <mark>araw ng pagkilala na ang Diyos ang Panginoon ng aking oras at buhay</mark>. Gayunman, sa Isaias 1, sinaway ng Diyos ang Israel sa pag-iingat ng Sabbath. Bakit? Sa panlabas ay sumasamba sila sa Diyos, ngunit sa totoong buhay ay hindi nila isinasagawa ang Kanyang katarungan at katuwiran. <mark>Hindi nais ng Diyos ang pananampalatayang iba ang anyo sa loob ng santuwaryo at iba sa labas.</mark>", "Paano tayo? Sa Linggo ay ipinahahayag natin ang Diyos bilang Panginoon—namumuhay ba tayo bilang sariling panginoon sa loob ng linggo? Inaalala natin ang kapatawarang natanggap—kuripot ba tayo sa pagpapatawad sa iba? Nagpapasalamat tayo sa biyayang natanggap—wala ba tayong pakialam sa pagpapakita ng biyaya sa iba? <mark>Ang pagsamba sa Diyos ay nangangahulugang maging kawangis Niya sa pagkatao sa ating buhay.</mark> <mark>Ang biyaya ng Diyos ay hindi dahilan upang hindi na sumunod, kundi ang dahilan kung bakit dapat tayong mamuhay sa pagsunod at ang kapangyarihang gawin ito.</mark> Ito ang ebanghelyo."], "points": ["Ang pahayag ko sa Linggo at ang buhay ko sa Lunes ba ay naglilingkod sa iisang Panginoon?"]}, {"title": "Talata 3 · Huwag Sabihing \"Ihihiwalay Ako\" o \"Ako'y Tuyong Punungkahoy\"", "paragraphs": ["Ipinakikilala ng talata 3 ang dalawang uri ng tao: <mark>ang dayuhan at ang eunuko</mark>. Natakot ang dayuhan na mahiwalay sa bayan ng Diyos dahil sa kanyang lahi: <mark>\"Tiyak na ihihiwalay ako ng PANGINOON sa Kanyang bayan.\"</mark> Tinatawag ng eunuko ang kanyang sarili na <mark>\"tuyong punungkahoy.\"</mark> Sa sinaunang daigdig, ang mga anak ang nagpapatuloy ng pangalan at kinabukasan ng pamilya, ngunit ang eunuko ay hindi magkakaanak at kaugnay ng pagbabawal sa pagpasok sa kapulungan ng PANGINOON sa Deuteronomio 23.", "Iisa ang takot ng dalawang ito: <mark>na hindi sila kailanman lubos na mapapabilang sa komunidad ng Diyos</mark>. Ang isa dahil sa kanyang pinagmulan, ang isa dahil sa kalagayan ng kanyang katawan, kapwa nila itinuring ang sarili bilang tagalabas. Ngunit sinasabi sa kanila ng Diyos, <mark>\"Huwag ninyong sabihin iyan.\"</mark>", "Sa paligid natin, may mga taong nag-iisip, \"Ang tulad ko…?\" o \"Hindi ako bagay sa komunidad na iyon.\" O baka ako mismo ay may ganitong isipin. Ngunit <mark>ang Diyos ang unang lumalapit sa mga nag-aalis sa sarili dahil sa kalagayang pantao at nagsasabing, \"Huwag mong sabihin iyan.\"</mark> At dapat din nating itanong kung ang ating komunidad ba ang nagiging dahilan upang sabihin ito ng isang tao."], "points": ["Itinuturing ko bang 'tagalabas' ang isang tao—o ang aking sarili?"]}, {"title": "Talata 4–5 · Walang-hanggang Pangalan para sa mga Pumipili ng Nakalulugod sa Akin", "paragraphs": ["Sa talata 4, binabanggit ng Diyos ang mahahalagang tanda ng Kanyang bayan: ang mga <mark>\"nag-iingat ng Aking mga Sabbath, na pumipili ng mga bagay na nakalulugod sa Akin at nanghahawak nang mahigpit sa Aking tipan.\"</mark> Tandaan lalo ang <mark>\"pumipili ng mga bagay na nakalulugod sa Akin.\"</mark> Maaaring magsimula ang buhay-pananampalataya sa pag-asang tutuparin ng Diyos ang gusto ko. Ngunit <mark>ang espirituwal na pagkahinog ay ang pagpapatuloy hanggang sa pagpili ng nakalulugod sa Diyos</mark>.", "Mas pinahalagahan ng Diyos <mark>ang uri ng relasyon nila sa Kanya</mark> kaysa sa kanilang kalagayang pantao. At sa talata 5 ay nagbibigay Siya ng kamangha-manghang pangako: <mark>\"Bibigyan Ko sila sa Aking bahay at sa loob ng Aking mga pader ng isang alaala at pangalang higit pa sa mga anak na lalaki at babae; bibigyan Ko sila ng walang-hanggang pangalan na hindi mapuputol.\"</mark> Sa mga hindi makapagpapatuloy ng kanilang pangalan sa pamamagitan ng mga anak, ang Diyos Mismo ang magbibigay ng pangalang hindi kailanman mapuputol.", "Sa 2 Samuel 18, nagtayo si Absalom ng bantayog para sa sarili upang mapanatili ang kanyang pangalan. Ngunit sa talata ngayon, <mark>ang Diyos Mismo ang nagbibigay ng walang-hanggang pangalan</mark>. Ito ang pagkakaiba ng pagkakakilanlang ibinibigay ng mundo at ng pagkakakilanlang ibinibigay ng Diyos. <mark>Sinisikap ng mundo na patunayan ang aking halaga sa pamamagitan ng aking nagawa; sa Diyos, natutuklasan ko ang aking halaga sa pamamagitan ng kung kanino ako kabilang.</mark> Higit na mahalaga kaysa sa iiwan natin sa mundo ay <mark>kung kanino tayo kabilang magpakailanman</mark>."], "points": ["Sinisikap ko bang patunayan ang aking halaga sa pamamagitan ng aking nagawa, o natutuklasan ito sa kung kanino ako kabilang?"]}, {"title": "Talata 6–8 · Ang Aking Bahay ay Bahay-dalanginan para sa Lahat ng Bayan", "paragraphs": ["Inilalarawan ng talata 6 ang mga dayuhang nakikiisa sa PANGINOON: <mark>\"upang maglingkod sa Kanya, upang ibigin ang pangalan ng PANGINOON, at upang maging Kanyang mga lingkod.\"</mark> Hindi sila lumalapit para lamang makuha ang pagpapala ng Diyos; sila ay <mark>mga taong nais umibig at maglingkod sa Diyos Mismo</mark>. Sa talata 7, nangangako ang Diyos, <mark>\"dadalhin Ko sila sa Aking banal na bundok, at pasasayahin sila sa Aking bahay-dalanginan; ang kanilang mga handog na sinusunog at mga hain ay tatanggapin sa Aking dambana.\"</mark> Ang mga dayuhan ay hindi mga taong napilitang pahintulutan, kundi <mark>mga taong masayang tinatanggap ng Diyos</mark>. At ipinahahayag Niya, <mark>\"sapagkat ang Aking bahay ay tatawaging bahay-dalanginan para sa lahat ng bayan.\"</mark> Alam nating natupad ito kay Jesu-Cristo.", "Dapat nating alalahaning muli kung bakit pinili ng Diyos ang Israel. Sa Genesis 12, nangako ang Diyos na sa pamamagitan ni Abraham ay <mark>pagpapalain ang lahat ng angkan sa lupa</mark>. Pinili Niya ang Israel hindi upang sila lamang ang magtamasa ng biyaya, kundi <mark>upang sa pamamagitan nila ay matuklasan ng lahat ng bansa ang Diyos</mark>. Ganoon din ang iglesya ngayon. May dalawang panganib ang iglesya: ang isa ay <mark>maging walang pinagkaiba sa mundo</mark>; ang isa ay <mark>basta itaboy ang mga taga-mundo</mark>. Dapat maging banal ang bayan ng Diyos, ngunit ang kabanalang iyon ay hindi kailanman dapat maging batayan ng kahigitan o pagtataboy. <mark>Dapat maiba ang iglesya sa mundo hindi upang itulak palayo ang mundo, kundi upang ipakita ang Diyos sa mundo.</mark>", "Sa talata 8, sinasabi ng Diyos, <mark>\"Titipunin Ko pa ang iba sa kanya bukod sa mga natipon na.\"</mark> <mark>Hindi pa tapos ang gawain ng Diyos na pagtitipon.</mark> Para kanino umiiral ang iglesya? Mahalaga ang sama-samang pagsamba at pagtatamasa ng biyaya bilang mga naligtas na, ngunit <mark>ang paglilingkod upang ang mga hindi pa nakakikilala sa Diyos ay makalapit sa Kanya</mark> ay mahalagang layunin din ng iglesya. Dapat nating seryosong itanong kung, sa paghahanap lamang ng pamilyar at komportable, itinutulak ba natin palayo ang mga taong nais tanggapin ng Diyos dahil sa pagkakaiba sa kultura o pamantayang pantao. Ang mga tinanggap sa pamamagitan ng biyaya ay hindi lamang nagtatamasa nito bilang pribilehiyo; naglilingkod sila upang matamasa rin ito ng iba."], "points": ["Ang aking kabanalan ba ay pader na nagtutulak sa mga tao palayo, o bintanang nagpapakita sa kanila ng Diyos?"]}, {"title": "Pagsasabuhay · Paliwanagin ang Inyong Ilaw sa Harap ng mga Tao", "paragraphs": ["Sa Mateo 5:16, sinabi ni Jesus, <mark>\"Gayundin, paliwanagin ninyo ang inyong ilaw sa harap ng mga tao, upang makita nila ang inyong mabubuting gawa at luwalhatiin ang inyong Ama na nasa langit.\"</mark> Narito ang dalawang susing punto ng talata ngayon: <mark>pamumuhay ng mabuting buhay bilang bayan ng Diyos</mark>, at <mark>pagtulong sa iba na matuklasan ang Diyos sa pamamagitan ng buhay na iyon</mark>.", "Sinipi rin ni Jesus ang talata ngayon nang linisin Niya ang templo: <mark>\"Hindi ba nasusulat, 'Ang Aking bahay ay tatawaging bahay-dalanginan para sa lahat ng bansa'?\"</mark> (Marcos 11:17). Ang layunin ng banal na pamumuhay ng bayan ng Diyos at ang layunin ng pag-iral ng komunidad ng Diyos ay sa huli <mark>ang ipakita ang Diyos</mark>. Gaya ng pagkagalit ni Jesus nang maging palengke ang templo at mawalan ng lugar na mapagdasalan ang mga dayuhan, dapat nating itanong kung hinaharangan ba ng ating komunidad ang daan ng isang tao patungo sa Diyos.", "Tayo ay <mark>hindi mga taong tinanggap ng Diyos dahil karapat-dapat tayo</mark>. Lubos tayong tinanggap sa pamamagitan ng sakripisyo ni Jesu-Cristo at biyaya ng Diyos. Kaya ngayon ay dapat tayong matutong mamuhay nang karapat-dapat sa biyayang iyon at ibahagi sa iba ang biyayang natanggap natin. Alalahanin ang dalawang tanong ngayon: <mark>Anong bunga ang ipinapakita sa aking buhay ng biyayang natanggap ko mula sa Diyos? Natutuklasan ba ng iba ang kabutihan ng Diyos sa pamamagitan ko?</mark>", "<mark>Hindi tayo mga taong naging bayan ng Diyos dahil namuhay nang matuwid, kundi mga taong namumuhay nang matuwid dahil naging bayan tayo ng Diyos.</mark> At tinawag tayo upang sa pamamagitan ng buhay na iyon ay makalapit din sa Diyos ang iba. Nawa'y maging araw ito na ang biyayang natanggap natin ay makita bilang bunga sa ating buhay, at sa pamamagitan ng bungang iyon ay malasap ng isang tao ang kabutihan ng Diyos."], "points": ["Ngayon ay gagawa ako ng isang mabuting bagay upang matuklasan ng isang tao ang kabutihan ng Diyos sa pamamagitan ng aking buhay."]}], "s3heading": "Suriin Ko ang Sarili Ngayon", "checks": [{"key": "c1", "text": "Inalala ko ang pagkakasunod: dapat akong mamuhay nang matuwid dahil ako'y naligtas."}, {"key": "c2", "text": "Naglingkod ako sa iisang Panginoon sa pagsamba at sa araw-araw na buhay."}, {"key": "c3", "text": "Pinili ko ang nakalulugod sa Diyos sa halip na ang gusto ko."}, {"key": "c4", "text": "Hindi ko itinulak palayo ang sinuman dahil sa aking pamantayan at pagkiling."}], "s4heading": "Isang-Linyang Pagninilay", "memoHint": "Natutuklasan ba ng iba ang kabutihan ng Diyos sa pamamagitan ko, o naitutulak sila palayo?", "memoPlaceholder": "Sapat na ang isang pangungusap.", "s5heading": "Isang Gawain Ngayon", "pills": [{"key": "act1", "label": "Linggo at Lunes", "value": "Pumili ng isang bagay na ipinahayag mo sa pagsamba at isabuhay ito ngayon sa araw-araw"}, {"key": "act2", "label": "Ibahagi ang Natanggap na Kapatawaran", "value": "Sa pag-alala kung paano ka pinatawad, maluwag na palampasin ang maliit na pagkakamali ng isang tao"}, {"key": "act3", "label": "Piliin ang Nakalulugod sa Kanya", "value": "Sa bawat sandali ng pagpili ngayon, itanong \"Ano ang makalulugod sa Panginoon?\" at piliin ito"}, {"key": "act4", "label": "Tanggapin ang Tagalabas", "value": "Unang lumapit at tanggapin ang isang taong naiiwan o bago sa iyong komunidad"}, {"key": "act5", "label": "Isaulo ang Salita", "value": "Isaulo ang Mateo 5:16 at ipanalanging ipakita ng iyong ilaw ang Diyos"}], "s6heading": "Panalangin Ngayon", "prayers": [{"key": "p1", "tag": "Pasasalamat", "text": "Salamat, Diyos, sa pagtanggap sa akin, sa kabila ng aking pagiging di-karapat-dapat, sa pamamagitan ng sakripisyo ni Jesus, sa pagbibigay sa akin ng walang-hanggang pangalan na hindi mapuputol, at sa pagtawag sa akin sa bahay-dalanginan para sa lahat ng bayan."}, {"key": "p2", "tag": "Pagsisisi", "text": "Pinagsisisihan ko na humingi ako ng biyaya ngunit hindi namuhay nang karapat-dapat dito, na magkaiba ang aking pagsamba at araw-araw na buhay, at na itinulak ko palayo ang iba dahil sa aking pamantayan at pagkiling."}, {"key": "p3", "tag": "Kahilingan", "text": "Tulungan Mo akong piliin ang nakalulugod sa Iyo, at hayaang lumiwanag ang ilaw ng aking buhay sa harap ng mga tao upang luwalhatiin nila ang ating Ama sa langit."}], "s7heading": "Aking mga Kahilingan sa Panalangin", "pr1Label": "Para sa akin", "pr1Placeholder": "Isang linya", "pr2Label": "Para sa grupo · kapwa", "pr2Placeholder": "Upang makapanalangin tayo sa isa't isa", "actWhoPlaceholder": "Kanino · kailan · paano (hal., tawagan si ○○ ngayong gabi)", "footer": "Magalak kayong lagi · Manalangin kayong walang tigil · Magpasalamat kayo sa lahat ng bagay", "ui": {"bgmIdle": "🎵 Musika sa Pagninilay ", "bgmPlaying": "🎵 Tumutugtog ", "bgmTapToPlay": "🎵 Pindutin para tumugtog ", "fontLabel": "Font", "copyBtn": "📋 Kopyahin para Ibahagi", "shareBtn": "Ibahagi", "toastMusicFail": "Hindi ma-load ang music file", "toastCopied": "Nakopya! I-paste sa inyong group chat", "toastLinkCopied": "Nakopya ang link", "savedPrefix": "Awtomatikong na-save sa device na ito · ", "loadedPrev": "Na-load ang dati mong sagot", "shareText": "Sumali sa QT natin ngayon", "copyHeader": "QT sharing", "copyCheck": "Nasuri", "copyAct": "Gawain", "copyPrayer": "Panalangin", "copyPrayerReq": "Mga kahilingan", "copyMine": "Ako", "copyGroup": "Grupo"}}};
+const KEY='qt-2026-12-19';
+const LANGKEY='qt-lang';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+let LANG = ls.get(LANGKEY) || 'ko';
+
+// 글자 크기
+$$('.fs button').forEach(b=>b.onclick=()=>{document.documentElement.className=b.dataset.f;$$('.fs button').forEach(x=>x.classList.toggle('on',x===b));ls.set('qt-font',b.dataset.f)});
+const f=ls.get('qt-font');if(f!==null){document.documentElement.className=f;$$('.fs button').forEach(x=>x.classList.toggle('on',x.dataset.f===f))}
+
+// 배경음악
+const au=$('#audio'),bb=$('#bgm');au.volume=0.35;
+function bgmUI(on){bb.classList.toggle('on',on);$('#bgmLabel').textContent=on?CONTENT[LANG].ui.bgmPlaying:CONTENT[LANG].ui.bgmIdle}
+bb.onclick=async()=>{if(au.paused){try{await au.play();bgmUI(true);ls.set('qt-bgm','1')}catch(e){toast(CONTENT[LANG].ui.toastMusicFail)}}else{au.pause();bgmUI(false);ls.set('qt-bgm','0')}};
+au.onerror=()=>{bb.style.display='none'};
+
+// 영상 링크 없으면 숨김
+if($('#video').getAttribute('href')==='VIDEO_URL')$('#video').style.display='none';
+
+function actToggle(){$('#actDetail').classList.toggle('on',!!$('input[name=act]:checked'))}
+
+function state(){return{
+  c:$$('input[name=c]:checked').map(i=>i.value),
+  memo:$('#memo').value.trim(),
+  act:($('input[name=act]:checked')||{}).value||'', actWho:$('#actWho').value.trim(),
+  p:$$('input[name=p]:checked').map(i=>i.value),
+  pr1:$('#pr1').value.trim(), pr2:$('#pr2').value.trim()
+}}
+function save(){const s=state();ls.set(KEY,JSON.stringify(s));
+  $('#saved').textContent=CONTENT[LANG].ui.savedPrefix+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
+function load(){
+  const s=JSON.parse(ls.get(KEY)||'null');if(!s)return;
+  $$('input[name=c]').forEach(i=>i.checked=s.c.includes(i.value));
+  $('#memo').value=s.memo||'';if(s.act)($$('input[name=act]').find(i=>i.value===s.act)||{}).checked=true;
+  $('#actWho').value=s.actWho||'';$$('input[name=p]').forEach(i=>i.checked=(s.p||[]).includes(i.value));
+  $('#pr1').value=s.pr1||'';$('#pr2').value=s.pr2||'';
+  $('#saved').textContent=CONTENT[LANG].ui.loadedPrev}
+
+function bindDynamicEvents(){
+  document.removeEventListener('input',save);document.removeEventListener('change',changeHandler);
+  document.addEventListener('input',save);document.addEventListener('change',changeHandler);
+}
+function changeHandler(){actToggle();save()}
+
+function render(lang){
+  LANG = lang; ls.set(LANGKEY, lang);
+  const c = CONTENT[lang];
+  $$('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+
+  $('#dateEl').textContent = c.date;
+  $('#refEl').textContent = c.ref;
+  $('#headlineEl').innerHTML = c.headline;
+  $('#videoLabelEl').textContent = c.videoLabel;
+  $('#videoSubEl').textContent = c.videoSub;
+  $('#s1heading').textContent = c.s1heading;
+  $('#verseEl').innerHTML = c.verse;
+  $('#verseRefEl').textContent = c.verseRef;
+  $('#s2heading').textContent = c.s2heading;
+
+  $('#cardsContainer').innerHTML = c.cards.map(card=>{
+    const paras = card.paragraphs.map(p=>`<p>${p}</p>`).join('');
+    const points = (card.points||[]).map(p=>`<div class="point">${p}</div>`).join('');
+    return `<div class="card"><b class="t">${card.title}</b>${paras}${points}</div>`;
+  }).join('');
+
+  $('#s3heading').textContent = c.s3heading;
+  $('#checklistContainer').innerHTML = c.checks.map(ch=>
+    `<label class="chk"><input type="checkbox" name="c" value="${ch.key}"><span>${ch.text}</span></label>`
+  ).join('');
+
+  $('#s4heading').textContent = c.s4heading;
+  $('#memoHintEl').textContent = c.memoHint;
+  $('#memo').placeholder = c.memoPlaceholder;
+
+  $('#s5heading').textContent = c.s5heading;
+  $('#pillsContainer').innerHTML = c.pills.map(p=>
+    `<label><input type="radio" name="act" value="${p.key}">${p.label}</label>`
+  ).join('');
+  $('#actWho').placeholder = c.actWhoPlaceholder;
+
+  $('#s6heading').textContent = c.s6heading;
+  $('#prayerContainer').innerHTML = c.prayers.map(p=>
+    `<label class="chk"><input type="checkbox" name="p" value="${p.key}"><span><em class="tag">${p.tag}</em>${p.text}</span></label>`
+  ).join('');
+
+  $('#s7heading').textContent = c.s7heading;
+  $('#pr1LabelEl').textContent = c.pr1Label; $('#pr1').placeholder = c.pr1Placeholder;
+  $('#pr2LabelEl').textContent = c.pr2Label; $('#pr2').placeholder = c.pr2Placeholder;
+
+  $('#footerEl').textContent = c.footer;
+
+  $('#fontLabel').textContent = c.ui.fontLabel;
+  $('#copy').textContent = c.ui.copyBtn;
+  $('#share').textContent = c.ui.shareBtn;
+  bgmUI(!au.paused);
+
+  bindDynamicEvents();
+  load();
+  actToggle();
+}
+
+$$('#langsw button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+
+render(LANG);
+
+$('#copy').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const s=state();
+  const checkMap={}; c.checks.forEach(ch=>checkMap[ch.key]=ch.text);
+  const actMap={}; c.pills.forEach(p=>actMap[p.key]=p.label);
+  const prayerMap={}; c.prayers.forEach(p=>prayerMap[p.key]=p.tag);
+  const L=[`📖 ${c.date} ${c.ref} ${c.ui.copyHeader}`,`✅ ${c.ui.copyCheck} ${s.c.length}/${c.checks.length}`];
+  if(s.memo)L.push(`💭 ${s.memo}`);
+  if(s.act)L.push(`🙏 ${c.ui.copyAct}: ${actMap[s.act]||s.act}`+(s.actWho?` — ${s.actWho}`:''));
+  if(s.p.length)L.push(`🕯 ${c.ui.copyPrayer}: ${s.p.map(k=>prayerMap[k]||k).join('·')}`);
+  if(s.pr1||s.pr2)L.push(`🕊 ${c.ui.copyPrayerReq}`+(s.pr1?`\n  ${c.ui.copyMine} — ${s.pr1}`:'')+(s.pr2?`\n  ${c.ui.copyGroup} — ${s.pr2}`:''));
+  const txt=L.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(c.ui.toastCopied)}catch(e){prompt('',txt)}
+};
+$('#share').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const d={title:document.title,text:c.ui.shareText,url:location.href};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);toast(c.ui.toastLinkCopied)}catch(e){prompt('',location.href)}}
+};
+</script>
+
+</body>
+</html>
