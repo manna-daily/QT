@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>만나 큐티</title>
+<meta property="og:title" content="12/21(월) 큐티 · 이사야 57:14–21">
+<meta property="og:description" content="나는 정말 하나님께서 나를 고쳐 주시기를 원합니까?">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3eee5; --ink0:#1f1a14; --gold:#c9a25a; --ink:#2b241c; --ink2:#6b5f4e; --line:#d9cfbc;
+    --sun:#c8772a; --sun2:#f0b26a; --card:#fffaf0; --sky:#3f6d8e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:clamp(15px,4.1vw,18px)}
+  html.f1{font-size:clamp(13.5px,3.6vw,16px)} html.f3{font-size:clamp(17px,4.8vw,21px)}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;
+    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 3px)}
+  .wrap{max-width:560px;margin:0 auto;padding:.8rem 1.1rem 4rem}
+  h1,h2,blockquote.key{font-family:'Gowun Batang',serif}
+
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem .6rem;font-size:.8rem;color:var(--ink2);padding:0 .1rem}
+  .topRight{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+  .bgm{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+  .bgm.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+  .bgm.on .bar{display:inline-flex;gap:2px;align-items:flex-end;height:.8rem}
+  .bgm .bar{display:none}
+  .bgm .bar i{width:2px;background:#fff;animation:eq .8s ease-in-out infinite}
+  .bgm .bar i:nth-child(2){animation-delay:.2s}.bgm .bar i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+  .langsw{display:inline-flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.15rem}
+  .langsw button{font:inherit;font-size:.8rem;background:transparent;border:0;border-radius:999px;padding:.2rem .55rem;color:var(--ink2);cursor:pointer;line-height:1.3}
+  .langsw button.on{background:var(--sun);color:#fff}
+  .fs button{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.15rem .55rem;margin-left:.25rem;color:var(--ink2);cursor:pointer}
+  .fs button.on{background:var(--sun);color:#fff;border-color:var(--sun)}
+  .fs b:nth-child(2){font-size:.75rem}.fs b:nth-child(3){font-size:.95rem}.fs b:nth-child(4){font-size:1.15rem}
+
+  header{position:relative;margin:.9rem -1.1rem 0;padding:5.5rem 1.4rem 1.6rem;text-align:left;color:#f5efe3;
+    background:#3a2d21 url(header.jpg) center 22%/cover no-repeat;border-radius:0 0 26px 26px;overflow:hidden;min-height:17rem;display:flex;flex-direction:column;justify-content:flex-end}
+  header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,12,0) 0%,rgba(25,18,12,.05) 35%,rgba(35,24,14,.55) 70%,rgba(35,24,14,.82) 100%)}
+  header>*{position:relative}
+  .kicker{font-size:.7rem;letter-spacing:.28em;color:#f3d79a;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;align-items:center;gap:.6rem}
+  .kicker::before{content:'';width:1.4rem;height:1px;background:#f3d79a;opacity:.9}
+  .date{font-size:.85rem;margin-top:.45rem;color:#efe6d6;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .ref{display:inline-block;margin:.6rem 0 0;padding:.2rem .8rem;border:1px solid rgba(243,215,154,.65);border-radius:999px;font-size:.8rem;color:#f3d79a;background:rgba(25,18,12,.45);backdrop-filter:blur(3px)}
+  h1{font-size:1.55rem;line-height:1.4;margin:.8rem 0 0;font-weight:700;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.4)}
+  h1::after{display:none}
+
+  .name{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1rem;margin-top:1.2rem}
+  .name label{font-size:.9rem;color:var(--ink2);white-space:nowrap}
+  .name input{flex:1;font:inherit;font-size:1rem;border:0;border-bottom:1px solid var(--line);background:transparent;padding:.2rem;color:var(--ink)}
+  .name input:focus{outline:0;border-color:var(--sun)}
+
+  .video{display:flex;align-items:center;gap:.8rem;background:#2b241c;color:#fff;border-radius:14px;padding:.8rem 1rem;margin-top:1.2rem;text-decoration:none}
+  .video .play{width:2.4rem;height:2.4rem;border-radius:50%;background:#e33;display:flex;align-items:center;justify-content:center;flex:none}
+  .video .play::after{content:'';border-left:.8rem solid #fff;border-top:.5rem solid transparent;border-bottom:.5rem solid transparent;margin-left:.2rem}
+  .video small{display:block;opacity:.7;font-size:.8rem}
+
+  section{margin-top:2rem}
+  h2{font-size:1.15rem;color:var(--sun);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+  h2 .n{font-size:.75rem;background:var(--sun);color:#fff;border-radius:50%;width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-family:sans-serif;flex:none}
+
+  blockquote.key{background:var(--card);border-left:5px solid var(--sun);padding:1rem 1.1rem;border-radius:0 12px 12px 0;font-size:1.05rem;line-height:1.8}
+  blockquote.key small{display:block;margin-top:.5rem;color:var(--ink2);font-family:'Gowun Dodum';font-size:.85rem}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.7rem;overflow:hidden}
+  .card b.t{color:var(--sun);display:block;margin-bottom:.25rem}
+  mark{background:linear-gradient(transparent 45%,#ffd88f 45%);color:inherit;font-weight:700;padding:0 .1em}
+  .point{margin-top:.7rem;background:#fff3df;border:1px dashed var(--sun);border-radius:10px;padding:.6rem .8rem;font-size:.95rem;font-weight:700;color:#7a4a14;display:flex;gap:.5rem;align-items:flex-start}
+  .point::before{content:'★';color:var(--sun);flex:none}
+  .card p{font-size:.95rem;margin-bottom:.6rem}.card p:last-child{margin-bottom:0}
+
+  label.chk{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer;transition:.2s}
+  label.chk:has(input:checked){background:#fff3df;border-color:var(--sun)}
+  label.chk input{width:1.4rem;height:1.4rem;margin-top:.2rem;accent-color:var(--sun);flex:none}
+  label.chk span{font-size:.98rem}
+  label.chk .tag{display:inline-block;font-size:.75rem;background:var(--sun2);color:#5a3a12;border-radius:6px;padding:0 .4rem;margin-right:.3rem;vertical-align:middle}
+
+  textarea,input.line{width:100%;font:inherit;font-size:1rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+  textarea{min-height:100px;resize:vertical}
+  textarea:focus,input.line:focus{outline:2px solid var(--sun2)}
+  .hint{font-size:.85rem;color:var(--ink2);margin:0 0 .5rem}
+  .field{margin-bottom:.8rem}
+  .field label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:.3rem}
+
+  .pill{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pill label{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer}
+  .pill label:has(input:checked){background:var(--sun);color:#fff;border-color:var(--sun)}
+  .pill input{display:none}
+  #actDetail{display:none;margin-top:.7rem}
+  #actDetail.on{display:block}
+
+  .actions{position:fixed;bottom:0;left:0;right:0;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:.45rem .8rem calc(.45rem + env(safe-area-inset-bottom));display:flex;gap:.5rem;justify-content:center}
+  button.b{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer;white-space:nowrap;line-height:1.3}
+  .b1{background:var(--sun);color:#fff;flex:1;max-width:240px}
+  .b2{background:#fff;border:1px solid var(--line)!important;color:var(--ink2)}
+  .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1}
+  .done{font-size:.85rem;color:var(--ink2);text-align:center;margin-top:1.5rem}
+  footer{text-align:center;font-size:.8rem;color:var(--ink2);margin-top:2.5rem;font-family:'Gowun Batang',serif}
+</style>
+<div class="wrap">
+
+<div class="top">
+  <button class="bgm" id="bgm">🎵 <span id="bgmLabel">묵상 음악</span> <span class="bar"><i></i><i></i><i></i></span></button>
+  <div class="topRight">
+    <span class="langsw" id="langsw">
+      <button data-lang="ko">한국어</button><button data-lang="en">English</button><button data-lang="tl">Tagalog</button>
+    </span>
+    <span class="fs"><span id="fontLabel">글자</span> <button data-f="f1"><b>가</b></button><button data-f="" class="on"><b>가</b></button><button data-f="f3"><b>가</b></button></span>
+  </div>
+</div>
+
+<header>
+  <div class="kicker" id="kickerEl">Daily Bible QT</div>
+  <div class="date" id="dateEl"></div>
+  <div class="ref" id="refEl"></div>
+  <h1 id="headlineEl"></h1>
+</header>
+
+<a class="video" id="video" href="VIDEO_URL" target="_blank">
+  <div class="play"></div>
+  <div><span id="videoLabelEl"></span><small id="videoSubEl"></small></div>
+</a>
+
+<section>
+  <h2><span class="n">1</span><span id="s1heading"></span></h2>
+  <blockquote class="key">
+    <span id="verseEl"></span>
+    <small id="verseRefEl"></small>
+  </blockquote>
+</section>
+
+<section>
+  <h2><span class="n">2</span><span id="s2heading"></span></h2>
+  <div id="cardsContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">3</span><span id="s3heading"></span></h2>
+  <div id="checklistContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span><span id="s4heading"></span></h2>
+  <p class="hint" id="memoHintEl"></p>
+  <textarea id="memo" placeholder=""></textarea>
+</section>
+
+<section>
+  <h2><span class="n">5</span><span id="s5heading"></span></h2>
+  <div class="pill" id="pillsContainer"></div>
+  <div id="actDetail">
+    <input class="line" id="actWho" placeholder="">
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span><span id="s6heading"></span></h2>
+  <div id="prayerContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span><span id="s7heading"></span></h2>
+  <div class="field"><label id="pr1LabelEl"></label><input class="line" id="pr1" placeholder=""></div>
+  <div class="field"><label id="pr2LabelEl"></label><input class="line" id="pr2" placeholder=""></div>
+  <p class="done" id="saved"></p>
+</section>
+
+<footer id="footerEl"></footer>
+</div>
+
+<div class="actions">
+  <button class="b b1" id="copy"></button>
+  <button class="b b2" id="share"></button>
+</div>
+<audio id="audio" src="bgm.mp3" loop preload="none"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTENT = {"ko": {"kicker": "Daily Bible QT", "date": "12월 21일 월요일", "ref": "이사야 57장 14–21절", "headline": "나는 정말 하나님께서<br>나를 고쳐 주시기를 원합니까?", "videoLabel": "오늘의 10분 말씀 듣기", "videoSub": "매일성경 큐티 · 이사야 57:14-21", "s1heading": "오늘의 말씀", "verse": "\"내가 그의 길을 보았은즉 그를 고쳐 줄 것이라<br>그를 인도하며<br>그와 그를 슬퍼하는 자들에게 위로를 다시 얻게 하리라\"", "verseRef": "이사야 57:18", "s2heading": "5분 요약", "cards": [{"title": "들어가며 · \"하나님, 제가 또 그랬습니다\"", "paragraphs": ["이사야서를 계속 묵상하다 보면 반복되는 말씀에 조금은 식상하게 느껴질 수도 있습니다. 그런데 가만히 생각해 보면, 하나님이 우리에게 반복하시는 말씀만큼이나 <mark>우리가 하나님께 반복해서 드리는 기도</mark>가 있습니다. <mark>\"하나님, 제가 또 그랬습니다.\"</mark> 어제 분명히 입술을 지켜 달라고 기도했는데 오늘 또 가족에게 상처 주는 말을 합니다. 어제 회개했던 문제를 들고 오늘도 하나님 앞에 나옵니다. 그럴 때면 우리 자신에게 참 실망하게 됩니다.", "앞선 본문에서 이스라엘의 현실은 어떠했습니까? 지도자들은 자기 이익만을 추구했고, 공동체는 의인의 죽음에 무관심했으며, 백성은 욕망을 이루려고 우상을 찾아다녔습니다. 하나님은 끊임없이 돌아오라고 하셨지만, <mark>그들은 여전히 자기 길을 걸어갔습니다</mark>. 그렇다면 하나님은 이런 백성을 어떻게 하실까요? 그리고 여전히 같은 죄를 반복하며 사는 우리에게도 소망이 있을까요?", "오늘 본문은 <mark>소망이 있다</mark>고 말씀합니다. <mark>하나님이 친히 우리를 고쳐 주시겠다</mark>고 말씀하십니다. 오늘 말씀을 통해 하나님이 우리를 고쳐 주신다는 것이 무엇을 의미하는지, 그리고 나는 정말 고침받기를 원하고 있는지 함께 살펴보겠습니다."], "points": ["같은 죄로 또 넘어진 나에게도, 하나님이 고쳐 주신다는 소망을 붙들고 있습니까?"]}, {"title": "14절 · 돌아올 길을 수축하고, 거치는 것을 제하라", "paragraphs": ["첫째는 <mark>하나님의 임재</mark>입니다. 13절 끝에서 하나님은 자신을 의뢰하는 자가 거룩한 산을 기업으로 얻을 것이라 약속하셨습니다. 그리고 14절에서 <mark>\"돋우고 돋우어 길을 수축하여 내 백성의 길에서 거치는 것을 제하여 버리라\"</mark>고 하십니다. 길을 준비하고, 백성이 걸려 넘어질 만한 장애물을 치우라는 것입니다.", "여기서 이사야 40장 3절과 연결해 볼 수 있습니다. <mark>40장에서는 하나님이 자기 백성을 찾아오실 길을 준비하라고 하셨는데, 57장에서는 자기 백성이 하나님께 돌아올 길을 준비하라고</mark> 하십니다. 이스라엘에게는 바벨론에서 예루살렘으로 돌아오는 길도 필요했지만, <mark>자기 마음의 길을 떠나, 자기가 주인 되어 살던 삶에서 떠나 하나님께 돌아오는 길</mark>도 필요했습니다.", "특히 <mark>\"내 백성\"</mark>이라는 표현이 참 감사합니다. 바로 앞에서 \"패역의 자식\"이라 책망하셨던 하나님이 여전히 그들을 <mark>\"내 백성\"</mark>이라 부르십니다. <mark>그들의 죄악을 정확히 지적하시면서도 그들을 향한 사랑을 포기하지 않으신 것</mark>입니다. 또 넘어진 우리를 향해서도 하나님은 여전히 \"내 백성\"이라 부르시며 돌아올 길을 닦아 놓고 계십니다."], "points": ["하나님이 닦아 놓으신 돌아올 길 위에, 나를 넘어지게 하는 걸림돌은 무엇입니까?"]}, {"title": "15–16절 · 높고 거룩한 곳에, 그리고 통회하는 자와 함께", "paragraphs": ["15절에서 하나님은 자신을 <mark>\"지극히 존귀하며 영원히 거하시며 거룩하다 이름하는 이\"</mark>로 소개하십니다. 그런데 57장 7절을 기억하십니까? 이스라엘은 원하는 것을 얻으려고 높은 산에 올라가 우상에게 제사를 드렸습니다. 그런데 정작 지극히 높고 거룩하신 하나님은 누구와 함께 거하신다고 하십니까? <mark>\"내가 높고 거룩한 곳에 있으며 또한 통회하고 마음이 겸손한 자와 함께 있나니\"</mark>. <mark>인간은 욕망을 이루려고 높은 곳으로 올라가지만, 하나님은 인간을 살리시려고 낮아진 사람을 찾아오십니다.</mark>", "'통회하다'는 히브리어 <mark>'다카'</mark>로, '부서지다, 짓눌리다'라는 뜻입니다. 삶의 무게로 마음이 부서진 사람, 자신의 죄와 영적 무능력을 깨닫고 하나님 앞에 낮아진 사람입니다. <mark>\"하나님, 제 힘으로는 제 마음 하나 제대로 다스릴 수 없습니다.\"</mark> 이렇게 자신의 연약함을 인정하는 사람입니다. 하나님은 왜 이런 사람과 함께 거하실까요? 15절에 <mark>\"소생시키며\"</mark>가 두 번 반복됩니다. <mark>그들의 영을 다시 살리시고, 그들의 마음을 다시 살리시기 위해서</mark>입니다.", "15절과 16절을 이으면 아름다운 말씀이 보입니다. 15절에서 하나님은 <mark>영원히 거하시는</mark> 분인데, 16절에서는 <mark>\"내가 영원히 다투지 아니하며 내가 끊임없이 노하지 아니할 것은 나의 지은 그의 영과 혼이 내 앞에서 피곤할까 함이라\"</mark>고 하십니다. 우리를 만드신 하나님은 우리의 연약함도 누구보다 잘 아십니다. <mark>하나님은 우리의 행동을 변화시키시기 위해 먼저 우리와 함께 거하십니다.</mark> 요한복음 15장의 포도나무와 가지처럼, 가지는 나무에 붙어 있을 때 생명을 공급받고 열매를 맺습니다. 의로운 삶은 하나님과 살아 있는 관계에서 맺히는 열매입니다. 그러므로 <mark>자신의 모습에 실망할수록 더욱 하나님께 가까이 나아가십시오</mark>."], "points": ["내 모습에 실망할 때, 하나님에게서 멀어집니까, 더 가까이 나아갑니까?"]}, {"title": "17절 · 탐심, 그리고 여전히 자기 마음의 길로", "paragraphs": ["둘째는 <mark>하나님의 치유</mark>입니다. 17절에서 하나님은 이스라엘을 심판하신 이유를 말씀하십니다. <mark>\"그의 탐심의 죄악으로 말미암아 내가 노하여 그를 쳤으며\"</mark>. 여기서 '탐심'은 56장 11절에서 지도자들이 <mark>\"자기 이익만 추구\"</mark>했다고 할 때 쓰인 단어와 같습니다. 양 떼를 돌보라고 맡기신 자리에서 자기 이익을 먼저 생각했던 것입니다.", "사람은 더 많은 물질과 권력, 안정과 만족을 소유하면 자기 인생을 스스로 지킬 수 있다고 생각합니다. 그래서 바울도 골로새서 3장 5절에서 <mark>\"탐심은 우상 숭배니라\"</mark>고 말합니다. 이 죄악 때문에 하나님은 진노하시고, 그들을 치시고, 얼굴을 가리셨습니다. 그렇다면 이스라엘은 변화되었을까요? 17절 끝을 보십시오. <mark>\"그가 아직도 패역하여 자기 마음의 길로 걸어가도다\"</mark>. <mark>고난을 겪는다고 사람이 저절로 변화되는 것은 아닙니다.</mark> 경제적 어려움을 겪고도 여전히 물질을 의지할 수 있고, 관계의 어려움을 겪고도 여전히 자기중심적으로 살 수 있습니다.", "이사야서를 묵상하며 우리는 이 말씀을 얼마나 자주 만났습니까? 53장에서 우리는 모두 <mark>\"각기 제 길로\"</mark> 갔습니다. 55장에서는 자기 길을 버리고 돌아오라 하셨습니다. 56장에서는 지도자들이 <mark>\"다 제 길로\"</mark> 돌아갔습니다. 그리고 57장에서도 여전히 <mark>\"자기 마음의 길로\"</mark> 걸어갑니다. 그렇다면 이런 인간에게 과연 소망이 있을까요?"], "points": ["고난을 겪고도 여전히 붙들고 있는 '자기 마음의 길'은 무엇입니까?"]}, {"title": "18–19절 · 내가 그의 길을 보았은즉 그를 고쳐 줄 것이라", "paragraphs": ["오늘 본문의 핵심인 18절입니다. <mark>\"내가 그의 길을 보았은즉 그를 고쳐 줄 것이라 그를 인도하며 그와 그를 슬퍼하는 자들에게 위로를 다시 얻게 하리라\"</mark>. 하나님이 보셨다는 그 길이 어떤 길입니까? 바로 17절에서 징계를 받고도 여전히 고집하며 걸어간 <mark>죄악의 길</mark>입니다. 그렇다면 우리가 예상하는 다음 말씀은 \"그의 길을 보았으니 심판하겠다\", \"그의 악한 길을 보았으니 버리겠다\"입니다. 그런데 하나님은 <mark>\"그를 고쳐 줄 것이라\"</mark>고 하십니다. 17절과 18절 사이에 이스라엘이 먼저 변화되었다는 기록이 있습니까? 없습니다. 하나님은 그들의 죄악을 모르셨던 것도 아닙니다. 그들의 모든 길을 보셨습니다. 그리고 고쳐 주시겠다고 하십니다. <mark>이것이 복음이고, 이것이 하나님의 은혜입니다.</mark>", "여기서 본문의 <mark>세 가지 길</mark>을 기억하십시오. 14절에서는 <mark>하나님이 백성이 돌아올 길을 준비하십니다</mark>. 17절에서는 <mark>인간이 여전히 자기 마음의 길을 걸어갑니다</mark>. 18절에서는 <mark>하나님이 그 길을 보시고 친히 인도하시겠다</mark>고 하십니다. 하나님은 우리가 돌아올 길을 열어 주실 뿐 아니라, <mark>그 길을 걷지 않으려는 우리의 마음까지 고쳐 주십니다</mark>.", "그렇다면 하나님이 고쳐 주신다는 것은 구체적으로 무엇일까요? 먼저 <mark>삶의 방향을 고치십니다</mark>. 자기 마음의 길을 걷던 사람이 하나님의 인도를 받기 시작합니다. 그리고 <mark>상한 마음을 위로하십니다</mark>. 그 사람뿐 아니라 그를 위해 슬퍼하던 사람들에게도 위로를 회복시키십니다. 19절에서는 <mark>\"입술의 열매를 창조하는 자\"</mark>라고 하십니다. 하나님을 잊고 조롱하던 입술에서 이제 죄를 고백하고 하나님을 찬양하는 열매가 나타납니다. 이어서 <mark>\"먼 데 있는 자에게든지 가까운 데 있는 자에게든지 평강이 있을지어다 평강이 있을지어다\"</mark>라고 두 번 선포하십니다. 53장에서 여호와의 종이 찔림과 징계로 이루신 평강입니다. 바울은 에베소서 2장 17절에서 이 말씀을 인용하며, 예수님이 십자가로 유대인과 이방인을 하나님과 화목하게 하셨다고 설명합니다. <mark>하나님은 우리가 지은 죄를 용서하실 뿐 아니라, 그 죄를 반복하게 만드는 우리의 마음까지 새롭게 하십니다.</mark>"], "points": ["나의 죄악된 길을 다 보시고도 \"고쳐 주리라\" 하시는 하나님 앞에, 내 마음을 내어 드리고 있습니까?"]}, {"title": "20–21절 · 요동하는 바다와 같은 마음", "paragraphs": ["셋째는 <mark>평강의 부재</mark>입니다. 19절에서 평강을 두 번 선포하신 하나님이 20절에서는 <mark>\"그러나 악인은 평온함을 얻지 못하고 그 물이 진흙과 더러운 것을 늘 솟구쳐내는 요동하는 바다와 같으니라\"</mark>고 하십니다. 바닷물이 요동할 때마다 바닥의 진흙과 더러운 것이 올라옵니다. 우리 마음도 그럴 수 있습니다. \"이 문제 하나만 해결되면 평안할 텐데\"라고 생각합니다. 자녀 문제, 경제 문제, 관계 문제가 해결되면 편안할 것이라 여깁니다. 그런데 <mark>모든 것이 내 뜻대로 되어야만 만족하는 마음이 그대로라면, 한 가지 문제가 해결되어도 또 다른 불만과 갈등이 생겨납니다</mark>. 그래서 우리에게는 내면을 치료하시는 하나님의 은혜가 필요합니다.", "물론 불안과 슬픔으로 힘들어하는 사람을 악인이라고 판단해서는 안 됩니다. 15절에서 하나님은 바로 그런 상한 마음을 가진 사람과 함께하시겠다고 하셨습니다. 그런데 중요한 질문이 생깁니다. 18절에서 하나님이 고쳐 주겠다 하신 사람도 자기 마음의 길을 걸었습니다. 그렇다면 그 사람과 20절의 악인은 무엇이 다를까요? 15절의 <mark>통회하는 겸손한 사람</mark>을 기억하십시오. 통회하는 사람에게도 여전히 죄가 있고, 여전히 넘어집니다. 그러나 <mark>자신의 죄를 가지고 하나님께 나아갑니다</mark>. <mark>\"하나님, 제가 또 잘못했습니다. 저를 고쳐 주십시오.\"</mark> 반면 자기 길을 끝까지 고집하는 사람은 이렇게 반응합니다. <mark>\"하나님, 저는 이대로 살겠습니다. 저를 그냥 내버려 두십시오.\"</mark>", "57장의 시작과 마지막을 비교해 보십시오. <mark>2절에서 의인은 죽음 가운데서도 평안에 들어갔습니다. 그런데 21절에서 악인은 살아 있으면서도 평강을 누리지 못합니다.</mark> <mark>\"내 하나님의 말씀에 악인에게는 평강이 없다 하셨느니라\"</mark>. 48장 22절에서도 같은 경고를 하셨습니다. <mark>우리의 평강을 결정하는 가장 근본적인 요소는 환경이 아니라 하나님과의 관계</mark>입니다."], "points": ["나는 넘어질 때 \"저를 고쳐 주십시오\" 합니까, \"저를 내버려 두십시오\" 합니까?"]}, {"title": "적용 · 왜 우리는 여전히 이 모양일까요?", "paragraphs": ["솔직하게 묻고 싶습니다. 하나님이 친히 찾아오셔서 고쳐 주신다고 하셨는데, 십자가로 구원받고 성령께서 우리 안에 거하시는데, <mark>왜 우리는 여전히 이 모양일까요?</mark> 왜 여전히 탐심과 교만이 있고, 시기하고 질투하며, 자기 마음의 길을 고집할까요? 고린도전서 3장을 보면 흥미롭습니다. 바울은 3절에서 고린도 성도들에게 <mark>\"너희 가운데 시기와 분쟁이 있으니\"</mark>라고 책망하면서, 16절에서는 바로 그들을 향해 <mark>\"너희는 너희가 하나님의 성전인 것과 하나님의 성령이 너희 안에 계시는 것을 알지 못하느냐\"</mark>고 말합니다.", "<mark>성령께서 우리 안에 거하신다는 사실과, 우리가 매일 성령의 다스림을 받으며 사는 일은 구분해서 생각해야 합니다.</mark> 그래서 바울은 갈라디아서 5장 25절에서 <mark>\"만일 우리가 성령으로 살면 또한 성령으로 행할지니\"</mark>라고 합니다. 성령께서 생명을 주셨으니 이제 성령의 걸음에 보조를 맞추어 살라는 것입니다. 우리는 믿음으로 이미 의롭다 하심을 받았고, 지금도 성령께서 우리를 예수님의 성품을 닮은 사람으로 변화시키고 계십니다. 이것이 <mark>성화</mark>이며, 이 변화는 예수님이 다시 오실 때 완성됩니다. 그렇다고 성화가 진행 중이라는 사실을 변하지 않는 모습을 정당화하는 이유로 삼아서는 안 됩니다. 빌립보서 2장 12–13절은 <mark>\"두렵고 떨림으로 너희 구원을 이루라 너희 안에서 행하시는 이는 하나님이시니 자기의 기쁘신 뜻을 위하여 너희에게 소원을 두고 행하게 하시나니\"</mark>라고 합니다. <mark>우리는 하나님의 은혜로 변화되며, 그 은혜에 순종함으로 변화의 길을 걸어갑니다.</mark>", "그런데 한 가지 더 생각해 보십시오. <mark>과연 우리는 여전히 똑같은 모습일까요?</mark> 예전에는 가족에게 화를 내고도 \"네가 나를 화나게 했잖아\"라고 말했을 것입니다. 그런데 이제는 그 말이 마음에 걸리기 시작합니다. \"내 잘못을 깨닫고 먼저 찾아가 사과해야 하지 않을까?\" 그런 마음을 품기 시작합니다. 여전히 부족하지만, <mark>바로 이런 모습 속에서 하나님이 우리를 고쳐 가시는 역사를 발견할 수 있습니다</mark>.", "오늘은 \"하나님, 제가 또 그랬습니다\"라는 기도에서 한 걸음 더 나아가 보십시오. <mark>\"하나님, 저를 고쳐 주십시오.\"</mark> 그리고 오늘 하루 이 질문을 마음에 품고 살아가십시오. <mark>나는 정말 하나님이 나를 고쳐 주시기를 원합니까? 아니면 나는 그대로 있으면서 하나님이 내 환경만 바꾸어 주시기를 원합니까?</mark>"], "points": ["\"제가 또 그랬습니다\"에서 한 걸음 더 나아가 \"저를 고쳐 주십시오\"라고 기도하겠습니다."]}], "s3heading": "오늘 나를 점검합니다", "checks": [{"key": "c1", "text": "내 모습에 실망할 때 하나님께 더 가까이 나아갔다"}, {"key": "c2", "text": "통회하는 마음으로 나의 연약함을 하나님께 인정했다"}, {"key": "c3", "text": "환경보다 내 마음이 고쳐지기를 구했다"}, {"key": "c4", "text": "작게라도 하나님이 나를 고쳐 가시는 흔적을 발견하고 감사했다"}], "s4heading": "묵상 한 줄", "memoHint": "나는 정말 하나님이 나를 고쳐 주시기를 원합니까, 아니면 환경만 바뀌기를 원합니까?", "memoPlaceholder": "한 문장이면 충분합니다.", "s5heading": "오늘 실천 하나", "pills": [{"key": "act1", "label": "걸림돌 치우기", "value": "자꾸 같은 죄로 이끄는 걸림돌 하나를 찾아 오늘 치우기"}, {"key": "act2", "label": "통회의 기도", "value": "\"제 힘으로는 제 마음 하나 다스릴 수 없습니다. 저를 고쳐 주십시오\" 기도하기"}, {"key": "act3", "label": "먼저 사과하기", "value": "최근 상처 준 가족이나 지인에게 내 잘못을 인정하고 먼저 사과하기"}, {"key": "act4", "label": "변화의 흔적 찾기", "value": "예전과 달라진 작은 모습 하나를 적고 하나님께 감사하기"}, {"key": "act5", "label": "말씀 암송", "value": "이사야 57:18을 외우며 \"주님이 나를 고쳐 주십니다\" 고백하기"}], "s6heading": "오늘의 기도", "prayers": [{"key": "p1", "tag": "감사", "text": "패역한 저를 여전히 \"내 백성\"이라 부르시고, 제 모든 길을 보시고도 \"고쳐 주리라\" 하시며, 통회하는 자와 함께 거하시는 하나님께 감사드립니다."}, {"key": "p2", "tag": "회개", "text": "어제 회개한 죄를 오늘 또 반복했고, 고난을 겪고도 여전히 탐심과 자기 마음의 길을 고집했던 것을 회개합니다."}, {"key": "p3", "tag": "간구", "text": "제 환경만이 아니라 제 마음을 고쳐 주시고, 성령의 걸음에 보조를 맞추어 날마다 예수님을 닮아 가게 해 주십시오."}], "s7heading": "나의 기도제목", "pr1Label": "나를 위해", "pr1Placeholder": "한 줄", "pr2Label": "구역 · 이웃을 위해", "pr2Placeholder": "서로 기도해 드릴 수 있도록", "actWhoPlaceholder": "누구에게 · 언제 · 어떻게 (예: ○○에게 오늘 저녁 전화)", "footer": "항상 기뻐하라 · 쉬지 말고 기도하라 · 범사에 감사하라", "ui": {"bgmIdle": "🎵 묵상 음악 ", "bgmPlaying": "🎵 재생 중 ", "bgmTapToPlay": "🎵 눌러서 재생 ", "fontLabel": "글자", "copyBtn": "📋 나눔 복사", "shareBtn": "공유", "toastMusicFail": "음악 파일을 불러올 수 없습니다", "toastCopied": "복사됨! 카톡방에 붙여넣으세요", "toastLinkCopied": "링크 복사됨", "savedPrefix": "이 기기에 자동 저장됨 · ", "loadedPrev": "이전에 저장한 내용을 불러왔습니다", "shareText": "오늘 큐티 함께해요", "copyHeader": "나눔", "copyCheck": "점검", "copyAct": "실천", "copyPrayer": "기도", "copyPrayerReq": "기도제목", "copyMine": "나", "copyGroup": "구역"}}, "en": {"kicker": "Daily Bible QT", "date": "December 21, Monday", "ref": "Isaiah 57:14–21", "headline": "Do I Really Want<br>God to Heal Me?", "videoLabel": "Listen to Today's 10-Minute Message", "videoSub": "Daily Bible QT · Isaiah 57:14-21", "s1heading": "Today's Word", "verse": "\"I have seen his ways, but I will heal him;<br>I will lead him<br>and restore comfort to him and his mourners.\"", "verseRef": "Isaiah 57:18", "s2heading": "5-Minute Summary", "cards": [{"title": "Introduction · \"God, I Did It Again\"", "paragraphs": ["As we keep meditating on Isaiah, the repeated messages might feel a bit stale. But think about it: as much as God repeats His words to us, there is <mark>a prayer we repeat to God</mark>: <mark>\"God, I did it again.\"</mark> Yesterday we clearly prayed for Him to guard our lips, yet today we again said hurtful words to our family. We come before God today with the same thing we repented of yesterday. At such times we're deeply disappointed in ourselves.", "What was Israel's reality in the previous passage? The leaders pursued only their own gain, the community was indifferent to the death of the righteous, and the people chased idols to fulfill their desires. God kept calling them to return, but <mark>they still walked their own way</mark>. So what will God do with such a people? And is there hope for us who still keep repeating the same sins?", "Today's passage says <mark>there is hope</mark>. <mark>God Himself says He will heal us.</mark> Through today's word, let's explore what it means that God heals us—and whether we truly want to be healed."], "points": ["Even after falling into the same sin again, am I holding on to the hope that God will heal me?"]}, {"title": "Verse 14 · Build Up the Road, Remove Every Obstruction", "paragraphs": ["First is <mark>God's presence</mark>. At the end of verse 13 God promised that whoever takes refuge in Him will inherit His holy mountain. Then in verse 14 He says, <mark>\"Build up, build up, prepare the way, remove every obstruction from my people's way.\"</mark> Prepare the road and clear away anything that might make the people stumble.", "We can connect this with Isaiah 40:3. <mark>In chapter 40 God said to prepare the way for Him to come to His people; in chapter 57 He says to prepare the way for His people to return to Him.</mark> Israel needed the road from Babylon back to Jerusalem, but also <mark>the road away from the way of their own hearts, away from living as their own masters, back to God</mark>.", "The phrase <mark>\"my people\"</mark> is especially precious. The God who just rebuked them as \"children of transgression\" still calls them <mark>\"my people.\"</mark> <mark>He named their sins precisely, yet did not give up His love for them.</mark> To us who have fallen again, God still says \"my people\" and has already paved the way back."], "points": ["On the road God has paved for my return, what obstacle keeps making me stumble?"]}, {"title": "Verses 15–16 · In the High and Holy Place, and with the Contrite", "paragraphs": ["In verse 15 God introduces Himself as <mark>\"the One who is high and lifted up, who inhabits eternity, whose name is Holy.\"</mark> But remember 57:7? Israel climbed high mountains to sacrifice to idols to get what they wanted. Yet with whom does the most high and holy God say He dwells? <mark>\"I dwell in the high and holy place, and also with him who is of a contrite and lowly spirit.\"</mark> <mark>Humans climb high to fulfill their desires, but God comes to the lowly to give them life.</mark>", "'Contrite' is the Hebrew <mark><i>daka</i></mark>, meaning 'crushed, broken.' It describes someone whose heart is crushed by life's weight, who has realized their sin and spiritual helplessness and been brought low before God: <mark>\"God, by my own strength I can't even govern my own heart.\"</mark> Someone who admits their weakness like this. Why does God dwell with such people? In verse 15 <mark>\"to revive\"</mark> is repeated twice: <mark>to revive their spirit and revive their heart</mark>.", "Connecting verses 15 and 16 reveals something beautiful. In verse 15 God <mark>inhabits eternity</mark>; in verse 16 He says, <mark>\"For I will not contend forever, nor will I always be angry; for the spirit would grow faint before me, and the breath of life that I made.\"</mark> The God who made us knows our weakness better than anyone. <mark>God first dwells with us in order to change our behavior.</mark> Like the vine and branches in John 15, a branch receives life and bears fruit when it abides in the vine. A righteous life is fruit borne from a living relationship with God. So <mark>the more disappointed you are in yourself, the closer you should draw to God</mark>."], "points": ["When I'm disappointed in myself, do I move away from God or draw closer?"]}, {"title": "Verse 17 · Covetousness—and Still Walking in the Way of One's Own Heart", "paragraphs": ["Second is <mark>God's healing</mark>. In verse 17 God gives the reason He judged Israel: <mark>\"Because of the iniquity of his unjust gain I was angry, I struck him.\"</mark> The word for 'unjust gain' is the same word used in 56:11, where the leaders <mark>\"turned… each to his own gain.\"</mark> In the very place where they were entrusted to care for the flock, they put their own gain first.", "People think that with more wealth, power, security, and satisfaction they can protect their own lives. That's why Paul says in Colossians 3:5, <mark>\"covetousness, which is idolatry.\"</mark> Because of this sin God was angry, struck them, and hid His face. Did Israel change? Look at the end of verse 17: <mark>\"but he went on backsliding in the way of his own heart.\"</mark> <mark>Suffering does not automatically change a person.</mark> We can go through financial hardship and still rely on money, or relational hardship and still live self-centered lives.", "How often have we met this word in Isaiah? In chapter 53 we all turned <mark>\"every one to his own way.\"</mark> In chapter 55 we were told to forsake our way and return. In chapter 56 the leaders <mark>\"have all turned to their own way.\"</mark> And in chapter 57 they still walk <mark>\"in the way of his own heart.\"</mark> Is there really any hope for such people?"], "points": ["Even after suffering, what 'way of my own heart' am I still clinging to?"]}, {"title": "Verses 18–19 · I Have Seen His Ways, but I Will Heal Him", "paragraphs": ["Verse 18 is the heart of today's passage: <mark>\"I have seen his ways, but I will heal him; I will lead him and restore comfort to him and his mourners.\"</mark> What ways did God see? The <mark>way of sin</mark> in verse 17, stubbornly walked even after discipline. So we'd expect the next words to be, \"I have seen his ways, so I will judge him,\" or \"I have seen his evil ways, so I will abandon him.\" But God says, <mark>\"I will heal him.\"</mark> Is there any record between verses 17 and 18 that Israel changed first? No. Nor was God unaware of their sins—He saw all their ways. And still He says He will heal them. <mark>This is the gospel; this is God's grace.</mark>", "Remember <mark>three ways</mark> in the passage. In verse 14 <mark>God prepares the way for His people to return</mark>. In verse 17 <mark>humans still walk the way of their own hearts</mark>. In verse 18 <mark>God sees that way and promises to lead them Himself</mark>. God not only opens the way back for us; <mark>He heals even our hearts that refuse to walk it</mark>.", "What, specifically, does God's healing mean? First, <mark>He corrects our life's direction</mark>: someone who walked the way of their own heart begins to be led by God. And <mark>He comforts the broken heart</mark>—not only that person, but also those who mourned for them. In verse 19 He is <mark>\"creating the fruit of the lips.\"</mark> Lips that forgot and mocked God now bear the fruit of confessing sin and praising Him. Then He proclaims twice, <mark>\"Peace, peace, to the far and to the near.\"</mark> This is the peace the Servant of the LORD accomplished in chapter 53 by being pierced and chastised. In Ephesians 2:17 Paul quotes this, explaining that through the cross Jesus reconciled Jews and Gentiles to God. <mark>God not only forgives the sins we've committed, but renews even the hearts that make us repeat them.</mark>"], "points": ["Before the God who sees all my sinful ways and still says \"I will heal,\" am I yielding my heart to Him?"]}, {"title": "Verses 20–21 · A Heart Like the Tossing Sea", "paragraphs": ["Third is <mark>the absence of peace</mark>. Having proclaimed peace twice in verse 19, God says in verse 20, <mark>\"But the wicked are like the tossing sea; for it cannot be quiet, and its waters toss up mire and dirt.\"</mark> Whenever the sea churns, mud and filth rise from the bottom. Our hearts can be like that. We think, \"If only this one problem were solved, I'd have peace\"—if the problem with my children, my finances, my relationships were solved. But <mark>if the heart that is only satisfied when everything goes my way stays the same, solving one problem just brings another dissatisfaction and conflict</mark>. That's why we need God's grace that heals us within.", "Of course, we must not judge those struggling with anxiety and sorrow as wicked. In verse 15 God said He dwells with exactly such broken hearts. But an important question arises: the person God promised to heal in verse 18 also walked the way of his own heart. So how is that person different from the wicked in verse 20? Remember <mark>the contrite and lowly person</mark> of verse 15. The contrite still have sin and still fall. But <mark>they bring their sin to God</mark>: <mark>\"God, I've done wrong again. Heal me.\"</mark> Whereas the one who stubbornly clings to his way responds, <mark>\"God, I'll live as I am. Just leave me alone.\"</mark>", "Compare the beginning and end of chapter 57. <mark>In verse 2 the righteous enter into peace even in death. But in verse 21 the wicked have no peace even while alive.</mark> <mark>\"There is no peace,\" says my God, \"for the wicked.\"</mark> God gave the same warning in 48:22. <mark>The most fundamental factor determining our peace is not our circumstances but our relationship with God.</mark>"], "points": ["When I fall, do I say \"Heal me\" or \"Leave me alone\"?"]}, {"title": "Application · Why Are We Still Like This?", "paragraphs": ["Let me ask honestly. God said He would come and heal us Himself; we've been saved through the cross and the Spirit dwells in us—<mark>so why are we still like this?</mark> Why do we still have covetousness and pride, envy and jealousy, and cling to the way of our own hearts? 1 Corinthians 3 is interesting. In verse 3 Paul rebukes the Corinthians: <mark>\"there is jealousy and strife among you,\"</mark> yet in verse 16 he tells those very people, <mark>\"Do you not know that you are God's temple and that God's Spirit dwells in you?\"</mark>", "<mark>The fact that the Spirit dwells in us and our living each day under the Spirit's direction must be distinguished.</mark> So Paul says in Galatians 5:25, <mark>\"If we live by the Spirit, let us also keep in step with the Spirit.\"</mark> Since the Spirit has given us life, we are now to match our steps to His. We have already been justified by faith, and even now the Spirit is transforming us to be like Jesus in character. This is <mark>sanctification</mark>, and it will be completed when Jesus returns. Yet we must not use the fact that sanctification is in progress to justify not changing. Philippians 2:12–13 says, <mark>\"work out your own salvation with fear and trembling, for it is God who works in you, both to will and to work for his good pleasure.\"</mark> <mark>We are changed by God's grace, and we walk the road of change by obeying that grace.</mark>", "But consider one more thing: <mark>are we really still exactly the same?</mark> In the past, after snapping at family we might have said, \"You made me angry.\" But now those words start to weigh on us: \"Shouldn't I admit my fault and go apologize first?\" We begin to have that kind of heart. We still fall short, but <mark>in exactly such moments we can discover God at work healing us</mark>.", "Today, go one step beyond the prayer \"God, I did it again\" to <mark>\"God, heal me.\"</mark> And carry this question in your heart all day: <mark>Do I really want God to heal me? Or do I want to stay as I am while God changes only my circumstances?</mark>"], "points": ["Going one step beyond \"I did it again,\" I will pray, \"Heal me.\""]}], "s3heading": "Check Myself Today", "checks": [{"key": "c1", "text": "When disappointed in myself, I drew closer to God."}, {"key": "c2", "text": "With a contrite heart, I admitted my weakness to God."}, {"key": "c3", "text": "I asked for my heart to be healed more than my circumstances."}, {"key": "c4", "text": "I noticed even small signs of God healing me and gave thanks."}], "s4heading": "One-Line Reflection", "memoHint": "Do I truly want God to heal me, or do I only want my circumstances to change?", "memoPlaceholder": "One sentence is enough.", "s5heading": "One Action Today", "pills": [{"key": "act1", "label": "Remove the Obstacle", "value": "Find one obstacle that keeps leading you into the same sin and remove it today"}, {"key": "act2", "label": "A Contrite Prayer", "value": "Pray, \"By my own strength I can't govern my own heart. Please heal me\""}, {"key": "act3", "label": "Apologize First", "value": "Admit your fault and apologize first to a family member or friend you recently hurt"}, {"key": "act4", "label": "Find Signs of Change", "value": "Write down one small way you've changed from before and thank God"}, {"key": "act5", "label": "Memorize the Word", "value": "Memorize Isaiah 57:18 and confess, \"The Lord is healing me\""}], "s6heading": "Today's Prayer", "prayers": [{"key": "p1", "tag": "Thanks", "text": "Thank You, God, for still calling rebellious me \"my people,\" for seeing all my ways and still saying \"I will heal,\" and for dwelling with the contrite."}, {"key": "p2", "tag": "Repent", "text": "I repent of repeating today the sin I repented of yesterday, and of clinging to covetousness and the way of my own heart even after suffering."}, {"key": "p3", "tag": "Ask", "text": "Heal not only my circumstances but my heart, and help me keep in step with the Spirit to become more like Jesus each day."}], "s7heading": "My Prayer Requests", "pr1Label": "For myself", "pr1Placeholder": "One line", "pr2Label": "For my group · neighbors", "pr2Placeholder": "So we can pray for one another", "actWhoPlaceholder": "To whom · when · how (e.g., call ○○ this evening)", "footer": "Rejoice always · Pray without ceasing · Give thanks in all circumstances", "ui": {"bgmIdle": "🎵 Reflection Music ", "bgmPlaying": "🎵 Playing ", "bgmTapToPlay": "🎵 Tap to play ", "fontLabel": "Text", "copyBtn": "📋 Copy to Share", "shareBtn": "Share", "toastMusicFail": "Couldn't load the music file", "toastCopied": "Copied! Paste it in your group chat", "toastLinkCopied": "Link copied", "savedPrefix": "Auto-saved on this device · ", "loadedPrev": "Loaded your previous entry", "shareText": "Join today's QT with me", "copyHeader": "QT share", "copyCheck": "Checked", "copyAct": "Action", "copyPrayer": "Prayer", "copyPrayerReq": "Prayer requests", "copyMine": "Me", "copyGroup": "Group"}}, "tl": {"kicker": "Daily Bible QT", "date": "Disyembre 21, Lunes", "ref": "Isaias 57:14–21", "headline": "Talaga bang Nais Kong<br>Pagalingin Ako ng Diyos?", "videoLabel": "Pakinggan ang 10-Minutong Mensahe Ngayon", "videoSub": "Daily Bible QT · Isaias 57:14-21", "s1heading": "Salita Ngayon", "verse": "\"Nakita Ko ang kanyang mga daan, ngunit pagagalingin Ko siya;<br>aakayin Ko siya<br>at ibabalik ang kaaliwan sa kanya at sa mga nagdadalamhati para sa kanya.\"", "verseRef": "Isaias 57:18", "s2heading": "5 Minutong Buod", "cards": [{"title": "Panimula · \"Diyos, Nagawa Ko na Naman\"", "paragraphs": ["Habang patuloy nating pinagninilayan ang Isaias, maaaring medyo nakasasawa ang paulit-ulit na mensahe. Ngunit isipin ito: gaya ng pag-uulit ng Diyos ng Kanyang salita sa atin, may <mark>panalanging paulit-ulit nating iniaalay sa Diyos</mark>: <mark>\"Diyos, nagawa ko na naman.\"</mark> Kahapon ay malinaw nating ipinanalangin na bantayan Niya ang ating mga labi, ngunit ngayon ay muli tayong nagsalita ng nakasasakit sa ating pamilya. Lumalapit tayo sa Diyos ngayon dala ang parehong bagay na pinagsisihan natin kahapon. Sa ganitong mga sandali, labis tayong nabibigo sa ating sarili.", "Ano ang realidad ng Israel sa nakaraang talata? Sariling pakinabang lamang ang hinabol ng mga pinuno, walang pakialam ang komunidad sa pagkamatay ng matuwid, at naghanap ang bayan ng mga diyus-diyusan upang tuparin ang kanilang pagnanasa. Patuloy silang tinawag ng Diyos na bumalik, ngunit <mark>lumakad pa rin sila sa sarili nilang daan</mark>. Kaya ano ang gagawin ng Diyos sa gayong bayan? At may pag-asa ba para sa atin na patuloy pa ring umuulit ng parehong kasalanan?", "Sinasabi ng talata ngayon na <mark>may pag-asa</mark>. <mark>Ang Diyos Mismo ang nagsasabing pagagalingin Niya tayo.</mark> Sa pamamagitan ng salita ngayon, tuklasin natin kung ano ang ibig sabihin ng pagpapagaling ng Diyos sa atin—at kung talaga bang nais nating gumaling."], "points": ["Kahit muling nahulog sa parehong kasalanan, nanghahawak ba ako sa pag-asang pagagalingin ako ng Diyos?"]}, {"title": "Talata 14 · Itayo ang Daan, Alisin ang Bawat Hadlang", "paragraphs": ["Una ay <mark>ang presensya ng Diyos</mark>. Sa wakas ng talata 13, nangako ang Diyos na ang sinumang nanganganlong sa Kanya ay magmamana ng Kanyang banal na bundok. Pagkatapos sa talata 14 ay sinasabi Niya, <mark>\"Itayo, itayo, ihanda ang daan, alisin ang bawat hadlang sa daan ng Aking bayan.\"</mark> Ihanda ang daan at alisin ang anumang maaaring makatisod sa bayan.", "Maiuugnay natin ito sa Isaias 40:3. <mark>Sa kabanata 40, sinabi ng Diyos na ihanda ang daan upang Siya'y makarating sa Kanyang bayan; sa kabanata 57, sinasabi Niyang ihanda ang daan upang makabalik sa Kanya ang Kanyang bayan.</mark> Kailangan ng Israel ang daan mula Babilonia pabalik sa Jerusalem, ngunit kailangan din nila <mark>ang daan palayo sa daan ng sarili nilang puso, palayo sa pamumuhay bilang sariling panginoon, pabalik sa Diyos</mark>.", "Lalong mahalaga ang pananalitang <mark>\"Aking bayan.\"</mark> Ang Diyos na kasasaway lamang sa kanila bilang \"mga anak ng pagsuway\" ay tinatawag pa rin silang <mark>\"Aking bayan.\"</mark> <mark>Tiyak Niyang binanggit ang kanilang mga kasalanan, ngunit hindi Niya isinuko ang Kanyang pag-ibig sa kanila.</mark> Sa ating muling nadapa, sinasabi pa rin ng Diyos na \"Aking bayan\" at naihanda na Niya ang daan pabalik."], "points": ["Sa daang inihanda ng Diyos para sa aking pagbabalik, anong hadlang ang patuloy na nakatitisod sa akin?"]}, {"title": "Talata 15–16 · Sa Mataas at Banal na Lugar, at Kasama ng Nagsisisi", "paragraphs": ["Sa talata 15, ipinakikilala ng Diyos ang Kanyang sarili bilang <mark>\"ang Mataas at Dakila, na nananahan sa walang hanggan, na ang pangalan ay Banal.\"</mark> Ngunit naaalala mo ba ang 57:7? Umakyat ang Israel sa matataas na bundok upang maghain sa mga diyus-diyusan upang makuha ang gusto nila. Gayunman, kanino sinasabi ng pinakamataas at banal na Diyos na Siya'y nananahan? <mark>\"Nananahan Ako sa mataas at banal na lugar, at kasama rin ng may nagsisising at mapagpakumbabang espiritu.\"</mark> <mark>Umaakyat ang tao nang mataas upang tuparin ang kanyang pagnanasa, ngunit lumalapit ang Diyos sa mga mababa upang bigyan sila ng buhay.</mark>", "Ang 'nagsisisi' ay ang Hebreong <mark><i>daka</i></mark>, na nangangahulugang 'dinurog, nabasag.' Inilalarawan nito ang taong nadurog ang puso sa bigat ng buhay, na napagtanto ang kanyang kasalanan at espirituwal na kawalang-kakayahan at nagpakababa sa harap ng Diyos: <mark>\"Diyos, sa sarili kong lakas ay hindi ko man lang mapamahalaan ang sarili kong puso.\"</mark> Isang taong umaamin ng kanyang kahinaan nang ganito. Bakit nananahan ang Diyos sa gayong mga tao? Sa talata 15, dalawang beses inuulit ang <mark>\"upang buhayin\"</mark>: <mark>upang buhayin ang kanilang espiritu at buhayin ang kanilang puso</mark>.", "Kapag pinagdugtong ang talata 15 at 16, may makikitang maganda. Sa talata 15, ang Diyos ay <mark>nananahan sa walang hanggan</mark>; sa talata 16 ay sinasabi Niya, <mark>\"Sapagkat hindi Ako makikipagtalo magpakailanman, ni lagi Akong magagalit; sapagkat manghihina ang espiritu sa harap Ko, at ang hininga ng buhay na Aking ginawa.\"</mark> Ang Diyos na lumikha sa atin ang higit na nakaaalam ng ating kahinaan. <mark>Unang nananahan ang Diyos kasama natin upang baguhin ang ating pag-uugali.</mark> Gaya ng puno ng ubas at mga sanga sa Juan 15, tumatanggap ng buhay at namumunga ang sanga kapag nananatili ito sa puno. Ang matuwid na buhay ay bungang lumalabas sa buhay na relasyon sa Diyos. Kaya <mark>habang lalo kang nabibigo sa iyong sarili, lalo kang lumapit sa Diyos</mark>."], "points": ["Kapag nabibigo ako sa aking sarili, lumalayo ba ako sa Diyos o lumalapit?"]}, {"title": "Talata 17 · Kasakiman—at Patuloy na Lumalakad sa Daan ng Sariling Puso", "paragraphs": ["Ikalawa ay <mark>ang pagpapagaling ng Diyos</mark>. Sa talata 17, ibinibigay ng Diyos ang dahilan kung bakit Niya hinatulan ang Israel: <mark>\"Dahil sa kasamaan ng kanyang di-makatarungang pakinabang ay nagalit Ako, sinaktan Ko siya.\"</mark> Ang salita para sa 'di-makatarungang pakinabang' ay parehong salitang ginamit sa 56:11, kung saan ang mga pinuno ay <mark>\"bumaling… bawat isa sa kanyang sariling pakinabang.\"</mark> Sa mismong lugar na ipinagkatiwala sa kanila upang alagaan ang kawan, inuna nila ang sariling pakinabang.", "Iniisip ng tao na sa higit na kayamanan, kapangyarihan, seguridad, at kasiyahan ay maipagtatanggol nila ang sarili nilang buhay. Kaya sinasabi ni Pablo sa Colosas 3:5, <mark>\"kasakiman, na pagsamba sa diyus-diyusan.\"</mark> Dahil sa kasalanang ito, nagalit ang Diyos, sinaktan sila, at itinago ang Kanyang mukha. Nagbago ba ang Israel? Tingnan ang wakas ng talata 17: <mark>\"ngunit nagpatuloy siya sa pagtalikod sa daan ng kanyang sariling puso.\"</mark> <mark>Ang pagdurusa ay hindi awtomatikong nagbabago sa tao.</mark> Maaari tayong dumaan sa kahirapan sa pananalapi ngunit umaasa pa rin sa pera, o sa kahirapan sa relasyon ngunit namumuhay pa ring makasarili.", "Gaano kadalas natin nakatagpo ang salitang ito sa Isaias? Sa kabanata 53, tayong lahat ay bumaling <mark>\"bawat isa sa kanyang sariling daan.\"</mark> Sa kabanata 55, sinabihan tayong iwan ang ating daan at bumalik. Sa kabanata 56, ang mga pinuno ay <mark>\"bumaling lahat sa kanilang sariling daan.\"</mark> At sa kabanata 57, lumalakad pa rin sila <mark>\"sa daan ng kanyang sariling puso.\"</mark> May pag-asa pa ba talaga para sa gayong mga tao?"], "points": ["Kahit matapos magdusa, anong 'daan ng aking sariling puso' ang hinahawakan ko pa rin?"]}, {"title": "Talata 18–19 · Nakita Ko ang Kanyang mga Daan, Ngunit Pagagalingin Ko Siya", "paragraphs": ["Ang talata 18 ang puso ng talata ngayon: <mark>\"Nakita Ko ang kanyang mga daan, ngunit pagagalingin Ko siya; aakayin Ko siya at ibabalik ang kaaliwan sa kanya at sa mga nagdadalamhati para sa kanya.\"</mark> Anong mga daan ang nakita ng Diyos? Ang <mark>daan ng kasalanan</mark> sa talata 17, na matigas na nilakaran kahit matapos ang disiplina. Kaya inaasahan nating ang susunod na salita ay, \"Nakita Ko ang kanyang mga daan, kaya hahatulan Ko siya,\" o \"Nakita Ko ang kanyang masasamang daan, kaya iiwan Ko siya.\" Ngunit sinasabi ng Diyos, <mark>\"pagagalingin Ko siya.\"</mark> May tala ba sa pagitan ng talata 17 at 18 na unang nagbago ang Israel? Wala. Ni hindi alam ng Diyos ang kanilang mga kasalanan—nakita Niya ang lahat ng kanilang daan. At gayunman ay sinasabi Niyang pagagalingin Niya sila. <mark>Ito ang ebanghelyo; ito ang biyaya ng Diyos.</mark>", "Alalahanin ang <mark>tatlong daan</mark> sa talata. Sa talata 14, <mark>inihahanda ng Diyos ang daan upang makabalik ang Kanyang bayan</mark>. Sa talata 17, <mark>lumalakad pa rin ang tao sa daan ng sarili niyang puso</mark>. Sa talata 18, <mark>nakikita ng Diyos ang daang iyon at nangangakong Siya Mismo ang aakay sa kanila</mark>. Hindi lamang binubuksan ng Diyos ang daan pabalik para sa atin; <mark>pinagagaling pa Niya ang ating puso na ayaw lumakad dito</mark>.", "Ano, kung gayon, ang tiyak na kahulugan ng pagpapagaling ng Diyos? Una, <mark>itinutuwid Niya ang direksyon ng ating buhay</mark>: ang taong lumakad sa daan ng sariling puso ay nagsisimulang akayin ng Diyos. At <mark>inaaliw Niya ang pusong wasak</mark>—hindi lamang ang taong iyon, kundi pati ang mga nagdalamhati para sa kanya. Sa talata 19, Siya ay <mark>\"lumilikha ng bunga ng mga labi.\"</mark> Ang mga labing lumimot at nanlibak sa Diyos ay namumunga ngayon ng pagpapahayag ng kasalanan at pagpupuri sa Kanya. Pagkatapos ay dalawang beses Niyang ipinahahayag, <mark>\"Kapayapaan, kapayapaan, sa malayo at sa malapit.\"</mark> Ito ang kapayapaang tinupad ng Lingkod ng PANGINOON sa kabanata 53 sa pagkasugat at pagkaparusa. Sa Efeso 2:17, sinipi ito ni Pablo, ipinaliliwanag na sa pamamagitan ng krus ay pinagkasundo ni Jesus ang mga Judio at Hentil sa Diyos. <mark>Hindi lamang pinatatawad ng Diyos ang mga kasalanang nagawa natin, kundi binabago pa Niya ang ating puso na nagpapaulit sa mga ito.</mark>"], "points": ["Sa harap ng Diyos na nakakikita sa lahat ng aking makasalanang daan at nagsasabi pa ring \"pagagalingin Ko,\" ibinibigay ko ba sa Kanya ang aking puso?"]}, {"title": "Talata 20–21 · Pusong Gaya ng Maalong Dagat", "paragraphs": ["Ikatlo ay <mark>ang kawalan ng kapayapaan</mark>. Matapos dalawang beses ipahayag ang kapayapaan sa talata 19, sinasabi ng Diyos sa talata 20, <mark>\"Ngunit ang masama ay gaya ng maalong dagat; sapagkat hindi ito makatahimik, at ang tubig nito ay nagpapaitaas ng putik at dumi.\"</mark> Tuwing umaalon ang dagat, umaakyat ang putik at dumi mula sa ilalim. Ganoon din ang ating puso. Iniisip natin, \"Kung malutas lamang ang problemang ito, magkakaroon ako ng kapayapaan\"—kung malutas ang problema sa aking mga anak, sa pananalapi, sa mga relasyon. Ngunit <mark>kung hindi nagbabago ang pusong nasisiyahan lamang kapag nasusunod ang lahat ng gusto ko, ang paglutas sa isang problema ay nagdadala lamang ng panibagong di-kasiyahan at alitan</mark>. Kaya kailangan natin ang biyaya ng Diyos na nagpapagaling sa loob.", "Siyempre, hindi natin dapat hatulan na masama ang mga nahihirapan sa pagkabalisa at kalungkutan. Sa talata 15, sinabi ng Diyos na nananahan Siya kasama ng ganoong mga pusong wasak. Ngunit may mahalagang tanong: ang taong ipinangakong pagagalingin ng Diyos sa talata 18 ay lumakad din sa daan ng sariling puso. Kung gayon, paano siya naiiba sa masama sa talata 20? Alalahanin <mark>ang nagsisisi at mapagpakumbabang tao</mark> sa talata 15. Ang nagsisisi ay may kasalanan pa rin at nadadapa pa rin. Ngunit <mark>dinadala nila ang kanilang kasalanan sa Diyos</mark>: <mark>\"Diyos, nagkamali na naman ako. Pagalingin Mo ako.\"</mark> Samantalang ang taong matigas na nanghahawak sa sariling daan ay tumutugon, <mark>\"Diyos, mamumuhay ako nang ganito. Hayaan Mo na lang ako.\"</mark>", "Ihambing ang simula at wakas ng kabanata 57. <mark>Sa talata 2, pumapasok sa kapayapaan ang matuwid kahit sa kamatayan. Ngunit sa talata 21, walang kapayapaan ang masama kahit buhay pa.</mark> <mark>\"Walang kapayapaan,\" sabi ng aking Diyos, \"para sa masama.\"</mark> Ibinigay ng Diyos ang parehong babala sa 48:22. <mark>Ang pinakapangunahing salik na nagpapasya sa ating kapayapaan ay hindi ang ating kalagayan kundi ang ating relasyon sa Diyos.</mark>"], "points": ["Kapag ako'y nadadapa, sinasabi ko ba ang \"Pagalingin Mo ako\" o \"Hayaan Mo na lang ako\"?"]}, {"title": "Pagsasabuhay · Bakit Ganito Pa Rin Tayo?", "paragraphs": ["Hayaan ninyong magtanong ako nang tapat. Sinabi ng Diyos na Siya Mismo ang darating at magpapagaling sa atin; naligtas tayo sa pamamagitan ng krus at nananahan sa atin ang Espiritu—<mark>kaya bakit ganito pa rin tayo?</mark> Bakit may kasakiman at kapalaluan pa rin tayo, inggit at selos, at nanghahawak sa daan ng sarili nating puso? Kawili-wili ang 1 Corinto 3. Sa talata 3, sinasaway ni Pablo ang mga taga-Corinto: <mark>\"may inggitan at alitan sa inyo,\"</mark> ngunit sa talata 16 ay sinasabi niya sa mismong mga taong iyon, <mark>\"Hindi ba ninyo alam na kayo ang templo ng Diyos at nananahan sa inyo ang Espiritu ng Diyos?\"</mark>", "<mark>Dapat pagkaibahin ang katotohanang nananahan sa atin ang Espiritu at ang araw-araw nating pamumuhay sa ilalim ng pamamahala ng Espiritu.</mark> Kaya sinasabi ni Pablo sa Galacia 5:25, <mark>\"Kung tayo'y nabubuhay sa Espiritu, sumabay rin tayo sa hakbang ng Espiritu.\"</mark> Dahil binigyan tayo ng buhay ng Espiritu, dapat na nating itugma ang ating mga hakbang sa Kanya. Naituring na tayong matuwid sa pamamagitan ng pananampalataya, at kahit ngayon ay binabago tayo ng Espiritu upang maging kawangis ni Jesus sa pagkatao. Ito ang <mark>pagpapakabanal</mark>, at magiging ganap ito sa pagbabalik ni Jesus. Gayunman, hindi natin dapat gamitin ang katotohanang nagpapatuloy ang pagpapakabanal upang bigyang-katwiran ang hindi pagbabago. Sinasabi ng Filipos 2:12–13, <mark>\"isagawa ninyo ang inyong kaligtasan nang may takot at panginginig, sapagkat ang Diyos ang kumikilos sa inyo, kapwa sa pagnanais at sa paggawa ayon sa Kanyang mabuting kalooban.\"</mark> <mark>Binabago tayo ng biyaya ng Diyos, at nilalakaran natin ang daan ng pagbabago sa pagsunod sa biyayang iyon.</mark>", "Ngunit isipin pa ang isang bagay: <mark>talaga bang pareho pa rin tayo?</mark> Noon, matapos magalit sa pamilya ay maaaring sinabi natin, \"Ikaw ang nagpagalit sa akin.\" Ngunit ngayon ay nagsisimulang bumigat sa atin ang mga salitang iyon: \"Hindi ba dapat kong aminin ang aking pagkakamali at unang humingi ng tawad?\" Nagsisimula tayong magkaroon ng ganoong puso. Kulang pa rin tayo, ngunit <mark>sa mismong ganitong mga sandali ay matutuklasan natin ang Diyos na kumikilos sa pagpapagaling sa atin</mark>.", "Ngayon, humakbang lampas sa panalanging \"Diyos, nagawa ko na naman\" tungo sa <mark>\"Diyos, pagalingin Mo ako.\"</mark> At dalhin ang tanong na ito sa iyong puso buong araw: <mark>Talaga bang nais kong pagalingin ako ng Diyos? O nais kong manatili kung ano ako habang ang aking kalagayan lamang ang binabago ng Diyos?</mark>"], "points": ["Sa paghakbang lampas sa \"Nagawa ko na naman,\" mananalangin ako, \"Pagalingin Mo ako.\""]}], "s3heading": "Suriin Ko ang Sarili Ngayon", "checks": [{"key": "c1", "text": "Nang mabigo sa aking sarili, lumapit ako nang higit sa Diyos."}, {"key": "c2", "text": "Sa nagsisising puso, inamin ko sa Diyos ang aking kahinaan."}, {"key": "c3", "text": "Hiniling kong mapagaling ang aking puso higit sa aking kalagayan."}, {"key": "c4", "text": "Napansin ko kahit ang maliliit na tanda ng pagpapagaling sa akin ng Diyos at nagpasalamat."}], "s4heading": "Isang-Linyang Pagninilay", "memoHint": "Talaga bang nais kong pagalingin ako ng Diyos, o ang kalagayan ko lamang ang nais kong magbago?", "memoPlaceholder": "Sapat na ang isang pangungusap.", "s5heading": "Isang Gawain Ngayon", "pills": [{"key": "act1", "label": "Alisin ang Hadlang", "value": "Hanapin ang isang hadlang na paulit-ulit na umaakay sa iyo sa parehong kasalanan at alisin ito ngayon"}, {"key": "act2", "label": "Panalangin ng Pagsisisi", "value": "Manalangin, \"Sa sarili kong lakas ay hindi ko mapamahalaan ang sarili kong puso. Pagalingin Mo ako\""}, {"key": "act3", "label": "Unang Humingi ng Tawad", "value": "Aminin ang iyong pagkakamali at unang humingi ng tawad sa kapamilya o kaibigang kamakailan mong nasaktan"}, {"key": "act4", "label": "Hanapin ang Tanda ng Pagbabago", "value": "Isulat ang isang maliit na paraan kung paano ka nagbago mula noon at magpasalamat sa Diyos"}, {"key": "act5", "label": "Isaulo ang Salita", "value": "Isaulo ang Isaias 57:18 at ipahayag, \"Pinagagaling ako ng Panginoon\""}], "s6heading": "Panalangin Ngayon", "prayers": [{"key": "p1", "tag": "Pasasalamat", "text": "Salamat, Diyos, na tinatawag Mo pa rin akong mapaghimagsik na \"Aking bayan,\" na nakikita Mo ang lahat ng aking daan at sinasabi pa ring \"pagagalingin Ko,\" at na nananahan Ka kasama ng nagsisisi."}, {"key": "p2", "tag": "Pagsisisi", "text": "Pinagsisisihan ko ang pag-uulit ngayon ng kasalanang pinagsisihan ko kahapon, at ang paghawak sa kasakiman at sa daan ng sarili kong puso kahit matapos magdusa."}, {"key": "p3", "tag": "Kahilingan", "text": "Pagalingin Mo hindi lamang ang aking kalagayan kundi ang aking puso, at tulungan Mo akong sumabay sa hakbang ng Espiritu upang maging higit na kawangis ni Jesus araw-araw."}], "s7heading": "Aking mga Kahilingan sa Panalangin", "pr1Label": "Para sa akin", "pr1Placeholder": "Isang linya", "pr2Label": "Para sa grupo · kapwa", "pr2Placeholder": "Upang makapanalangin tayo sa isa't isa", "actWhoPlaceholder": "Kanino · kailan · paano (hal., tawagan si ○○ ngayong gabi)", "footer": "Magalak kayong lagi · Manalangin kayong walang tigil · Magpasalamat kayo sa lahat ng bagay", "ui": {"bgmIdle": "🎵 Musika sa Pagninilay ", "bgmPlaying": "🎵 Tumutugtog ", "bgmTapToPlay": "🎵 Pindutin para tumugtog ", "fontLabel": "Font", "copyBtn": "📋 Kopyahin para Ibahagi", "shareBtn": "Ibahagi", "toastMusicFail": "Hindi ma-load ang music file", "toastCopied": "Nakopya! I-paste sa inyong group chat", "toastLinkCopied": "Nakopya ang link", "savedPrefix": "Awtomatikong na-save sa device na ito · ", "loadedPrev": "Na-load ang dati mong sagot", "shareText": "Sumali sa QT natin ngayon", "copyHeader": "QT sharing", "copyCheck": "Nasuri", "copyAct": "Gawain", "copyPrayer": "Panalangin", "copyPrayerReq": "Mga kahilingan", "copyMine": "Ako", "copyGroup": "Grupo"}}};
+const KEY='qt-2026-12-21';
+const LANGKEY='qt-lang';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+let LANG = ls.get(LANGKEY) || 'ko';
+
+// 글자 크기
+$$('.fs button').forEach(b=>b.onclick=()=>{document.documentElement.className=b.dataset.f;$$('.fs button').forEach(x=>x.classList.toggle('on',x===b));ls.set('qt-font',b.dataset.f)});
+const f=ls.get('qt-font');if(f!==null){document.documentElement.className=f;$$('.fs button').forEach(x=>x.classList.toggle('on',x.dataset.f===f))}
+
+// 배경음악
+const au=$('#audio'),bb=$('#bgm');au.volume=0.35;
+function bgmUI(on){bb.classList.toggle('on',on);$('#bgmLabel').textContent=on?CONTENT[LANG].ui.bgmPlaying:CONTENT[LANG].ui.bgmIdle}
+bb.onclick=async()=>{if(au.paused){try{await au.play();bgmUI(true);ls.set('qt-bgm','1')}catch(e){toast(CONTENT[LANG].ui.toastMusicFail)}}else{au.pause();bgmUI(false);ls.set('qt-bgm','0')}};
+au.onerror=()=>{bb.style.display='none'};
+
+// 영상 링크 없으면 숨김
+if($('#video').getAttribute('href')==='VIDEO_URL')$('#video').style.display='none';
+
+function actToggle(){$('#actDetail').classList.toggle('on',!!$('input[name=act]:checked'))}
+
+function state(){return{
+  c:$$('input[name=c]:checked').map(i=>i.value),
+  memo:$('#memo').value.trim(),
+  act:($('input[name=act]:checked')||{}).value||'', actWho:$('#actWho').value.trim(),
+  p:$$('input[name=p]:checked').map(i=>i.value),
+  pr1:$('#pr1').value.trim(), pr2:$('#pr2').value.trim()
+}}
+function save(){const s=state();ls.set(KEY,JSON.stringify(s));
+  $('#saved').textContent=CONTENT[LANG].ui.savedPrefix+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
+function load(){
+  const s=JSON.parse(ls.get(KEY)||'null');if(!s)return;
+  $$('input[name=c]').forEach(i=>i.checked=s.c.includes(i.value));
+  $('#memo').value=s.memo||'';if(s.act)($$('input[name=act]').find(i=>i.value===s.act)||{}).checked=true;
+  $('#actWho').value=s.actWho||'';$$('input[name=p]').forEach(i=>i.checked=(s.p||[]).includes(i.value));
+  $('#pr1').value=s.pr1||'';$('#pr2').value=s.pr2||'';
+  $('#saved').textContent=CONTENT[LANG].ui.loadedPrev}
+
+function bindDynamicEvents(){
+  document.removeEventListener('input',save);document.removeEventListener('change',changeHandler);
+  document.addEventListener('input',save);document.addEventListener('change',changeHandler);
+}
+function changeHandler(){actToggle();save()}
+
+function render(lang){
+  LANG = lang; ls.set(LANGKEY, lang);
+  const c = CONTENT[lang];
+  $$('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+
+  $('#dateEl').textContent = c.date;
+  $('#refEl').textContent = c.ref;
+  $('#headlineEl').innerHTML = c.headline;
+  $('#videoLabelEl').textContent = c.videoLabel;
+  $('#videoSubEl').textContent = c.videoSub;
+  $('#s1heading').textContent = c.s1heading;
+  $('#verseEl').innerHTML = c.verse;
+  $('#verseRefEl').textContent = c.verseRef;
+  $('#s2heading').textContent = c.s2heading;
+
+  $('#cardsContainer').innerHTML = c.cards.map(card=>{
+    const paras = card.paragraphs.map(p=>`<p>${p}</p>`).join('');
+    const points = (card.points||[]).map(p=>`<div class="point">${p}</div>`).join('');
+    return `<div class="card"><b class="t">${card.title}</b>${paras}${points}</div>`;
+  }).join('');
+
+  $('#s3heading').textContent = c.s3heading;
+  $('#checklistContainer').innerHTML = c.checks.map(ch=>
+    `<label class="chk"><input type="checkbox" name="c" value="${ch.key}"><span>${ch.text}</span></label>`
+  ).join('');
+
+  $('#s4heading').textContent = c.s4heading;
+  $('#memoHintEl').textContent = c.memoHint;
+  $('#memo').placeholder = c.memoPlaceholder;
+
+  $('#s5heading').textContent = c.s5heading;
+  $('#pillsContainer').innerHTML = c.pills.map(p=>
+    `<label><input type="radio" name="act" value="${p.key}">${p.label}</label>`
+  ).join('');
+  $('#actWho').placeholder = c.actWhoPlaceholder;
+
+  $('#s6heading').textContent = c.s6heading;
+  $('#prayerContainer').innerHTML = c.prayers.map(p=>
+    `<label class="chk"><input type="checkbox" name="p" value="${p.key}"><span><em class="tag">${p.tag}</em>${p.text}</span></label>`
+  ).join('');
+
+  $('#s7heading').textContent = c.s7heading;
+  $('#pr1LabelEl').textContent = c.pr1Label; $('#pr1').placeholder = c.pr1Placeholder;
+  $('#pr2LabelEl').textContent = c.pr2Label; $('#pr2').placeholder = c.pr2Placeholder;
+
+  $('#footerEl').textContent = c.footer;
+
+  $('#fontLabel').textContent = c.ui.fontLabel;
+  $('#copy').textContent = c.ui.copyBtn;
+  $('#share').textContent = c.ui.shareBtn;
+  bgmUI(!au.paused);
+
+  bindDynamicEvents();
+  load();
+  actToggle();
+}
+
+$$('#langsw button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+
+render(LANG);
+
+$('#copy').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const s=state();
+  const checkMap={}; c.checks.forEach(ch=>checkMap[ch.key]=ch.text);
+  const actMap={}; c.pills.forEach(p=>actMap[p.key]=p.label);
+  const prayerMap={}; c.prayers.forEach(p=>prayerMap[p.key]=p.tag);
+  const L=[`📖 ${c.date} ${c.ref} ${c.ui.copyHeader}`,`✅ ${c.ui.copyCheck} ${s.c.length}/${c.checks.length}`];
+  if(s.memo)L.push(`💭 ${s.memo}`);
+  if(s.act)L.push(`🙏 ${c.ui.copyAct}: ${actMap[s.act]||s.act}`+(s.actWho?` — ${s.actWho}`:''));
+  if(s.p.length)L.push(`🕯 ${c.ui.copyPrayer}: ${s.p.map(k=>prayerMap[k]||k).join('·')}`);
+  if(s.pr1||s.pr2)L.push(`🕊 ${c.ui.copyPrayerReq}`+(s.pr1?`\n  ${c.ui.copyMine} — ${s.pr1}`:'')+(s.pr2?`\n  ${c.ui.copyGroup} — ${s.pr2}`:''));
+  const txt=L.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(c.ui.toastCopied)}catch(e){prompt('',txt)}
+};
+$('#share').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const d={title:document.title,text:c.ui.shareText,url:location.href};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);toast(c.ui.toastLinkCopied)}catch(e){prompt('',location.href)}}
+};
+</script>
+
+</body>
+</html>
