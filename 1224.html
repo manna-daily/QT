@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>만나 큐티</title>
+<meta property="og:title" content="12/24(목) 큐티 · 이사야 60:1–22">
+<meta property="og:description" content="내 앞길도 캄캄한데, 어떻게 빛을 발할 수 있을까요?">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3eee5; --ink0:#1f1a14; --gold:#c9a25a; --ink:#2b241c; --ink2:#6b5f4e; --line:#d9cfbc;
+    --sun:#c8772a; --sun2:#f0b26a; --card:#fffaf0; --sky:#3f6d8e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:clamp(15px,4.1vw,18px)}
+  html.f1{font-size:clamp(13.5px,3.6vw,16px)} html.f3{font-size:clamp(17px,4.8vw,21px)}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;
+    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 3px)}
+  .wrap{max-width:560px;margin:0 auto;padding:.8rem 1.1rem 4rem}
+  h1,h2,blockquote.key{font-family:'Gowun Batang',serif}
+
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem .6rem;font-size:.8rem;color:var(--ink2);padding:0 .1rem}
+  .topRight{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+  .bgm{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+  .bgm.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+  .bgm.on .bar{display:inline-flex;gap:2px;align-items:flex-end;height:.8rem}
+  .bgm .bar{display:none}
+  .bgm .bar i{width:2px;background:#fff;animation:eq .8s ease-in-out infinite}
+  .bgm .bar i:nth-child(2){animation-delay:.2s}.bgm .bar i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+  .langsw{display:inline-flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.15rem}
+  .langsw button{font:inherit;font-size:.8rem;background:transparent;border:0;border-radius:999px;padding:.2rem .55rem;color:var(--ink2);cursor:pointer;line-height:1.3}
+  .langsw button.on{background:var(--sun);color:#fff}
+  .fs button{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.15rem .55rem;margin-left:.25rem;color:var(--ink2);cursor:pointer}
+  .fs button.on{background:var(--sun);color:#fff;border-color:var(--sun)}
+  .fs b:nth-child(2){font-size:.75rem}.fs b:nth-child(3){font-size:.95rem}.fs b:nth-child(4){font-size:1.15rem}
+
+  header{position:relative;margin:.9rem -1.1rem 0;padding:5.5rem 1.4rem 1.6rem;text-align:left;color:#f5efe3;
+    background:#3a2d21 url(header.jpg) center 22%/cover no-repeat;border-radius:0 0 26px 26px;overflow:hidden;min-height:17rem;display:flex;flex-direction:column;justify-content:flex-end}
+  header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,12,0) 0%,rgba(25,18,12,.05) 35%,rgba(35,24,14,.55) 70%,rgba(35,24,14,.82) 100%)}
+  header>*{position:relative}
+  .kicker{font-size:.7rem;letter-spacing:.28em;color:#f3d79a;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;align-items:center;gap:.6rem}
+  .kicker::before{content:'';width:1.4rem;height:1px;background:#f3d79a;opacity:.9}
+  .date{font-size:.85rem;margin-top:.45rem;color:#efe6d6;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .ref{display:inline-block;margin:.6rem 0 0;padding:.2rem .8rem;border:1px solid rgba(243,215,154,.65);border-radius:999px;font-size:.8rem;color:#f3d79a;background:rgba(25,18,12,.45);backdrop-filter:blur(3px)}
+  h1{font-size:1.55rem;line-height:1.4;margin:.8rem 0 0;font-weight:700;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.4)}
+  h1::after{display:none}
+
+  .name{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1rem;margin-top:1.2rem}
+  .name label{font-size:.9rem;color:var(--ink2);white-space:nowrap}
+  .name input{flex:1;font:inherit;font-size:1rem;border:0;border-bottom:1px solid var(--line);background:transparent;padding:.2rem;color:var(--ink)}
+  .name input:focus{outline:0;border-color:var(--sun)}
+
+  .video{display:flex;align-items:center;gap:.8rem;background:#2b241c;color:#fff;border-radius:14px;padding:.8rem 1rem;margin-top:1.2rem;text-decoration:none}
+  .video .play{width:2.4rem;height:2.4rem;border-radius:50%;background:#e33;display:flex;align-items:center;justify-content:center;flex:none}
+  .video .play::after{content:'';border-left:.8rem solid #fff;border-top:.5rem solid transparent;border-bottom:.5rem solid transparent;margin-left:.2rem}
+  .video small{display:block;opacity:.7;font-size:.8rem}
+
+  section{margin-top:2rem}
+  h2{font-size:1.15rem;color:var(--sun);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+  h2 .n{font-size:.75rem;background:var(--sun);color:#fff;border-radius:50%;width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-family:sans-serif;flex:none}
+
+  blockquote.key{background:var(--card);border-left:5px solid var(--sun);padding:1rem 1.1rem;border-radius:0 12px 12px 0;font-size:1.05rem;line-height:1.8}
+  blockquote.key small{display:block;margin-top:.5rem;color:var(--ink2);font-family:'Gowun Dodum';font-size:.85rem}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.7rem;overflow:hidden}
+  .card b.t{color:var(--sun);display:block;margin-bottom:.25rem}
+  mark{background:linear-gradient(transparent 45%,#ffd88f 45%);color:inherit;font-weight:700;padding:0 .1em}
+  .point{margin-top:.7rem;background:#fff3df;border:1px dashed var(--sun);border-radius:10px;padding:.6rem .8rem;font-size:.95rem;font-weight:700;color:#7a4a14;display:flex;gap:.5rem;align-items:flex-start}
+  .point::before{content:'★';color:var(--sun);flex:none}
+  .card p{font-size:.95rem;margin-bottom:.6rem}.card p:last-child{margin-bottom:0}
+
+  label.chk{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer;transition:.2s}
+  label.chk:has(input:checked){background:#fff3df;border-color:var(--sun)}
+  label.chk input{width:1.4rem;height:1.4rem;margin-top:.2rem;accent-color:var(--sun);flex:none}
+  label.chk span{font-size:.98rem}
+  label.chk .tag{display:inline-block;font-size:.75rem;background:var(--sun2);color:#5a3a12;border-radius:6px;padding:0 .4rem;margin-right:.3rem;vertical-align:middle}
+
+  textarea,input.line{width:100%;font:inherit;font-size:1rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+  textarea{min-height:100px;resize:vertical}
+  textarea:focus,input.line:focus{outline:2px solid var(--sun2)}
+  .hint{font-size:.85rem;color:var(--ink2);margin:0 0 .5rem}
+  .field{margin-bottom:.8rem}
+  .field label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:.3rem}
+
+  .pill{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pill label{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer}
+  .pill label:has(input:checked){background:var(--sun);color:#fff;border-color:var(--sun)}
+  .pill input{display:none}
+  #actDetail{display:none;margin-top:.7rem}
+  #actDetail.on{display:block}
+
+  .actions{position:fixed;bottom:0;left:0;right:0;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:.45rem .8rem calc(.45rem + env(safe-area-inset-bottom));display:flex;gap:.5rem;justify-content:center}
+  button.b{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer;white-space:nowrap;line-height:1.3}
+  .b1{background:var(--sun);color:#fff;flex:1;max-width:240px}
+  .b2{background:#fff;border:1px solid var(--line)!important;color:var(--ink2)}
+  .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1}
+  .done{font-size:.85rem;color:var(--ink2);text-align:center;margin-top:1.5rem}
+  footer{text-align:center;font-size:.8rem;color:var(--ink2);margin-top:2.5rem;font-family:'Gowun Batang',serif}
+</style>
+<div class="wrap">
+
+<div class="top">
+  <button class="bgm" id="bgm">🎵 <span id="bgmLabel">묵상 음악</span> <span class="bar"><i></i><i></i><i></i></span></button>
+  <div class="topRight">
+    <span class="langsw" id="langsw">
+      <button data-lang="ko">한국어</button><button data-lang="en">English</button><button data-lang="tl">Tagalog</button>
+    </span>
+    <span class="fs"><span id="fontLabel">글자</span> <button data-f="f1"><b>가</b></button><button data-f="" class="on"><b>가</b></button><button data-f="f3"><b>가</b></button></span>
+  </div>
+</div>
+
+<header>
+  <div class="kicker" id="kickerEl">Daily Bible QT</div>
+  <div class="date" id="dateEl"></div>
+  <div class="ref" id="refEl"></div>
+  <h1 id="headlineEl"></h1>
+</header>
+
+<a class="video" id="video" href="VIDEO_URL" target="_blank">
+  <div class="play"></div>
+  <div><span id="videoLabelEl"></span><small id="videoSubEl"></small></div>
+</a>
+
+<section>
+  <h2><span class="n">1</span><span id="s1heading"></span></h2>
+  <blockquote class="key">
+    <span id="verseEl"></span>
+    <small id="verseRefEl"></small>
+  </blockquote>
+</section>
+
+<section>
+  <h2><span class="n">2</span><span id="s2heading"></span></h2>
+  <div id="cardsContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">3</span><span id="s3heading"></span></h2>
+  <div id="checklistContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span><span id="s4heading"></span></h2>
+  <p class="hint" id="memoHintEl"></p>
+  <textarea id="memo" placeholder=""></textarea>
+</section>
+
+<section>
+  <h2><span class="n">5</span><span id="s5heading"></span></h2>
+  <div class="pill" id="pillsContainer"></div>
+  <div id="actDetail">
+    <input class="line" id="actWho" placeholder="">
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span><span id="s6heading"></span></h2>
+  <div id="prayerContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span><span id="s7heading"></span></h2>
+  <div class="field"><label id="pr1LabelEl"></label><input class="line" id="pr1" placeholder=""></div>
+  <div class="field"><label id="pr2LabelEl"></label><input class="line" id="pr2" placeholder=""></div>
+  <p class="done" id="saved"></p>
+</section>
+
+<footer id="footerEl"></footer>
+</div>
+
+<div class="actions">
+  <button class="b b1" id="copy"></button>
+  <button class="b b2" id="share"></button>
+</div>
+<audio id="audio" src="bgm.mp3" loop preload="none"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTENT = {"ko": {"kicker": "Daily Bible QT", "date": "12월 24일 목요일", "ref": "이사야 60장 1–22절", "headline": "내 앞길도 캄캄한데,<br>어떻게 빛을 발할 수 있을까요?", "videoLabel": "오늘의 10분 말씀 듣기", "videoSub": "매일성경 큐티 · 이사야 60:1-22", "s1heading": "오늘의 말씀", "verse": "\"일어나라 빛을 발하라<br>이는 네 빛이 이르렀고<br>여호와의 영광이 네 위에 임하였음이니라\"", "verseRef": "이사야 60:1", "s2heading": "5분 요약", "cards": [{"title": "들어가며 · 성탄 전날, 아직 어두운 마음에게", "paragraphs": ["오늘은 성탄절을 하루 앞둔 날입니다. 이번 성탄에 우리가 다시 붙들어야 할 소식은 무엇일까요? <mark>예수님이 이 땅에 빛으로 오셨다</mark>는 것입니다. 거리마다 아름다운 조명이 장식되어 있습니다. 하지만 여전히 자녀 문제나 경제적 어려움, 건강 문제로 마음이 무거운 분들도 계십니다. 성탄의 불빛이 화려할수록 내 마음의 어둠이 더 짙게 느껴질 때도 있습니다.", "누가복음 2장에서 목자들은 <mark>밤에</mark> 들에서 양 떼를 지키고 있었습니다. 바로 그 밤에 <mark>주의 영광이 그들을 두루 비추었고</mark>, \"오늘 다윗의 동네에 너희를 위하여 구주가 나셨으니\"라는 소식을 들었습니다. 앞선 59장에서 이스라엘은 빛을 바랐지만 어둠뿐이었고, 대낮에도 맹인처럼 담을 더듬었습니다.", "그런 그들에게 오늘 하나님은 <mark>\"일어나라 빛을 발하라\"</mark>고 말씀하십니다. 자기 앞길조차 보지 못하던 사람들이 어떻게 다른 사람의 길을 밝혀 줄 수 있을까요? <mark>하나님이 먼저 그들에게 빛을 비추셨기 때문입니다.</mark> 오늘 말씀을 통해 그 빛이 누구이신지, 왜 우리에게 찾아오셨는지 함께 묵상하기를 바랍니다."], "points": ["성탄을 앞두고, 내 마음의 어두운 자리에도 빛이 오셨음을 믿고 있습니까?"]}, {"title": "1–3절 · 일어나라 빛을 발하라, 네 빛이 이르렀음이니라", "paragraphs": ["첫째는 <mark>하나님의 빛이 임하고 열방이 그 빛을 향해 나아오는 것</mark>입니다. 1절은 시온, 곧 예루살렘을 향한 말씀입니다. <mark>\"일어나라 빛을 발하라 이는 네 빛이 이르렀고 여호와의 영광이 네 위에 임하였음이니라\"</mark>. 49장에서 시온은 하나님이 자신을 버리셨다고 탄식했습니다. 그런데 1절의 <mark>\"이는\"</mark>은 이유를 설명합니다. 시온이 어떻게 일어날 수 있습니까? <mark>이미 빛이 이르렀기 때문입니다.</mark> 59장 20절에서 구속자가 시온에 찾아오셨습니다. 빛을 발하라는 명령보다 먼저, 빛이 왔다는 은혜가 있습니다.", "2–3절을 보면 <mark>\"보라 어둠이 땅을 덮을 것이며 캄캄함이 만민을 가리려니와 오직 여호와께서 네 위에 임하실 것이며\"</mark>. 세상은 여전히 어둡습니다. 그때 시온에 하나님의 영광이 임하고, <mark>\"나라들은 네 빛으로, 왕들은 비치는 네 광명으로 나아오리라\"</mark>. 시온의 빛은 스스로 만든 빛이 아니라, 그 위에 임하신 여호와의 영광이 비추는 빛입니다.", "요한복음 8장 12절에서 예수님은 말씀하십니다. <mark>\"나는 세상의 빛이니 나를 따르는 자는 어둠에 다니지 아니하고 생명의 빛을 얻으리라\"</mark>. 그런데 마태복음 5장에서는 제자들을 <mark>\"너희는 세상의 빛이라\"</mark>고 부르시며, 사람들이 우리의 착한 행실을 보고 하나님께 영광을 돌리게 하라고 하십니다. <mark>예수님이 참 빛이시고, 우리는 그 빛을 받아 비추는 사람들입니다.</mark> 달이 스스로 빛나지 않고 해의 빛을 반사하듯, 우리도 주님의 빛을 받아 세상을 비춥니다."], "points": ["빛을 발하라는 명령보다 먼저, 내게 빛이 이미 왔다는 은혜를 붙들고 있습니까?"]}, {"title": "4–9절 · 눈을 들어 사방을 보라, 금과 유향을 가지고", "paragraphs": ["4절에서 하나님은 담을 더듬던 백성에게 <mark>\"네 눈을 들어 사방을 보라\"</mark>고 하십니다. <mark>\"네 아들들은 먼 곳에서 오겠고 네 딸들은 안기어 올 것이라\"</mark>. 저 멀리 아들들이 걸어오고 딸들은 사람들의 품에 안겨 옵니다. 자녀를 잃었던 어머니 시온의 가슴이 얼마나 벅찼겠습니까? 5절은 <mark>\"그 때에 네가 보고 기쁜 빛을 내며 네 마음이 놀라고 또 화창하리니\"</mark>라고 말합니다.", "6–9절에서 <mark>\"스바 사람들은 다 금과 유향을 가지고 와서 여호와의 찬송을 전파할 것이며\"</mark>, 게달과 느바욧의 양들이 제단에 올라 기꺼이 받음이 됩니다. <mark>\"비둘기가 그 보금자리로 날아가는 것 같이\"</mark> 다시스의 배들이 먼 곳에서 자손과 은금을 싣고 옵니다. 흩어졌던 자녀들이 돌아오고, 열방이 예물을 들고 하나님께 나아오는 장면입니다.", "여기서 <mark>금과 유향</mark>을 보면 마태복음 2장의 동방 박사들이 떠오릅니다. 박사들은 별을 보고 <mark>매우 크게 기뻐하고 기뻐하며</mark>, 집에 들어가 아기 예수께 엎드려 경배하고 <mark>황금과 유향과 몰약</mark>을 드렸습니다. 그들은 별 앞에 엎드리지 않았습니다. 별이 인도한 그분 앞에 엎드렸습니다. <mark>별이 박사들을 예수님께 인도했듯이, 우리의 삶도 누군가를 예수님께 인도해야 하지 않겠습니까?</mark> 우리가 빛을 발한다는 것은 사람들이 우리를 보게 하는 것이 아니라, 우리를 통해 예수님을 보게 하는 것입니다."], "points": ["내 삶은 사람들을 나에게로 이끕니까, 별처럼 예수님께로 인도합니까?"]}, {"title": "10–16절 · 버림받던 시온이 대대의 기쁨이 되기까지", "paragraphs": ["둘째는 <mark>하나님이 수치와 버림받음의 역사를 뒤바꾸시는 것</mark>입니다. 10절은 <mark>\"내가 노하여 너를 쳤으나 이제는 나의 은혜로 너를 불쌍히 여겼은즉 이방인들이 네 성벽을 쌓을 것이요\"</mark>라고 합니다. 이방 나라의 침략으로 무너졌던 성벽을 이제 이방인들이 다시 쌓습니다. 하나님이 시온을 불쌍히 여기셨기 때문입니다. 그런데 성벽을 쌓았다면 밤에는 문을 닫아야 하지 않을까요? 11절은 <mark>\"네 성문이 항상 열려 주야로 닫히지 아니하리니\"</mark>라고 합니다. 열방에서 예물을 들고 오는 행렬이 끊이지 않기 때문입니다.", "12절에서는 시온을 섬기지 않는 나라들이 파멸합니다. <mark>하나님은 자기 백성을 짓밟는 불의를 내버려 두지 않으십니다.</mark> 13–14절에서 레바논의 귀한 나무들이 성소를 아름답게 하고, <mark>\"너를 멸시하던 모든 자가… 너를 일컬어 여호와의 성읍이라, 이스라엘의 거룩한 이의 시온이라 하리라\"</mark>. 15–16절은 <mark>\"전에는 네가 버림을 당하며 미움을 당하였으므로 네게로 지나가는 자가 없었으나 이제는 내가 너를 영원한 아름다움과 대대의 기쁨이 되게 하리니\"</mark>라고 합니다. 한때 아무도 찾지 않던 시온이 대대로 기쁨이 되고, <mark>\"나 여호와는 네 구원자, 네 구속자, 야곱의 전능자인 줄 알리라\"</mark>.", "42장에서 하나님은 <mark>\"나의 영광을 다른 자에게… 주지 아니하리라\"</mark>고 하셨습니다. 그런데 왜 시온을 영화롭게 하실까요? 하나님은 <mark>우상이 그분의 자리를 차지하는 것은 허락하지 않으시지만, 우리를 통해 세상이 하나님을 알게 되는 것은 매우 기뻐하십니다</mark>. 요한복음 17장 22절에서 예수님은 <mark>\"내게 주신 영광을 내가 그들에게 주었사오니 이는 우리가 하나가 된 것 같이 그들도 하나가 되게 하려 함이니이다\"</mark>라고 기도하십니다. 제자들이 하나 되어 세상이 그들을 통해 하나님의 사랑을 알게 하시려는 것입니다. 하나님의 긍휼로 시온이 회복되자, 열방이 그곳에 계신 하나님을 알아보기 시작합니다."], "points": ["아무도 찾지 않던 나의 자리도, 하나님이 대대의 기쁨으로 바꾸실 수 있음을 믿습니까?"]}, {"title": "17–18절 · 화평이 관원이 되고 공의가 감독이 되리라", "paragraphs": ["셋째는 <mark>하나님이 영원한 빛이 되시고 의로운 공동체를 완성하시는 것</mark>입니다. 17절에서 하나님은 <mark>\"내가 금을 가지고 놋을 대신하며 은을 가지고 철을 대신하며\"</mark>, 모든 것을 더 귀한 것으로 바꾸십니다. 그런데 더 놀라운 변화가 있습니다. <mark>\"내가 화평을 세워 관원으로 삼으며 공의를 세워 감독으로 삼으리니\"</mark>.", "이스라엘은 한때 애굽의 감독관들에게 억압받던 백성이었습니다. 그런데 58장에서는 그들이 금식하면서 자기 일꾼을 억압했습니다. 마음속에 애굽의 감독관이 남아 있었던 것입니다. 이제 하나님이 <mark>그 감독의 자리에 공의를 세우십니다</mark>. 억압하던 사람이 다스리던 자리를 화평과 공의가 다스리게 됩니다.", "18절은 <mark>\"다시는 강포한 일이 네 땅에 들리지 않을 것이요 황폐와 파멸이 네 국경 안에 다시 없을 것이며 네가 네 성벽을 구원이라, 네 성문을 찬송이라 부를 것이라\"</mark>고 합니다. <mark>하나님은 무너진 성벽을 다시 세우실 뿐 아니라, 그 안에 사는 사람들이 서로를 대하는 방식까지 바꾸십니다.</mark> 성벽이 사람을 지키는 '구원'이 되고, 성문이 드나드는 사람마다 하나님을 높이는 '찬송'이 되는 공동체, 이것이 하나님이 세우시는 회복입니다."], "points": ["내가 있는 자리에서, 억압 대신 화평과 공의가 다스리고 있습니까?"]}, {"title": "19–22절 · 여호와가 네 영원한 빛이 되며, 때가 되면 속히 이루리라", "paragraphs": ["19–20절에서 하나님은 시온의 <mark>영원한 빛</mark>이 되십니다. <mark>\"다시는 낮에 해가 네 빛이 되지 아니하며 달도 네게 빛을 비추지 않을 것이요 오직 여호와가 네게 영원한 빛이 되며 네 하나님이 네 영광이 되리니… 네 슬픔의 날이 끝날 것임이라\"</mark>. 해와 달의 빛조차 필요 없게 됩니다. <mark>하나님이 우리에게 주시는 가장 큰 선물은 하나님 자신입니다.</mark> 요한계시록 21장에도 이 장면이 다시 나옵니다. <mark>\"하나님의 영광이 비치고 어린 양이 그 등불이 되심이라\"</mark>, 그곳에는 밤이 없고 성문을 닫지 않습니다. 베들레헴 구유에 누우셨던 예수님이 다시 오셔서 우리의 슬픔을 끝내실 것입니다.", "21절입니다. 59장 14절에서 공의는 <mark>멀리 서 있었습니다</mark>. 59장 17절에서 하나님은 그 공의를 <mark>갑옷으로 입고 오셨습니다</mark>. 그리고 60장 21절에서는 마침내 <mark>\"네 백성이 다 의롭게 되어 영원히 땅을 차지하리니 그들은 내가 심은 가지요 내가 손으로 만든 것으로서 나의 영광을 나타낼 것인즉\"</mark>. 그들은 하나님이 심으신 가지요, 친히 손으로 지으신 백성입니다. 이들을 통해 하나님의 영광이 드러납니다.", "22절은 <mark>\"그 작은 자가 천 명을 이루겠고 그 약한 자가 강국을 이룰 것이라 때가 되면 나 여호와가 속히 이루리라\"</mark>로 끝납니다. 60장은 <mark>\"일어나라 빛을 발하라\"</mark>는 명령으로 시작해서, <mark>\"때가 되면 나 여호와가 속히 이루리라\"</mark>는 약속으로 끝납니다. <mark>우리가 오늘 순종할 수 있는 힘도 바로 이 약속에서 나옵니다.</mark> 영원한 빛이신 하나님이 화평과 공의로 다스리는 공동체를 반드시 완성하십니다. 지금 작고 약해 보여도, 하나님의 때에 그분이 속히 이루십니다."], "points": ["작고 약해 보이는 지금도, \"때가 되면 속히 이루리라\"는 약속을 붙들고 순종하고 있습니까?"]}, {"title": "적용 · 오늘 내가 빛을 비추어야 할 그 사람", "paragraphs": ["오늘 본문을 누가복음 2장의 <mark>시므온</mark>과 함께 생각해 봅니다. 시므온은 아기 예수님을 안고 <mark>\"내 눈이 주의 구원을 보았사오니… 이방을 비추는 빛이요 주의 백성 이스라엘의 영광이니이다\"</mark>(눅 2:30–32)라고 찬송했습니다. 어제 59장에서 백성은 <mark>구원이 너무 멀리 있다</mark>고 탄식했습니다. 그런데 그토록 멀게 느껴졌던 구원이 지금 어디에 있습니까? <mark>시므온의 두 팔에 안겨 있습니다.</mark> 그 아기가 우리 죄를 위해 십자가를 지시고 부활하셨고, 지금도 성령으로 우리와 함께하십니다.", "우리는 주님께 앞길을 보여 달라고 기도합니다. 그런데 세상의 빛이신 예수님은 누구에게 생명의 빛을 약속하셨습니까? <mark>\"나를 따르는 자는\"</mark>, 바로 주님을 따르는 사람에게 약속하셨습니다. <mark>내게 무슨 일이 일어날지는 몰라도, 오늘 누구를 따라가야 하는지는 알게 된 것입니다.</mark> 빛이 앞길 전체를 한 번에 보여 주지 않아도, 따라갈 분이 누구인지는 분명합니다.", "자녀의 앞날을 걱정하느라 정작 <mark>오늘 내 앞에 앉은 아이의 얼굴</mark>을 보지 못할 때가 많습니다. 그런데 주님이 내 마음을 비추시면, 그동안 내 염려에 가려 있던 사람들의 얼굴이 보입니다. 그때 하려던 말을 잠시 멈추고, <mark>그 사람 곁에 앉아 이야기를 들어 주고</mark>, 바로 그 자리에서 하나님이 우리에게 비추시는 빛을 그들에게 비춰 줄 수 있습니다. 내 앞길이 캄캄해도 빛을 발할 수 있는 이유가 여기에 있습니다. 빛은 내가 만드는 것이 아니라, 내게 오신 주님이 나를 통해 비추시는 것이기 때문입니다.", "이번 성탄에 이렇게 기도해 보십시오. <mark>\"주님, 그동안 제 앞길을 밝혀 달라고 기도해 왔습니다. 오늘은 제가 빛을 비추어야 할 그 사람을 보게 해 주십시오.\"</mark> 그리고 오늘 <mark>그 사람 곁으로 한 걸음 다가가</mark> 보십시오. 그분도 우리를 통해 빛으로 오신 예수님의 사랑을 누리게 되기를 바랍니다. 기쁜 성탄을 맞이하십시오."], "points": ["\"주님, 오늘 제가 빛을 비추어야 할 그 사람을 보게 해 주십시오\"라고 기도하고 한 걸음 다가가겠습니다."]}], "s3heading": "오늘 나를 점검합니다", "checks": [{"key": "c1", "text": "빛을 발하기 전에 내게 이미 오신 빛, 예수님을 기억했다"}, {"key": "c2", "text": "내 삶이 사람들을 나 아닌 예수님께로 인도하도록 했다"}, {"key": "c3", "text": "앞길이 보이지 않아도 오늘 따라갈 분이 누구인지 붙들었다"}, {"key": "c4", "text": "염려에 가려 보지 못했던 한 사람의 얼굴을 보고 다가갔다"}], "s4heading": "묵상 한 줄", "memoHint": "이번 성탄에 내가 빛을 비추어야 할 그 사람은 누구입니까?", "memoPlaceholder": "한 문장이면 충분합니다.", "s5heading": "오늘 실천 하나", "pills": [{"key": "act1", "label": "빛 받기", "value": "성탄 전날 밤, 누가복음 2:8–14을 소리 내어 읽으며 나에게 오신 빛을 묵상하기"}, {"key": "act2", "label": "얼굴 보기", "value": "오늘 가족 한 사람의 얼굴을 바라보며 염려 대신 그의 이야기를 들어 주기"}, {"key": "act3", "label": "곁에 앉기", "value": "성탄 예배나 모임에서 혼자 있는 사람 곁에 먼저 다가가 앉기"}, {"key": "act4", "label": "별처럼 인도하기", "value": "예수님을 모르는 한 사람에게 성탄 인사와 함께 예수님의 사랑을 전하기"}, {"key": "act5", "label": "말씀 암송", "value": "이사야 60:1을 외우며 \"주님의 빛이 제게 임하였습니다\" 고백하기"}], "s6heading": "오늘의 기도", "prayers": [{"key": "p1", "tag": "감사", "text": "어둠이 땅을 덮을 때 세상의 빛으로 오신 예수님, 멀게만 느껴졌던 구원이 시므온의 품에 안기듯 제게 가까이 오신 성탄의 은혜에 감사드립니다."}, {"key": "p2", "tag": "회개", "text": "제 앞길이 캄캄하다는 이유로 빛을 비추기를 미뤘고, 염려에 가려 제 앞에 있는 사람의 얼굴을 보지 못했던 것을 회개합니다."}, {"key": "p3", "tag": "간구", "text": "오늘 제가 빛을 비추어야 할 그 사람을 보게 하시고, 별이 박사들을 인도했듯 제 삶이 누군가를 주님께로 인도하게 해 주십시오."}], "s7heading": "나의 기도제목", "pr1Label": "나를 위해", "pr1Placeholder": "한 줄", "pr2Label": "구역 · 이웃을 위해", "pr2Placeholder": "서로 기도해 드릴 수 있도록", "actWhoPlaceholder": "누구에게 · 언제 · 어떻게 (예: ○○에게 오늘 저녁 전화)", "footer": "항상 기뻐하라 · 쉬지 말고 기도하라 · 범사에 감사하라", "ui": {"bgmIdle": "🎵 묵상 음악 ", "bgmPlaying": "🎵 재생 중 ", "bgmTapToPlay": "🎵 눌러서 재생 ", "fontLabel": "글자", "copyBtn": "📋 나눔 복사", "shareBtn": "공유", "toastMusicFail": "음악 파일을 불러올 수 없습니다", "toastCopied": "복사됨! 카톡방에 붙여넣으세요", "toastLinkCopied": "링크 복사됨", "savedPrefix": "이 기기에 자동 저장됨 · ", "loadedPrev": "이전에 저장한 내용을 불러왔습니다", "shareText": "오늘 큐티 함께해요", "copyHeader": "나눔", "copyCheck": "점검", "copyAct": "실천", "copyPrayer": "기도", "copyPrayerReq": "기도제목", "copyMine": "나", "copyGroup": "구역"}}, "en": {"kicker": "Daily Bible QT", "date": "December 24, Thursday", "ref": "Isaiah 60:1–22", "headline": "My Own Path Is Dark—<br>How Can I Shine?", "videoLabel": "Listen to Today's 10-Minute Message", "videoSub": "Daily Bible QT · Isaiah 60:1-22", "s1heading": "Today's Word", "verse": "\"Arise, shine,<br>for your light has come,<br>and the glory of the LORD has risen upon you.\"", "verseRef": "Isaiah 60:1", "s2heading": "5-Minute Summary", "cards": [{"title": "Introduction · On Christmas Eve, to Hearts Still in the Dark", "paragraphs": ["Today is the day before Christmas. What news must we hold on to again this Christmas? That <mark>Jesus came into this world as light</mark>. Beautiful lights decorate every street. Yet some hearts are still heavy with problems involving children, finances, or health. Sometimes the brighter the Christmas lights, the deeper the darkness in our hearts feels.", "In Luke 2, shepherds were keeping watch over their flock <mark>by night</mark>. On that very night <mark>the glory of the Lord shone around them</mark>, and they heard, \"For unto you is born this day in the city of David a Savior.\" In chapter 59, Israel hoped for light but found only darkness, groping for the wall like the blind even at noon.", "To them God says today, <mark>\"Arise, shine.\"</mark> How can people who couldn't even see their own path light the way for others? <mark>Because God first shone His light on them.</mark> Through today's word, let's meditate on who that light is and why He came to us."], "points": ["As Christmas approaches, do I believe the light has come even to the dark places of my heart?"]}, {"title": "Verses 1–3 · Arise, Shine, for Your Light Has Come", "paragraphs": ["First, <mark>God's light comes, and the nations come toward that light</mark>. Verse 1 is addressed to Zion, Jerusalem: <mark>\"Arise, shine, for your light has come, and the glory of the LORD has risen upon you.\"</mark> In chapter 49, Zion lamented that God had forsaken her. But the word <mark>\"for\"</mark> in verse 1 gives the reason. How can Zion arise? <mark>Because the light has already come.</mark> In 59:20 the Redeemer came to Zion. Before the command to shine comes the grace that the light has come.", "Verses 2–3: <mark>\"For behold, darkness shall cover the earth, and thick darkness the peoples; but the LORD will arise upon you.\"</mark> The world is still dark. Then God's glory rises upon Zion, and <mark>\"nations shall come to your light, and kings to the brightness of your rising.\"</mark> Zion's light is not self-made; it is the glory of the LORD shining upon her.", "In John 8:12 Jesus says, <mark>\"I am the light of the world. Whoever follows me will not walk in darkness, but will have the light of life.\"</mark> Yet in Matthew 5 He calls His disciples <mark>\"the light of the world,\"</mark> telling them to let others see their good works and glorify God. <mark>Jesus is the true Light, and we are people who receive and reflect His light.</mark> Just as the moon does not shine on its own but reflects the sun, we receive the Lord's light and shine it on the world."], "points": ["Before the command to shine, am I holding on to the grace that light has already come to me?"]}, {"title": "Verses 4–9 · Lift Up Your Eyes; They Bring Gold and Frankincense", "paragraphs": ["In verse 4 God tells the people who groped along the wall, <mark>\"Lift up your eyes all around, and see.\"</mark> <mark>\"Your sons shall come from afar, and your daughters shall be carried on the hip.\"</mark> In the distance sons are walking home, and daughters are carried in people's arms. How Zion's heart, a mother who had lost her children, must have swelled! Verse 5 says, <mark>\"Then you shall see and be radiant; your heart shall thrill and exult.\"</mark>", "In verses 6–9, <mark>\"all those from Sheba shall come. They shall bring gold and frankincense, and shall bring good news, the praises of the LORD.\"</mark> The flocks of Kedar and rams of Nebaioth are accepted on God's altar. <mark>\"like doves to their windows,\"</mark> the ships of Tarshish come from afar bringing children and silver and gold. Scattered children return, and nations come to God bearing gifts.", "Seeing <mark>gold and frankincense</mark> here reminds us of the wise men in Matthew 2. When they saw the star, <mark>they rejoiced exceedingly with great joy</mark>; entering the house, they fell down and worshiped the child Jesus, offering <mark>gold and frankincense and myrrh</mark>. They did not bow down before the star; they bowed before the One the star led them to. <mark>Just as the star led the wise men to Jesus, shouldn't our lives lead someone to Jesus?</mark> To shine is not to make people look at us, but to help them see Jesus through us."], "points": ["Does my life draw people to me, or, like the star, lead them to Jesus?"]}, {"title": "Verses 10–16 · Forsaken Zion Becomes a Joy from Age to Age", "paragraphs": ["Second, <mark>God reverses the history of shame and abandonment</mark>. Verse 10 says, <mark>\"for in my wrath I struck you, but in my favor I have had mercy on you. Foreigners shall build up your walls.\"</mark> The walls torn down by foreign invasion are now rebuilt by foreigners—because God had mercy on Zion. But if walls are built, shouldn't the gates be shut at night? Verse 11 says, <mark>\"Your gates shall be open continually; day and night they shall not be shut,\"</mark> because the procession of nations bringing gifts never stops.", "In verse 12 the nations that will not serve Zion perish. <mark>God does not leave unchecked the injustice that tramples His people.</mark> In verses 13–14, Lebanon's precious trees beautify the sanctuary, and <mark>\"all who despised you… shall call you the City of the LORD, the Zion of the Holy One of Israel.\"</mark> Verses 15–16: <mark>\"Whereas you have been forsaken and hated, with no one passing through, I will make you majestic forever, a joy from age to age.\"</mark> Zion, once sought by no one, becomes a joy for generations, and <mark>\"you shall know that I, the LORD, am your Savior and your Redeemer, the Mighty One of Jacob.\"</mark>", "In chapter 42 God said, <mark>\"my glory I give to no other.\"</mark> Then why glorify Zion? God <mark>does not allow idols to take His place, but He greatly delights when the world comes to know Him through us</mark>. In John 17:22 Jesus prays, <mark>\"The glory that you have given me I have given to them, that they may be one even as we are one.\"</mark> He wants the world to know God's love through His disciples' unity. As Zion is restored by God's mercy, the nations begin to recognize the God who dwells there."], "points": ["Do I believe God can turn even my forgotten place into a joy from age to age?"]}, {"title": "Verses 17–18 · Peace as Overseer, Righteousness as Taskmaster", "paragraphs": ["Third, <mark>God becomes the everlasting light and completes a righteous community</mark>. In verse 17 God says, <mark>\"Instead of bronze I will bring gold, and instead of iron I will bring silver,\"</mark> exchanging everything for something more precious. But there's an even more amazing change: <mark>\"I will make your overseers peace and your taskmasters righteousness.\"</mark>", "Israel had once been a people oppressed by Egyptian taskmasters. But in chapter 58 they oppressed their own workers while fasting—an Egyptian taskmaster still lived in their hearts. Now God <mark>sets righteousness in the taskmaster's seat</mark>. Where oppressors once ruled, peace and righteousness now govern.", "Verse 18 says, <mark>\"Violence shall no more be heard in your land, devastation or destruction within your borders; you shall call your walls Salvation, and your gates Praise.\"</mark> <mark>God not only rebuilds broken walls but changes even how the people inside treat one another.</mark> A community whose walls become 'Salvation' protecting people, and whose gates become 'Praise' as all who pass through exalt God—this is the restoration God establishes."], "points": ["Where I am, do peace and righteousness rule instead of oppression?"]}, {"title": "Verses 19–22 · The LORD Your Everlasting Light; In Its Time I Will Hasten It", "paragraphs": ["In verses 19–20 God becomes Zion's <mark>everlasting light</mark>: <mark>\"The sun shall be no more your light by day, nor for brightness shall the moon give you light; but the LORD will be your everlasting light, and your God will be your glory… and your days of mourning shall be ended.\"</mark> Even sun and moon are no longer needed. <mark>The greatest gift God gives us is God Himself.</mark> This scene reappears in Revelation 21: <mark>\"the glory of God gives it light, and its lamp is the Lamb,\"</mark> and there is no night, and the gates are never shut. Jesus, who lay in the manger in Bethlehem, will come again and end our sorrow.", "Verse 21: in 59:14 righteousness <mark>stood far away</mark>. In 59:17 God <mark>put on that righteousness as armor</mark> and came. And in 60:21, at last, <mark>\"Your people shall all be righteous; they shall possess the land forever, the branch of my planting, the work of my hands, that I might be glorified.\"</mark> They are the branch God planted, the people He made with His own hands. Through them God's glory is revealed.", "Verse 22 ends, <mark>\"The least one shall become a clan, and the smallest one a mighty nation; I am the LORD; in its time I will hasten it.\"</mark> Chapter 60 begins with the command <mark>\"Arise, shine\"</mark> and ends with the promise <mark>\"in its time I will hasten it.\"</mark> <mark>The strength to obey today comes from this very promise.</mark> God, our everlasting light, will surely complete a community ruled by peace and righteousness. Though it seems small and weak now, in God's time He will hasten it."], "points": ["Even now, when things seem small and weak, am I obeying while holding on to \"in its time I will hasten it\"?"]}, {"title": "Application · The Person I Should Shine On Today", "paragraphs": ["Let's think of today's passage alongside <mark>Simeon</mark> in Luke 2. Holding the baby Jesus, Simeon praised God: <mark>\"my eyes have seen your salvation… a light for revelation to the Gentiles, and for glory to your people Israel\"</mark> (Luke 2:30–32). Yesterday in chapter 59, the people lamented that <mark>salvation is far away</mark>. But where is that salvation that felt so far? <mark>It is held in Simeon's arms.</mark> That baby bore the cross for our sins and rose again, and even now is with us by the Holy Spirit.", "We pray for the Lord to show us the way ahead. But to whom did Jesus, the Light of the world, promise the light of life? <mark>\"Whoever follows me\"</mark>—to those who follow Him. <mark>We may not know what will happen to us, but we know whom to follow today.</mark> Even if the light doesn't reveal the whole road at once, it's clear whom we are to follow.", "Worrying about our children's future, we often fail to see <mark>the face of the child sitting in front of us today</mark>. But when the Lord shines on our hearts, the faces hidden by our worries come into view. Then we can pause what we were about to say, <mark>sit beside that person and listen</mark>, and right there reflect to them the light God shines on us. This is why we can shine even when our own path is dark: the light is not something we make, but the Lord who came to us shining through us.", "This Christmas, try praying like this: <mark>\"Lord, I've been praying for You to light my way. Today, let me see the person I should shine on.\"</mark> And today, <mark>take a step closer to that person</mark>. May they, too, come to enjoy through us the love of Jesus, who came as light. Merry Christmas."], "points": ["I will pray, \"Lord, let me see the person I should shine on today,\" and take a step toward them."]}], "s3heading": "Check Myself Today", "checks": [{"key": "c1", "text": "Before shining, I remembered the Light who has already come to me—Jesus."}, {"key": "c2", "text": "I let my life lead people to Jesus, not to myself."}, {"key": "c3", "text": "Though I couldn't see the road ahead, I held on to whom to follow today."}, {"key": "c4", "text": "I saw the face of someone hidden by my worries and moved toward them."}], "s4heading": "One-Line Reflection", "memoHint": "This Christmas, who is the person I should shine on?", "memoPlaceholder": "One sentence is enough.", "s5heading": "One Action Today", "pills": [{"key": "act1", "label": "Receive the Light", "value": "On Christmas Eve, read Luke 2:8–14 aloud and meditate on the Light who came to you"}, {"key": "act2", "label": "See a Face", "value": "Look into the face of a family member today and listen to them instead of worrying"}, {"key": "act3", "label": "Sit Beside Someone", "value": "At a Christmas service or gathering, be the first to sit beside someone alone"}, {"key": "act4", "label": "Lead Like the Star", "value": "Share Christmas greetings and Jesus' love with someone who doesn't know Him"}, {"key": "act5", "label": "Memorize the Word", "value": "Memorize Isaiah 60:1 and confess, \"The Lord's light has risen upon me\""}], "s6heading": "Today's Prayer", "prayers": [{"key": "p1", "tag": "Thanks", "text": "Jesus, You came as the Light of the world when darkness covered the earth. Thank You for the grace of Christmas: the salvation that seemed so far has come near to me, as it did into Simeon's arms."}, {"key": "p2", "tag": "Repent", "text": "I repent of putting off shining because my own path is dark, and of failing to see the face of the person before me because of my worries."}, {"key": "p3", "tag": "Ask", "text": "Let me see the person I should shine on today, and as the star led the wise men, let my life lead someone to You."}], "s7heading": "My Prayer Requests", "pr1Label": "For myself", "pr1Placeholder": "One line", "pr2Label": "For my group · neighbors", "pr2Placeholder": "So we can pray for one another", "actWhoPlaceholder": "To whom · when · how (e.g., call ○○ this evening)", "footer": "Rejoice always · Pray without ceasing · Give thanks in all circumstances", "ui": {"bgmIdle": "🎵 Reflection Music ", "bgmPlaying": "🎵 Playing ", "bgmTapToPlay": "🎵 Tap to play ", "fontLabel": "Text", "copyBtn": "📋 Copy to Share", "shareBtn": "Share", "toastMusicFail": "Couldn't load the music file", "toastCopied": "Copied! Paste it in your group chat", "toastLinkCopied": "Link copied", "savedPrefix": "Auto-saved on this device · ", "loadedPrev": "Loaded your previous entry", "shareText": "Join today's QT with me", "copyHeader": "QT share", "copyCheck": "Checked", "copyAct": "Action", "copyPrayer": "Prayer", "copyPrayerReq": "Prayer requests", "copyMine": "Me", "copyGroup": "Group"}}, "tl": {"kicker": "Daily Bible QT", "date": "Disyembre 24, Huwebes", "ref": "Isaias 60:1–22", "headline": "Madilim ang Sarili Kong Daan—<br>Paano Ako Magliliwanag?", "videoLabel": "Pakinggan ang 10-Minutong Mensahe Ngayon", "videoSub": "Daily Bible QT · Isaias 60:1-22", "s1heading": "Salita Ngayon", "verse": "\"Bumangon ka, magliwanag ka,<br>sapagkat dumating na ang iyong liwanag,<br>at ang kaluwalhatian ng PANGINOON ay sumikat sa iyo.\"", "verseRef": "Isaias 60:1", "s2heading": "5 Minutong Buod", "cards": [{"title": "Panimula · Sa Bisperas ng Pasko, sa mga Pusong Madilim Pa", "paragraphs": ["Ngayon ang araw bago ang Pasko. Anong balita ang dapat nating muling panghawakan ngayong Pasko? Na <mark>dumating si Jesus sa mundong ito bilang liwanag</mark>. Pinalalamutian ng magagandang ilaw ang bawat kalye. Gayunman, may mga pusong mabigat pa rin dahil sa problema sa mga anak, pananalapi, o kalusugan. Kung minsan, habang lalong nagniningning ang mga ilaw ng Pasko, lalong nadarama ang dilim sa ating puso.", "Sa Lucas 2, nagbabantay ang mga pastol sa kanilang kawan <mark>sa gabi</mark>. Sa mismong gabing iyon, <mark>lumiwanag sa kanilang paligid ang kaluwalhatian ng Panginoon</mark>, at narinig nila, \"Sapagkat ipinanganak sa inyo ngayon sa bayan ni David ang isang Tagapagligtas.\" Sa kabanata 59, umasa ang Israel sa liwanag ngunit dilim lamang ang natagpuan, kinakapa ang pader na parang bulag kahit katanghalian.", "Sa kanila ay sinasabi ng Diyos ngayon, <mark>\"Bumangon ka, magliwanag ka.\"</mark> Paano maliliwanagan ng mga taong hindi man lang makita ang sariling daan ang daan ng iba? <mark>Dahil ang Diyos ang unang nagpaliwanag ng Kanyang liwanag sa kanila.</mark> Sa pamamagitan ng salita ngayon, pagnilayan natin kung sino ang liwanag na iyon at kung bakit Siya dumating sa atin."], "points": ["Habang papalapit ang Pasko, naniniwala ba akong dumating na ang liwanag kahit sa madidilim na bahagi ng aking puso?"]}, {"title": "Talata 1–3 · Bumangon Ka, Magliwanag Ka, Sapagkat Dumating na ang Iyong Liwanag", "paragraphs": ["Una, <mark>dumarating ang liwanag ng Diyos, at lumalapit ang mga bansa sa liwanag na iyon</mark>. Ang talata 1 ay para sa Sion, ang Jerusalem: <mark>\"Bumangon ka, magliwanag ka, sapagkat dumating na ang iyong liwanag, at ang kaluwalhatian ng PANGINOON ay sumikat sa iyo.\"</mark> Sa kabanata 49, nanaghoy ang Sion na pinabayaan siya ng Diyos. Ngunit ang salitang <mark>\"sapagkat\"</mark> sa talata 1 ay nagbibigay ng dahilan. Paano makababangon ang Sion? <mark>Dahil dumating na ang liwanag.</mark> Sa 59:20, dumating sa Sion ang Manunubos. Bago ang utos na magliwanag ay ang biyayang dumating na ang liwanag.", "Talata 2–3: <mark>\"Sapagkat narito, tatakpan ng dilim ang lupa, at ng makapal na dilim ang mga bayan; ngunit sisikat sa iyo ang PANGINOON.\"</mark> Madilim pa rin ang mundo. Pagkatapos ay sumisikat sa Sion ang kaluwalhatian ng Diyos, at <mark>\"pupunta ang mga bansa sa iyong liwanag, at ang mga hari sa ningning ng iyong pagsikat.\"</mark> Ang liwanag ng Sion ay hindi gawa niya; ito ang kaluwalhatian ng PANGINOON na nagniningning sa kanya.", "Sa Juan 8:12, sinasabi ni Jesus, <mark>\"Ako ang ilaw ng sanlibutan. Ang sumusunod sa Akin ay hindi lalakad sa kadiliman, kundi magkakaroon ng ilaw ng buhay.\"</mark> Gayunman, sa Mateo 5 ay tinatawag Niya ang Kanyang mga alagad na <mark>\"ilaw ng sanlibutan,\"</mark> sinasabing hayaang makita ng iba ang kanilang mabubuting gawa at luwalhatiin ang Diyos. <mark>Si Jesus ang tunay na Ilaw, at tayo ay mga taong tumatanggap at sumasalamin sa Kanyang liwanag.</mark> Gaya ng buwan na hindi nagliliwanag nang mag-isa kundi sumasalamin sa araw, tinatanggap natin ang liwanag ng Panginoon at ipinasisikat ito sa mundo."], "points": ["Bago ang utos na magliwanag, nanghahawak ba ako sa biyayang dumating na sa akin ang liwanag?"]}, {"title": "Talata 4–9 · Itaas ang Iyong mga Mata; May Dalang Ginto at Kamanyang", "paragraphs": ["Sa talata 4, sinasabi ng Diyos sa bayang kumakapa sa pader, <mark>\"Itaas mo ang iyong mga mata sa paligid, at tumingin.\"</mark> <mark>\"Darating ang iyong mga anak na lalaki mula sa malayo, at kakalungin ang iyong mga anak na babae.\"</mark> Sa malayo ay naglalakad pauwi ang mga anak na lalaki, at kinakalong ng mga tao ang mga anak na babae. Gaano kaya nag-umapaw ang puso ng Sion, isang inang nawalan ng mga anak! Sinasabi ng talata 5, <mark>\"Kung magkagayon ay makikita mo at magniningning ka; titibok at magagalak ang iyong puso.\"</mark>", "Sa talata 6–9, <mark>\"darating ang lahat ng taga-Seba. Magdadala sila ng ginto at kamanyang, at ipahahayag ang mabuting balita, ang mga papuri sa PANGINOON.\"</mark> Tinatanggap sa dambana ng Diyos ang mga kawan ng Kedar at mga lalaking tupa ng Nebaiot. <mark>\"gaya ng mga kalapati patungo sa kanilang mga pugad,\"</mark> dumarating mula sa malayo ang mga barko ng Tarsis dala ang mga anak at pilak at ginto. Bumabalik ang mga nangalat na anak, at lumalapit sa Diyos ang mga bansa na may dalang mga kaloob.", "Ang <mark>ginto at kamanyang</mark> dito ay nagpapaalala sa mga pantas sa Mateo 2. Nang makita nila ang bituin, <mark>nagalak sila nang labis na kagalakan</mark>; pagpasok sa bahay, nagpatirapa sila at sinamba ang batang si Jesus, at naghandog ng <mark>ginto at kamanyang at mira</mark>. Hindi sila nagpatirapa sa bituin; nagpatirapa sila sa harap ng Isa na pinagdalhan sa kanila ng bituin. <mark>Gaya ng pag-akay ng bituin sa mga pantas kay Jesus, hindi ba dapat akayin din ng ating buhay ang isang tao kay Jesus?</mark> Ang magliwanag ay hindi upang tumingin sa atin ang mga tao, kundi upang makita nila si Jesus sa pamamagitan natin."], "points": ["Inaakit ba ng aking buhay ang mga tao sa akin, o, gaya ng bituin, inaakay sila kay Jesus?"]}, {"title": "Talata 10–16 · Ang Pinabayaang Sion ay Nagiging Kagalakan sa Bawat Salinlahi", "paragraphs": ["Ikalawa, <mark>binabaligtad ng Diyos ang kasaysayan ng kahihiyan at pagkapabaya</mark>. Sinasabi ng talata 10, <mark>\"sapagkat sa Aking poot ay sinaktan kita, ngunit sa Aking biyaya ay kinahabagan kita. Itatayo ng mga dayuhan ang iyong mga pader.\"</mark> Ang mga pader na giniba ng pagsalakay ng dayuhan ay muling itinatayo ngayon ng mga dayuhan—dahil kinahabagan ng Diyos ang Sion. Ngunit kung naitayo na ang mga pader, hindi ba dapat isara ang mga pintuan sa gabi? Sinasabi ng talata 11, <mark>\"Laging bukas ang iyong mga pintuan; araw at gabi ay hindi isasara,\"</mark> dahil hindi tumitigil ang prusisyon ng mga bansang nagdadala ng kaloob.", "Sa talata 12, napapahamak ang mga bansang hindi maglilingkod sa Sion. <mark>Hindi pinababayaan ng Diyos ang kawalang-katarungang yumuyurak sa Kanyang bayan.</mark> Sa talata 13–14, pinagaganda ng mahahalagang puno ng Lebanon ang santuwaryo, at <mark>\"ang lahat ng humamak sa iyo… ay tatawag sa iyo na Lungsod ng PANGINOON, ang Sion ng Banal ng Israel.\"</mark> Talata 15–16: <mark>\"Samantalang ikaw ay pinabayaan at kinapootan, na walang dumaraan, gagawin kitang marilag magpakailanman, isang kagalakan sa bawat salinlahi.\"</mark> Ang Sion, na dating walang naghahanap, ay nagiging kagalakan sa mga henerasyon, at <mark>\"malalaman mo na Ako, ang PANGINOON, ang iyong Tagapagligtas at iyong Manunubos, ang Makapangyarihan ni Jacob.\"</mark>", "Sa kabanata 42, sinabi ng Diyos, <mark>\"hindi Ko ibibigay sa iba ang Aking kaluwalhatian.\"</mark> Kung gayon, bakit Niya niluluwalhati ang Sion? <mark>Hindi pinahihintulutan ng Diyos na kunin ng mga diyus-diyusan ang Kanyang lugar, ngunit lubos Siyang nalulugod kapag nakikilala Siya ng mundo sa pamamagitan natin</mark>. Sa Juan 17:22, nananalangin si Jesus, <mark>\"Ang kaluwalhatiang ibinigay Mo sa Akin ay ibinigay Ko sa kanila, upang sila'y maging isa gaya ng Tayo'y iisa.\"</mark> Nais Niyang makilala ng mundo ang pag-ibig ng Diyos sa pamamagitan ng pagkakaisa ng Kanyang mga alagad. Habang naibabalik ang Sion sa pamamagitan ng habag ng Diyos, nagsisimulang makilala ng mga bansa ang Diyos na nananahan doon."], "points": ["Naniniwala ba akong kayang gawing kagalakan sa bawat salinlahi ng Diyos kahit ang aking nakalimutang lugar?"]}, {"title": "Talata 17–18 · Kapayapaan Bilang Tagapangasiwa, Katuwiran Bilang Tagapamahala", "paragraphs": ["Ikatlo, <mark>ang Diyos ay nagiging walang-hanggang liwanag at binubuo ang isang matuwid na komunidad</mark>. Sa talata 17, sinasabi ng Diyos, <mark>\"Sa halip na tanso ay magdadala Ako ng ginto, at sa halip na bakal ay magdadala Ako ng pilak,\"</mark> pinapalitan ang lahat ng mas mahalaga. Ngunit may mas kamangha-manghang pagbabago pa: <mark>\"Gagawin Kong kapayapaan ang iyong mga tagapangasiwa at katuwiran ang iyong mga tagapamahala.\"</mark>", "Ang Israel ay minsang bayang inaapi ng mga Ehipsiyong tagapamahala. Ngunit sa kabanata 58, inapi nila ang sarili nilang mga manggagawa habang nag-aayuno—may Ehipsiyong tagapamahala pa rin sa kanilang puso. Ngayon ay <mark>inilalagay ng Diyos ang katuwiran sa upuan ng tagapamahala</mark>. Kung saan dating naghari ang mga mang-aapi, ngayon ay kapayapaan at katuwiran ang namamahala.", "Sinasabi ng talata 18, <mark>\"Hindi na maririnig ang karahasan sa iyong lupain, ang pagkawasak o pagkasira sa loob ng iyong mga hangganan; tatawagin mong Kaligtasan ang iyong mga pader, at Papuri ang iyong mga pintuan.\"</mark> <mark>Hindi lamang muling itinatayo ng Diyos ang gumuhong mga pader kundi binabago pa ang paraan ng pakikitungo ng mga tao sa loob sa isa't isa.</mark> Isang komunidad na ang mga pader ay nagiging 'Kaligtasan' na nag-iingat sa mga tao, at ang mga pintuan ay nagiging 'Papuri' habang dinadakila ng lahat ng dumaraan ang Diyos—ito ang panunumbalik na itinatatag ng Diyos."], "points": ["Sa kinaroroonan ko, kapayapaan at katuwiran ba ang naghahari sa halip na pang-aapi?"]}, {"title": "Talata 19–22 · Ang PANGINOON ang Iyong Walang-hanggang Liwanag; Sa Takdang Panahon ay Mabilis Kong Tutuparin", "paragraphs": ["Sa talata 19–20, ang Diyos ay nagiging <mark>walang-hanggang liwanag</mark> ng Sion: <mark>\"Hindi na ang araw ang iyong liwanag sa umaga, ni ang buwan ang magbibigay sa iyo ng liwanag; kundi ang PANGINOON ang magiging iyong walang-hanggang liwanag, at ang iyong Diyos ang iyong kaluwalhatian… at matatapos ang iyong mga araw ng pagdadalamhati.\"</mark> Hindi na kailangan kahit ang araw at buwan. <mark>Ang pinakadakilang kaloob ng Diyos sa atin ay ang Diyos Mismo.</mark> Muling lumilitaw ang tagpong ito sa Pahayag 21: <mark>\"ang kaluwalhatian ng Diyos ang nagbibigay-liwanag dito, at ang ilawan nito ay ang Kordero,\"</mark> at walang gabi roon, at hindi kailanman isinasara ang mga pintuan. Si Jesus, na nahiga sa sabsaban sa Betlehem, ay darating muli at tatapusin ang ating kalungkutan.", "Talata 21: sa 59:14, ang katuwiran ay <mark>nakatayo sa malayo</mark>. Sa 59:17, <mark>isinuot ng Diyos ang katuwirang iyon bilang baluti</mark> at dumating. At sa 60:21, sa wakas, <mark>\"Ang iyong bayan ay magiging matuwid lahat; mamanahin nila ang lupain magpakailanman, ang sangang Aking itinanim, ang gawa ng Aking mga kamay, upang Ako'y maluwalhati.\"</mark> Sila ang sangang itinanim ng Diyos, ang bayang ginawa Niya sa sarili Niyang mga kamay. Sa pamamagitan nila ay nahahayag ang kaluwalhatian ng Diyos.", "Nagtatapos ang talata 22, <mark>\"Ang pinakamaliit ay magiging isang angkan, at ang pinakamahina ay isang makapangyarihang bansa; Ako ang PANGINOON; sa takdang panahon ay mabilis Kong tutuparin ito.\"</mark> Nagsisimula ang kabanata 60 sa utos na <mark>\"Bumangon ka, magliwanag ka\"</mark> at nagtatapos sa pangakong <mark>\"sa takdang panahon ay mabilis Kong tutuparin ito.\"</mark> <mark>Ang lakas na sumunod ngayon ay nagmumula sa mismong pangakong ito.</mark> Tiyak na bubuuin ng Diyos, ang ating walang-hanggang liwanag, ang isang komunidad na pinamamahalaan ng kapayapaan at katuwiran. Bagaman mukhang maliit at mahina ngayon, sa panahon ng Diyos ay mabilis Niya itong tutuparin."], "points": ["Kahit ngayon, kapag mukhang maliit at mahina ang lahat, sumusunod ba ako habang nanghahawak sa \"sa takdang panahon ay mabilis Kong tutuparin\"?"]}, {"title": "Pagsasabuhay · Ang Taong Dapat Kong Liwanagan Ngayon", "paragraphs": ["Pag-isipan natin ang talata ngayon kasama ni <mark>Simeon</mark> sa Lucas 2. Kalong ang sanggol na si Jesus, pinuri ni Simeon ang Diyos: <mark>\"nakita ng aking mga mata ang Iyong kaligtasan… ilaw na magbibigay-liwanag sa mga Hentil, at kaluwalhatian ng Iyong bayang Israel\"</mark> (Lucas 2:30–32). Kahapon sa kabanata 59, nanaghoy ang bayan na <mark>malayo ang kaligtasan</mark>. Ngunit nasaan na ang kaligtasang iyon na tila napakalayo? <mark>Kalong ito sa mga bisig ni Simeon.</mark> Ang sanggol na iyon ang nagpasan ng krus para sa ating mga kasalanan at nabuhay na muli, at hanggang ngayon ay kasama natin sa pamamagitan ng Banal na Espiritu.", "Nananalangin tayo na ipakita ng Panginoon ang daan sa unahan. Ngunit kanino ipinangako ni Jesus, ang Ilaw ng sanlibutan, ang ilaw ng buhay? <mark>\"Ang sumusunod sa Akin\"</mark>—sa mga sumusunod sa Kanya. <mark>Maaaring hindi natin alam kung ano ang mangyayari sa atin, ngunit alam natin kung sino ang susundan ngayon.</mark> Kahit hindi ipakita ng liwanag ang buong daan nang minsanan, malinaw kung sino ang ating susundan.", "Sa pag-aalala sa kinabukasan ng ating mga anak, madalas nating hindi makita <mark>ang mukha ng batang nakaupo sa harap natin ngayon</mark>. Ngunit kapag liwanagan ng Panginoon ang ating puso, nakikita natin ang mga mukhang natakpan ng ating mga alalahanin. Saka natin maihihinto sandali ang sasabihin natin, <mark>uupo sa tabi ng taong iyon at makikinig</mark>, at doon mismo ay maisasalamin sa kanila ang liwanag na ipinasisikat ng Diyos sa atin. Ito ang dahilan kung bakit tayo makapagliliwanag kahit madilim ang sarili nating daan: ang liwanag ay hindi gawa natin, kundi ang Panginoong dumating sa atin na nagliliwanag sa pamamagitan natin.", "Ngayong Pasko, subukang manalangin nang ganito: <mark>\"Panginoon, matagal na akong nananalangin na liwanagan Mo ang aking daan. Ngayon, ipakita Mo sa akin ang taong dapat kong liwanagan.\"</mark> At ngayon, <mark>humakbang palapit sa taong iyon</mark>. Nawa'y matamasa rin niya sa pamamagitan natin ang pag-ibig ni Jesus, na dumating bilang liwanag. Maligayang Pasko."], "points": ["Mananalangin ako, \"Panginoon, ipakita Mo sa akin ang taong dapat kong liwanagan ngayon,\" at hahakbang palapit sa kanya."]}], "s3heading": "Suriin Ko ang Sarili Ngayon", "checks": [{"key": "c1", "text": "Bago magliwanag, inalala ko ang Liwanag na dumating na sa akin—si Jesus."}, {"key": "c2", "text": "Hinayaan kong akayin ng aking buhay ang mga tao kay Jesus, hindi sa akin."}, {"key": "c3", "text": "Kahit hindi ko makita ang daan sa unahan, nanghawak ako kung sino ang susundan ngayon."}, {"key": "c4", "text": "Nakita ko ang mukha ng isang taong natakpan ng aking mga alalahanin at lumapit ako sa kanya."}], "s4heading": "Isang-Linyang Pagninilay", "memoHint": "Ngayong Pasko, sino ang taong dapat kong liwanagan?", "memoPlaceholder": "Sapat na ang isang pangungusap.", "s5heading": "Isang Gawain Ngayon", "pills": [{"key": "act1", "label": "Tanggapin ang Liwanag", "value": "Sa Bisperas ng Pasko, basahin nang malakas ang Lucas 2:8–14 at pagnilayan ang Liwanag na dumating sa iyo"}, {"key": "act2", "label": "Tingnan ang Isang Mukha", "value": "Tingnan ang mukha ng isang kapamilya ngayon at pakinggan siya sa halip na mag-alala"}, {"key": "act3", "label": "Umupo sa Tabi ng Iba", "value": "Sa pagsamba o pagtitipon sa Pasko, maging unang uupo sa tabi ng taong nag-iisa"}, {"key": "act4", "label": "Umakay Gaya ng Bituin", "value": "Ibahagi ang pagbati ng Pasko at ang pag-ibig ni Jesus sa isang hindi pa nakakikilala sa Kanya"}, {"key": "act5", "label": "Isaulo ang Salita", "value": "Isaulo ang Isaias 60:1 at ipahayag, \"Sumikat sa akin ang liwanag ng Panginoon\""}], "s6heading": "Panalangin Ngayon", "prayers": [{"key": "p1", "tag": "Pasasalamat", "text": "Jesus, dumating Ka bilang Ilaw ng sanlibutan nang takpan ng dilim ang lupa. Salamat sa biyaya ng Pasko: ang kaligtasang tila napakalayo ay lumapit sa akin, gaya ng pagdating nito sa mga bisig ni Simeon."}, {"key": "p2", "tag": "Pagsisisi", "text": "Pinagsisisihan ko ang pagpapaliban sa pagliliwanag dahil madilim ang sarili kong daan, at ang hindi pagkakita sa mukha ng taong nasa harap ko dahil sa aking mga alalahanin."}, {"key": "p3", "tag": "Kahilingan", "text": "Ipakita Mo sa akin ang taong dapat kong liwanagan ngayon, at gaya ng pag-akay ng bituin sa mga pantas, hayaang akayin ng aking buhay ang isang tao patungo sa Iyo."}], "s7heading": "Aking mga Kahilingan sa Panalangin", "pr1Label": "Para sa akin", "pr1Placeholder": "Isang linya", "pr2Label": "Para sa grupo · kapwa", "pr2Placeholder": "Upang makapanalangin tayo sa isa't isa", "actWhoPlaceholder": "Kanino · kailan · paano (hal., tawagan si ○○ ngayong gabi)", "footer": "Magalak kayong lagi · Manalangin kayong walang tigil · Magpasalamat kayo sa lahat ng bagay", "ui": {"bgmIdle": "🎵 Musika sa Pagninilay ", "bgmPlaying": "🎵 Tumutugtog ", "bgmTapToPlay": "🎵 Pindutin para tumugtog ", "fontLabel": "Font", "copyBtn": "📋 Kopyahin para Ibahagi", "shareBtn": "Ibahagi", "toastMusicFail": "Hindi ma-load ang music file", "toastCopied": "Nakopya! I-paste sa inyong group chat", "toastLinkCopied": "Nakopya ang link", "savedPrefix": "Awtomatikong na-save sa device na ito · ", "loadedPrev": "Na-load ang dati mong sagot", "shareText": "Sumali sa QT natin ngayon", "copyHeader": "QT sharing", "copyCheck": "Nasuri", "copyAct": "Gawain", "copyPrayer": "Panalangin", "copyPrayerReq": "Mga kahilingan", "copyMine": "Ako", "copyGroup": "Grupo"}}};
+const KEY='qt-2026-12-24';
+const LANGKEY='qt-lang';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+let LANG = ls.get(LANGKEY) || 'ko';
+
+// 글자 크기
+$$('.fs button').forEach(b=>b.onclick=()=>{document.documentElement.className=b.dataset.f;$$('.fs button').forEach(x=>x.classList.toggle('on',x===b));ls.set('qt-font',b.dataset.f)});
+const f=ls.get('qt-font');if(f!==null){document.documentElement.className=f;$$('.fs button').forEach(x=>x.classList.toggle('on',x.dataset.f===f))}
+
+// 배경음악
+const au=$('#audio'),bb=$('#bgm');au.volume=0.35;
+function bgmUI(on){bb.classList.toggle('on',on);$('#bgmLabel').textContent=on?CONTENT[LANG].ui.bgmPlaying:CONTENT[LANG].ui.bgmIdle}
+bb.onclick=async()=>{if(au.paused){try{await au.play();bgmUI(true);ls.set('qt-bgm','1')}catch(e){toast(CONTENT[LANG].ui.toastMusicFail)}}else{au.pause();bgmUI(false);ls.set('qt-bgm','0')}};
+au.onerror=()=>{bb.style.display='none'};
+
+// 영상 링크 없으면 숨김
+if($('#video').getAttribute('href')==='VIDEO_URL')$('#video').style.display='none';
+
+function actToggle(){$('#actDetail').classList.toggle('on',!!$('input[name=act]:checked'))}
+
+function state(){return{
+  c:$$('input[name=c]:checked').map(i=>i.value),
+  memo:$('#memo').value.trim(),
+  act:($('input[name=act]:checked')||{}).value||'', actWho:$('#actWho').value.trim(),
+  p:$$('input[name=p]:checked').map(i=>i.value),
+  pr1:$('#pr1').value.trim(), pr2:$('#pr2').value.trim()
+}}
+function save(){const s=state();ls.set(KEY,JSON.stringify(s));
+  $('#saved').textContent=CONTENT[LANG].ui.savedPrefix+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
+function load(){
+  const s=JSON.parse(ls.get(KEY)||'null');if(!s)return;
+  $$('input[name=c]').forEach(i=>i.checked=s.c.includes(i.value));
+  $('#memo').value=s.memo||'';if(s.act)($$('input[name=act]').find(i=>i.value===s.act)||{}).checked=true;
+  $('#actWho').value=s.actWho||'';$$('input[name=p]').forEach(i=>i.checked=(s.p||[]).includes(i.value));
+  $('#pr1').value=s.pr1||'';$('#pr2').value=s.pr2||'';
+  $('#saved').textContent=CONTENT[LANG].ui.loadedPrev}
+
+function bindDynamicEvents(){
+  document.removeEventListener('input',save);document.removeEventListener('change',changeHandler);
+  document.addEventListener('input',save);document.addEventListener('change',changeHandler);
+}
+function changeHandler(){actToggle();save()}
+
+function render(lang){
+  LANG = lang; ls.set(LANGKEY, lang);
+  const c = CONTENT[lang];
+  $$('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+
+  $('#dateEl').textContent = c.date;
+  $('#refEl').textContent = c.ref;
+  $('#headlineEl').innerHTML = c.headline;
+  $('#videoLabelEl').textContent = c.videoLabel;
+  $('#videoSubEl').textContent = c.videoSub;
+  $('#s1heading').textContent = c.s1heading;
+  $('#verseEl').innerHTML = c.verse;
+  $('#verseRefEl').textContent = c.verseRef;
+  $('#s2heading').textContent = c.s2heading;
+
+  $('#cardsContainer').innerHTML = c.cards.map(card=>{
+    const paras = card.paragraphs.map(p=>`<p>${p}</p>`).join('');
+    const points = (card.points||[]).map(p=>`<div class="point">${p}</div>`).join('');
+    return `<div class="card"><b class="t">${card.title}</b>${paras}${points}</div>`;
+  }).join('');
+
+  $('#s3heading').textContent = c.s3heading;
+  $('#checklistContainer').innerHTML = c.checks.map(ch=>
+    `<label class="chk"><input type="checkbox" name="c" value="${ch.key}"><span>${ch.text}</span></label>`
+  ).join('');
+
+  $('#s4heading').textContent = c.s4heading;
+  $('#memoHintEl').textContent = c.memoHint;
+  $('#memo').placeholder = c.memoPlaceholder;
+
+  $('#s5heading').textContent = c.s5heading;
+  $('#pillsContainer').innerHTML = c.pills.map(p=>
+    `<label><input type="radio" name="act" value="${p.key}">${p.label}</label>`
+  ).join('');
+  $('#actWho').placeholder = c.actWhoPlaceholder;
+
+  $('#s6heading').textContent = c.s6heading;
+  $('#prayerContainer').innerHTML = c.prayers.map(p=>
+    `<label class="chk"><input type="checkbox" name="p" value="${p.key}"><span><em class="tag">${p.tag}</em>${p.text}</span></label>`
+  ).join('');
+
+  $('#s7heading').textContent = c.s7heading;
+  $('#pr1LabelEl').textContent = c.pr1Label; $('#pr1').placeholder = c.pr1Placeholder;
+  $('#pr2LabelEl').textContent = c.pr2Label; $('#pr2').placeholder = c.pr2Placeholder;
+
+  $('#footerEl').textContent = c.footer;
+
+  $('#fontLabel').textContent = c.ui.fontLabel;
+  $('#copy').textContent = c.ui.copyBtn;
+  $('#share').textContent = c.ui.shareBtn;
+  bgmUI(!au.paused);
+
+  bindDynamicEvents();
+  load();
+  actToggle();
+}
+
+$$('#langsw button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+
+render(LANG);
+
+$('#copy').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const s=state();
+  const checkMap={}; c.checks.forEach(ch=>checkMap[ch.key]=ch.text);
+  const actMap={}; c.pills.forEach(p=>actMap[p.key]=p.label);
+  const prayerMap={}; c.prayers.forEach(p=>prayerMap[p.key]=p.tag);
+  const L=[`📖 ${c.date} ${c.ref} ${c.ui.copyHeader}`,`✅ ${c.ui.copyCheck} ${s.c.length}/${c.checks.length}`];
+  if(s.memo)L.push(`💭 ${s.memo}`);
+  if(s.act)L.push(`🙏 ${c.ui.copyAct}: ${actMap[s.act]||s.act}`+(s.actWho?` — ${s.actWho}`:''));
+  if(s.p.length)L.push(`🕯 ${c.ui.copyPrayer}: ${s.p.map(k=>prayerMap[k]||k).join('·')}`);
+  if(s.pr1||s.pr2)L.push(`🕊 ${c.ui.copyPrayerReq}`+(s.pr1?`\n  ${c.ui.copyMine} — ${s.pr1}`:'')+(s.pr2?`\n  ${c.ui.copyGroup} — ${s.pr2}`:''));
+  const txt=L.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(c.ui.toastCopied)}catch(e){prompt('',txt)}
+};
+$('#share').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const d={title:document.title,text:c.ui.shareText,url:location.href};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);toast(c.ui.toastLinkCopied)}catch(e){prompt('',location.href)}}
+};
+</script>
+
+</body>
+</html>
