@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>만나 큐티</title>
+<meta property="og:title" content="12/25(금) 큐티 · 이사야 61:1–11">
+<meta property="og:description" content="예수님이 오셨는데, 왜 나는 성탄의 기쁨을 누리지 못할까요?">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3eee5; --ink0:#1f1a14; --gold:#c9a25a; --ink:#2b241c; --ink2:#6b5f4e; --line:#d9cfbc;
+    --sun:#c8772a; --sun2:#f0b26a; --card:#fffaf0; --sky:#3f6d8e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:clamp(15px,4.1vw,18px)}
+  html.f1{font-size:clamp(13.5px,3.6vw,16px)} html.f3{font-size:clamp(17px,4.8vw,21px)}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;
+    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 3px)}
+  .wrap{max-width:560px;margin:0 auto;padding:.8rem 1.1rem 4rem}
+  h1,h2,blockquote.key{font-family:'Gowun Batang',serif}
+
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem .6rem;font-size:.8rem;color:var(--ink2);padding:0 .1rem}
+  .topRight{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+  .bgm{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+  .bgm.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+  .bgm.on .bar{display:inline-flex;gap:2px;align-items:flex-end;height:.8rem}
+  .bgm .bar{display:none}
+  .bgm .bar i{width:2px;background:#fff;animation:eq .8s ease-in-out infinite}
+  .bgm .bar i:nth-child(2){animation-delay:.2s}.bgm .bar i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+  .langsw{display:inline-flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.15rem}
+  .langsw button{font:inherit;font-size:.8rem;background:transparent;border:0;border-radius:999px;padding:.2rem .55rem;color:var(--ink2);cursor:pointer;line-height:1.3}
+  .langsw button.on{background:var(--sun);color:#fff}
+  .fs button{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.15rem .55rem;margin-left:.25rem;color:var(--ink2);cursor:pointer}
+  .fs button.on{background:var(--sun);color:#fff;border-color:var(--sun)}
+  .fs b:nth-child(2){font-size:.75rem}.fs b:nth-child(3){font-size:.95rem}.fs b:nth-child(4){font-size:1.15rem}
+
+  header{position:relative;margin:.9rem -1.1rem 0;padding:5.5rem 1.4rem 1.6rem;text-align:left;color:#f5efe3;
+    background:#3a2d21 url(header.jpg) center 22%/cover no-repeat;border-radius:0 0 26px 26px;overflow:hidden;min-height:17rem;display:flex;flex-direction:column;justify-content:flex-end}
+  header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,12,0) 0%,rgba(25,18,12,.05) 35%,rgba(35,24,14,.55) 70%,rgba(35,24,14,.82) 100%)}
+  header>*{position:relative}
+  .kicker{font-size:.7rem;letter-spacing:.28em;color:#f3d79a;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;align-items:center;gap:.6rem}
+  .kicker::before{content:'';width:1.4rem;height:1px;background:#f3d79a;opacity:.9}
+  .date{font-size:.85rem;margin-top:.45rem;color:#efe6d6;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .ref{display:inline-block;margin:.6rem 0 0;padding:.2rem .8rem;border:1px solid rgba(243,215,154,.65);border-radius:999px;font-size:.8rem;color:#f3d79a;background:rgba(25,18,12,.45);backdrop-filter:blur(3px)}
+  h1{font-size:1.55rem;line-height:1.4;margin:.8rem 0 0;font-weight:700;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.4)}
+  h1::after{display:none}
+
+  .name{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1rem;margin-top:1.2rem}
+  .name label{font-size:.9rem;color:var(--ink2);white-space:nowrap}
+  .name input{flex:1;font:inherit;font-size:1rem;border:0;border-bottom:1px solid var(--line);background:transparent;padding:.2rem;color:var(--ink)}
+  .name input:focus{outline:0;border-color:var(--sun)}
+
+  .video{display:flex;align-items:center;gap:.8rem;background:#2b241c;color:#fff;border-radius:14px;padding:.8rem 1rem;margin-top:1.2rem;text-decoration:none}
+  .video .play{width:2.4rem;height:2.4rem;border-radius:50%;background:#e33;display:flex;align-items:center;justify-content:center;flex:none}
+  .video .play::after{content:'';border-left:.8rem solid #fff;border-top:.5rem solid transparent;border-bottom:.5rem solid transparent;margin-left:.2rem}
+  .video small{display:block;opacity:.7;font-size:.8rem}
+
+  section{margin-top:2rem}
+  h2{font-size:1.15rem;color:var(--sun);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+  h2 .n{font-size:.75rem;background:var(--sun);color:#fff;border-radius:50%;width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-family:sans-serif;flex:none}
+
+  blockquote.key{background:var(--card);border-left:5px solid var(--sun);padding:1rem 1.1rem;border-radius:0 12px 12px 0;font-size:1.05rem;line-height:1.8}
+  blockquote.key small{display:block;margin-top:.5rem;color:var(--ink2);font-family:'Gowun Dodum';font-size:.85rem}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.7rem;overflow:hidden}
+  .card b.t{color:var(--sun);display:block;margin-bottom:.25rem}
+  mark{background:linear-gradient(transparent 45%,#ffd88f 45%);color:inherit;font-weight:700;padding:0 .1em}
+  .point{margin-top:.7rem;background:#fff3df;border:1px dashed var(--sun);border-radius:10px;padding:.6rem .8rem;font-size:.95rem;font-weight:700;color:#7a4a14;display:flex;gap:.5rem;align-items:flex-start}
+  .point::before{content:'★';color:var(--sun);flex:none}
+  .card p{font-size:.95rem;margin-bottom:.6rem}.card p:last-child{margin-bottom:0}
+
+  label.chk{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer;transition:.2s}
+  label.chk:has(input:checked){background:#fff3df;border-color:var(--sun)}
+  label.chk input{width:1.4rem;height:1.4rem;margin-top:.2rem;accent-color:var(--sun);flex:none}
+  label.chk span{font-size:.98rem}
+  label.chk .tag{display:inline-block;font-size:.75rem;background:var(--sun2);color:#5a3a12;border-radius:6px;padding:0 .4rem;margin-right:.3rem;vertical-align:middle}
+
+  textarea,input.line{width:100%;font:inherit;font-size:1rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+  textarea{min-height:100px;resize:vertical}
+  textarea:focus,input.line:focus{outline:2px solid var(--sun2)}
+  .hint{font-size:.85rem;color:var(--ink2);margin:0 0 .5rem}
+  .field{margin-bottom:.8rem}
+  .field label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:.3rem}
+
+  .pill{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pill label{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer}
+  .pill label:has(input:checked){background:var(--sun);color:#fff;border-color:var(--sun)}
+  .pill input{display:none}
+  #actDetail{display:none;margin-top:.7rem}
+  #actDetail.on{display:block}
+
+  .actions{position:fixed;bottom:0;left:0;right:0;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:.45rem .8rem calc(.45rem + env(safe-area-inset-bottom));display:flex;gap:.5rem;justify-content:center}
+  button.b{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer;white-space:nowrap;line-height:1.3}
+  .b1{background:var(--sun);color:#fff;flex:1;max-width:240px}
+  .b2{background:#fff;border:1px solid var(--line)!important;color:var(--ink2)}
+  .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1}
+  .done{font-size:.85rem;color:var(--ink2);text-align:center;margin-top:1.5rem}
+  footer{text-align:center;font-size:.8rem;color:var(--ink2);margin-top:2.5rem;font-family:'Gowun Batang',serif}
+</style>
+<div class="wrap">
+
+<div class="top">
+  <button class="bgm" id="bgm">🎵 <span id="bgmLabel">묵상 음악</span> <span class="bar"><i></i><i></i><i></i></span></button>
+  <div class="topRight">
+    <span class="langsw" id="langsw">
+      <button data-lang="ko">한국어</button><button data-lang="en">English</button><button data-lang="tl">Tagalog</button>
+    </span>
+    <span class="fs"><span id="fontLabel">글자</span> <button data-f="f1"><b>가</b></button><button data-f="" class="on"><b>가</b></button><button data-f="f3"><b>가</b></button></span>
+  </div>
+</div>
+
+<header>
+  <div class="kicker" id="kickerEl">Daily Bible QT</div>
+  <div class="date" id="dateEl"></div>
+  <div class="ref" id="refEl"></div>
+  <h1 id="headlineEl"></h1>
+</header>
+
+<a class="video" id="video" href="VIDEO_URL" target="_blank">
+  <div class="play"></div>
+  <div><span id="videoLabelEl"></span><small id="videoSubEl"></small></div>
+</a>
+
+<section>
+  <h2><span class="n">1</span><span id="s1heading"></span></h2>
+  <blockquote class="key">
+    <span id="verseEl"></span>
+    <small id="verseRefEl"></small>
+  </blockquote>
+</section>
+
+<section>
+  <h2><span class="n">2</span><span id="s2heading"></span></h2>
+  <div id="cardsContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">3</span><span id="s3heading"></span></h2>
+  <div id="checklistContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span><span id="s4heading"></span></h2>
+  <p class="hint" id="memoHintEl"></p>
+  <textarea id="memo" placeholder=""></textarea>
+</section>
+
+<section>
+  <h2><span class="n">5</span><span id="s5heading"></span></h2>
+  <div class="pill" id="pillsContainer"></div>
+  <div id="actDetail">
+    <input class="line" id="actWho" placeholder="">
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span><span id="s6heading"></span></h2>
+  <div id="prayerContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span><span id="s7heading"></span></h2>
+  <div class="field"><label id="pr1LabelEl"></label><input class="line" id="pr1" placeholder=""></div>
+  <div class="field"><label id="pr2LabelEl"></label><input class="line" id="pr2" placeholder=""></div>
+  <p class="done" id="saved"></p>
+</section>
+
+<footer id="footerEl"></footer>
+</div>
+
+<div class="actions">
+  <button class="b b1" id="copy"></button>
+  <button class="b b2" id="share"></button>
+</div>
+<audio id="audio" src="bgm.mp3" loop preload="none"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTENT = {"ko": {"kicker": "Daily Bible QT", "date": "12월 25일 금요일", "ref": "이사야 61장 1–11절", "headline": "예수님이 오셨는데,<br>왜 나는 성탄의 기쁨을 누리지 못할까요?", "videoLabel": "오늘의 10분 말씀 듣기", "videoSub": "매일성경 큐티 · 이사야 61:1-11", "s1heading": "오늘의 말씀", "verse": "\"주 여호와의 영이 내게 내리셨으니 이는 여호와께서 내게 기름을 부으사<br>가난한 자에게 아름다운 소식을 전하게 하려 하심이라<br>나를 보내사 마음이 상한 자를 고치며 포로된 자에게 자유를, 갇힌 자에게 놓임을 선포하며\"", "verseRef": "이사야 61:1", "s2heading": "5분 요약", "cards": [{"title": "들어가며 · 누가복음의 두 번의 \"오늘\"", "paragraphs": ["오늘은 예수님께서 이 땅에 오신 것을 기념하는 <mark>성탄절</mark>입니다. 천사들은 들에서 양을 지키던 목자들에게 <mark>온 백성에게 미칠 큰 기쁨의 좋은 소식</mark>을 전했습니다. 예수님께서 오신 것이 그렇게 기쁜 소식인데, 왜 우리는 그 기쁨을 누리지 못할 때가 있을까요? 아직 아물지 않은 상처도, 풀리지 않은 가족 간의 갈등도 있습니다. 작년 이맘때 하나님께 고쳐 달라고 기도했던 내 모습이 올해도 그대로인 것 같습니다.", "누가복음에는 오늘 우리가 함께 기억했으면 하는 <mark>두 번의 \"오늘\"</mark>이 있습니다. 먼저 누가복음 2장입니다. <mark>\"오늘 다윗의 동네에 너희를 위하여 구주가 나셨으니 곧 그리스도 주시니라\"</mark>. 두 번째 \"오늘\"은 누가복음 4장입니다. 예수님께서 나사렛 회당에서 오늘 본문인 이사야 61장 첫 부분을 읽으신 후 이렇게 말씀하십니다. <mark>\"이 글이 오늘 너희 귀에 응하였느니라\"</mark>.", "베들레헴에서는 천사가 목자들에게 <mark>누가 오셨는지</mark> 알려 주었습니다. 나사렛에서는 예수님께서 <mark>왜 오셨는지</mark> 직접 말씀해 주셨습니다. 오늘은 성탄의 기쁨을 가로막는 두 가지 마음을 돌아보려고 합니다. <mark>여전히 내가 주인으로 살려는 마음</mark>과 <mark>당장 열매를 보려는 조급한 마음</mark>입니다. 본문을 회복 받는 백성(1–3절), 회복에 참여하는 백성(4–9절), 하나님의 영광을 나타내는 백성(10–11절), 이렇게 세 부분으로 나누어 묵상하겠습니다."], "points": ["성탄의 기쁨을 가로막는 내 마음은 무엇입니까? 내가 주인인 마음입니까, 조급한 마음입니까?"]}, {"title": "1–2절 · 상한 마음을 싸매시고 은혜의 해를 선포하시는 분", "paragraphs": ["첫째는 <mark>회복 받는 백성</mark>입니다. 앞선 60장 마지막 절에서 하나님은 시온의 회복을 약속하시며 <mark>\"때가 되면 나 여호와가 속히 이루리라\"</mark>고 하셨습니다. 이제 그 약속을 이루실 분이 등장하십니다. 1절에서 <mark>주 여호와의 영이 그분 위에 임하셨습니다</mark>. 하나님께서 기름 부어 보내신 메시아이십니다. 그분은 가난한 자에게 아름다운 소식을 전하고, 마음이 상한 자를 고치시며, 포로된 자에게 자유를, 갇힌 자에게 놓임을 선포하십니다.", "여기서 <mark>\"고친다\"</mark>는 말은 <mark>상처에 붕대를 감아 싸매 준다</mark>는 뜻입니다. 이사야 1장 6절을 기억하십니까? <mark>\"발바닥에서 머리까지 성한 곳이 없이 상한 것과 터진 것과 새로 맞은 흔적뿐이거늘 그것을 짜며 싸매며 기름으로 부드럽게 함을 받지 못하였도다\"</mark>. 온몸에 상처를 입고도 치료받지 못한 이스라엘의 모습입니다. 그런데 61장에 이르러 <mark>그 상처를 싸매 주실 분이 오셨습니다.</mark>", "2절의 <mark>\"여호와의 은혜의 해\"</mark>는 레위기 25장의 <mark>희년</mark>을 떠오르게 합니다. 종이 되었던 사람이 자유를 얻고 자기 땅과 가족에게 돌아가는 해입니다. 그런데 왜 <mark>은혜의 해와 보복의 날</mark>을 함께 말씀하실까요? 억눌린 사람이 자유를 누리려면 <mark>그를 짓누르는 악을 하나님께서 심판하셔야 하기 때문입니다.</mark> 하나님의 심판은 억눌린 자를 향한 사랑의 다른 얼굴입니다. 그리고 그 목적은 <mark>\"모든 슬픈 자를 위로하\"</mark>시는 것입니다."], "points": ["아직 아물지 않은 내 상처를, 싸매 주시러 오신 주님께 내어 보이고 있습니까?"]}, {"title": "3절 · 재 대신 화관을, 슬픔 대신 기쁨의 기름을", "paragraphs": ["3절에는 <mark>\"대신\"</mark>이라는 말이 세 번 나옵니다. <mark>\"무릇 시온에서 슬퍼하는 자에게 화관을 주어 그 재를 대신하며 기쁨의 기름으로 그 슬픔을 대신하며 찬송의 옷으로 그 근심을 대신하시고\"</mark>. 재 대신 화관을, 슬픔 대신 기쁨의 기름을, 근심 대신 찬송의 옷을 주십니다.", "당시 사람들은 깊이 슬퍼할 때 <mark>머리에 재를 뿌렸습니다</mark>. 하나님께서는 <mark>재를 뿌리던 바로 그 머리에 화관을 씌워 주십니다.</mark> 이제 슬퍼하던 사람들이 <mark>\"의의 나무 곧 여호와께서 심으신 그 영광을 나타낼 자\"</mark>라 불립니다. 스스로 자라난 나무가 아니라 <mark>하나님께서 친히 심으신 나무</mark>입니다. 슬픔의 자리가 하나님의 영광이 나타나는 자리로 바뀝니다.", "혹시 오늘 마음껏 기뻐하기 어려운 분이 계십니까? 성탄이라고 억지로 기쁜 척할 필요는 없습니다. <mark>슬픈 모습 그대로 주님께 나아가시길 바랍니다.</mark> 주님은 슬퍼하는 우리를 위로하시기 위해 오셨습니다. 재를 뒤집어쓴 그 자리에서 주님은 우리의 머리에 화관을 씌워 주십니다. <mark>성탄의 기쁨은 슬픔이 없는 사람의 기쁨이 아니라, 슬픔 속에 찾아오신 주님을 만난 사람의 기쁨입니다.</mark>"], "points": ["기쁜 척하는 대신, 슬픈 모습 그대로 주님께 나아가고 있습니까?"]}, {"title": "4–7절 · 폐허 앞에서 울던 사람들이 성읍을 세웁니다", "paragraphs": ["둘째는 <mark>회복에 참여하는 백성</mark>입니다. 4절은 <mark>\"그들은\"</mark>이라는 말로 시작합니다. <mark>\"그들은 오래 황폐하였던 곳을 다시 쌓을 것이며 옛부터 무너진 곳을 다시 일으킬 것이며 황폐한 성읍 곧 대대로 무너져 있던 것들을 중수할 것이며\"</mark>. 무너진 성읍을 다시 세울 사람들이 누구입니까? 3절과 연결해 보면 <mark>그 폐허 앞에서 울고 있던 사람들</mark>이었습니다.", "<mark>하나님께서는 무너진 성읍을 다시 세우시려고 먼저 마음이 무너진 사람들을 일으켜 세우십니다.</mark> 회복은 건물에서가 아니라 사람에게서 시작됩니다. 5–6절에서는 이방인들이 양을 치고 밭과 포도원을 돌보며, 이스라엘은 <mark>\"여호와의 제사장\"</mark>이라 불립니다. 앞선 60장에서 시온의 빛을 보고 찾아온 열방을 기억하십니까? <mark>그들이 하나님을 알고 예배하도록 돕는 것이 제사장의 임무</mark>입니다.", "7절에서는 수치와 능욕을 겪은 백성에게 <mark>\"너희가 수치 대신에 보상을 배나 얻으며… 그들의 땅에서 갑절이나 얻고 영원한 기쁨이 있으리라\"</mark>고 약속하십니다. 여기에도 \"대신\"이 나옵니다. 하나님은 슬픔을 기쁨으로 바꾸실 뿐 아니라, <mark>수치를 갑절의 몫으로</mark> 바꾸십니다. 위로받은 사람이 이제 다른 사람을 하나님께로 이끄는 제사장이 됩니다."], "points": ["주님께 위로받은 나는, 이제 누군가가 하나님을 만나도록 돕는 제사장으로 살고 있습니까?"]}, {"title": "8–9절 · 복 받은 자손, 그리고 여전히 내가 주인인 마음", "paragraphs": ["8절에서 <mark>\"나 여호와는 정의를 사랑하며 불의의 강탈을 미워하여 성실히 그들에게 갚아 주고 그들과 영원한 언약을 맺을 것이라\"</mark>고 하십니다. 9절에서는 열방이 그들의 자녀를 보고 <mark>\"그들은 여호와께 복 받은 자손이라\"</mark> 인정합니다. 그렇다면 <mark>우리 자녀들은 가정에서 우리를 통해 어떤 하나님을 만나고 있을까요?</mark>", "여기서 <mark>첫 번째 문제</mark>를 돌아보게 됩니다. 우리는 하나님의 인도하심을 구합니다. 그런데 <mark>목적지는 이미 내가 정해 놓았습니다</mark>. 사랑할 힘을 구하면서도 누구를 사랑할지는 내가 결정합니다. 가정의 회복을 위해 기도하면서도 <mark>먼저 사과할 사람은 배우자라고 이미 정해 놓았습니다.</mark> 여전히 내가 주인인 것입니다.", "그런데 하나님께서 그 기도에 어떻게 응답하실까요? <mark>내가 그토록 듣고 싶었던 말을 내 입으로 먼저 하게 하실 수도 있습니다.</mark> \"내가 잘못했어. 내가 사과할게. 내 말이 너를 참 아프게 했어. 미안해.\" 회복을 구하는 기도는 상대가 바뀌기를 기다리는 기도가 아니라, <mark>주님이 나를 먼저 바꾸시도록 내어드리는 기도</mark>입니다."], "points": ["가정의 회복을 구하면서, \"먼저 사과할 사람\"을 이미 정해 두고 있지는 않습니까?"]}, {"title": "10–11절 · 구원의 옷을 입히시고, 씨앗처럼 자라게 하십니다", "paragraphs": ["셋째는 <mark>하나님의 영광을 나타내는 백성</mark>입니다. 10절은 회복된 시온의 찬양입니다. <mark>\"내가 여호와로 말미암아 크게 기뻐하며 내 영혼이 나의 하나님으로 말미암아 즐거워하리니 이는 그가 구원의 옷을 내게 입히시며 공의의 겉옷을 내게 더하심이 신랑이 사모를 쓰며 신부가 자기 보석으로 단장함 같게 하셨음이라\"</mark>. 3절에서 찬송의 옷을 약속받았던 사람이 이제 하나님으로 말미암아 크게 기뻐합니다. 결혼식을 앞두고 단장한 신랑과 신부 같습니다.", "59장에서 백성은 거미줄로 짠 것으로는 <mark>옷을 이룰 수 없고 자기를 가릴 수 없었습니다</mark>. 그때 하나님께서 <mark>공의를 갑옷으로 입고 구원을 투구로 쓰셨습니다</mark>. 그리고 오늘은 하나님께서 <mark>우리에게 옷을 입혀 주십니다</mark>. 우리가 스스로 만들 수 없었던 구원의 옷과 공의의 겉옷입니다. 11절에는 <mark>\"땅이 싹을 내며 동산이 거기 뿌린 것을 움돋게 함 같이 주 여호와께서 공의와 찬송을 모든 나라 앞에 솟아나게 하시리라\"</mark>고 합니다.", "<mark>두 번째 문제는 조급함</mark>입니다. 우리는 변화가 더디면 쉽게 낙심합니다. 기억하십시오. <mark>씨앗이 자라는 데는 시간이 걸립니다. 상처가 낫는 데도 시간이 걸립니다.</mark> 그렇다고 자라는 중이니 내 잘못을 덮어 둘 수는 없습니다. 넘어진 자리에서 다시 돌이켜 성령님의 도우심을 구하고, 나를 변화시켜 주실 주님을 신뢰하며 다시 순종합니다. 이렇게 주님을 닮아 가는 과정을 <mark>성화</mark>라고 부릅니다. 주님께서 한 사람의 상한 마음을 싸매시고, 회복된 그 사람이 무너진 공동체를 세우며, 하나님은 그 공동체를 통해 온 세상에 영광을 나타내십니다."], "points": ["변화가 더디다고 낙심하는 대신, 넘어진 자리에서 다시 돌이켜 순종하고 있습니까?"]}, {"title": "적용 · 두 번의 \"오늘\"에 \"날마다\"를 더하십시오", "paragraphs": ["천사가 목자들에게 구주가 나셨다고 전하며 덧붙인 말이 있습니다. <mark>\"곧 그리스도 주시니라\"</mark>. 나를 구원하러 오신 그분이 바로 <mark>내 삶의 주님</mark>이십니다. 누가복음 9장 23절에서 예수님은 말씀하십니다. <mark>\"아무든지 나를 따라오려거든 자기를 부인하고 날마다 제 십자가를 지고 나를 따를 것이니라\"</mark>. 베들레헴과 나사렛에서 들었던 두 번의 \"오늘\"에 한 단어를 더해 보십시오. <mark>\"날마다\"</mark>입니다. 오늘 오신 주님께 내 삶의 주도권을 맡기고, 날마다 그분을 따라 걷는 것, 곧 동행하는 것입니다.", "그런데 우리는 종종 거꾸로 합니다. <mark>열매는 오늘 당장 보고 싶은데, 정작 오늘 해야 할 순종은 내일로 미룹니다.</mark> 혹시 누군가에게 사과를 했다면, <mark>그 사람이 마음을 열 때까지 기다려 주셔야 합니다.</mark> 내가 사과했으니 상대도 곧바로 풀려야 한다고 재촉하는 것도 또 다른 조급함일 수 있습니다. 순종은 오늘 하고, 열매는 하나님의 때에 맡기는 것입니다.", "구유에 뉘이셨던 예수님께서 우리 죄를 위해 십자가를 지시고 부활하셨습니다. 그 주님께서 지금도 성령으로 <mark>우리가 스스로 할 수 없는 일을 우리 안에서 행하십니다</mark>. 여전히 연약한 나와 오늘도 함께 걸어 주십니다. <mark>그래서 성탄이 기쁜 것입니다.</mark> 내가 완벽해져서 기쁜 것이 아니라, 연약한 나와 함께 걸어 주시는 주님이 계시기에 기쁜 것입니다.", "이번 성탄절에 이렇게 기도해 보십시오. <mark>\"주님, 제가 주인 노릇하던 자리를 주님께 내어드립니다. 오늘 순종할 일을 미루지 않게 하시고, 열매를 재촉하는 제 마음을 붙들어 주시옵소서. 주님께서 제 곁에 머물러 주셨듯이 저도 누군가의 곁을 지키게 해 주십시오.\"</mark> 오늘 우리를 찾아오신 예수님과 <mark>날마다 동행하는 기쁨</mark>을 누리시길 바랍니다. 메리 크리스마스."], "points": ["오늘 미뤄 둔 순종 한 가지를 미루지 않고, 열매는 주님의 때에 맡기겠습니다."]}], "s3heading": "오늘 나를 점검합니다", "checks": [{"key": "c1", "text": "슬프고 상한 마음 그대로 주님께 나아가 위로를 구했다"}, {"key": "c2", "text": "목적지와 사과할 사람을 미리 정해 두지 않고 주님께 주도권을 내어드렸다"}, {"key": "c3", "text": "변화가 더디다고 낙심하지 않고 넘어진 자리에서 다시 돌이켰다"}, {"key": "c4", "text": "오늘 해야 할 순종을 내일로 미루지 않았다"}], "s4heading": "묵상 한 줄", "memoHint": "이번 성탄, 내가 주님께 내어드려야 할 \"주인 노릇하던 자리\"는 어디입니까?", "memoPlaceholder": "한 문장이면 충분합니다.", "s5heading": "오늘 실천 하나", "pills": [{"key": "act1", "label": "먼저 사과하기", "value": "가족 중 한 사람에게 \"내 말이 너를 아프게 했어, 미안해\"라고 먼저 말하기"}, {"key": "act2", "label": "기다려 주기", "value": "사과한 뒤 상대가 마음을 열 때까지 재촉하지 않고 기다려 주기"}, {"key": "act3", "label": "슬픔 내어놓기", "value": "아직 아물지 않은 상처 하나를 적어 주님께 기도로 올려드리기"}, {"key": "act4", "label": "곁을 지키기", "value": "성탄에 외로운 한 사람에게 연락하거나 찾아가 곁에 머물기"}, {"key": "act5", "label": "말씀 암송", "value": "이사야 61:1을 외우며 \"주님이 내 상한 마음을 싸매러 오셨습니다\" 고백하기"}], "s6heading": "오늘의 기도", "prayers": [{"key": "p1", "tag": "감사", "text": "상한 마음을 싸매시고 포로된 자에게 자유를 선포하러 오신 예수님, 재 대신 화관을, 슬픔 대신 기쁨을 주시는 성탄의 은혜에 감사드립니다."}, {"key": "p2", "tag": "회개", "text": "인도하심을 구하면서도 목적지를 제가 정했고, 회복을 구하면서도 먼저 사과할 사람을 정해 두었던 저의 주인 노릇을 회개합니다."}, {"key": "p3", "tag": "간구", "text": "오늘 순종할 일을 미루지 않게 하시고 열매를 재촉하는 제 마음을 붙들어 주십시오. 주님이 제 곁에 머무셨듯 저도 누군가의 곁을 지키게 해 주십시오."}], "s7heading": "나의 기도제목", "pr1Label": "나를 위해", "pr1Placeholder": "한 줄", "pr2Label": "구역 · 이웃을 위해", "pr2Placeholder": "서로 기도해 드릴 수 있도록", "actWhoPlaceholder": "누구에게 · 언제 · 어떻게 (예: ○○에게 오늘 저녁 전화)", "footer": "항상 기뻐하라 · 쉬지 말고 기도하라 · 범사에 감사하라", "ui": {"bgmIdle": "🎵 묵상 음악 ", "bgmPlaying": "🎵 재생 중 ", "bgmTapToPlay": "🎵 눌러서 재생 ", "fontLabel": "글자", "copyBtn": "📋 나눔 복사", "shareBtn": "공유", "toastMusicFail": "음악 파일을 불러올 수 없습니다", "toastCopied": "복사됨! 카톡방에 붙여넣으세요", "toastLinkCopied": "링크 복사됨", "savedPrefix": "이 기기에 자동 저장됨 · ", "loadedPrev": "이전에 저장한 내용을 불러왔습니다", "shareText": "오늘 큐티 함께해요", "copyHeader": "나눔", "copyCheck": "점검", "copyAct": "실천", "copyPrayer": "기도", "copyPrayerReq": "기도제목", "copyMine": "나", "copyGroup": "구역"}}, "en": {"kicker": "Daily Bible QT", "date": "December 25, Friday", "ref": "Isaiah 61:1–11", "headline": "Jesus Has Come—<br>So Why Can't I Enjoy the Joy of Christmas?", "videoLabel": "Listen to Today's 10-Minute Message", "videoSub": "Daily Bible QT · Isaiah 61:1-11", "s1heading": "Today's Word", "verse": "\"The Spirit of the Lord GOD is upon me, because the LORD has anointed me<br>to bring good news to the poor;<br>he has sent me to bind up the brokenhearted, to proclaim liberty to the captives, and the opening of the prison to those who are bound.\"", "verseRef": "Isaiah 61:1", "s2heading": "5-Minute Summary", "cards": [{"title": "Introduction · The Two \"Todays\" in Luke", "paragraphs": ["Today is <mark>Christmas</mark>, when we celebrate Jesus' coming into this world. The angels brought shepherds keeping watch in the fields <mark>good news of great joy for all the people</mark>. If Jesus' coming is such joyful news, why are there times we can't enjoy that joy? There are wounds not yet healed and family conflicts not yet resolved. The self I asked God to fix around this time last year seems unchanged this year.", "In Luke there are <mark>two \"todays\"</mark> I hope we remember together. First, Luke 2: <mark>\"For unto you is born this day in the city of David a Savior, who is Christ the Lord.\"</mark> The second \"today\" is in Luke 4. In the synagogue in Nazareth, after reading the opening of Isaiah 61, today's passage, Jesus says, <mark>\"Today this Scripture has been fulfilled in your hearing.\"</mark>", "In Bethlehem the angel told the shepherds <mark>who had come</mark>. In Nazareth Jesus Himself told <mark>why He had come</mark>. Today we'll look at two attitudes that block the joy of Christmas: <mark>the heart that still wants to be master</mark>, and <mark>the impatient heart that wants to see fruit right away</mark>. We'll meditate on the passage in three parts: a people who are restored (vv. 1–3), a people who take part in restoration (vv. 4–9), and a people who display God's glory (vv. 10–11)."], "points": ["What blocks the joy of Christmas in me—a heart that wants to be master, or an impatient heart?"]}, {"title": "Verses 1–2 · The One Who Binds Up the Brokenhearted and Proclaims the Year of Favor", "paragraphs": ["First, <mark>a people who are restored</mark>. In the last verse of chapter 60, God promised Zion's restoration: <mark>\"in its time I will hasten it.\"</mark> Now the One who will fulfill that promise appears. In verse 1, <mark>the Spirit of the Lord GOD is upon Him</mark>. He is the Messiah God anointed and sent. He brings good news to the poor, binds up the brokenhearted, and proclaims liberty to captives and release to those who are bound.", "Here <mark>\"bind up\"</mark> means <mark>to wrap a wound with a bandage</mark>. Do you remember Isaiah 1:6? <mark>\"From the sole of the foot even to the head, there is no soundness in it, but bruises and sores and raw wounds; they are not pressed out or bound up or softened with oil.\"</mark> That was Israel—wounded all over, yet untreated. But in chapter 61, <mark>the One who will bind up those wounds has come.</mark>", "<mark>\"The year of the LORD's favor\"</mark> in verse 2 recalls the <mark>Jubilee</mark> of Leviticus 25—the year when those who had become slaves were freed and returned to their land and families. But why speak of <mark>the year of favor and the day of vengeance</mark> together? For the oppressed to enjoy freedom, <mark>God must judge the evil that crushes them.</mark> God's judgment is another face of His love for the oppressed. And its purpose is <mark>\"to comfort all who mourn.\"</mark>"], "points": ["Am I showing my unhealed wounds to the Lord who came to bind them up?"]}, {"title": "Verse 3 · A Headdress Instead of Ashes, the Oil of Gladness Instead of Mourning", "paragraphs": ["In verse 3 the word <mark>\"instead\"</mark> appears three times: <mark>\"to grant to those who mourn in Zion—to give them a beautiful headdress instead of ashes, the oil of gladness instead of mourning, the garment of praise instead of a faint spirit.\"</mark> A headdress instead of ashes, gladness instead of mourning, praise instead of a faint spirit.", "In those days people <mark>sprinkled ashes on their heads</mark> when grieving deeply. God <mark>places a headdress on the very head that was covered in ashes.</mark> Now those who mourned are called <mark>\"oaks of righteousness, the planting of the LORD, that he may be glorified.\"</mark> Not trees that grew on their own, but <mark>trees God Himself planted</mark>. The place of sorrow becomes the place where God's glory is displayed.", "Is it hard for you to rejoice fully today? You don't have to pretend to be happy because it's Christmas. <mark>Come to the Lord just as you are, sorrow and all.</mark> The Lord came to comfort those who mourn. Right where we sit covered in ashes, He places a headdress on our heads. <mark>The joy of Christmas is not the joy of people without sorrow, but of people who have met the Lord who came into their sorrow.</mark>"], "points": ["Instead of pretending to be joyful, am I coming to the Lord just as I am in my sorrow?"]}, {"title": "Verses 4–7 · Those Who Wept Before the Ruins Rebuild the Cities", "paragraphs": ["Second, <mark>a people who take part in restoration</mark>. Verse 4 begins with <mark>\"They\"</mark>: <mark>\"They shall build up the ancient ruins; they shall raise up the former devastations; they shall repair the ruined cities, the devastations of many generations.\"</mark> Who will rebuild the ruined cities? Connecting it with verse 3, they are <mark>the very people who were weeping before those ruins</mark>.", "<mark>To rebuild ruined cities, God first raises up people whose hearts were in ruins.</mark> Restoration begins not with buildings but with people. In verses 5–6, foreigners tend flocks, fields and vineyards, and Israel is called <mark>\"the priests of the LORD.\"</mark> Remember the nations who came after seeing Zion's light in chapter 60? <mark>The priest's task is to help them know and worship God.</mark>", "In verse 7 God promises a people who suffered shame and dishonor: <mark>\"Instead of your shame there shall be a double portion… in their land they shall possess a double portion; they shall have everlasting joy.\"</mark> \"Instead\" appears again. God not only turns sorrow into joy but <mark>shame into a double portion</mark>. Those who were comforted now become priests who lead others to God."], "points": ["Having been comforted by the Lord, am I now living as a priest who helps someone meet God?"]}, {"title": "Verses 8–9 · Offspring the LORD Has Blessed—and the Heart That Is Still Master", "paragraphs": ["In verse 8 God says, <mark>\"For I the LORD love justice; I hate robbery and wrong; I will faithfully give them their recompense, and I will make an everlasting covenant with them.\"</mark> In verse 9 the nations see their children and acknowledge that <mark>\"they are an offspring the LORD has blessed.\"</mark> Then <mark>what kind of God are our children meeting through us at home?</mark>", "Here we reflect on <mark>the first problem</mark>. We ask for God's guidance, yet <mark>we've already set the destination ourselves</mark>. We ask for strength to love, yet we decide whom to love. We pray for our family's restoration, yet <mark>we've already decided that our spouse should apologize first.</mark> We are still the master.", "How might God answer that prayer? <mark>He may have us be the first to say the very words we longed to hear.</mark> \"I was wrong. I'm sorry. My words really hurt you. Forgive me.\" A prayer for restoration is not waiting for the other person to change, but <mark>offering ourselves so the Lord can change us first</mark>."], "points": ["While praying for my family's restoration, have I already decided who should apologize first?"]}, {"title": "Verses 10–11 · He Clothes Us with Salvation and Makes Us Grow Like Seeds", "paragraphs": ["Third, <mark>a people who display God's glory</mark>. Verse 10 is restored Zion's song: <mark>\"I will greatly rejoice in the LORD; my soul shall exult in my God, for he has clothed me with the garments of salvation; he has covered me with the robe of righteousness, as a bridegroom decks himself like a priest with a beautiful headdress, and as a bride adorns herself with her jewels.\"</mark> Those promised the garment of praise in verse 3 now rejoice greatly in God—like a bride and groom dressed for their wedding.", "In chapter 59, the people's webs <mark>could not serve as clothing; they could not cover themselves</mark>. Then God <mark>put on righteousness as a breastplate and salvation as a helmet</mark>. And today God <mark>clothes us</mark>—with the garments of salvation and the robe of righteousness we could never make ourselves. Verse 11 says, <mark>\"For as the earth brings forth its sprouts, and as a garden causes what is sown in it to sprout up, so the Lord GOD will cause righteousness and praise to sprout up before all the nations.\"</mark>", "<mark>The second problem is impatience.</mark> When change is slow, we easily lose heart. Remember: <mark>seeds take time to grow. Wounds take time to heal.</mark> Yet being in the middle of growth doesn't mean we can cover up our wrongs. Where we have fallen, we turn back, ask for the Holy Spirit's help, trust the Lord who will change us, and obey again. This process of becoming like the Lord is called <mark>sanctification</mark>. The Lord binds up one person's broken heart; that restored person rebuilds a broken community; and through that community God displays His glory to the whole world."], "points": ["Instead of losing heart at slow change, am I turning back and obeying again where I've fallen?"]}, {"title": "Application · Add \"Daily\" to the Two \"Todays\"", "paragraphs": ["When the angel told the shepherds a Savior was born, he added, <mark>\"who is Christ the Lord.\"</mark> The One who came to save me is <mark>the Lord of my life</mark>. In Luke 9:23 Jesus says, <mark>\"If anyone would come after me, let him deny himself and take up his cross daily and follow me.\"</mark> Add one word to the two \"todays\" from Bethlehem and Nazareth: <mark>\"daily.\"</mark> It means entrusting the leadership of my life to the Lord who came today, and following Him day by day—walking with Him.", "But we often do it backwards. <mark>We want to see the fruit today, yet we postpone today's obedience until tomorrow.</mark> If you have apologized to someone, <mark>you need to wait until they open their heart.</mark> Pressing them to be over it right away because we apologized can be another form of impatience. We obey today and leave the fruit to God's timing.", "Jesus, who was laid in a manger, bore the cross for our sins and rose again. Even now, by the Holy Spirit, He <mark>does in us what we cannot do ourselves</mark>. He walks with me today, weak as I still am. <mark>That's why Christmas is joyful.</mark> Not because I've become perfect, but because the Lord walks with me in my weakness.", "This Christmas, try praying like this: <mark>\"Lord, I give You the place where I've been playing master. Keep me from postponing today's obedience, and hold my heart that rushes for fruit. As You stayed by my side, let me also stay by someone's side.\"</mark> May you enjoy <mark>the joy of walking daily</mark> with Jesus, who came to us today. Merry Christmas."], "points": ["I will not put off one act of obedience today, and I will leave the fruit to the Lord's timing."]}], "s3heading": "Check Myself Today", "checks": [{"key": "c1", "text": "I came to the Lord just as I am, sad and hurting, and asked for comfort."}, {"key": "c2", "text": "I didn't pre-set the destination or who should apologize; I gave the lead to the Lord."}, {"key": "c3", "text": "I didn't lose heart at slow change but turned back where I had fallen."}, {"key": "c4", "text": "I didn't postpone today's obedience until tomorrow."}], "s4heading": "One-Line Reflection", "memoHint": "This Christmas, where is the \"place where I've been playing master\" that I need to give to the Lord?", "memoPlaceholder": "One sentence is enough.", "s5heading": "One Action Today", "pills": [{"key": "act1", "label": "Apologize First", "value": "Be the first to tell a family member, \"My words hurt you. I'm sorry.\""}, {"key": "act2", "label": "Wait Patiently", "value": "After apologizing, wait without pressing until they open their heart"}, {"key": "act3", "label": "Bring My Sorrow", "value": "Write down one unhealed wound and lift it to the Lord in prayer"}, {"key": "act4", "label": "Stay by Someone", "value": "Contact or visit one lonely person this Christmas and stay by their side"}, {"key": "act5", "label": "Memorize the Word", "value": "Memorize Isaiah 61:1 and confess, \"The Lord came to bind up my broken heart\""}], "s6heading": "Today's Prayer", "prayers": [{"key": "p1", "tag": "Thanks", "text": "Jesus, You came to bind up the brokenhearted and proclaim liberty to the captives. Thank You for the grace of Christmas: a headdress instead of ashes, and joy instead of mourning."}, {"key": "p2", "tag": "Repent", "text": "I repent of playing master—asking for guidance while setting the destination myself, and praying for restoration while deciding who should apologize first."}, {"key": "p3", "tag": "Ask", "text": "Keep me from postponing today's obedience, and hold my heart that rushes for fruit. As You stayed by my side, let me stay by someone's side."}], "s7heading": "My Prayer Requests", "pr1Label": "For myself", "pr1Placeholder": "One line", "pr2Label": "For my group · neighbors", "pr2Placeholder": "So we can pray for one another", "actWhoPlaceholder": "To whom · when · how (e.g., call ○○ this evening)", "footer": "Rejoice always · Pray without ceasing · Give thanks in all circumstances", "ui": {"bgmIdle": "🎵 Reflection Music ", "bgmPlaying": "🎵 Playing ", "bgmTapToPlay": "🎵 Tap to play ", "fontLabel": "Text", "copyBtn": "📋 Copy to Share", "shareBtn": "Share", "toastMusicFail": "Couldn't load the music file", "toastCopied": "Copied! Paste it in your group chat", "toastLinkCopied": "Link copied", "savedPrefix": "Auto-saved on this device · ", "loadedPrev": "Loaded your previous entry", "shareText": "Join today's QT with me", "copyHeader": "QT share", "copyCheck": "Checked", "copyAct": "Action", "copyPrayer": "Prayer", "copyPrayerReq": "Prayer requests", "copyMine": "Me", "copyGroup": "Group"}}, "tl": {"kicker": "Daily Bible QT", "date": "Disyembre 25, Biyernes", "ref": "Isaias 61:1–11", "headline": "Dumating na si Jesus—<br>Bakit Hindi Ko Matamasa ang Kagalakan ng Pasko?", "videoLabel": "Pakinggan ang 10-Minutong Mensahe Ngayon", "videoSub": "Daily Bible QT · Isaias 61:1-11", "s1heading": "Salita Ngayon", "verse": "\"Ang Espiritu ng Panginoong DIYOS ay nasa akin, sapagkat pinahiran ako ng PANGINOON<br>upang ipangaral ang mabuting balita sa mga dukha;<br>isinugo Niya ako upang pagalingin ang mga bagbag ang puso, upang ipahayag ang kalayaan sa mga bihag, at ang pagpapalaya sa mga bilanggo.\"", "verseRef": "Isaias 61:1", "s2heading": "5 Minutong Buod", "cards": [{"title": "Panimula · Ang Dalawang \"Ngayon\" sa Lucas", "paragraphs": ["Ngayon ay <mark>Pasko</mark>, kung kailan ipinagdiriwang natin ang pagdating ni Jesus sa mundong ito. Dinala ng mga anghel sa mga pastol na nagbabantay sa parang ang <mark>mabuting balita ng malaking kagalakan para sa lahat ng tao</mark>. Kung napakasayang balita ang pagdating ni Jesus, bakit may mga panahong hindi natin matamasa ang kagalakang iyon? May mga sugat na hindi pa naghihilom at mga alitan sa pamilya na hindi pa nalulutas. Ang sarili kong ipinanalangin sa Diyos na ayusin noong ganitong panahon noong nakaraang taon ay tila hindi pa rin nagbabago ngayong taon.", "Sa Lucas ay may <mark>dalawang \"ngayon\"</mark> na nais kong sama-sama nating alalahanin. Una, Lucas 2: <mark>\"Sapagkat ipinanganak sa inyo ngayon sa bayan ni David ang isang Tagapagligtas, na si Cristo na Panginoon.\"</mark> Ang ikalawang \"ngayon\" ay nasa Lucas 4. Sa sinagoga sa Nazaret, matapos basahin ang simula ng Isaias 61, ang talata natin ngayon, sinabi ni Jesus, <mark>\"Ngayon ay natupad ang kasulatang ito sa inyong pandinig.\"</mark>", "Sa Betlehem, sinabi ng anghel sa mga pastol kung <mark>sino ang dumating</mark>. Sa Nazaret, si Jesus Mismo ang nagsabi kung <mark>bakit Siya dumating</mark>. Ngayon ay titingnan natin ang dalawang saloobing humahadlang sa kagalakan ng Pasko: <mark>ang pusong nais pa ring maging panginoon</mark>, at <mark>ang pusong naiinip na nais makita agad ang bunga</mark>. Pagninilayan natin ang talata sa tatlong bahagi: isang bayang ibinabalik (t. 1–3), isang bayang nakikibahagi sa panunumbalik (t. 4–9), at isang bayang naghahayag ng kaluwalhatian ng Diyos (t. 10–11)."], "points": ["Ano ang humahadlang sa kagalakan ng Pasko sa akin—ang pusong nais maging panginoon, o ang pusong naiinip?"]}, {"title": "Talata 1–2 · Ang Nagbebenda sa mga Bagbag ang Puso at Nagpapahayag ng Taon ng Biyaya", "paragraphs": ["Una, <mark>isang bayang ibinabalik</mark>. Sa huling talata ng kabanata 60, ipinangako ng Diyos ang panunumbalik ng Sion: <mark>\"sa takdang panahon ay mabilis Kong tutuparin ito.\"</mark> Ngayon ay lumilitaw ang Isa na tutupad sa pangakong iyon. Sa talata 1, <mark>ang Espiritu ng Panginoong DIYOS ay nasa Kanya</mark>. Siya ang Mesiyas na pinahiran at isinugo ng Diyos. Ipinangangaral Niya ang mabuting balita sa mga dukha, pinagagaling ang mga bagbag ang puso, at ipinahahayag ang kalayaan sa mga bihag at pagpapalaya sa mga bilanggo.", "Dito, ang <mark>\"pagalingin\"</mark> ay nangangahulugang <mark>balutin ng benda ang sugat</mark>. Naaalala mo ba ang Isaias 1:6? <mark>\"Mula sa talampakan hanggang sa ulo ay walang bahaging malusog, kundi mga pasa, mga sugat, at mga sariwang hampas; hindi pinisil, ni binendahan, ni pinalambot ng langis.\"</mark> Iyon ang Israel—sugatan sa buong katawan, ngunit hindi nagamot. Ngunit sa kabanata 61, <mark>dumating na ang Isang magbebenda sa mga sugat na iyon.</mark>", "Ang <mark>\"taon ng biyaya ng PANGINOON\"</mark> sa talata 2 ay nagpapaalala sa <mark>Jubileo</mark> ng Levitico 25—ang taon kung kailan pinalalaya ang mga naging alipin at bumabalik sa kanilang lupain at pamilya. Ngunit bakit sabay na binabanggit ang <mark>taon ng biyaya at ang araw ng paghihiganti</mark>? Upang matamasa ng inaapi ang kalayaan, <mark>kailangang hatulan ng Diyos ang kasamaang dumudurog sa kanila.</mark> Ang paghatol ng Diyos ay isa pang mukha ng Kanyang pag-ibig sa inaapi. At ang layunin nito ay <mark>\"aliwin ang lahat ng nagdadalamhati.\"</mark>"], "points": ["Ipinapakita ko ba ang aking mga sugat na hindi pa naghihilom sa Panginoong dumating upang bendahan ang mga ito?"]}, {"title": "Talata 3 · Korona sa Halip na Abo, Langis ng Kagalakan sa Halip na Pagdadalamhati", "paragraphs": ["Sa talata 3, tatlong beses lumilitaw ang salitang <mark>\"sa halip na\"</mark>: <mark>\"upang bigyan ang mga nagdadalamhati sa Sion—ng magandang korona sa halip na abo, ng langis ng kagalakan sa halip na pagdadalamhati, ng damit ng papuri sa halip na nanlulupaypay na diwa.\"</mark> Korona sa halip na abo, kagalakan sa halip na pagdadalamhati, papuri sa halip na kalumbayan.", "Noong panahong iyon, <mark>nagbubuhos ng abo sa ulo</mark> ang mga tao kapag labis na nagdadalamhati. <mark>Naglalagay ang Diyos ng korona sa mismong ulong natatakpan ng abo.</mark> Ngayon, ang mga nagdadalamhati ay tinatawag na <mark>\"mga punong-kahoy ng katuwiran, ang itinanim ng PANGINOON, upang Siya'y maluwalhati.\"</mark> Hindi mga punong tumubo nang kusa, kundi <mark>mga punong itinanim ng Diyos Mismo</mark>. Ang lugar ng kalungkutan ay nagiging lugar kung saan nahahayag ang kaluwalhatian ng Diyos.", "Mahirap ba para sa iyo na magalak nang lubos ngayon? Hindi mo kailangang magkunwaring masaya dahil Pasko. <mark>Lumapit sa Panginoon kung ano ka, pati ang iyong kalungkutan.</mark> Dumating ang Panginoon upang aliwin ang mga nagdadalamhati. Doon mismo kung saan tayo nababalot ng abo, inilalagay Niya ang korona sa ating ulo. <mark>Ang kagalakan ng Pasko ay hindi kagalakan ng mga taong walang kalungkutan, kundi ng mga taong nakatagpo sa Panginoong dumating sa gitna ng kanilang kalungkutan.</mark>"], "points": ["Sa halip na magkunwaring masaya, lumalapit ba ako sa Panginoon kung ano ako sa aking kalungkutan?"]}, {"title": "Talata 4–7 · Ang mga Umiyak sa Harap ng mga Guho ang Muling Magtatayo ng mga Lungsod", "paragraphs": ["Ikalawa, <mark>isang bayang nakikibahagi sa panunumbalik</mark>. Nagsisimula ang talata 4 sa <mark>\"Sila\"</mark>: <mark>\"Muli nilang itatayo ang mga sinaunang guho; ibabangon nila ang mga dating wasak; aayusin nila ang mga gibang lungsod, ang mga wasak ng maraming salinlahi.\"</mark> Sino ang muling magtatayo ng mga gibang lungsod? Kung iuugnay sa talata 3, sila mismo <mark>ang mga taong umiiyak sa harap ng mga guhong iyon</mark>.", "<mark>Upang muling itayo ang mga gibang lungsod, unang ibinabangon ng Diyos ang mga taong gumuho ang puso.</mark> Ang panunumbalik ay nagsisimula hindi sa mga gusali kundi sa mga tao. Sa talata 5–6, ang mga dayuhan ang nag-aalaga ng kawan, bukid at ubasan, at ang Israel ay tinatawag na <mark>\"mga saserdote ng PANGINOON.\"</mark> Naaalala mo ba ang mga bansang dumating matapos makita ang liwanag ng Sion sa kabanata 60? <mark>Ang tungkulin ng saserdote ay tulungan silang makilala at sambahin ang Diyos.</mark>", "Sa talata 7, nangangako ang Diyos sa bayang dumanas ng kahihiyan at kasiraang-puri: <mark>\"Sa halip na kahihiyan ay magkakaroon kayo ng dobleng bahagi… sa kanilang lupain ay magmamay-ari sila ng dobleng bahagi; magkakaroon sila ng walang-hanggang kagalakan.\"</mark> Muling lumilitaw ang \"sa halip na.\" Hindi lamang ginagawang kagalakan ng Diyos ang kalungkutan kundi <mark>ginagawang dobleng bahagi ang kahihiyan</mark>. Ang mga inaliw ay nagiging mga saserdoteng umaakay sa iba patungo sa Diyos."], "points": ["Bilang inaliw ng Panginoon, namumuhay ba ako ngayon bilang saserdoteng tumutulong sa iba na makatagpo ang Diyos?"]}, {"title": "Talata 8–9 · Lahing Pinagpala ng PANGINOON—at ang Pusong Panginoon Pa Rin", "paragraphs": ["Sa talata 8, sinasabi ng Diyos, <mark>\"Sapagkat Ako, ang PANGINOON, ay umiibig sa katarungan; kinapopootan Ko ang pagnanakaw at kasamaan; tapat Kong ibibigay sa kanila ang kanilang gantimpala, at gagawa Ako ng walang-hanggang tipan sa kanila.\"</mark> Sa talata 9, nakikita ng mga bansa ang kanilang mga anak at kinikilalang <mark>\"sila ay lahing pinagpala ng PANGINOON.\"</mark> Kung gayon, <mark>anong uri ng Diyos ang nakikilala ng ating mga anak sa pamamagitan natin sa tahanan?</mark>", "Dito natin pinagninilayan ang <mark>unang problema</mark>. Humihingi tayo ng patnubay ng Diyos, ngunit <mark>tayo na ang nagtakda ng patutunguhan</mark>. Humihingi tayo ng lakas na magmahal, ngunit tayo ang nagpapasya kung sino ang mamahalin. Nananalangin tayo para sa panunumbalik ng pamilya, ngunit <mark>napagpasyahan na natin na ang asawa ang dapat unang humingi ng tawad.</mark> Tayo pa rin ang panginoon.", "Paano kaya sasagutin ng Diyos ang panalanging iyon? <mark>Maaaring ipasabi Niya sa atin muna ang mismong mga salitang matagal nating gustong marinig.</mark> \"Nagkamali ako. Humihingi ako ng tawad. Talagang nasaktan ka ng mga salita ko. Patawarin mo ako.\" Ang panalangin para sa panunumbalik ay hindi paghihintay na magbago ang iba, kundi <mark>pag-aalay ng sarili upang baguhin muna tayo ng Panginoon</mark>."], "points": ["Habang nananalangin para sa panunumbalik ng pamilya, napagpasyahan ko na ba kung sino ang dapat unang humingi ng tawad?"]}, {"title": "Talata 10–11 · Dinaramtan Niya Tayo ng Kaligtasan at Pinalalago Gaya ng Binhi", "paragraphs": ["Ikatlo, <mark>isang bayang naghahayag ng kaluwalhatian ng Diyos</mark>. Ang talata 10 ay awit ng naibalik na Sion: <mark>\"Ako'y lubos na magagalak sa PANGINOON; ang aking kaluluwa ay magdiriwang sa aking Diyos, sapagkat dinamtan Niya ako ng mga kasuotan ng kaligtasan; tinakpan Niya ako ng balabal ng katuwiran, gaya ng kasintahang lalaking nagpapalamuti ng magandang putong, at gaya ng kasintahang babaing nagpapaganda ng kanyang mga hiyas.\"</mark> Ang mga pinangakuan ng damit ng papuri sa talata 3 ay lubos na ngayong nagagalak sa Diyos—gaya ng ikakasal na nakabihis para sa kanilang kasal.", "Sa kabanata 59, ang mga sapot ng bayan ay <mark>hindi magagawang damit; hindi nila matakpan ang sarili</mark>. Noon, <mark>isinuot ng Diyos ang katuwiran bilang baluti at ang kaligtasan bilang helmet</mark>. At ngayon, <mark>dinaramtan tayo ng Diyos</mark>—ng mga kasuotan ng kaligtasan at balabal ng katuwiran na hindi natin kailanman magagawa nang mag-isa. Sinasabi ng talata 11, <mark>\"Sapagkat gaya ng lupang nagpapasibol ng mga usbong, at gaya ng halamanang nagpapatubo ng inihasik dito, gayon pasisibulin ng Panginoong DIYOS ang katuwiran at papuri sa harap ng lahat ng bansa.\"</mark>", "<mark>Ang ikalawang problema ay pagkainip.</mark> Kapag mabagal ang pagbabago, madali tayong pinanghihinaan ng loob. Tandaan: <mark>nangangailangan ng panahon ang paglaki ng binhi. Nangangailangan ng panahon ang paghilom ng sugat.</mark> Gayunman, ang pagiging nasa gitna ng paglago ay hindi nangangahulugang maaari nating takpan ang ating mga pagkakamali. Kung saan tayo nadapa, bumabalik tayo, humihingi ng tulong sa Banal na Espiritu, nagtitiwala sa Panginoong babago sa atin, at muling sumusunod. Ang prosesong ito ng pagiging katulad ng Panginoon ay tinatawag na <mark>pagpapakabanal</mark>. Binebendahan ng Panginoon ang bagbag na puso ng isang tao; itinatayo ng taong iyon ang isang wasak na komunidad; at sa pamamagitan ng komunidad na iyon, inihahayag ng Diyos ang Kanyang kaluwalhatian sa buong mundo."], "points": ["Sa halip na panghinaan ng loob sa mabagal na pagbabago, bumabalik ba ako at muling sumusunod kung saan ako nadapa?"]}, {"title": "Pagsasabuhay · Idagdag ang \"Araw-araw\" sa Dalawang \"Ngayon\"", "paragraphs": ["Nang sabihin ng anghel sa mga pastol na ipinanganak ang Tagapagligtas, idinagdag niya, <mark>\"na si Cristo na Panginoon.\"</mark> Ang Isang dumating upang iligtas ako ay <mark>ang Panginoon ng aking buhay</mark>. Sa Lucas 9:23, sinasabi ni Jesus, <mark>\"Kung ang sinuman ay nais sumunod sa Akin, ay tanggihan niya ang kanyang sarili, at pasanin araw-araw ang kanyang krus, at sumunod sa Akin.\"</mark> Idagdag ang isang salita sa dalawang \"ngayon\" mula sa Betlehem at Nazaret: <mark>\"araw-araw.\"</mark> Nangangahulugan ito ng pagtitiwala ng pamumuno ng aking buhay sa Panginoong dumating ngayon, at pagsunod sa Kanya araw-araw—paglakad na kasama Niya.", "Ngunit madalas ay baligtad ang ginagawa natin. <mark>Gusto nating makita ang bunga ngayon din, ngunit ipinagpapaliban natin hanggang bukas ang pagsunod na dapat gawin ngayon.</mark> Kung humingi ka ng tawad sa isang tao, <mark>kailangan mong maghintay hanggang buksan niya ang kanyang puso.</mark> Ang pagmamadali sa kanya na magpatawad agad dahil humingi na tayo ng tawad ay maaaring isa pang anyo ng pagkainip. Sumusunod tayo ngayon at ipinauubaya ang bunga sa panahon ng Diyos.", "Si Jesus, na inihiga sa sabsaban, ay nagpasan ng krus para sa ating mga kasalanan at nabuhay na muli. Hanggang ngayon, sa pamamagitan ng Banal na Espiritu, <mark>ginagawa Niya sa atin ang hindi natin kayang gawin nang mag-isa</mark>. Lumalakad Siya kasama ko ngayon, kahit mahina pa rin ako. <mark>Kaya masaya ang Pasko.</mark> Hindi dahil naging perpekto na ako, kundi dahil kasama kong lumalakad ang Panginoon sa aking kahinaan.", "Ngayong Pasko, subukang manalangin nang ganito: <mark>\"Panginoon, ibinibigay ko sa Iyo ang lugar kung saan ako nagpapanggap na panginoon. Huwag Mong hayaang ipagpaliban ko ang pagsunod ngayon, at hawakan Mo ang aking pusong nagmamadali sa bunga. Gaya ng pananatili Mo sa aking tabi, hayaan Mo rin akong manatili sa tabi ng iba.\"</mark> Nawa'y matamasa mo <mark>ang kagalakan ng araw-araw na paglakad</mark> kasama si Jesus, na dumating sa atin ngayon. Maligayang Pasko."], "points": ["Hindi ko ipagpapaliban ngayon ang isang gawa ng pagsunod, at ipauubaya ko ang bunga sa panahon ng Panginoon."]}], "s3heading": "Suriin Ko ang Sarili Ngayon", "checks": [{"key": "c1", "text": "Lumapit ako sa Panginoon kung ano ako, malungkot at sugatan, at humingi ng aliw."}, {"key": "c2", "text": "Hindi ko itinakda nang maaga ang patutunguhan o kung sino ang hihingi ng tawad; ibinigay ko sa Panginoon ang pamumuno."}, {"key": "c3", "text": "Hindi ako pinanghinaan ng loob sa mabagal na pagbabago kundi bumalik kung saan ako nadapa."}, {"key": "c4", "text": "Hindi ko ipinagpaliban hanggang bukas ang pagsunod na dapat gawin ngayon."}], "s4heading": "Isang-Linyang Pagninilay", "memoHint": "Ngayong Pasko, nasaan ang \"lugar kung saan ako nagpapanggap na panginoon\" na dapat kong ibigay sa Panginoon?", "memoPlaceholder": "Sapat na ang isang pangungusap.", "s5heading": "Isang Gawain Ngayon", "pills": [{"key": "act1", "label": "Unang Humingi ng Tawad", "value": "Maging una sa pagsasabi sa isang kapamilya, \"Nasaktan ka ng mga salita ko. Patawad.\""}, {"key": "act2", "label": "Maghintay nang Matiyaga", "value": "Matapos humingi ng tawad, maghintay nang hindi nagmamadali hanggang buksan niya ang kanyang puso"}, {"key": "act3", "label": "Ialay ang Kalungkutan", "value": "Isulat ang isang sugat na hindi pa naghihilom at iangat ito sa Panginoon sa panalangin"}, {"key": "act4", "label": "Manatili sa Tabi ng Iba", "value": "Kontakin o dalawin ang isang malungkot na tao ngayong Pasko at manatili sa kanyang tabi"}, {"key": "act5", "label": "Isaulo ang Salita", "value": "Isaulo ang Isaias 61:1 at ipahayag, \"Dumating ang Panginoon upang bendahan ang aking bagbag na puso\""}], "s6heading": "Panalangin Ngayon", "prayers": [{"key": "p1", "tag": "Pasasalamat", "text": "Jesus, dumating Ka upang bendahan ang mga bagbag ang puso at ipahayag ang kalayaan sa mga bihag. Salamat sa biyaya ng Pasko: korona sa halip na abo, at kagalakan sa halip na pagdadalamhati."}, {"key": "p2", "tag": "Pagsisisi", "text": "Pinagsisisihan ko ang pagpapanggap na panginoon—humihingi ng patnubay habang ako ang nagtatakda ng patutunguhan, at nananalangin para sa panunumbalik habang nagpapasya kung sino ang unang hihingi ng tawad."}, {"key": "p3", "tag": "Kahilingan", "text": "Huwag Mong hayaang ipagpaliban ko ang pagsunod ngayon, at hawakan Mo ang aking pusong nagmamadali sa bunga. Gaya ng pananatili Mo sa aking tabi, hayaan Mo akong manatili sa tabi ng iba."}], "s7heading": "Aking mga Kahilingan sa Panalangin", "pr1Label": "Para sa akin", "pr1Placeholder": "Isang linya", "pr2Label": "Para sa grupo · kapwa", "pr2Placeholder": "Upang makapanalangin tayo sa isa't isa", "actWhoPlaceholder": "Kanino · kailan · paano (hal., tawagan si ○○ ngayong gabi)", "footer": "Magalak kayong lagi · Manalangin kayong walang tigil · Magpasalamat kayo sa lahat ng bagay", "ui": {"bgmIdle": "🎵 Musika sa Pagninilay ", "bgmPlaying": "🎵 Tumutugtog ", "bgmTapToPlay": "🎵 Pindutin para tumugtog ", "fontLabel": "Font", "copyBtn": "📋 Kopyahin para Ibahagi", "shareBtn": "Ibahagi", "toastMusicFail": "Hindi ma-load ang music file", "toastCopied": "Nakopya! I-paste sa inyong group chat", "toastLinkCopied": "Nakopya ang link", "savedPrefix": "Awtomatikong na-save sa device na ito · ", "loadedPrev": "Na-load ang dati mong sagot", "shareText": "Sumali sa QT natin ngayon", "copyHeader": "QT sharing", "copyCheck": "Nasuri", "copyAct": "Gawain", "copyPrayer": "Panalangin", "copyPrayerReq": "Mga kahilingan", "copyMine": "Ako", "copyGroup": "Grupo"}}};
+const KEY='qt-2026-12-25';
+const LANGKEY='qt-lang';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+let LANG = ls.get(LANGKEY) || 'ko';
+
+// 글자 크기
+$$('.fs button').forEach(b=>b.onclick=()=>{document.documentElement.className=b.dataset.f;$$('.fs button').forEach(x=>x.classList.toggle('on',x===b));ls.set('qt-font',b.dataset.f)});
+const f=ls.get('qt-font');if(f!==null){document.documentElement.className=f;$$('.fs button').forEach(x=>x.classList.toggle('on',x.dataset.f===f))}
+
+// 배경음악
+const au=$('#audio'),bb=$('#bgm');au.volume=0.35;
+function bgmUI(on){bb.classList.toggle('on',on);$('#bgmLabel').textContent=on?CONTENT[LANG].ui.bgmPlaying:CONTENT[LANG].ui.bgmIdle}
+bb.onclick=async()=>{if(au.paused){try{await au.play();bgmUI(true);ls.set('qt-bgm','1')}catch(e){toast(CONTENT[LANG].ui.toastMusicFail)}}else{au.pause();bgmUI(false);ls.set('qt-bgm','0')}};
+au.onerror=()=>{bb.style.display='none'};
+
+// 영상 링크 없으면 숨김
+if($('#video').getAttribute('href')==='VIDEO_URL')$('#video').style.display='none';
+
+function actToggle(){$('#actDetail').classList.toggle('on',!!$('input[name=act]:checked'))}
+
+function state(){return{
+  c:$$('input[name=c]:checked').map(i=>i.value),
+  memo:$('#memo').value.trim(),
+  act:($('input[name=act]:checked')||{}).value||'', actWho:$('#actWho').value.trim(),
+  p:$$('input[name=p]:checked').map(i=>i.value),
+  pr1:$('#pr1').value.trim(), pr2:$('#pr2').value.trim()
+}}
+function save(){const s=state();ls.set(KEY,JSON.stringify(s));
+  $('#saved').textContent=CONTENT[LANG].ui.savedPrefix+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
+function load(){
+  const s=JSON.parse(ls.get(KEY)||'null');if(!s)return;
+  $$('input[name=c]').forEach(i=>i.checked=s.c.includes(i.value));
+  $('#memo').value=s.memo||'';if(s.act)($$('input[name=act]').find(i=>i.value===s.act)||{}).checked=true;
+  $('#actWho').value=s.actWho||'';$$('input[name=p]').forEach(i=>i.checked=(s.p||[]).includes(i.value));
+  $('#pr1').value=s.pr1||'';$('#pr2').value=s.pr2||'';
+  $('#saved').textContent=CONTENT[LANG].ui.loadedPrev}
+
+function bindDynamicEvents(){
+  document.removeEventListener('input',save);document.removeEventListener('change',changeHandler);
+  document.addEventListener('input',save);document.addEventListener('change',changeHandler);
+}
+function changeHandler(){actToggle();save()}
+
+function render(lang){
+  LANG = lang; ls.set(LANGKEY, lang);
+  const c = CONTENT[lang];
+  $$('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+
+  $('#dateEl').textContent = c.date;
+  $('#refEl').textContent = c.ref;
+  $('#headlineEl').innerHTML = c.headline;
+  $('#videoLabelEl').textContent = c.videoLabel;
+  $('#videoSubEl').textContent = c.videoSub;
+  $('#s1heading').textContent = c.s1heading;
+  $('#verseEl').innerHTML = c.verse;
+  $('#verseRefEl').textContent = c.verseRef;
+  $('#s2heading').textContent = c.s2heading;
+
+  $('#cardsContainer').innerHTML = c.cards.map(card=>{
+    const paras = card.paragraphs.map(p=>`<p>${p}</p>`).join('');
+    const points = (card.points||[]).map(p=>`<div class="point">${p}</div>`).join('');
+    return `<div class="card"><b class="t">${card.title}</b>${paras}${points}</div>`;
+  }).join('');
+
+  $('#s3heading').textContent = c.s3heading;
+  $('#checklistContainer').innerHTML = c.checks.map(ch=>
+    `<label class="chk"><input type="checkbox" name="c" value="${ch.key}"><span>${ch.text}</span></label>`
+  ).join('');
+
+  $('#s4heading').textContent = c.s4heading;
+  $('#memoHintEl').textContent = c.memoHint;
+  $('#memo').placeholder = c.memoPlaceholder;
+
+  $('#s5heading').textContent = c.s5heading;
+  $('#pillsContainer').innerHTML = c.pills.map(p=>
+    `<label><input type="radio" name="act" value="${p.key}">${p.label}</label>`
+  ).join('');
+  $('#actWho').placeholder = c.actWhoPlaceholder;
+
+  $('#s6heading').textContent = c.s6heading;
+  $('#prayerContainer').innerHTML = c.prayers.map(p=>
+    `<label class="chk"><input type="checkbox" name="p" value="${p.key}"><span><em class="tag">${p.tag}</em>${p.text}</span></label>`
+  ).join('');
+
+  $('#s7heading').textContent = c.s7heading;
+  $('#pr1LabelEl').textContent = c.pr1Label; $('#pr1').placeholder = c.pr1Placeholder;
+  $('#pr2LabelEl').textContent = c.pr2Label; $('#pr2').placeholder = c.pr2Placeholder;
+
+  $('#footerEl').textContent = c.footer;
+
+  $('#fontLabel').textContent = c.ui.fontLabel;
+  $('#copy').textContent = c.ui.copyBtn;
+  $('#share').textContent = c.ui.shareBtn;
+  bgmUI(!au.paused);
+
+  bindDynamicEvents();
+  load();
+  actToggle();
+}
+
+$$('#langsw button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+
+render(LANG);
+
+$('#copy').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const s=state();
+  const checkMap={}; c.checks.forEach(ch=>checkMap[ch.key]=ch.text);
+  const actMap={}; c.pills.forEach(p=>actMap[p.key]=p.label);
+  const prayerMap={}; c.prayers.forEach(p=>prayerMap[p.key]=p.tag);
+  const L=[`📖 ${c.date} ${c.ref} ${c.ui.copyHeader}`,`✅ ${c.ui.copyCheck} ${s.c.length}/${c.checks.length}`];
+  if(s.memo)L.push(`💭 ${s.memo}`);
+  if(s.act)L.push(`🙏 ${c.ui.copyAct}: ${actMap[s.act]||s.act}`+(s.actWho?` — ${s.actWho}`:''));
+  if(s.p.length)L.push(`🕯 ${c.ui.copyPrayer}: ${s.p.map(k=>prayerMap[k]||k).join('·')}`);
+  if(s.pr1||s.pr2)L.push(`🕊 ${c.ui.copyPrayerReq}`+(s.pr1?`\n  ${c.ui.copyMine} — ${s.pr1}`:'')+(s.pr2?`\n  ${c.ui.copyGroup} — ${s.pr2}`:''));
+  const txt=L.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(c.ui.toastCopied)}catch(e){prompt('',txt)}
+};
+$('#share').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const d={title:document.title,text:c.ui.shareText,url:location.href};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);toast(c.ui.toastLinkCopied)}catch(e){prompt('',location.href)}}
+};
+</script>
+
+</body>
+</html>
