@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>만나 큐티</title>
+<meta property="og:title" content="12/28(월) 큐티 · 이사야 63:15–64:12">
+<meta property="og:description" content="하나님께 내 문제는 맡겼는데, 나 자신도 맡겼습니까?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://manna-daily.github.io/QT/1228.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3eee5; --ink0:#1f1a14; --gold:#c9a25a; --ink:#2b241c; --ink2:#6b5f4e; --line:#d9cfbc;
+    --sun:#c8772a; --sun2:#f0b26a; --card:#fffaf0; --sky:#3f6d8e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:clamp(15px,4.1vw,18px)}
+  html.f1{font-size:clamp(13.5px,3.6vw,16px)} html.f3{font-size:clamp(17px,4.8vw,21px)}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;
+    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 3px)}
+  .wrap{max-width:560px;margin:0 auto;padding:.8rem 1.1rem 4rem}
+  h1,h2,blockquote.key{font-family:'Gowun Batang',serif}
+
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem .6rem;font-size:.8rem;color:var(--ink2);padding:0 .1rem}
+  .topRight{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+  .bgm{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+  .bgm.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+  .bgm.on .bar{display:inline-flex;gap:2px;align-items:flex-end;height:.8rem}
+  .bgm .bar{display:none}
+  .bgm .bar i{width:2px;background:#fff;animation:eq .8s ease-in-out infinite}
+  .bgm .bar i:nth-child(2){animation-delay:.2s}.bgm .bar i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+  .langsw{display:inline-flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.15rem}
+  .langsw button{font:inherit;font-size:.8rem;background:transparent;border:0;border-radius:999px;padding:.2rem .55rem;color:var(--ink2);cursor:pointer;line-height:1.3}
+  .langsw button.on{background:var(--sun);color:#fff}
+  .fs button{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.15rem .55rem;margin-left:.25rem;color:var(--ink2);cursor:pointer}
+  .fs button.on{background:var(--sun);color:#fff;border-color:var(--sun)}
+  .fs b:nth-child(2){font-size:.75rem}.fs b:nth-child(3){font-size:.95rem}.fs b:nth-child(4){font-size:1.15rem}
+
+  header{position:relative;margin:.9rem -1.1rem 0;padding:5.5rem 1.4rem 1.6rem;text-align:left;color:#f5efe3;
+    background:#3a2d21 url(header.jpg) center 22%/cover no-repeat;border-radius:0 0 26px 26px;overflow:hidden;min-height:17rem;display:flex;flex-direction:column;justify-content:flex-end}
+  header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,12,0) 0%,rgba(25,18,12,.05) 35%,rgba(35,24,14,.55) 70%,rgba(35,24,14,.82) 100%)}
+  header>*{position:relative}
+  .kicker{font-size:.7rem;letter-spacing:.28em;color:#f3d79a;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;align-items:center;gap:.6rem}
+  .kicker::before{content:'';width:1.4rem;height:1px;background:#f3d79a;opacity:.9}
+  .date{font-size:.85rem;margin-top:.45rem;color:#efe6d6;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .ref{display:inline-block;margin:.6rem 0 0;padding:.2rem .8rem;border:1px solid rgba(243,215,154,.65);border-radius:999px;font-size:.8rem;color:#f3d79a;background:rgba(25,18,12,.45);backdrop-filter:blur(3px)}
+  h1{font-size:1.55rem;line-height:1.4;margin:.8rem 0 0;font-weight:700;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.4)}
+  h1::after{display:none}
+
+  .name{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1rem;margin-top:1.2rem}
+  .name label{font-size:.9rem;color:var(--ink2);white-space:nowrap}
+  .name input{flex:1;font:inherit;font-size:1rem;border:0;border-bottom:1px solid var(--line);background:transparent;padding:.2rem;color:var(--ink)}
+  .name input:focus{outline:0;border-color:var(--sun)}
+
+  .video{display:flex;align-items:center;gap:.8rem;background:#2b241c;color:#fff;border-radius:14px;padding:.8rem 1rem;margin-top:1.2rem;text-decoration:none}
+  .video .play{width:2.4rem;height:2.4rem;border-radius:50%;background:#e33;display:flex;align-items:center;justify-content:center;flex:none}
+  .video .play::after{content:'';border-left:.8rem solid #fff;border-top:.5rem solid transparent;border-bottom:.5rem solid transparent;margin-left:.2rem}
+  .video small{display:block;opacity:.7;font-size:.8rem}
+
+  section{margin-top:2rem}
+  h2{font-size:1.15rem;color:var(--sun);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+  h2 .n{font-size:.75rem;background:var(--sun);color:#fff;border-radius:50%;width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-family:sans-serif;flex:none}
+
+  blockquote.key{background:var(--card);border-left:5px solid var(--sun);padding:1rem 1.1rem;border-radius:0 12px 12px 0;font-size:1.05rem;line-height:1.8}
+  blockquote.key small{display:block;margin-top:.5rem;color:var(--ink2);font-family:'Gowun Dodum';font-size:.85rem}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.7rem;overflow:hidden}
+  .card b.t{color:var(--sun);display:block;margin-bottom:.25rem}
+  mark{background:linear-gradient(transparent 45%,#ffd88f 45%);color:inherit;font-weight:700;padding:0 .1em}
+  .point{margin-top:.7rem;background:#fff3df;border:1px dashed var(--sun);border-radius:10px;padding:.6rem .8rem;font-size:.95rem;font-weight:700;color:#7a4a14;display:flex;gap:.5rem;align-items:flex-start}
+  .point::before{content:'★';color:var(--sun);flex:none}
+  .card p{font-size:.95rem;margin-bottom:.6rem}.card p:last-child{margin-bottom:0}
+
+  label.chk{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer;transition:.2s}
+  label.chk:has(input:checked){background:#fff3df;border-color:var(--sun)}
+  label.chk input{width:1.4rem;height:1.4rem;margin-top:.2rem;accent-color:var(--sun);flex:none}
+  label.chk span{font-size:.98rem}
+  label.chk .tag{display:inline-block;font-size:.75rem;background:var(--sun2);color:#5a3a12;border-radius:6px;padding:0 .4rem;margin-right:.3rem;vertical-align:middle}
+
+  textarea,input.line{width:100%;font:inherit;font-size:1rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+  textarea{min-height:100px;resize:vertical}
+  textarea:focus,input.line:focus{outline:2px solid var(--sun2)}
+  .hint{font-size:.85rem;color:var(--ink2);margin:0 0 .5rem}
+  .field{margin-bottom:.8rem}
+  .field label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:.3rem}
+
+  .pill{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pill label{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer}
+  .pill label:has(input:checked){background:var(--sun);color:#fff;border-color:var(--sun)}
+  .pill input{display:none}
+  #actDetail{display:none;margin-top:.7rem}
+  #actDetail.on{display:block}
+
+  .actions{position:fixed;bottom:0;left:0;right:0;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:.45rem .8rem calc(.45rem + env(safe-area-inset-bottom));display:flex;gap:.5rem;justify-content:center}
+  button.b{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer;white-space:nowrap;line-height:1.3}
+  .b1{background:var(--sun);color:#fff;flex:1;max-width:240px}
+  .b2{background:#fff;border:1px solid var(--line)!important;color:var(--ink2)}
+  .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1}
+  .done{font-size:.85rem;color:var(--ink2);text-align:center;margin-top:1.5rem}
+  footer{text-align:center;font-size:.8rem;color:var(--ink2);margin-top:2.5rem;font-family:'Gowun Batang',serif}
+</style>
+<div class="wrap">
+
+<div class="top">
+  <button class="bgm" id="bgm">🎵 <span id="bgmLabel">묵상 음악</span> <span class="bar"><i></i><i></i><i></i></span></button>
+  <div class="topRight">
+    <span class="langsw" id="langsw">
+      <button data-lang="ko">한국어</button><button data-lang="en">English</button><button data-lang="tl">Tagalog</button>
+    </span>
+    <span class="fs"><span id="fontLabel">글자</span> <button data-f="f1"><b>가</b></button><button data-f="" class="on"><b>가</b></button><button data-f="f3"><b>가</b></button></span>
+  </div>
+</div>
+
+<header>
+  <div class="kicker" id="kickerEl">Daily Bible QT</div>
+  <div class="date" id="dateEl"></div>
+  <div class="ref" id="refEl"></div>
+  <h1 id="headlineEl"></h1>
+</header>
+
+<a class="video" id="video" href="VIDEO_URL" target="_blank">
+  <div class="play"></div>
+  <div><span id="videoLabelEl"></span><small id="videoSubEl"></small></div>
+</a>
+
+<section>
+  <h2><span class="n">1</span><span id="s1heading"></span></h2>
+  <blockquote class="key">
+    <span id="verseEl"></span>
+    <small id="verseRefEl"></small>
+  </blockquote>
+</section>
+
+<section>
+  <h2><span class="n">2</span><span id="s2heading"></span></h2>
+  <div id="cardsContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">3</span><span id="s3heading"></span></h2>
+  <div id="checklistContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span><span id="s4heading"></span></h2>
+  <p class="hint" id="memoHintEl"></p>
+  <textarea id="memo" placeholder=""></textarea>
+</section>
+
+<section>
+  <h2><span class="n">5</span><span id="s5heading"></span></h2>
+  <div class="pill" id="pillsContainer"></div>
+  <div id="actDetail">
+    <input class="line" id="actWho" placeholder="">
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span><span id="s6heading"></span></h2>
+  <div id="prayerContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span><span id="s7heading"></span></h2>
+  <div class="field"><label id="pr1LabelEl"></label><input class="line" id="pr1" placeholder=""></div>
+  <div class="field"><label id="pr2LabelEl"></label><input class="line" id="pr2" placeholder=""></div>
+  <p class="done" id="saved"></p>
+</section>
+
+<footer id="footerEl"></footer>
+</div>
+
+<div class="actions">
+  <button class="b b1" id="copy"></button>
+  <button class="b b2" id="share"></button>
+</div>
+<audio id="audio" src="bgm.mp3" loop preload="none"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTENT = {"ko": {"kicker": "Daily Bible QT", "date": "12월 28일 월요일", "ref": "이사야 63장 15절–64장 12절", "headline": "하나님께 내 문제는 맡겼는데,<br>나 자신도 맡겼습니까?", "videoLabel": "오늘의 10분 말씀 듣기", "videoSub": "매일성경 큐티 · 이사야 63:15-64:12", "s1heading": "오늘의 말씀", "verse": "\"그러나 여호와여, 이제 주는 우리 아버지시니이다<br>우리는 진흙이요 주는 토기장이시니<br>우리는 다 주의 손으로 지으신 것이니이다\"", "verseRef": "이사야 64:8", "s2heading": "5분 요약", "cards": [{"title": "들어가며 · 은혜를 기억했는데도 현실이 그대로라면", "paragraphs": ["어제 우리는 신앙의 위기가 찾아왔을 때 가장 먼저 해야 할 일을 묵상했습니다. <mark>하나님께서 과거에 베풀어 주신 은혜를 기억하는 것</mark>이었습니다. 그런데 그 은혜를 기억했는데도 <mark>여전히 현실이 달라지지 않는다면</mark> 우리는 어떻게 해야 할까요?", "이스라엘 백성은 무너진 현실을 바라보며 탄식합니다. 그런데 기도하는 가운데 <mark>자신들의 죄를 발견하고 돌이킵니다</mark>. 그리고 다시 하나님의 은혜를 붙듭니다. 여기서 두 가지가 보입니다. <mark>하나님은 우리가 가지고 나아간 삶의 문제를 다루시면서, 동시에 기도하는 우리 자신도 변화시키십니다.</mark>", "그래서 오늘 두 가지를 함께 발견하기를 바랍니다. <mark>내가 하나님께 해결해 달라고 기도하는 문제는 무엇입니까?</mark> 그리고 <mark>그 문제를 통해 하나님께서 내 안에서 변화시키고자 하시는 모습은 무엇입니까?</mark> 오늘 본문은 세 가지 기도로 나눌 수 있습니다. \"아버지, 우리에게 돌아오소서\"(63:15–19), \"이런 우리가 어떻게 구원받을 수 있겠습니까\"(64:1–7), \"아버지, 우리를 다시 빚어 주소서\"(64:8–12)."], "points": ["지금 내가 하나님께 들고 나아가는 문제는 무엇이고, 그 문제로 하나님은 내게서 무엇을 바꾸려 하실까요?"]}, {"title": "63:15–16 · 굽어살피소서, 주는 우리 아버지시라", "paragraphs": ["첫 번째 기도는 <mark>\"아버지, 우리에게 돌아오소서\"</mark>입니다. 15절에서 이사야는 기도합니다. <mark>\"주여 하늘에서 굽어 살피시며 주의 거룩하고 영화로운 처소에서 보옵소서 주의 열성과 주의 능하신 행동이 이제 어디 있나이까 주께서 베푸시던 간절한 자비와 사랑이 내게 그쳤나이다\"</mark>. 앞선 본문에서 하나님은 그들의 환난에 동참하시고 오랜 세월 품에 안아 주셨습니다. 그런데 지금은 원수들이 성소를 짓밟고, 그들은 <mark>주의 다스림을 받지 못하는 자 같이</mark> 되었습니다(18–19절). 과거에 경험했던 하나님의 사랑과 능력이 지금은 보이지 않습니다.", "그런데 16절을 보십시오. 하나님의 사랑이 어디 있느냐고 탄식하던 이사야가 <mark>한 절에서 두 번이나 하나님을 \"아버지\"라고 부릅니다</mark>. <mark>\"주는 우리 아버지시라 아브라함은 우리를 모르고 이스라엘은 우리를 인정하지 아니할지라도 여호와여, 주는 우리의 아버지시라 옛날부터 주의 이름을 우리의 구속자라 하셨거늘\"</mark>. 조상들이 자신들을 인정하지 않을지라도 하나님은 여전히 아버지이십니다. 그들을 구원하시고 백성으로 삼으신 분이 하나님이시기 때문입니다.", "예수님께서 가르쳐 주신 기도도 <mark>\"하늘에 계신 우리 아버지여\"</mark>로 시작합니다. 하나님의 사랑이 느껴지지 않는 날에도 드릴 수 있는 기도가 있습니다. <mark>\"아버지, 요즘은 아버지의 사랑이 잘 느껴지지 않습니다.\"</mark> <mark>하나님을 아버지라고 부를 수 있기 때문에, 우리의 실망과 아픔까지도 솔직하게 말씀드릴 수 있는 것입니다.</mark>"], "points": ["사랑이 느껴지지 않는 날에도, 하나님을 \"아버지\"라 부르며 내 실망을 솔직히 말씀드리고 있습니까?"]}, {"title": "63:17–19 · 우리 마음을 돌이켜 주시옵소서", "paragraphs": ["17절에서는 조금 당황스러운 질문이 나옵니다. <mark>\"여호와여 어찌하여 우리로 주의 길에서 떠나게 하시며 우리의 마음을 완고하게 하사 주를 경외하지 않게 하시나이까 주의 종들 곧 주의 기업인 지파들을 위하사 돌아오시옵소서\"</mark>. 그런데 앞선 10절을 보면 하나님을 거역한 사람들은 <mark>이스라엘 백성</mark>이었습니다.", "반복해서 하나님을 거역하다 보니, 이제는 <mark>자신들의 힘으로 돌이키는 것조차 어려워졌습니다</mark>. 이사야 55장 7절에서 하나님은 <mark>\"악인은 그의 길을, 불의한 자는 자기의 생각을 버리고 여호와께로 돌아오라\"</mark>고 말씀하셨습니다. 그런데 오늘은 오히려 백성들이 하나님께 간구합니다. <mark>\"돌아오시옵소서.\"</mark>", "여기에 <mark>인간의 연약함과 하나님의 은혜가 만나는 지점</mark>이 있습니다. <mark>하나님께 돌아가야 할 사람은 나인데, 하나님께 돌아갈 수 있도록 내 마음을 돌이키는 일에도 하나님의 은혜가 필요하다</mark>는 것입니다. 돌아가겠다는 결심조차 내 힘으로 붙들 수 없을 때, 우리는 \"주님, 제 마음을 돌이켜 주십시오\"라고 기도할 수 있습니다."], "points": ["돌아갈 힘조차 없을 때, \"제 마음을 돌이켜 주십시오\"라고 은혜를 구하고 있습니까?"]}, {"title": "64:1–5 · 하늘을 가르고 강림하소서 → 우리가 어찌 구원을 받으리이까", "paragraphs": ["두 번째 기도는 <mark>\"이런 우리가 어떻게 구원받을 수 있겠습니까\"</mark>입니다. 앞에서는 굽어살펴 달라고 기도했는데, 이제는 <mark>\"원하건대 주는 하늘을 가르고 강림하시고 주 앞에서 산들이 진동하기를\"</mark>이라고 기도합니다. 과거 시내산에 하나님께서 강림하셨을 때 온 산이 진동했던 것처럼, 이제도 원수들이 하나님 앞에서 두려워 떨게 해 달라는 것입니다.", "그런데 4–5절에서 기도에 중요한 변화가 일어납니다. 이사야는 그토록 기다리는 하나님이 어떤 분이신지 묵상합니다. 하나님은 <mark>자기를 앙망하는 자를 위하여 일하시고</mark>, <mark>기쁘게 공의를 행하는 자와 주의 길에서 주를 기억하는 자를 선대하십니다</mark>. 그렇다면 자신들은 어떻게 살아왔습니까? 오랫동안 하나님의 길을 떠나 죄를 지으며 살아왔습니다. 그래서 5절 끝에서 묻습니다. <mark>\"우리가 어찌 구원을 받을 수 있으리이까\"</mark>. 처음에는 원수들이 떨게 해 달라고 기도했는데, 기도하다 보니 <mark>자신들도 거룩하신 하나님 앞에 설 수 없는 죄인임을 발견한 것입니다.</mark>", "우리도 그렇습니다. <mark>배우자의 변화를 위해 기도하다가 상대의 이야기를 듣지 않는 내 모습을 발견합니다.</mark> 교회의 회복을 위해 기도하다가, 교회를 사랑한다면서 내 생각만 고집하던 모습을 발견합니다. 자녀를 위해 기도하다가 자녀를 통해 내 욕심을 이루려 했던 모습도 발견합니다. 주기도문에서 예수님은 <mark>\"오늘 우리에게 일용할 양식을 주시옵고\"</mark> 바로 다음에 <mark>\"우리 죄를 사하여 주시옵고\"</mark>라고 기도하게 하셨습니다. 오늘 식탁에 올릴 양식도 기도 제목이고, <mark>그 식탁에 마주 앉은 사람에게 내가 어떤 말을 했는지도 기도 제목</mark>입니다."], "points": ["누군가의 변화를 위해 기도하다가, 먼저 바뀌어야 할 내 모습을 발견하고 있습니까?"]}, {"title": "64:6–7 · 더러운 옷 같은 의, 주의 이름을 부르는 자가 없음", "paragraphs": ["6–7절에서 이사야는 더 심각한 문제를 발견합니다. <mark>\"무릇 우리는 다 부정한 자 같아서 우리의 의는 다 더러운 옷 같으며 우리는 다 잎사귀 같이 시들므로 우리의 죄악이 바람 같이 우리를 몰아가나이다\"</mark>. 자신들의 의로운 행동마저 더러운 옷 같았습니다. 죄악이 바람처럼 그들을 몰아가고 있었습니다. 그런데도 <mark>\"주의 이름을 부르는 자가 없으며 스스로 분발하여 주를 붙잡는 자가 없\"</mark>었습니다.", "<mark>죄의 가장 무서운 결과는 하나님을 찾지 않게 되는 것입니다.</mark> 말씀을 들어도 마음에 찔림이 없습니다. 기도하지 않아도 전혀 불편하지 않습니다. <mark>하나님과 멀어진 상태에 익숙해지는 것입니다.</mark> 바람에 몰려가는 마른 잎처럼, 스스로는 방향을 바꿀 힘이 없습니다.", "그런데 바로 이 말씀에서 소망이 보입니다. \"주의 이름을 부르는 자가 없다\"고 탄식하는 이사야가 <mark>지금 누구의 이름을 부르고 있습니까?</mark> 바로 하나님을 아버지라 부르고 있습니다. 혹시 지금 기도하고 싶은 마음조차 없다면, 바로 그 자리에서 기도를 시작해 보십시오. <mark>\"하나님 아버지, 요즘 저는 하나님을 찾고 싶은 마음조차 없습니다. 이런 저를 붙들어 주십시오.\"</mark> <mark>자신의 완고함을 깨닫고 그것을 가지고 하나님께 나아갈 수 있다는 사실 자체가 은혜의 시작입니다.</mark>"], "points": ["하나님과 멀어진 상태에 익숙해져, 기도하지 않아도 불편하지 않게 되지는 않았습니까?"]}, {"title": "64:8–12 · 우리는 진흙이요 주는 토기장이시니", "paragraphs": ["세 번째 기도는 <mark>\"아버지, 우리를 다시 빚어 주소서\"</mark>입니다. 본문의 핵심인 8절입니다. <mark>\"그러나 여호와여, 이제 주는 우리 아버지시니이다 우리는 진흙이요 주는 토기장이시니 우리는 다 주의 손으로 지으신 것이니이다\"</mark>. 7절과 8절 사이에 무엇이 달라졌습니까? 예루살렘이 회복되었습니까? 성전이 새로워졌습니까? 백성들이 갑자기 의로워졌습니까? <mark>현실은 여전히 같습니다.</mark> 그런데 자신들의 죄를 바라보던 사람들이 이제는 <mark>자신들을 지으신 하나님을 바라보기 시작합니다.</mark> 히브리어 원문을 보면 7절과 8절에 <mark>\"손\"</mark>이라는 단어가 반복됩니다. 7절은 자신들을 지배하는 <mark>죄악의 손</mark>이고, 8절은 자신들을 지으신 <mark>하나님의 손</mark>입니다. 죄의 지배에서 벗어날 소망을 토기장이의 손에서 발견한 것입니다.", "우리는 기도할 때 자주 고백합니다. \"하나님, 이 문제를 하나님의 손에 맡겨 드립니다.\" 그렇다면 한 가지 더 물어야 합니다. <mark>우리는 문제를 하나님 손에 맡기면서, 정작 우리 자신도 그분 손에 맡기고 있습니까?</mark> 이사야서는 1장 2절에서 <mark>\"내가 자식을 양육하였거늘 그들이 나를 거역하였도다\"</mark>라는 하나님의 탄식으로 시작했습니다. 그런데 이제 그 자녀들이 하나님을 아버지라 부르며 돌아오고 있습니다. 6절에서 <mark>\"우리는 다 부정한 자 같아서\"</mark>라고 고백했던 사람들이 9절에서는 <mark>\"보시옵소서 우리는 다 주의 백성이니이다\"</mark>라고 간구합니다. 우리가 하나님께 돌아갈 길은 아버지의 사랑과 예수님의 십자가 희생으로 열렸습니다.", "그런데 본문의 마지막을 보십시오. 10–11절에서 예루살렘은 여전히 황폐하고 성전은 불에 타 있습니다. 12절에서 이사야는 묻습니다. <mark>\"여호와여 일이 이러하거늘 주께서 아직도 가만히 계시려 하시나이까\"</mark>. 자신들의 죄를 발견하고 회개한 뒤에도 <mark>무너진 현실을 위해 계속 기도하고 있습니다</mark>. 이것이 오늘 함께 기억할 <mark>두 가지 기도의 방향</mark>입니다. 나를 변화시켜 달라는 기도, 그리고 무너진 현실을 회복시켜 달라는 기도입니다."], "points": ["문제만이 아니라 나 자신도 토기장이이신 하나님의 손에 맡겨 드리고 있습니까?"]}, {"title": "적용 · 문제와 나 자신을 함께 하나님의 손에", "paragraphs": ["그렇다면 우리는 하나님의 일하심을 지켜보기만 하면 될까요? 예수님의 <mark>겟세마네 기도</mark>를 기억해 보십시오. 예수님은 고난의 잔이 지나가기를 간구하셨고, <mark>\"나의 원대로 마시옵고 아버지의 원대로 하옵소서\"</mark>라고 기도하셨습니다. 그리고 기도를 마치신 뒤 제자들에게 <mark>\"일어나라 함께 가자\"</mark>고 말씀하시고 십자가를 향해 걸어가셨습니다. <mark>우리에게도 기도를 마치고 일어나 내디뎌야 할 한 걸음이 있습니다.</mark> 잘못을 깨달았다면 회개하고, 용서를 구해야 할 사람이 있다면 찾아가고, 순종해야 할 말씀에 실제로 순종하는 것입니다. 하나님께서 우리 안에서 일하시기에 우리는 그 한 걸음을 내디딜 수 있습니다.", "마가복음 9장에는 어릴 때부터 귀신에게 시달리던 아들을 데리고 예수님을 찾아온 아버지가 나옵니다. 그는 <mark>\"우리를 불쌍히 여기사 도와 주옵소서\"</mark>라고 간청합니다. 그런데 예수님과 대화하던 중 다시 외칩니다. <mark>\"내가 믿나이다 나의 믿음 없는 것을 도와 주소서\"</mark>. 이 아버지가 처음 예수님을 찾아온 이유는 <mark>아들의 문제</mark>였습니다. 그런데 예수님을 만나는 과정에서 <mark>자신에게도 예수님의 도움이 절실히 필요하다</mark>는 사실을 발견했습니다. 그리고 예수님은 <mark>그 아들의 손을 잡아 일으키셨습니다</mark>.", "오늘 어떤 문제를 가지고 하나님 앞에 나오셨습니까? 그 문제를 위해 계속 기도하십시오. 그리고 한 가지를 더 기도하시기 바랍니다. <mark>\"하나님, 이 문제를 통해 저에게 무엇을 보여 주기를 원하십니까? 제가 무엇을 내려놓고 무엇에 순종해야 합니까?\"</mark>", "어제 우리는 우리를 안아 주셨던 하나님의 손을 기억했습니다. 오늘은 그 <mark>하나님의 손에 우리의 문제와 우리 자신을 함께 맡겨 드리기를 원합니다.</mark> 말씀과 기도를 통해 하나님의 뜻을 발견하고, 지금 내가 어디에 서 있는지를 발견하며, <mark>오늘 내가 순종해야 할 그 한 걸음</mark>을 발견하는 우리가 되기를 소망합니다."], "points": ["\"이 문제를 통해 제게 무엇을 보여 주시렵니까?\"라고 기도하고, 깨달은 한 걸음을 오늘 내딛겠습니다."]}], "s3heading": "오늘 나를 점검합니다", "checks": [{"key": "c1", "text": "사랑이 느껴지지 않을 때에도 하나님을 아버지라 부르며 솔직하게 기도했다"}, {"key": "c2", "text": "누군가의 변화를 구하다가 먼저 바뀌어야 할 내 모습을 발견했다"}, {"key": "c3", "text": "문제뿐 아니라 나 자신도 하나님의 손에 맡겨 드렸다"}, {"key": "c4", "text": "기도를 마치고 회개·사과·순종의 한 걸음을 실제로 내디뎠다"}], "s4heading": "묵상 한 줄", "memoHint": "내가 기도하는 그 문제를 통해, 하나님은 내 안의 무엇을 빚으려 하실까요?", "memoPlaceholder": "한 문장이면 충분합니다.", "s5heading": "오늘 실천 하나", "pills": [{"key": "act1", "label": "두 줄 기도", "value": "기도 제목 옆에 \"이 문제로 제게 보여 주실 것은?\" 한 줄을 함께 적어 기도하기"}, {"key": "act2", "label": "식탁 점검", "value": "오늘 식탁에 마주 앉은 사람에게 한 말을 돌아보고, 상처 준 말이 있다면 사과하기"}, {"key": "act3", "label": "정직한 기도", "value": "기도하기 싫은 마음까지 그대로 \"아버지, 이런 저를 붙들어 주십시오\"라고 아뢰기"}, {"key": "act4", "label": "일어나 함께 가자", "value": "말씀을 통해 깨달은 순종 한 가지를 오늘 안에 실제로 행하기"}, {"key": "act5", "label": "말씀 암송", "value": "이사야 64:8을 외우며 \"주님은 토기장이, 저는 진흙입니다\" 고백하기"}], "s6heading": "오늘의 기도", "prayers": [{"key": "p1", "tag": "감사", "text": "조상들이 우리를 몰라도 여전히 우리 아버지가 되시고, 진흙 같은 저를 손으로 지으신 토기장이 하나님께 감사드립니다."}, {"key": "p2", "tag": "회개", "text": "다른 사람의 변화만 구하며 제 모습은 보지 않았고, 하나님과 멀어진 상태에 익숙해져 주의 이름을 부르지 않았던 것을 회개합니다."}, {"key": "p3", "tag": "간구", "text": "제 문제와 함께 저 자신도 주님의 손에 맡겨 드립니다. 이 문제를 통해 보여 주실 것을 깨닫게 하시고, 기도 후에 일어나 순종의 한 걸음을 내딛게 해 주십시오."}], "s7heading": "나의 기도제목", "pr1Label": "나를 위해", "pr1Placeholder": "한 줄", "pr2Label": "구역 · 이웃을 위해", "pr2Placeholder": "서로 기도해 드릴 수 있도록", "actWhoPlaceholder": "누구에게 · 언제 · 어떻게 (예: ○○에게 오늘 저녁 전화)", "footer": "항상 기뻐하라 · 쉬지 말고 기도하라 · 범사에 감사하라", "ui": {"bgmIdle": "🎵 묵상 음악 ", "bgmPlaying": "🎵 재생 중 ", "bgmTapToPlay": "🎵 눌러서 재생 ", "fontLabel": "글자", "copyBtn": "📋 나눔 복사", "shareBtn": "공유", "toastMusicFail": "음악 파일을 불러올 수 없습니다", "toastCopied": "복사됨! 카톡방에 붙여넣으세요", "toastLinkCopied": "링크 복사됨", "savedPrefix": "이 기기에 자동 저장됨 · ", "loadedPrev": "이전에 저장한 내용을 불러왔습니다", "shareText": "오늘 큐티 함께해요", "copyHeader": "나눔", "copyCheck": "점검", "copyAct": "실천", "copyPrayer": "기도", "copyPrayerReq": "기도제목", "copyMine": "나", "copyGroup": "구역"}}, "en": {"kicker": "Daily Bible QT", "date": "December 28, Monday", "ref": "Isaiah 63:15–64:12", "headline": "I've Entrusted My Problem to God—<br>Have I Entrusted Myself?", "videoLabel": "Listen to Today's 10-Minute Message", "videoSub": "Daily Bible QT · Isaiah 63:15-64:12", "s1heading": "Today's Word", "verse": "\"But now, O LORD, you are our Father;<br>we are the clay, and you are our potter;<br>we are all the work of your hand.\"", "verseRef": "Isaiah 64:8", "s2heading": "5-Minute Summary", "cards": [{"title": "Introduction · When You've Remembered Grace, but Reality Hasn't Changed", "paragraphs": ["Yesterday we meditated on the first thing to do when a crisis of faith comes: <mark>remember the grace God showed us in the past</mark>. But what should we do if we've remembered that grace and <mark>reality still hasn't changed</mark>?", "The people of Israel lament as they look at their ruined reality. But as they pray, <mark>they discover their own sin and turn back</mark>. Then they take hold of God's grace again. Two things appear here: <mark>God deals with the life problems we bring to Him, and at the same time He changes us, the ones who are praying.</mark>", "So today, let's discover both together. <mark>What problem am I asking God to solve?</mark> And <mark>through that problem, what does God want to change in me?</mark> Today's passage can be divided into three prayers: \"Father, return to us\" (63:15–19), \"How can people like us be saved?\" (64:1–7), and \"Father, mold us again\" (64:8–12)."], "points": ["What problem am I bringing to God right now, and what might He want to change in me through it?"]}, {"title": "63:15–16 · Look Down from Heaven—You Are Our Father", "paragraphs": ["The first prayer is <mark>\"Father, return to us.\"</mark> In verse 15 Isaiah prays, <mark>\"Look down from heaven and see, from your holy and beautiful habitation. Where are your zeal and your might? The stirring of your inner parts and your compassion are held back from me.\"</mark> In the previous passage God shared in their affliction and carried them for many years. But now enemies have trampled His sanctuary, and they have become <mark>like those over whom He has never ruled</mark> (vv. 18–19). The love and power of God they once experienced can't be seen now.", "But look at verse 16. Isaiah, who was lamenting \"Where is Your love?\", <mark>calls God \"Father\" twice in a single verse</mark>: <mark>\"For you are our Father, though Abraham does not know us, and Israel does not acknowledge us; you, O LORD, are our Father, our Redeemer from of old is your name.\"</mark> Even if their ancestors don't acknowledge them, God is still their Father—because God is the One who saved them and made them His people.", "The prayer Jesus taught us also begins, <mark>\"Our Father in heaven.\"</mark> Even on days when we can't feel God's love, there's a prayer we can offer: <mark>\"Father, lately I can't really feel Your love.\"</mark> <mark>Because we can call God Father, we can tell Him honestly even our disappointment and pain.</mark>"], "points": ["Even on days I can't feel His love, am I calling God \"Father\" and honestly telling Him my disappointment?"]}, {"title": "63:17–19 · Turn Our Hearts—Return to Us", "paragraphs": ["Verse 17 asks a somewhat startling question: <mark>\"O LORD, why do you make us wander from your ways and harden our heart, so that we fear you not? Return for the sake of your servants, the tribes of your heritage.\"</mark> But in verse 10, those who rebelled against God were <mark>the people of Israel</mark>.", "After rebelling again and again, <mark>it has become hard for them even to turn back by their own strength</mark>. In Isaiah 55:7 God said, <mark>\"let the wicked forsake his way, and the unrighteous man his thoughts; let him return to the LORD.\"</mark> But today it's the people who plead with God: <mark>\"Return.\"</mark>", "Here is <mark>the point where human weakness and God's grace meet</mark>. <mark>I'm the one who must return to God, yet even turning my heart so that I can return requires God's grace.</mark> When we can't hold on even to the resolve to return, we can pray, \"Lord, turn my heart.\""], "points": ["When I don't even have the strength to return, am I asking for grace: \"Turn my heart\"?"]}, {"title": "64:1–5 · Rend the Heavens and Come Down → Shall We Be Saved?", "paragraphs": ["The second prayer is <mark>\"How can people like us be saved?\"</mark> Before, they asked God to look down; now they pray, <mark>\"Oh that you would rend the heavens and come down, that the mountains might quake at your presence.\"</mark> Just as the whole mountain shook when God came down on Sinai, they ask Him to make their enemies tremble before Him now.", "But in verses 4–5 an important change happens in the prayer. Isaiah meditates on who the God they long for is. God <mark>acts for those who wait for Him</mark>, and <mark>meets him who joyfully works righteousness, those who remember Him in His ways</mark>. Then how have they lived? For a long time they've left God's way and lived in sin. So at the end of verse 5 they ask, <mark>\"In our sins we have been a long time, and shall we be saved?\"</mark> At first they prayed for the enemies to tremble, but as they prayed <mark>they discovered that they too were sinners who could not stand before a holy God.</mark>", "We're the same. <mark>Praying for our spouse to change, we discover ourselves not listening to them.</mark> Praying for the church's renewal, we discover how we insisted on our own ideas while claiming to love the church. Praying for our children, we discover how we tried to fulfill our own ambitions through them. In the Lord's Prayer, right after <mark>\"Give us this day our daily bread,\"</mark> Jesus taught us to pray <mark>\"forgive us our debts.\"</mark> The food on today's table is a prayer request—and so is <mark>what I said to the person sitting across that table</mark>."], "points": ["While praying for someone else to change, am I discovering what in me must change first?"]}, {"title": "64:6–7 · Righteousness Like a Polluted Garment; No One Calls on Your Name", "paragraphs": ["In verses 6–7 Isaiah discovers a more serious problem: <mark>\"We have all become like one who is unclean, and all our righteous deeds are like a polluted garment. We all fade like a leaf, and our iniquities, like the wind, take us away.\"</mark> Even their righteous deeds were like filthy clothes. Sin was driving them like the wind. And yet <mark>\"there is no one who calls upon your name, who rouses himself to take hold of you.\"</mark>", "<mark>The most fearful result of sin is that we stop seeking God.</mark> We hear the word and feel no conviction. We don't pray and feel no discomfort at all. <mark>We grow used to being far from God.</mark> Like a dry leaf driven by the wind, we have no strength to change direction on our own.", "But right here I find hope. Isaiah laments that \"no one calls upon your name\"—yet <mark>whose name is he calling right now?</mark> He is calling God \"Father.\" If you don't even feel like praying right now, start praying right there: <mark>\"Father God, lately I don't even want to seek You. Please hold on to me.\"</mark> <mark>The very fact that we can recognize our hardness and bring it to God is the beginning of grace.</mark>"], "points": ["Have I grown so used to distance from God that not praying no longer bothers me?"]}, {"title": "64:8–12 · We Are the Clay, You Are Our Potter", "paragraphs": ["The third prayer is <mark>\"Father, mold us again.\"</mark> Verse 8 is the heart of the passage: <mark>\"But now, O LORD, you are our Father; we are the clay, and you are our potter; we are all the work of your hand.\"</mark> What changed between verses 7 and 8? Was Jerusalem restored? The temple renewed? Did the people suddenly become righteous? <mark>Reality is still the same.</mark> But those who were looking at their sin now <mark>begin to look at the God who made them.</mark> The word <mark>\"hand\"</mark> appears in both verses: verse 7 says God made us melt <mark>\"in the hand of our iniquities\"</mark>; verse 8 says we are <mark>\"the work of your hand.\"</mark> They found hope of escaping sin's grip in the hand of the Potter.", "We often pray, \"God, I place this problem in Your hands.\" Then we must ask one more thing: <mark>while entrusting our problems to God's hands, are we also entrusting ourselves to His hands?</mark> Isaiah began in 1:2 with God's lament, <mark>\"Children have I reared and brought up, but they have rebelled against me.\"</mark> Now those children are returning, calling God Father. Those who confessed in verse 6, <mark>\"We have all become like one who is unclean,\"</mark> now plead in verse 9, <mark>\"Behold, please look, we are all your people.\"</mark> Our way back to God has been opened by the Father's love and Jesus' sacrifice on the cross.", "But look at the end of the passage. In verses 10–11 Jerusalem is still desolate and the temple burned. In verse 12 Isaiah asks, <mark>\"Will you restrain yourself at these things, O LORD? Will you keep silent?\"</mark> Even after discovering their sin and repenting, <mark>they keep praying for their ruined reality</mark>. These are <mark>the two directions of prayer</mark> to remember today: a prayer for God to change me, and a prayer for God to restore the broken reality."], "points": ["Am I entrusting not only my problem but myself to the hands of God, the Potter?"]}, {"title": "Application · Placing Both the Problem and Myself in God's Hands", "paragraphs": ["Then should we just watch God work? Remember Jesus' <mark>prayer in Gethsemane</mark>. He asked that the cup of suffering pass from Him, and prayed, <mark>\"Not as I will, but as you will.\"</mark> After praying, He said to His disciples, <mark>\"Rise, let us be going,\"</mark> and walked toward the cross. <mark>We too have a step to take when we rise from prayer.</mark> If we've realized a wrong, we repent; if there's someone we need to ask forgiveness from, we go to them; we actually obey the word we must obey. Because God is at work in us, we can take that step.", "In Mark 9, a father brings his son, tormented by a spirit since childhood, to Jesus. He pleads, <mark>\"Have compassion on us and help us.\"</mark> Then, while talking with Jesus, he cries out again, <mark>\"I believe; help my unbelief!\"</mark> This father first came to Jesus because of <mark>his son's problem</mark>. But in the process of meeting Jesus, he discovered that <mark>he himself desperately needed Jesus' help too</mark>. And Jesus <mark>took the son by the hand and lifted him up</mark>.", "What problem have you brought before God today? Keep praying for it. And pray one more thing: <mark>\"God, what do You want to show me through this problem? What should I lay down, and what should I obey?\"</mark>", "Yesterday we remembered the hands of God that carried us. Today we want to <mark>entrust both our problems and ourselves to those hands.</mark> May we discover God's will through the word and prayer, see where we stand now, and find <mark>the one step of obedience we must take today</mark>."], "points": ["I will pray, \"What do You want to show me through this problem?\" and take today the step I come to see."]}], "s3heading": "Check Myself Today", "checks": [{"key": "c1", "text": "Even when I couldn't feel His love, I called God Father and prayed honestly."}, {"key": "c2", "text": "While asking for someone else to change, I discovered what in me must change first."}, {"key": "c3", "text": "I entrusted not only my problem but myself to God's hands."}, {"key": "c4", "text": "After praying, I actually took a step of repentance, apology or obedience."}], "s4heading": "One-Line Reflection", "memoHint": "Through the problem I'm praying about, what might God want to mold in me?", "memoPlaceholder": "One sentence is enough.", "s5heading": "One Action Today", "pills": [{"key": "act1", "label": "Two-Line Prayer", "value": "Next to each prayer request, add \"What will You show me through this?\" and pray"}, {"key": "act2", "label": "Check the Table", "value": "Reflect on what you said to those at your table today, and apologize for any hurtful words"}, {"key": "act3", "label": "Honest Prayer", "value": "Even if you don't feel like praying, say, \"Father, please hold on to me as I am\""}, {"key": "act4", "label": "Rise, Let Us Go", "value": "Actually do today one act of obedience you realized through the word"}, {"key": "act5", "label": "Memorize the Word", "value": "Memorize Isaiah 64:8 and confess, \"You are the Potter; I am the clay\""}], "s6heading": "Today's Prayer", "prayers": [{"key": "p1", "tag": "Thanks", "text": "Thank You, God, for still being our Father even when our ancestors don't know us, and for being the Potter who formed me, clay that I am, with Your own hands."}, {"key": "p2", "tag": "Repent", "text": "I repent of asking only for others to change without looking at myself, and of growing so used to distance from You that I stopped calling on Your name."}, {"key": "p3", "tag": "Ask", "text": "I place both my problem and myself in Your hands. Help me see what You want to show me through it, and rise after prayer to take a step of obedience."}], "s7heading": "My Prayer Requests", "pr1Label": "For myself", "pr1Placeholder": "One line", "pr2Label": "For my group · neighbors", "pr2Placeholder": "So we can pray for one another", "actWhoPlaceholder": "To whom · when · how (e.g., call ○○ this evening)", "footer": "Rejoice always · Pray without ceasing · Give thanks in all circumstances", "ui": {"bgmIdle": "🎵 Reflection Music ", "bgmPlaying": "🎵 Playing ", "bgmTapToPlay": "🎵 Tap to play ", "fontLabel": "Text", "copyBtn": "📋 Copy to Share", "shareBtn": "Share", "toastMusicFail": "Couldn't load the music file", "toastCopied": "Copied! Paste it in your group chat", "toastLinkCopied": "Link copied", "savedPrefix": "Auto-saved on this device · ", "loadedPrev": "Loaded your previous entry", "shareText": "Join today's QT with me", "copyHeader": "QT share", "copyCheck": "Checked", "copyAct": "Action", "copyPrayer": "Prayer", "copyPrayerReq": "Prayer requests", "copyMine": "Me", "copyGroup": "Group"}}, "tl": {"kicker": "Daily Bible QT", "date": "Disyembre 28, Lunes", "ref": "Isaias 63:15–64:12", "headline": "Ipinagkatiwala Ko na sa Diyos ang Aking Problema—<br>Ipinagkatiwala Ko na Rin ba ang Aking Sarili?", "videoLabel": "Pakinggan ang 10-Minutong Mensahe Ngayon", "videoSub": "Daily Bible QT · Isaias 63:15-64:12", "s1heading": "Salita Ngayon", "verse": "\"Ngunit ngayon, O PANGINOON, Ikaw ang aming Ama;<br>kami ang putik, at Ikaw ang aming magpapalayok;<br>kaming lahat ay gawa ng Iyong kamay.\"", "verseRef": "Isaias 64:8", "s2heading": "5 Minutong Buod", "cards": [{"title": "Panimula · Kapag Inalala Mo na ang Biyaya, ngunit Hindi Nagbago ang Realidad", "paragraphs": ["Kahapon ay pinagnilayan natin ang unang dapat gawin kapag dumating ang krisis ng pananampalataya: <mark>alalahanin ang biyayang ipinakita sa atin ng Diyos noong nakaraan</mark>. Ngunit ano ang dapat nating gawin kung naalala na natin ang biyayang iyon at <mark>hindi pa rin nagbabago ang realidad</mark>?", "Nananaghoy ang bayan ng Israel habang tinitingnan ang kanilang gumuhong realidad. Ngunit habang nananalangin, <mark>natutuklasan nila ang sarili nilang kasalanan at bumabalik</mark>. Pagkatapos ay muli nilang pinanghahawakan ang biyaya ng Diyos. Dalawang bagay ang lumilitaw dito: <mark>hinaharap ng Diyos ang mga problema sa buhay na dinadala natin sa Kanya, at kasabay nito ay binabago Niya tayo, ang mga nananalangin.</mark>", "Kaya ngayon, sabay nating tuklasin ang dalawa. <mark>Anong problema ang hinihiling kong lutasin ng Diyos?</mark> At <mark>sa pamamagitan ng problemang iyon, ano ang nais baguhin ng Diyos sa akin?</mark> Ang talata ngayon ay maaaring hatiin sa tatlong panalangin: \"Ama, bumalik Ka sa amin\" (63:15–19), \"Paano maliligtas ang mga tulad namin?\" (64:1–7), at \"Ama, hubugin Mo kaming muli\" (64:8–12)."], "points": ["Anong problema ang dinadala ko sa Diyos ngayon, at ano kaya ang nais Niyang baguhin sa akin sa pamamagitan nito?"]}, {"title": "63:15–16 · Tumingin Ka Mula sa Langit—Ikaw ang Aming Ama", "paragraphs": ["Ang unang panalangin ay <mark>\"Ama, bumalik Ka sa amin.\"</mark> Sa talata 15, nananalangin si Isaias, <mark>\"Tumingin Ka mula sa langit at masdan, mula sa Iyong banal at maluwalhating tahanan. Nasaan ang Iyong sigasig at kapangyarihan? Ang pananabik ng Iyong puso at ang Iyong habag ay pinigil mula sa akin.\"</mark> Sa naunang talata, nakibahagi ang Diyos sa kanilang kapighatian at kinalong sila sa loob ng maraming taon. Ngunit ngayon ay niyurakan ng mga kaaway ang Kanyang santuwaryo, at sila'y naging <mark>gaya ng mga hindi kailanman pinamahalaan ng Diyos</mark> (t. 18–19). Hindi na makita ngayon ang pag-ibig at kapangyarihan ng Diyos na dati nilang naranasan.", "Ngunit tingnan ang talata 16. Si Isaias, na nananaghoy ng \"Nasaan ang Iyong pag-ibig?\", ay <mark>dalawang beses na tumatawag sa Diyos na \"Ama\" sa iisang talata</mark>: <mark>\"Sapagkat Ikaw ang aming Ama, bagaman hindi kami kilala ni Abraham, at hindi kami kinikilala ng Israel; Ikaw, O PANGINOON, ang aming Ama, ang aming Manunubos mula noong una ang Iyong pangalan.\"</mark> Kahit hindi sila kilalanin ng kanilang mga ninuno, ang Diyos pa rin ang kanilang Ama—sapagkat ang Diyos ang nagligtas sa kanila at ginawa silang Kanyang bayan.", "Ang panalanging itinuro ni Jesus ay nagsisimula rin sa <mark>\"Ama namin, na nasa langit.\"</mark> Kahit sa mga araw na hindi natin madama ang pag-ibig ng Diyos, may panalanging maiaalay natin: <mark>\"Ama, nitong mga araw ay hindi ko talaga madama ang Iyong pag-ibig.\"</mark> <mark>Dahil matatawag natin ang Diyos na Ama, masasabi natin sa Kanya nang tapat kahit ang ating pagkabigo at sakit.</mark>"], "points": ["Kahit sa mga araw na hindi ko madama ang Kanyang pag-ibig, tinatawag ko ba ang Diyos na \"Ama\" at tapat na sinasabi ang aking pagkabigo?"]}, {"title": "63:17–19 · Ibaling Mo ang Aming Puso—Bumalik Ka sa Amin", "paragraphs": ["Ang talata 17 ay nagtatanong ng medyo nakagugulat na tanong: <mark>\"O PANGINOON, bakit Mo kami pinaliligaw sa Iyong mga daan at pinatitigas ang aming puso, upang hindi Ka namin katakutan? Bumalik Ka alang-alang sa Iyong mga lingkod, ang mga lipi ng Iyong mana.\"</mark> Ngunit sa talata 10, ang mga naghimagsik laban sa Diyos ay <mark>ang bayan ng Israel</mark>.", "Matapos maghimagsik nang paulit-ulit, <mark>naging mahirap para sa kanila kahit ang bumalik sa sarili nilang lakas</mark>. Sa Isaias 55:7, sinabi ng Diyos, <mark>\"talikuran ng masama ang kanyang lakad, at ng liko ang kanyang mga isipan; bumalik siya sa PANGINOON.\"</mark> Ngunit ngayon, ang bayan ang nakikiusap sa Diyos: <mark>\"Bumalik Ka.\"</mark>", "Narito ang <mark>puntong nagtatagpo ang kahinaan ng tao at ang biyaya ng Diyos</mark>. <mark>Ako ang dapat bumalik sa Diyos, ngunit kahit ang pagbaling ng aking puso upang makabalik ako ay nangangailangan ng biyaya ng Diyos.</mark> Kapag hindi na natin mapanghawakan kahit ang pasyang bumalik, maaari tayong manalangin, \"Panginoon, ibaling Mo ang aking puso.\""], "points": ["Kapag wala na akong lakas kahit bumalik, humihingi ba ako ng biyaya: \"Ibaling Mo ang aking puso\"?"]}, {"title": "64:1–5 · Punitin Mo ang Langit at Bumaba → Maliligtas ba Kami?", "paragraphs": ["Ang ikalawang panalangin ay <mark>\"Paano maliligtas ang mga tulad namin?\"</mark> Kanina ay hiniling nilang tumingin ang Diyos; ngayon ay nananalangin sila, <mark>\"O, punitin Mo sana ang langit at bumaba Ka, upang mayanig ang mga bundok sa Iyong harapan.\"</mark> Gaya ng pagyanig ng buong bundok nang bumaba ang Diyos sa Sinai, hinihiling nilang panginigin Niya ngayon ang mga kaaway sa Kanyang harapan.", "Ngunit sa talata 4–5, isang mahalagang pagbabago ang nangyayari sa panalangin. Pinagninilayan ni Isaias kung sino ang Diyos na matagal nilang hinihintay. Ang Diyos ay <mark>kumikilos para sa mga naghihintay sa Kanya</mark>, at <mark>sinasalubong ang may kagalakang gumagawa ng katuwiran, ang mga umaalala sa Kanya sa Kanyang mga daan</mark>. Kung gayon, paano sila namuhay? Sa mahabang panahon ay iniwan nila ang daan ng Diyos at namuhay sa kasalanan. Kaya sa dulo ng talata 5 ay nagtatanong sila, <mark>\"Matagal na kami sa aming mga kasalanan, at maliligtas pa ba kami?\"</mark> Sa simula ay nanalangin silang manginig ang mga kaaway, ngunit habang nananalangin ay <mark>natuklasan nilang sila rin ay mga makasalanang hindi makatatayo sa harap ng banal na Diyos.</mark>", "Ganoon din tayo. <mark>Habang nananalangin para magbago ang ating asawa, natutuklasan nating hindi natin siya pinakikinggan.</mark> Habang nananalangin para sa panunumbalik ng simbahan, natutuklasan natin kung paano natin ipinilit ang sarili nating ideya habang nagsasabing mahal natin ang simbahan. Habang nananalangin para sa ating mga anak, natutuklasan natin kung paano natin sinubukang tuparin ang sarili nating ambisyon sa pamamagitan nila. Sa Panalangin ng Panginoon, kasunod mismo ng <mark>\"Bigyan Mo kami ngayon ng aming kakanin sa araw-araw,\"</mark> itinuro ni Jesus na manalangin ng <mark>\"patawarin Mo kami sa aming mga utang.\"</mark> Ang pagkain sa hapag ngayon ay isang kahilingan sa panalangin—at gayundin ang <mark>sinabi ko sa taong nakaupo sa kabilang dulo ng hapag na iyon</mark>."], "points": ["Habang nananalangin para magbago ang iba, natutuklasan ko ba kung ano sa akin ang dapat munang magbago?"]}, {"title": "64:6–7 · Katuwirang Gaya ng Maruming Damit; Walang Tumatawag sa Iyong Pangalan", "paragraphs": ["Sa talata 6–7, natutuklasan ni Isaias ang mas malubhang problema: <mark>\"Kaming lahat ay naging gaya ng isang marumi, at ang lahat ng aming matuwid na gawa ay gaya ng maruming damit. Kaming lahat ay nalalanta gaya ng dahon, at ang aming mga kasamaan, gaya ng hangin, ay tinatangay kami.\"</mark> Kahit ang kanilang matuwid na gawa ay gaya ng maruming damit. Itinataboy sila ng kasalanan gaya ng hangin. Gayunman, <mark>\"walang tumatawag sa Iyong pangalan, na nagsisikap na manghawak sa Iyo.\"</mark>", "<mark>Ang pinakanakatatakot na bunga ng kasalanan ay ang paghinto natin sa paghahanap sa Diyos.</mark> Naririnig natin ang salita ngunit walang tumutusok sa puso. Hindi tayo nananalangin ngunit hindi tayo naaabala. <mark>Nasasanay tayong malayo sa Diyos.</mark> Gaya ng tuyong dahong tinatangay ng hangin, wala tayong lakas na magbago ng direksyon nang mag-isa.", "Ngunit dito mismo ko natatagpuan ang pag-asa. Nananaghoy si Isaias na \"walang tumatawag sa Iyong pangalan\"—ngunit <mark>kaninong pangalan ang tinatawag niya ngayon?</mark> Tinatawag niya ang Diyos na \"Ama.\" Kung ngayon ay wala kang ganang manalangin, magsimulang manalangin doon mismo: <mark>\"Diyos Ama, nitong mga araw ay ayaw ko man lang Kitang hanapin. Pakihawakan Mo ako.\"</mark> <mark>Ang mismong katotohanang nakikilala natin ang ating katigasan at nadadala ito sa Diyos ay ang simula ng biyaya.</mark>"], "points": ["Nasanay na ba ako nang husto sa pagkalayo sa Diyos kaya hindi na ako naaabala kapag hindi nananalangin?"]}, {"title": "64:8–12 · Kami ang Putik, Ikaw ang Aming Magpapalayok", "paragraphs": ["Ang ikatlong panalangin ay <mark>\"Ama, hubugin Mo kaming muli.\"</mark> Ang talata 8 ang puso ng talata: <mark>\"Ngunit ngayon, O PANGINOON, Ikaw ang aming Ama; kami ang putik, at Ikaw ang aming magpapalayok; kaming lahat ay gawa ng Iyong kamay.\"</mark> Ano ang nagbago sa pagitan ng talata 7 at 8? Naibalik ba ang Jerusalem? Napanibago ba ang templo? Biglang naging matuwid ba ang bayan? <mark>Pareho pa rin ang realidad.</mark> Ngunit ang mga dating nakatingin sa kanilang kasalanan ay <mark>nagsisimula nang tumingin sa Diyos na lumikha sa kanila.</mark> Ang salitang <mark>\"kamay\"</mark> ay lumilitaw sa dalawang talata: sa talata 7, tinunaw Niya kami <mark>\"sa kamay ng aming mga kasamaan\"</mark>; sa talata 8, kami ay <mark>\"gawa ng Iyong kamay.\"</mark> Natagpuan nila ang pag-asang makalaya sa hawak ng kasalanan sa kamay ng Magpapalayok.", "Madalas tayong manalangin, \"Diyos ko, inilalagay ko ang problemang ito sa Iyong mga kamay.\" Kung gayon, kailangan nating itanong ang isa pang bagay: <mark>habang ipinagkakatiwala natin ang ating mga problema sa mga kamay ng Diyos, ipinagkakatiwala rin ba natin ang ating sarili sa Kanyang mga kamay?</mark> Nagsimula ang Isaias sa 1:2 sa panaghoy ng Diyos, <mark>\"Nag-alaga Ako at nagpalaki ng mga anak, ngunit naghimagsik sila laban sa Akin.\"</mark> Ngayon ay bumabalik ang mga anak na iyon, tinatawag ang Diyos na Ama. Ang mga nagtapat sa talata 6, <mark>\"Kaming lahat ay naging gaya ng isang marumi,\"</mark> ay nakikiusap ngayon sa talata 9, <mark>\"Narito, tumingin Ka, kaming lahat ay Iyong bayan.\"</mark> Ang ating daan pabalik sa Diyos ay binuksan ng pag-ibig ng Ama at ng sakripisyo ni Jesus sa krus.", "Ngunit tingnan ang dulo ng talata. Sa talata 10–11, tiwangwang pa rin ang Jerusalem at sunog ang templo. Sa talata 12, nagtatanong si Isaias, <mark>\"Magpipigil Ka ba sa mga bagay na ito, O PANGINOON? Mananahimik Ka ba?\"</mark> Kahit matapos matuklasan ang kanilang kasalanan at magsisi, <mark>patuloy silang nananalangin para sa kanilang gumuhong realidad</mark>. Ito ang <mark>dalawang direksyon ng panalangin</mark> na dapat alalahanin ngayon: panalanging baguhin ako ng Diyos, at panalanging ibalik ng Diyos ang wasak na realidad."], "points": ["Ipinagkakatiwala ko ba hindi lamang ang aking problema kundi pati ang aking sarili sa mga kamay ng Diyos, ang Magpapalayok?"]}, {"title": "Pagsasabuhay · Ilagay ang Problema at ang Sarili sa mga Kamay ng Diyos", "paragraphs": ["Kung gayon, dapat ba tayong manood lamang habang kumikilos ang Diyos? Alalahanin ang <mark>panalangin ni Jesus sa Getsemani</mark>. Hiniling Niyang lumampas sa Kanya ang saro ng paghihirap, at nanalangin, <mark>\"Hindi ang ayon sa kalooban Ko, kundi ang ayon sa Iyo.\"</mark> Matapos manalangin, sinabi Niya sa Kanyang mga alagad, <mark>\"Bumangon kayo, tayo na,\"</mark> at lumakad patungo sa krus. <mark>Tayo rin ay may hakbang na dapat gawin pagbangon natin mula sa panalangin.</mark> Kung napagtanto natin ang isang pagkakamali, magsisi tayo; kung may taong dapat nating hingan ng tawad, puntahan natin siya; talagang sundin natin ang salitang dapat nating sundin. Dahil kumikilos ang Diyos sa atin, magagawa natin ang hakbang na iyon.", "Sa Marcos 9, isang ama ang nagdala kay Jesus ng kanyang anak na pinahihirapan ng espiritu mula pagkabata. Nakiusap siya, <mark>\"Mahabag Ka sa amin at tulungan Mo kami.\"</mark> Pagkatapos, habang nakikipag-usap kay Jesus, muli siyang sumigaw, <mark>\"Sumasampalataya ako; tulungan Mo ang aking kawalan ng pananampalataya!\"</mark> Unang lumapit ang amang ito kay Jesus dahil sa <mark>problema ng kanyang anak</mark>. Ngunit sa proseso ng pakikipagtagpo kay Jesus, natuklasan niyang <mark>siya mismo ay lubhang nangangailangan din ng tulong ni Jesus</mark>. At <mark>hinawakan ni Jesus ang kamay ng anak at ibinangon siya</mark>.", "Anong problema ang dinala mo sa harap ng Diyos ngayon? Patuloy na ipanalangin ito. At ipanalangin ang isa pang bagay: <mark>\"Diyos ko, ano ang nais Mong ipakita sa akin sa pamamagitan ng problemang ito? Ano ang dapat kong bitawan, at ano ang dapat kong sundin?\"</mark>", "Kahapon ay inalala natin ang mga kamay ng Diyos na kumalong sa atin. Ngayon ay nais nating <mark>ipagkatiwala ang ating mga problema at ang ating sarili sa mga kamay na iyon.</mark> Nawa'y matuklasan natin ang kalooban ng Diyos sa pamamagitan ng salita at panalangin, makita kung saan tayo nakatayo ngayon, at matagpuan <mark>ang isang hakbang ng pagsunod na dapat nating gawin ngayon</mark>."], "points": ["Mananalangin ako, \"Ano ang nais Mong ipakita sa akin sa problemang ito?\" at gagawin ko ngayon ang hakbang na makikita ko."]}], "s3heading": "Suriin Ko ang Sarili Ngayon", "checks": [{"key": "c1", "text": "Kahit hindi ko madama ang Kanyang pag-ibig, tinawag ko ang Diyos na Ama at nanalangin nang tapat."}, {"key": "c2", "text": "Habang humihiling na magbago ang iba, natuklasan ko kung ano sa akin ang dapat munang magbago."}, {"key": "c3", "text": "Ipinagkatiwala ko hindi lamang ang aking problema kundi pati ang aking sarili sa mga kamay ng Diyos."}, {"key": "c4", "text": "Matapos manalangin, talagang gumawa ako ng hakbang ng pagsisisi, paghingi ng tawad o pagsunod."}], "s4heading": "Isang-Linyang Pagninilay", "memoHint": "Sa pamamagitan ng problemang ipinapanalangin ko, ano kaya ang nais hubugin ng Diyos sa akin?", "memoPlaceholder": "Sapat na ang isang pangungusap.", "s5heading": "Isang Gawain Ngayon", "pills": [{"key": "act1", "label": "Dalawang-Linyang Panalangin", "value": "Sa tabi ng bawat kahilingan, idagdag ang \"Ano ang ipapakita Mo sa akin dito?\" at manalangin"}, {"key": "act2", "label": "Suriin ang Hapag", "value": "Balikan ang sinabi mo sa mga kasalo mo ngayon, at humingi ng tawad sa anumang nakasakit na salita"}, {"key": "act3", "label": "Tapat na Panalangin", "value": "Kahit wala kang ganang manalangin, sabihin, \"Ama, pakihawakan Mo ako kung ano ako\""}, {"key": "act4", "label": "Bumangon, Tayo Na", "value": "Gawin ngayon ang isang pagsunod na napagtanto mo sa pamamagitan ng salita"}, {"key": "act5", "label": "Isaulo ang Salita", "value": "Isaulo ang Isaias 64:8 at ipahayag, \"Ikaw ang Magpapalayok; ako ang putik\""}], "s6heading": "Panalangin Ngayon", "prayers": [{"key": "p1", "tag": "Pasasalamat", "text": "Salamat, Diyos ko, sa pagiging aming Ama pa rin kahit hindi kami kilala ng aming mga ninuno, at sa pagiging Magpapalayok na humubog sa akin, na putik lamang, sa Iyong sariling mga kamay."}, {"key": "p2", "tag": "Pagsisisi", "text": "Pinagsisisihan ko ang paghiling na magbago lamang ang iba nang hindi tinitingnan ang aking sarili, at ang pagkasanay sa pagkalayo sa Iyo kaya huminto akong tumawag sa Iyong pangalan."}, {"key": "p3", "tag": "Kahilingan", "text": "Inilalagay ko ang aking problema at ang aking sarili sa Iyong mga kamay. Tulungan Mo akong makita ang nais Mong ipakita sa akin dito, at bumangon matapos manalangin upang gumawa ng hakbang ng pagsunod."}], "s7heading": "Aking mga Kahilingan sa Panalangin", "pr1Label": "Para sa akin", "pr1Placeholder": "Isang linya", "pr2Label": "Para sa grupo · kapwa", "pr2Placeholder": "Upang makapanalangin tayo sa isa't isa", "actWhoPlaceholder": "Kanino · kailan · paano (hal., tawagan si ○○ ngayong gabi)", "footer": "Magalak kayong lagi · Manalangin kayong walang tigil · Magpasalamat kayo sa lahat ng bagay", "ui": {"bgmIdle": "🎵 Musika sa Pagninilay ", "bgmPlaying": "🎵 Tumutugtog ", "bgmTapToPlay": "🎵 Pindutin para tumugtog ", "fontLabel": "Font", "copyBtn": "📋 Kopyahin para Ibahagi", "shareBtn": "Ibahagi", "toastMusicFail": "Hindi ma-load ang music file", "toastCopied": "Nakopya! I-paste sa inyong group chat", "toastLinkCopied": "Nakopya ang link", "savedPrefix": "Awtomatikong na-save sa device na ito · ", "loadedPrev": "Na-load ang dati mong sagot", "shareText": "Sumali sa QT natin ngayon", "copyHeader": "QT sharing", "copyCheck": "Nasuri", "copyAct": "Gawain", "copyPrayer": "Panalangin", "copyPrayerReq": "Mga kahilingan", "copyMine": "Ako", "copyGroup": "Grupo"}}};
+const KEY='qt-2026-12-28';
+const LANGKEY='qt-lang';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+let LANG = ls.get(LANGKEY) || 'ko';
+
+// 글자 크기
+$$('.fs button').forEach(b=>b.onclick=()=>{document.documentElement.className=b.dataset.f;$$('.fs button').forEach(x=>x.classList.toggle('on',x===b));ls.set('qt-font',b.dataset.f)});
+const f=ls.get('qt-font');if(f!==null){document.documentElement.className=f;$$('.fs button').forEach(x=>x.classList.toggle('on',x.dataset.f===f))}
+
+// 배경음악
+const au=$('#audio'),bb=$('#bgm');au.volume=0.35;
+function bgmUI(on){bb.classList.toggle('on',on);$('#bgmLabel').textContent=on?CONTENT[LANG].ui.bgmPlaying:CONTENT[LANG].ui.bgmIdle}
+bb.onclick=async()=>{if(au.paused){try{await au.play();bgmUI(true);ls.set('qt-bgm','1')}catch(e){toast(CONTENT[LANG].ui.toastMusicFail)}}else{au.pause();bgmUI(false);ls.set('qt-bgm','0')}};
+au.onerror=()=>{bb.style.display='none'};
+
+// 영상 링크 없으면 숨김
+if($('#video').getAttribute('href')==='VIDEO_URL')$('#video').style.display='none';
+
+function actToggle(){$('#actDetail').classList.toggle('on',!!$('input[name=act]:checked'))}
+
+function state(){return{
+  c:$$('input[name=c]:checked').map(i=>i.value),
+  memo:$('#memo').value.trim(),
+  act:($('input[name=act]:checked')||{}).value||'', actWho:$('#actWho').value.trim(),
+  p:$$('input[name=p]:checked').map(i=>i.value),
+  pr1:$('#pr1').value.trim(), pr2:$('#pr2').value.trim()
+}}
+function save(){const s=state();ls.set(KEY,JSON.stringify(s));
+  $('#saved').textContent=CONTENT[LANG].ui.savedPrefix+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
+function load(){
+  const s=JSON.parse(ls.get(KEY)||'null');if(!s)return;
+  $$('input[name=c]').forEach(i=>i.checked=s.c.includes(i.value));
+  $('#memo').value=s.memo||'';if(s.act)($$('input[name=act]').find(i=>i.value===s.act)||{}).checked=true;
+  $('#actWho').value=s.actWho||'';$$('input[name=p]').forEach(i=>i.checked=(s.p||[]).includes(i.value));
+  $('#pr1').value=s.pr1||'';$('#pr2').value=s.pr2||'';
+  $('#saved').textContent=CONTENT[LANG].ui.loadedPrev}
+
+function bindDynamicEvents(){
+  document.removeEventListener('input',save);document.removeEventListener('change',changeHandler);
+  document.addEventListener('input',save);document.addEventListener('change',changeHandler);
+}
+function changeHandler(){actToggle();save()}
+
+function render(lang){
+  LANG = lang; ls.set(LANGKEY, lang);
+  const c = CONTENT[lang];
+  $$('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+
+  $('#dateEl').textContent = c.date;
+  $('#refEl').textContent = c.ref;
+  $('#headlineEl').innerHTML = c.headline;
+  $('#videoLabelEl').textContent = c.videoLabel;
+  $('#videoSubEl').textContent = c.videoSub;
+  $('#s1heading').textContent = c.s1heading;
+  $('#verseEl').innerHTML = c.verse;
+  $('#verseRefEl').textContent = c.verseRef;
+  $('#s2heading').textContent = c.s2heading;
+
+  $('#cardsContainer').innerHTML = c.cards.map(card=>{
+    const paras = card.paragraphs.map(p=>`<p>${p}</p>`).join('');
+    const points = (card.points||[]).map(p=>`<div class="point">${p}</div>`).join('');
+    return `<div class="card"><b class="t">${card.title}</b>${paras}${points}</div>`;
+  }).join('');
+
+  $('#s3heading').textContent = c.s3heading;
+  $('#checklistContainer').innerHTML = c.checks.map(ch=>
+    `<label class="chk"><input type="checkbox" name="c" value="${ch.key}"><span>${ch.text}</span></label>`
+  ).join('');
+
+  $('#s4heading').textContent = c.s4heading;
+  $('#memoHintEl').textContent = c.memoHint;
+  $('#memo').placeholder = c.memoPlaceholder;
+
+  $('#s5heading').textContent = c.s5heading;
+  $('#pillsContainer').innerHTML = c.pills.map(p=>
+    `<label><input type="radio" name="act" value="${p.key}">${p.label}</label>`
+  ).join('');
+  $('#actWho').placeholder = c.actWhoPlaceholder;
+
+  $('#s6heading').textContent = c.s6heading;
+  $('#prayerContainer').innerHTML = c.prayers.map(p=>
+    `<label class="chk"><input type="checkbox" name="p" value="${p.key}"><span><em class="tag">${p.tag}</em>${p.text}</span></label>`
+  ).join('');
+
+  $('#s7heading').textContent = c.s7heading;
+  $('#pr1LabelEl').textContent = c.pr1Label; $('#pr1').placeholder = c.pr1Placeholder;
+  $('#pr2LabelEl').textContent = c.pr2Label; $('#pr2').placeholder = c.pr2Placeholder;
+
+  $('#footerEl').textContent = c.footer;
+
+  $('#fontLabel').textContent = c.ui.fontLabel;
+  $('#copy').textContent = c.ui.copyBtn;
+  $('#share').textContent = c.ui.shareBtn;
+  bgmUI(!au.paused);
+
+  bindDynamicEvents();
+  load();
+  actToggle();
+}
+
+$$('#langsw button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+
+render(LANG);
+
+$('#copy').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const s=state();
+  const checkMap={}; c.checks.forEach(ch=>checkMap[ch.key]=ch.text);
+  const actMap={}; c.pills.forEach(p=>actMap[p.key]=p.label);
+  const prayerMap={}; c.prayers.forEach(p=>prayerMap[p.key]=p.tag);
+  const L=[`📖 ${c.date} ${c.ref} ${c.ui.copyHeader}`,`✅ ${c.ui.copyCheck} ${s.c.length}/${c.checks.length}`];
+  if(s.memo)L.push(`💭 ${s.memo}`);
+  if(s.act)L.push(`🙏 ${c.ui.copyAct}: ${actMap[s.act]||s.act}`+(s.actWho?` — ${s.actWho}`:''));
+  if(s.p.length)L.push(`🕯 ${c.ui.copyPrayer}: ${s.p.map(k=>prayerMap[k]||k).join('·')}`);
+  if(s.pr1||s.pr2)L.push(`🕊 ${c.ui.copyPrayerReq}`+(s.pr1?`\n  ${c.ui.copyMine} — ${s.pr1}`:'')+(s.pr2?`\n  ${c.ui.copyGroup} — ${s.pr2}`:''));
+  const txt=L.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(c.ui.toastCopied)}catch(e){prompt('',txt)}
+};
+$('#share').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const d={title:document.title,text:c.ui.shareText,url:location.href};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);toast(c.ui.toastLinkCopied)}catch(e){prompt('',location.href)}}
+};
+</script>
+
+</body>
+</html>
