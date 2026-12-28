@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>만나 큐티</title>
+<meta property="og:title" content="12/29(화) 큐티 · 이사야 65:1–16">
+<meta property="og:description" content="내가 하나님을 찾기 전부터 나를 부르셨던 하나님">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://manna-daily.github.io/QT/1229.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3eee5; --ink0:#1f1a14; --gold:#c9a25a; --ink:#2b241c; --ink2:#6b5f4e; --line:#d9cfbc;
+    --sun:#c8772a; --sun2:#f0b26a; --card:#fffaf0; --sky:#3f6d8e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:clamp(15px,4.1vw,18px)}
+  html.f1{font-size:clamp(13.5px,3.6vw,16px)} html.f3{font-size:clamp(17px,4.8vw,21px)}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;
+    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 3px)}
+  .wrap{max-width:560px;margin:0 auto;padding:.8rem 1.1rem 4rem}
+  h1,h2,blockquote.key{font-family:'Gowun Batang',serif}
+
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem .6rem;font-size:.8rem;color:var(--ink2);padding:0 .1rem}
+  .topRight{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+  .bgm{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+  .bgm.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+  .bgm.on .bar{display:inline-flex;gap:2px;align-items:flex-end;height:.8rem}
+  .bgm .bar{display:none}
+  .bgm .bar i{width:2px;background:#fff;animation:eq .8s ease-in-out infinite}
+  .bgm .bar i:nth-child(2){animation-delay:.2s}.bgm .bar i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+  .langsw{display:inline-flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.15rem}
+  .langsw button{font:inherit;font-size:.8rem;background:transparent;border:0;border-radius:999px;padding:.2rem .55rem;color:var(--ink2);cursor:pointer;line-height:1.3}
+  .langsw button.on{background:var(--sun);color:#fff}
+  .fs button{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.15rem .55rem;margin-left:.25rem;color:var(--ink2);cursor:pointer}
+  .fs button.on{background:var(--sun);color:#fff;border-color:var(--sun)}
+  .fs b:nth-child(2){font-size:.75rem}.fs b:nth-child(3){font-size:.95rem}.fs b:nth-child(4){font-size:1.15rem}
+
+  header{position:relative;margin:.9rem -1.1rem 0;padding:5.5rem 1.4rem 1.6rem;text-align:left;color:#f5efe3;
+    background:#3a2d21 url(header.jpg) center 22%/cover no-repeat;border-radius:0 0 26px 26px;overflow:hidden;min-height:17rem;display:flex;flex-direction:column;justify-content:flex-end}
+  header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,12,0) 0%,rgba(25,18,12,.05) 35%,rgba(35,24,14,.55) 70%,rgba(35,24,14,.82) 100%)}
+  header>*{position:relative}
+  .kicker{font-size:.7rem;letter-spacing:.28em;color:#f3d79a;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;align-items:center;gap:.6rem}
+  .kicker::before{content:'';width:1.4rem;height:1px;background:#f3d79a;opacity:.9}
+  .date{font-size:.85rem;margin-top:.45rem;color:#efe6d6;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .ref{display:inline-block;margin:.6rem 0 0;padding:.2rem .8rem;border:1px solid rgba(243,215,154,.65);border-radius:999px;font-size:.8rem;color:#f3d79a;background:rgba(25,18,12,.45);backdrop-filter:blur(3px)}
+  h1{font-size:1.55rem;line-height:1.4;margin:.8rem 0 0;font-weight:700;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.4)}
+  h1::after{display:none}
+
+  .name{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1rem;margin-top:1.2rem}
+  .name label{font-size:.9rem;color:var(--ink2);white-space:nowrap}
+  .name input{flex:1;font:inherit;font-size:1rem;border:0;border-bottom:1px solid var(--line);background:transparent;padding:.2rem;color:var(--ink)}
+  .name input:focus{outline:0;border-color:var(--sun)}
+
+  .video{display:flex;align-items:center;gap:.8rem;background:#2b241c;color:#fff;border-radius:14px;padding:.8rem 1rem;margin-top:1.2rem;text-decoration:none}
+  .video .play{width:2.4rem;height:2.4rem;border-radius:50%;background:#e33;display:flex;align-items:center;justify-content:center;flex:none}
+  .video .play::after{content:'';border-left:.8rem solid #fff;border-top:.5rem solid transparent;border-bottom:.5rem solid transparent;margin-left:.2rem}
+  .video small{display:block;opacity:.7;font-size:.8rem}
+
+  section{margin-top:2rem}
+  h2{font-size:1.15rem;color:var(--sun);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+  h2 .n{font-size:.75rem;background:var(--sun);color:#fff;border-radius:50%;width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-family:sans-serif;flex:none}
+
+  blockquote.key{background:var(--card);border-left:5px solid var(--sun);padding:1rem 1.1rem;border-radius:0 12px 12px 0;font-size:1.05rem;line-height:1.8}
+  blockquote.key small{display:block;margin-top:.5rem;color:var(--ink2);font-family:'Gowun Dodum';font-size:.85rem}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.7rem;overflow:hidden}
+  .card b.t{color:var(--sun);display:block;margin-bottom:.25rem}
+  mark{background:linear-gradient(transparent 45%,#ffd88f 45%);color:inherit;font-weight:700;padding:0 .1em}
+  .point{margin-top:.7rem;background:#fff3df;border:1px dashed var(--sun);border-radius:10px;padding:.6rem .8rem;font-size:.95rem;font-weight:700;color:#7a4a14;display:flex;gap:.5rem;align-items:flex-start}
+  .point::before{content:'★';color:var(--sun);flex:none}
+  .card p{font-size:.95rem;margin-bottom:.6rem}.card p:last-child{margin-bottom:0}
+
+  label.chk{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer;transition:.2s}
+  label.chk:has(input:checked){background:#fff3df;border-color:var(--sun)}
+  label.chk input{width:1.4rem;height:1.4rem;margin-top:.2rem;accent-color:var(--sun);flex:none}
+  label.chk span{font-size:.98rem}
+  label.chk .tag{display:inline-block;font-size:.75rem;background:var(--sun2);color:#5a3a12;border-radius:6px;padding:0 .4rem;margin-right:.3rem;vertical-align:middle}
+
+  textarea,input.line{width:100%;font:inherit;font-size:1rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+  textarea{min-height:100px;resize:vertical}
+  textarea:focus,input.line:focus{outline:2px solid var(--sun2)}
+  .hint{font-size:.85rem;color:var(--ink2);margin:0 0 .5rem}
+  .field{margin-bottom:.8rem}
+  .field label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:.3rem}
+
+  .pill{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pill label{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer}
+  .pill label:has(input:checked){background:var(--sun);color:#fff;border-color:var(--sun)}
+  .pill input{display:none}
+  #actDetail{display:none;margin-top:.7rem}
+  #actDetail.on{display:block}
+
+  .actions{position:fixed;bottom:0;left:0;right:0;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:.45rem .8rem calc(.45rem + env(safe-area-inset-bottom));display:flex;gap:.5rem;justify-content:center}
+  button.b{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer;white-space:nowrap;line-height:1.3}
+  .b1{background:var(--sun);color:#fff;flex:1;max-width:240px}
+  .b2{background:#fff;border:1px solid var(--line)!important;color:var(--ink2)}
+  .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1}
+  .done{font-size:.85rem;color:var(--ink2);text-align:center;margin-top:1.5rem}
+  footer{text-align:center;font-size:.8rem;color:var(--ink2);margin-top:2.5rem;font-family:'Gowun Batang',serif}
+</style>
+<div class="wrap">
+
+<div class="top">
+  <button class="bgm" id="bgm">🎵 <span id="bgmLabel">묵상 음악</span> <span class="bar"><i></i><i></i><i></i></span></button>
+  <div class="topRight">
+    <span class="langsw" id="langsw">
+      <button data-lang="ko">한국어</button><button data-lang="en">English</button><button data-lang="tl">Tagalog</button>
+    </span>
+    <span class="fs"><span id="fontLabel">글자</span> <button data-f="f1"><b>가</b></button><button data-f="" class="on"><b>가</b></button><button data-f="f3"><b>가</b></button></span>
+  </div>
+</div>
+
+<header>
+  <div class="kicker" id="kickerEl">Daily Bible QT</div>
+  <div class="date" id="dateEl"></div>
+  <div class="ref" id="refEl"></div>
+  <h1 id="headlineEl"></h1>
+</header>
+
+<a class="video" id="video" href="VIDEO_URL" target="_blank">
+  <div class="play"></div>
+  <div><span id="videoLabelEl"></span><small id="videoSubEl"></small></div>
+</a>
+
+<section>
+  <h2><span class="n">1</span><span id="s1heading"></span></h2>
+  <blockquote class="key">
+    <span id="verseEl"></span>
+    <small id="verseRefEl"></small>
+  </blockquote>
+</section>
+
+<section>
+  <h2><span class="n">2</span><span id="s2heading"></span></h2>
+  <div id="cardsContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">3</span><span id="s3heading"></span></h2>
+  <div id="checklistContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span><span id="s4heading"></span></h2>
+  <p class="hint" id="memoHintEl"></p>
+  <textarea id="memo" placeholder=""></textarea>
+</section>
+
+<section>
+  <h2><span class="n">5</span><span id="s5heading"></span></h2>
+  <div class="pill" id="pillsContainer"></div>
+  <div id="actDetail">
+    <input class="line" id="actWho" placeholder="">
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span><span id="s6heading"></span></h2>
+  <div id="prayerContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span><span id="s7heading"></span></h2>
+  <div class="field"><label id="pr1LabelEl"></label><input class="line" id="pr1" placeholder=""></div>
+  <div class="field"><label id="pr2LabelEl"></label><input class="line" id="pr2" placeholder=""></div>
+  <p class="done" id="saved"></p>
+</section>
+
+<footer id="footerEl"></footer>
+</div>
+
+<div class="actions">
+  <button class="b b1" id="copy"></button>
+  <button class="b b2" id="share"></button>
+</div>
+<audio id="audio" src="bgm.mp3" loop preload="none"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTENT = {"ko": {"kicker": "Daily Bible QT", "date": "12월 29일 화요일", "ref": "이사야 65장 1–16절", "headline": "내가 하나님을 찾기 전부터<br>나를 부르셨던 하나님", "videoLabel": "오늘의 10분 말씀 듣기", "videoSub": "매일성경 큐티 · 이사야 65:1-16", "s1heading": "오늘의 말씀", "verse": "\"나는 나를 구하지 아니하던 자에게 물음을 받았으며<br>나를 찾지 아니하던 자에게 찾아냄이 되었으며<br>내 이름을 부르지 아니하던 나라에 내가 여기 있노라 내가 여기 있노라 하였노라\"", "verseRef": "이사야 65:1", "s2heading": "5분 요약", "cards": [{"title": "들어가며 · 고향에 돌아온 자녀들은 아버지께도 돌아왔을까", "paragraphs": ["이제 이사야서도 65장과 66장, 두 장이 남았습니다. 1장 2절의 하나님의 탄식을 기억하십니까? <mark>\"내가 자식을 양육하였거늘 그들이 나를 거역하였도다\"</mark>. 이사야서를 마무리하며 질문이 하나 남습니다. <mark>바벨론에서 고향으로 돌아온 하나님의 자녀들은 과연 하나님 아버지께도 돌아왔을까요?</mark> 이스라엘은 예루살렘으로 돌아갈 날을 기다렸습니다. 그런데 <mark>하나님은 그들의 마음이 돌아오기를 기다리셨습니다.</mark> 그리고 그들을 통해 열방도 하나님께 나오기를 원하셨습니다.", "고향에 돌아가는 일에만 마음을 두면 포로 생활은 그저 심판으로만 보입니다. 그러나 <mark>하나님은 그 심판의 시간에도 자기 백성을 부르시며 구원의 약속을 이루어 가셨습니다.</mark> 엠마오로 향하던 두 제자를 기억하십니까? 그들은 이스라엘을 구원하시리라 믿었던 예수님이 십자가에서 돌아가셨기에 낙심했습니다. 그런데 그 이야기를 누구에게 하고 있었습니까? <mark>바로 자신들과 함께 걷고 계신 부활의 주님께 하고 있었습니다.</mark> 우리도 내가 기대한 방식으로 하나님이 일하셔야만 응답이라고 생각한다면, 함께 걷고 계신 주님께 계속 \"주님, 도대체 어디 계십니까?\"라고 묻게 됩니다.", "어제 64장에서 우리는 두 손을 묵상했습니다. 7절의 <mark>죄악의 손</mark>과 8절의 <mark>토기장이의 손</mark>입니다. 그렇다면 <mark>우리가 죄악의 손에 붙들려 사는 동안, 우리를 지으신 아버지의 손은 어디에 있었을까요?</mark> 오늘 본문은 이 질문에 대한 하나님의 대답입니다. 그런데 그 대답을 듣다 보면 이번에는 <mark>우리가 대답해야 할 하나님의 질문</mark>을 발견하게 됩니다. 하나님의 응답을 기다리는 우리가 하나님의 말씀에는 어떻게 응답하며 살고 있는지 점검해 보시기 바랍니다."], "points": ["내가 기대한 방식이 아니라는 이유로, 곁에서 함께 걷고 계신 주님을 알아보지 못하고 있지는 않습니까?"]}, {"title": "1–2절 · 내가 여기 있노라, 종일 손을 펴서", "paragraphs": ["첫째 질문은 <mark>누가 누구의 응답을 기다렸는가</mark>입니다. 앞선 64장 12절에서 백성들은 \"주께서 아직도 잠잠하시려나이까\"라고 물었습니다. 오늘 1절에서 하나님이 대답하십니다. <mark>\"내가 여기 있노라 내가 여기 있노라\"</mark>. 히브리어로 <mark>\"힌네니, 힌네니\"</mark>입니다. 이사야 6장에서 하나님이 부르셨을 때 이사야가 <mark>\"내가 여기 있나이다\"</mark>라고 대답했던 바로 그 표현입니다.", "그런데 오늘은 하나님께서 <mark>자신을 찾지도 않던 사람들에게 먼저 자신을 나타내십니다</mark>. <mark>\"나는 나를 구하지 아니하던 자에게 물음을 받았으며 나를 찾지 아니하던 자에게 찾아냄이 되었으며\"</mark>. 그리고 2절은 우리를 지으신 하나님의 손이 어디 있었는지 보여 줍니다. <mark>\"내가 종일 손을 펴서 자기 생각을 따라 옳지 않은 길을 걷는 패역한 백성들을 불렀나니\"</mark>. 하나님의 손은 잘못된 길을 걷는 백성을 향하여 <mark>종일 펼쳐져 있었습니다.</mark>", "이사야 1장에서는 백성들이 자기 기도를 들어 달라고 <mark>하나님께 손을 폈습니다</mark>(1:15). 그런데 이사야서가 마무리되어 가는 지금은 <mark>하나님께서 그들을 향해 이미 손을 펴고 계셨습니다</mark>. 이스라엘은 하나님의 응답을 기다렸지만, <mark>하나님도 오랫동안 그들의 응답을 기다리고 계셨던 것입니다.</mark> 그런데 왜 그들은 부르심을 듣지 못했을까요? 2절의 <mark>\"자기 생각을 따라\"</mark>라는 표현에 답이 있습니다. 하나님의 말씀을 따라 살아야 할 사람들이 자기 생각을 기준으로 살아가고 있었습니다."], "points": ["나는 하나님의 응답만 기다리고 있습니까, 종일 손을 펴고 나를 기다리시는 하나님께 응답하고 있습니까?"]}, {"title": "3–7절 · \"나는 너보다 거룩함이라\"", "paragraphs": ["3–5절을 보면 그들은 <mark>동산에서 제사하고 벽돌 위에서 분향합니다</mark>. 하나님께서 금하신 종교 행위를 하면서도 다른 사람들에게 이렇게 말합니다. <mark>\"너는 네 자리에 서 있고 내게 가까이 하지 말라 나는 너보다 거룩함이라\"</mark>. 얼마나 역설적입니까? <mark>거룩하신 하나님은 죄인들을 향하여 손을 펴고 계시는데, 스스로 거룩하다고 생각하는 사람들은 다른 사람들을 밀어내고 있었습니다.</mark>", "2절에서 하나님은 <mark>종일</mark> 손을 펴고 계셨습니다. 그런데 5절에서 그들은 <mark>\"내 코의 연기요 종일 타는 불\"</mark>이라고 하십니다. <mark>하나님의 사랑이 종일 계속되는 동안, 인간의 반역도 종일 계속되고 있었습니다.</mark> 마침내 6–7절에서 하나님은 <mark>\"내가 잠잠하지 아니하고 반드시 보응하되\"</mark>라고 말씀하십니다. 그런데 그 응답은 조상들의 죄를 반복하는 자기 백성에 대한 심판이었습니다.", "물론 기도 응답이 늦어지는 이유가 언제나 우리의 불순종에 있는 것은 아닙니다. 그러나 <mark>우리가 대답을 미리 정해 놓으면, 하나님께 아무리 많은 질문을 드려도 정작 하나님의 말씀은 들리지 않습니다.</mark> 그래서 정직하게 물어야 합니다. <mark>\"나는 하나님께서 말씀해 주시기를 원하는가, 아니면 내가 듣고 싶은 말씀만 해 주시기를 원하는가?\"</mark>"], "points": ["하나님께 질문하면서, 듣고 싶은 대답을 이미 정해 놓고 있지는 않습니까?"]}, {"title": "8–10절 · 포도송이에 즙이 있으므로, 나를 찾은 내 백성", "paragraphs": ["둘째 질문은 <mark>나는 하나님을 찾고 있는가</mark>입니다. 63장 17절에서 백성들은 <mark>\"주의 종들… 을 위하사 돌아오시옵소서\"</mark>라고 기도했습니다. 그 기도의 응답이 8절입니다. <mark>\"포도송이에는 즙이 있으므로 사람들이 말하기를 그것을 상하지 말라 거기 복이 있느니라 하나니 나도 내 종들을 위하여 그와 같이 행하여 다 멸하지 아니하고\"</mark>. 포도송이에 아직 즙이 남아 있으면 농부는 통째로 버리지 않습니다. 이사야서에 계속 등장했던 <mark>남은 자에 대한 약속</mark>입니다.", "9–10절에서는 야곱과 유다의 후손이 다시 그 땅에 살게 됩니다. <mark>\"사론은 양 떼의 우리가 되겠고 아골 골짜기는 소 떼가 눕는 곳이 되어\"</mark>. 아간의 범죄로 심판이 있었던 <mark>아골 골짜기</mark>(수 7장)가 소 떼가 평안히 눕는 곳으로 바뀝니다. 그렇다면 하나님은 누구를 자기 종이라 부르십니까? 10절 끝에 답이 있습니다. <mark>\"나를 찾은 내 백성\"</mark>.", "그런데 질문이 생깁니다. 58장에서도 백성들은 <mark>날마다 하나님을 찾았고 금식까지 했습니다</mark>. 그런데 왜 책망을 받았습니까? <mark>하나님을 찾으면서도 여전히 자기 유익을 구하고 일꾼들을 억압했기 때문입니다.</mark> 우리도 그렇습니다. \"하나님, 제가 이렇게 열심히 섬겼는데 이 일만큼은, 우리 자녀만큼은 잘되게 해 주셔야 하지 않습니까?\" 복을 구할 수 있습니다. 그러나 <mark>내 욕망을 이루기 위해 하나님을 이용하기 시작하면, 신앙생활 자체가 우상이 될 수 있습니다.</mark>"], "points": ["나는 하나님을 찾고 있습니까, 하나님을 통해 내가 원하는 것을 찾고 있습니까?"]}, {"title": "11–12절 · 갓과 므니 — 불안한 미래 앞에서 누구를 찾는가", "paragraphs": ["11절에는 두 우상이 나옵니다. <mark>\"오직 나 여호와를 버리며 나의 성산을 잊고 갓에게 상을 베풀며 므니에게 섞은 술을 가득히 붓는 너희여\"</mark>. <mark>\"갓\"은 행운</mark>, <mark>\"므니\"는 운명</mark>을 뜻합니다. 백성들은 이들에게 음식을 차려 주고 술을 부었습니다. 왜 이런 신들을 섬겼을까요? <mark>자신들의 미래가 불안했기 때문입니다.</mark> 어떻게든 미래를 원하는 대로 만들어 가고 싶었던 것입니다.", "12절에서 하나님은 그들을 칼로 심판하겠다고 하십니다. 이유가 무엇입니까? <mark>\"이는 내가 불러도 너희가 대답하지 아니하며 내가 말하여도 듣지 아니하고 나의 눈에 악을 행하였으며 내가 즐겨하지 아니하는 일을 택하였음이니라\"</mark>. 하나님이 불러도 대답하지 않았고, 말씀하셔도 듣지 않았고, 결국 하나님이 기뻐하지 않으시는 일을 <mark>선택</mark>했습니다. 이 말씀은 이사야서 마지막 장인 66장 4절에서도 반복됩니다.", "<mark>내가 원하는 것과 하나님께서 원하시는 것이 같을 때는, 내가 누구의 뜻을 따르고 있는지 잘 드러나지 않습니다.</mark> 그러나 <mark>내 뜻과 하나님의 뜻이 다를 때 내가 내리는 선택, 그 결정이 하나님께 드리는 나의 대답입니다.</mark> 나는 정말 하나님의 뜻을 알고 싶은 것인지, 하나님께서 내 뜻에 동의해 주시기를 원하는 것인지 스스로 점검해 봐야 합니다."], "points": ["내 뜻과 하나님의 뜻이 다를 때, 오늘 나의 선택은 하나님께 어떤 대답이 되고 있습니까?"]}, {"title": "13–16절 · 나의 종들은 먹을 것이요, 아멘의 하나님", "paragraphs": ["셋째 질문은 <mark>누구의 약속을 신뢰하며 살아가는가</mark>입니다. 11절과 13절을 비교해 보십시오. 11절에서는 사람들이 복을 받으려고 자기 신에게 <mark>음식을 차려 주고 술잔을 채워 주었습니다</mark>. 그런데 13절에서는 누가 누구를 먹입니까? <mark>\"보라 나의 종들은 먹을 것이로되 너희는 주릴 것이니라 보라 나의 종들은 마실 것이로되 너희는 갈할 것이니라\"</mark>. <mark>하나님께서 자기 종들을 먹이시고 마시게 하십니다.</mark> 종들은 기뻐 노래하지만, 우상에게 상을 차렸던 사람들은 오히려 굶주리고 통곡합니다. 물론 이 말씀으로 지금의 경제 형편을 보고 한 사람의 믿음을 판단해서는 안 됩니다. 예수님도 누가복음 6장에서 <mark>\"지금 주린 자는 복이 있나니 너희가 배부름을 얻을 것임이요\"</mark>라고 약속하셨습니다.", "15절에서 하나님은 <mark>\"내 종들은 다른 이름으로 부르리라\"</mark>고 하십니다. 그런데 본문을 묵상하다 혹시 이런 생각이 들지는 않으십니까? \"그래도 나는 저 사람보다는 하나님께 조금 더 가깝지.\" 그 순간 우리는 몇 절로 돌아갑니까? <mark>5절, \"나는 너보다 거룩함이라\"</mark>입니다. 이사야 53장에서는 <mark>한 분의 종</mark>이 우리의 죄악을 담당하셨습니다. 그리고 65장에서는 그 은혜로 살아가는 <mark>하나님의 종들</mark>이 등장합니다. <mark>우리가 자랑해야 할 분은 우리를 먼저 찾아오신 하나님이십니다.</mark>", "16절에는 아주 특별한 표현이 나옵니다. <mark>\"진리의 하나님\"</mark>, 히브리어로 <mark>\"엘로헤 아멘\"</mark>, 곧 <mark>\"아멘의 하나님\"</mark>입니다. 자신의 약속을 반드시 이루시는 신실하신 하나님이십니다. 이스라엘은 불확실한 미래가 두려워 행운과 운명의 신을 찾아갔습니다. 그런 그들에게 하나님은 자신이 얼마나 신뢰할 수 있는 분인지 드러내십니다. 그런데 우리는 종종 <mark>내 계획을 하나님 앞에 펼쳐 놓고, 하나님께서 그 계획에 \"아멘\" 해 주시기를 기다립니다.</mark> 우리는 기도를 마칠 때마다 아멘이라고 고백합니다. 그렇다면 <mark>하나님께서 우리에게 말씀하실 때도 \"아멘\"으로 응답하고 있습니까?</mark>"], "points": ["내 계획에 하나님의 아멘을 기다리기보다, 하나님의 말씀에 나의 아멘으로 응답하고 있습니까?"]}, {"title": "적용 · 붙드시는 손도, 돌아보게 하시는 질문도 은혜입니다", "paragraphs": ["마태복음 14장에서 물에 빠져 가던 베드로가 외칩니다. <mark>\"주여 나를 구원하소서\"</mark>. 예수님은 <mark>즉시 손을 내밀어 그를 붙잡으시며</mark> 물으십니다. <mark>\"믿음이 작은 자여 왜 의심하였느냐\"</mark>. 베드로가 이 질문을 들었을 때 그는 이미 누구의 손에 붙들려 있었습니까? <mark>예수님의 손입니다.</mark> <mark>나를 건져 주시는 주님의 손길도 은혜이고, 나를 붙드시고 내 믿음을 돌아보게 하시는 주님의 질문도 은혜입니다.</mark>", "엠마오로 향하던 두 제자로 돌아가 봅시다. 글로바는 예수님께 물었습니다. <mark>\"네가 예루살렘에 체류하면서도 근일 거기서 된 일을 홀로 알지 못하느냐\"</mark>. 그런데 정작 그 사건의 의미를 몰랐던 사람은 두 제자였습니다. 이야기를 다 들으신 예수님이 물으십니다. <mark>\"그리스도가 이런 고난을 받고 자기의 영광에 들어가야 할 것이 아니냐\"</mark>. 그리고 성경을 풀어 주셨습니다. 제자들은 십자가 때문에 구원의 소망이 사라졌다고 생각했지만, <mark>바로 그 십자가에서 예수님은 우리의 죄를 담당하시고 사흘 만에 다시 살아나셨습니다.</mark> 주님이 떡을 떼어 주실 때 그들의 눈이 열렸고, <mark>그들은 그 자리에서 일어나 예루살렘으로 돌아갔습니다.</mark>", "처음 질문을 다시 떠올려 봅니다. 예루살렘으로 돌아온 백성들은 하나님께도 돌아왔을까요? 엠마오의 두 제자는 부활하신 주님을 만나자 방향을 돌려 예루살렘으로 돌아갔습니다. <mark>말씀을 통해 십자가를 보는 관점이 달라지자, 걸어가는 방향까지 달라진 것입니다.</mark>", "우리는 하나님이 내 기도에 응답하셨다는 증거를 <mark>변화된 환경</mark>에서 찾습니다. 그렇다면 <mark>내가 하나님의 말씀에 응답했다는 증거는 어디에서 찾을 수 있을까요? 바로 변화된 나의 생각과 선택과 삶의 방향입니다.</mark> 오늘도 나를 향해 종일 손을 펴고 계시는 하나님의 음성에 귀 기울이며, 그분의 부르심에 <mark>삶으로 응답하는</mark> 우리가 되기를 소망합니다."], "points": ["오늘 말씀에 응답하는 증거로, 내 생각이나 선택 하나를 실제로 바꾸겠습니다."]}], "s3heading": "오늘 나를 점검합니다", "checks": [{"key": "c1", "text": "내가 찾기 전부터 종일 손을 펴고 계셨던 하나님을 기억했다"}, {"key": "c2", "text": "듣고 싶은 대답을 정해 두지 않고 하나님의 말씀에 귀 기울였다"}, {"key": "c3", "text": "\"그래도 나는 저 사람보다 낫다\"는 마음을 내려놓았다"}, {"key": "c4", "text": "내 뜻과 하나님의 뜻이 다를 때 하나님의 뜻을 선택했다"}], "s4heading": "묵상 한 줄", "memoHint": "오늘 하나님께서 나에게 하시는 질문은 무엇이며, 나는 어떻게 아멘으로 응답하겠습니까?", "memoPlaceholder": "한 문장이면 충분합니다.", "s5heading": "오늘 실천 하나", "pills": [{"key": "act1", "label": "힌네니 기도", "value": "기도를 시작할 때 \"주님, 제가 여기 있습니다. 말씀하십시오\"라고 먼저 고백하기"}, {"key": "act2", "label": "정답 내려놓기", "value": "요즘 하나님께 구하는 일 하나에 대해 내가 정해 둔 답을 적고 내려놓기"}, {"key": "act3", "label": "밀어낸 사람", "value": "\"나는 너보다 거룩하다\"는 마음으로 거리를 둔 사람에게 먼저 안부 전하기"}, {"key": "act4", "label": "아멘의 선택", "value": "오늘 내 뜻과 말씀이 다를 때 한 번은 말씀을 따라 선택하기"}, {"key": "act5", "label": "말씀 암송", "value": "이사야 65:1을 외우며 \"제가 찾기 전에 주님이 먼저 찾아오셨습니다\" 고백하기"}], "s6heading": "오늘의 기도", "prayers": [{"key": "p1", "tag": "감사", "text": "제가 주님을 찾지 않을 때에도 \"내가 여기 있노라\" 하시며 종일 손을 펴고 기다려 주신 아멘의 하나님께 감사드립니다."}, {"key": "p2", "tag": "회개", "text": "대답을 미리 정해 놓고 기도했고, 하나님을 찾는다면서 제 유익을 찾았으며, 남보다 거룩하다고 여겼던 교만을 회개합니다."}, {"key": "p3", "tag": "간구", "text": "주님의 말씀에 아멘으로 응답하게 하시고, 그 응답이 변화된 제 생각과 선택과 삶의 방향으로 드러나게 해 주십시오."}], "s7heading": "나의 기도제목", "pr1Label": "나를 위해", "pr1Placeholder": "한 줄", "pr2Label": "구역 · 이웃을 위해", "pr2Placeholder": "서로 기도해 드릴 수 있도록", "actWhoPlaceholder": "누구에게 · 언제 · 어떻게 (예: ○○에게 오늘 저녁 전화)", "footer": "항상 기뻐하라 · 쉬지 말고 기도하라 · 범사에 감사하라", "ui": {"bgmIdle": "🎵 묵상 음악 ", "bgmPlaying": "🎵 재생 중 ", "bgmTapToPlay": "🎵 눌러서 재생 ", "fontLabel": "글자", "copyBtn": "📋 나눔 복사", "shareBtn": "공유", "toastMusicFail": "음악 파일을 불러올 수 없습니다", "toastCopied": "복사됨! 카톡방에 붙여넣으세요", "toastLinkCopied": "링크 복사됨", "savedPrefix": "이 기기에 자동 저장됨 · ", "loadedPrev": "이전에 저장한 내용을 불러왔습니다", "shareText": "오늘 큐티 함께해요", "copyHeader": "나눔", "copyCheck": "점검", "copyAct": "실천", "copyPrayer": "기도", "copyPrayerReq": "기도제목", "copyMine": "나", "copyGroup": "구역"}}, "en": {"kicker": "Daily Bible QT", "date": "December 29, Tuesday", "ref": "Isaiah 65:1–16", "headline": "The God Who Called Me<br>Before I Ever Sought Him", "videoLabel": "Listen to Today's 10-Minute Message", "videoSub": "Daily Bible QT · Isaiah 65:1-16", "s1heading": "Today's Word", "verse": "\"I was ready to be sought by those who did not ask for me;<br>I was ready to be found by those who did not seek me.<br>I said, 'Here I am, here I am,' to a nation that was not called by my name.\"", "verseRef": "Isaiah 65:1", "s2heading": "5-Minute Summary", "cards": [{"title": "Introduction · Did the Children Who Came Home Also Return to the Father?", "paragraphs": ["Only two chapters of Isaiah remain, 65 and 66. Do you remember God's lament in 1:2? <mark>\"Children have I reared and brought up, but they have rebelled against me.\"</mark> As we close Isaiah, one question remains: <mark>did God's children who returned home from Babylon also return to God their Father?</mark> Israel waited for the day they could go back to Jerusalem. But <mark>God was waiting for their hearts to return.</mark> And through them He wanted the nations to come to Him too.", "If we focus only on going home, the exile looks like nothing but judgment. But <mark>even in that time of judgment, God kept calling His people and carrying out His promise of salvation.</mark> Remember the two disciples on the road to Emmaus? They were discouraged because Jesus, whom they believed would redeem Israel, had died on the cross. But to whom were they telling this? <mark>To the risen Lord walking right beside them.</mark> If we think God has answered only when He works the way we expected, we too may keep asking the Lord who walks with us, \"Lord, where on earth are You?\"", "Yesterday in chapter 64 we meditated on two hands: <mark>the hand of our iniquities</mark> (v. 7) and <mark>the Potter's hand</mark> (v. 8). Then <mark>while we lived gripped by the hand of sin, where was the hand of the Father who made us?</mark> Today's passage is God's answer. But as we listen, we discover <mark>a question from God that we must answer</mark>. Let's examine how we who wait for God's answer are responding to His word."], "points": ["Am I failing to recognize the Lord walking beside me because He isn't working the way I expected?"]}, {"title": "Verses 1–2 · Here I Am—Hands Spread Out All Day", "paragraphs": ["The first question is <mark>who was waiting for whose answer?</mark> In 64:12 the people asked, \"Will you keep silent?\" In verse 1 God answers: <mark>\"Here I am, here I am.\"</mark> In Hebrew, <mark>\"Hinneni, hinneni.\"</mark> It's the very expression Isaiah used in chapter 6 when God called him: <mark>\"Here I am!\"</mark>", "But today God <mark>reveals Himself first to people who weren't even looking for Him</mark>: <mark>\"I was ready to be sought by those who did not ask for me; I was ready to be found by those who did not seek me.\"</mark> And verse 2 shows where the hands of the God who made us were: <mark>\"I spread out my hands all the day to a rebellious people, who walk in a way that is not good, following their own devices.\"</mark> God's hands were <mark>spread out all day</mark> toward a people walking the wrong way.", "In Isaiah 1 the people <mark>spread out their hands to God</mark>, asking Him to hear their prayers (1:15). But now, as Isaiah draws to a close, <mark>God had already spread out His hands toward them</mark>. Israel was waiting for God's answer—but <mark>God had long been waiting for theirs.</mark> Why didn't they hear His call? The answer is in verse 2: <mark>\"following their own devices.\"</mark> People who should have lived by God's word were living by their own thoughts."], "points": ["Am I only waiting for God's answer, or am I answering the God who waits for me with hands spread out all day?"]}, {"title": "Verses 3–7 · \"I Am Too Holy for You\"", "paragraphs": ["In verses 3–5 they <mark>sacrifice in gardens and burn incense on bricks</mark>. While practicing religious rites God forbade, they tell others, <mark>\"Keep to yourself, do not come near me, for I am too holy for you.\"</mark> How ironic! <mark>The holy God is spreading out His hands toward sinners, while those who think themselves holy are pushing others away.</mark>", "In verse 2 God spread out His hands <mark>all the day</mark>. In verse 5 they are <mark>\"a smoke in my nostrils, a fire that burns all the day.\"</mark> <mark>While God's love went on all day, human rebellion went on all day too.</mark> Finally in verses 6–7 God says, <mark>\"I will not keep silent, but I will repay.\"</mark> But that answer was judgment on His people, who were repeating their ancestors' sins.", "Of course, a delayed answer to prayer is not always due to our disobedience. But <mark>if we've already decided on the answer, no matter how many questions we ask God, we won't hear His word.</mark> So we must honestly ask, <mark>\"Do I want God to speak to me, or do I only want Him to say what I want to hear?\"</mark>"], "points": ["While asking God questions, have I already decided the answer I want to hear?"]}, {"title": "Verses 8–10 · New Wine in the Cluster; My People Who Have Sought Me", "paragraphs": ["The second question is <mark>am I seeking God?</mark> In 63:17 the people prayed, <mark>\"Return for the sake of your servants.\"</mark> Verse 8 is God's answer: <mark>\"As the new wine is found in the cluster, and they say, 'Do not destroy it, for there is a blessing in it,' so I will do for my servants' sake, and not destroy them all.\"</mark> If there's still juice in a cluster, the farmer doesn't throw the whole thing away. This is <mark>the promise of the remnant</mark> that runs throughout Isaiah.", "In verses 9–10 the descendants of Jacob and Judah live in the land again: <mark>\"Sharon shall become a pasture for flocks, and the Valley of Achor a place for herds to lie down.\"</mark> <mark>The Valley of Achor</mark>, where judgment fell because of Achan's sin (Joshua 7), becomes a place where herds lie down in peace. Then whom does God call His servants? The answer is at the end of verse 10: <mark>\"my people who have sought me.\"</mark>", "But a question arises. In chapter 58 the people also <mark>sought God daily and even fasted</mark>. Why were they rebuked? <mark>Because while seeking God, they still pursued their own interests and oppressed their workers.</mark> We're the same: \"God, I've served so faithfully—shouldn't You at least make this work out, at least for my children?\" We may ask for blessing. But <mark>once we begin using God to fulfill our desires, the religious life itself can become an idol.</mark>"], "points": ["Am I seeking God, or seeking what I want through God?"]}, {"title": "Verses 11–12 · Fortune and Destiny—Whom Do We Seek Before an Uncertain Future?", "paragraphs": ["Verse 11 names two idols: <mark>\"But you who forsake the LORD, who forget my holy mountain, who set a table for Fortune and fill cups of mixed wine for Destiny.\"</mark> <mark>\"Gad\" means fortune</mark>, and <mark>\"Meni\" means destiny</mark>. The people set food before them and poured wine. Why serve such gods? <mark>Because their future felt uncertain.</mark> They wanted somehow to shape the future the way they wanted.", "In verse 12 God says He will judge them by the sword. Why? <mark>\"Because, when I called, you did not answer; when I spoke, you did not listen, but you did what was evil in my eyes and chose what I did not delight in.\"</mark> When God called, they didn't answer; when He spoke, they didn't listen; and in the end they <mark>chose</mark> what God didn't delight in. These words are repeated in 66:4, the last chapter of Isaiah.", "<mark>When what I want and what God wants are the same, it isn't obvious whose will I'm following.</mark> But <mark>when my will and God's will differ, the choice I make—that decision—is my answer to God.</mark> We must examine ourselves: do I truly want to know God's will, or do I want God to agree with mine?"], "points": ["When my will and God's differ, what answer is my choice giving God today?"]}, {"title": "Verses 13–16 · My Servants Shall Eat; the God of Amen", "paragraphs": ["The third question is <mark>whose promise do we trust as we live?</mark> Compare verses 11 and 13. In verse 11 people <mark>set tables and filled cups</mark> for their gods to gain blessing. But in verse 13, who feeds whom? <mark>\"Behold, my servants shall eat, but you shall be hungry; behold, my servants shall drink, but you shall be thirsty.\"</mark> <mark>God feeds His servants and gives them drink.</mark> His servants sing for joy, while those who set tables for idols go hungry and wail. Of course, we must not use this to judge someone's faith by their present financial situation. Jesus promised in Luke 6, <mark>\"Blessed are you who are hungry now, for you shall be satisfied.\"</mark>", "In verse 15 God says, <mark>\"his servants he will call by another name.\"</mark> But as you meditate on this, does a thought like this creep in? \"Still, I'm a bit closer to God than that person.\" The moment we think that, which verse do we return to? <mark>Verse 5: \"I am too holy for you.\"</mark> In Isaiah 53, <mark>one Servant</mark> bore our iniquities. And in chapter 65, <mark>God's servants</mark> appear, living by that grace. <mark>The One we should boast in is the God who came to us first.</mark>", "Verse 16 has a very special expression: <mark>\"the God of truth\"</mark>—in Hebrew <mark>\"Elohe Amen,\"</mark> <mark>\"the God of Amen.\"</mark> He is the faithful God who surely fulfills His promises. Afraid of an uncertain future, Israel went to the gods of fortune and destiny. To them God reveals how trustworthy He is. Yet we often <mark>spread out our plans before God and wait for Him to say \"Amen\" to them.</mark> We say amen at the end of every prayer. Then <mark>when God speaks to us, do we also respond with \"Amen\"?</mark>"], "points": ["Rather than waiting for God's amen to my plans, am I answering His word with my amen?"]}, {"title": "Application · The Hand That Holds and the Question That Searches Are Both Grace", "paragraphs": ["In Matthew 14, Peter, beginning to sink, cries out, <mark>\"Lord, save me.\"</mark> Jesus <mark>immediately reached out His hand and took hold of him</mark>, and asked, <mark>\"O you of little faith, why did you doubt?\"</mark> When Peter heard that question, whose hand was already holding him? <mark>Jesus' hand.</mark> <mark>The Lord's hand that rescues me is grace—and so is His question that holds me and makes me look at my faith.</mark>", "Let's go back to the two disciples on the road to Emmaus. Cleopas asked Jesus, <mark>\"Are you the only visitor to Jerusalem who does not know the things that have happened there in these days?\"</mark> Yet those who didn't understand the meaning of those events were the two disciples. After hearing them out, Jesus asked, <mark>\"Was it not necessary that the Christ should suffer these things and enter into his glory?\"</mark> And He explained the Scriptures. They thought the cross had ended their hope of salvation, but <mark>on that very cross Jesus bore our sins, and on the third day He rose again.</mark> When the Lord broke the bread, their eyes were opened, and <mark>they rose that same hour and returned to Jerusalem.</mark>", "Recall the opening question: did the people who returned to Jerusalem also return to God? The two disciples, meeting the risen Lord, turned around and went back to Jerusalem. <mark>When the word changed how they saw the cross, it changed even the direction they walked.</mark>", "We look for evidence that God answered our prayers in <mark>changed circumstances</mark>. Then <mark>where can we find evidence that we have answered God's word? In our changed thoughts, choices and direction of life.</mark> May we listen today to the voice of the God who spreads out His hands toward us all day, and <mark>answer His call with our lives</mark>."], "points": ["As evidence that I've answered today's word, I will actually change one thought or choice."]}], "s3heading": "Check Myself Today", "checks": [{"key": "c1", "text": "I remembered the God who spread out His hands all day before I ever sought Him."}, {"key": "c2", "text": "I listened to God's word without deciding the answer I wanted."}, {"key": "c3", "text": "I laid down the thought, \"At least I'm better than that person.\""}, {"key": "c4", "text": "When my will and God's differed, I chose God's will."}], "s4heading": "One-Line Reflection", "memoHint": "What question is God asking me today, and how will I answer with my amen?", "memoPlaceholder": "One sentence is enough.", "s5heading": "One Action Today", "pills": [{"key": "act1", "label": "Hinneni Prayer", "value": "Begin prayer by saying, \"Lord, here I am. Speak.\""}, {"key": "act2", "label": "Lay Down My Answer", "value": "Write down the answer you've decided on for one thing you're asking God, and let it go"}, {"key": "act3", "label": "Someone I Pushed Away", "value": "Reach out first to someone you've kept at a distance with an \"I'm holier than you\" attitude"}, {"key": "act4", "label": "Choosing Amen", "value": "Today, when your will and the word differ, choose the word at least once"}, {"key": "act5", "label": "Memorize the Word", "value": "Memorize Isaiah 65:1 and confess, \"Before I sought You, You came to me first\""}], "s6heading": "Today's Prayer", "prayers": [{"key": "p1", "tag": "Thanks", "text": "God of Amen, thank You for saying \"Here I am\" even when I wasn't seeking You, and for waiting for me with Your hands spread out all day."}, {"key": "p2", "tag": "Repent", "text": "I repent of praying with my answer already decided, of seeking my own benefit while claiming to seek You, and of the pride that thought itself holier than others."}, {"key": "p3", "tag": "Ask", "text": "Help me answer Your word with amen, and let that answer show in my changed thoughts, choices and direction of life."}], "s7heading": "My Prayer Requests", "pr1Label": "For myself", "pr1Placeholder": "One line", "pr2Label": "For my group · neighbors", "pr2Placeholder": "So we can pray for one another", "actWhoPlaceholder": "To whom · when · how (e.g., call ○○ this evening)", "footer": "Rejoice always · Pray without ceasing · Give thanks in all circumstances", "ui": {"bgmIdle": "🎵 Reflection Music ", "bgmPlaying": "🎵 Playing ", "bgmTapToPlay": "🎵 Tap to play ", "fontLabel": "Text", "copyBtn": "📋 Copy to Share", "shareBtn": "Share", "toastMusicFail": "Couldn't load the music file", "toastCopied": "Copied! Paste it in your group chat", "toastLinkCopied": "Link copied", "savedPrefix": "Auto-saved on this device · ", "loadedPrev": "Loaded your previous entry", "shareText": "Join today's QT with me", "copyHeader": "QT share", "copyCheck": "Checked", "copyAct": "Action", "copyPrayer": "Prayer", "copyPrayerReq": "Prayer requests", "copyMine": "Me", "copyGroup": "Group"}}, "tl": {"kicker": "Daily Bible QT", "date": "Disyembre 29, Martes", "ref": "Isaias 65:1–16", "headline": "Ang Diyos na Tumawag sa Akin<br>Bago Ko pa Siya Hinanap", "videoLabel": "Pakinggan ang 10-Minutong Mensahe Ngayon", "videoSub": "Daily Bible QT · Isaias 65:1-16", "s1heading": "Salita Ngayon", "verse": "\"Handa Akong hanapin ng mga hindi nagtanong sa Akin;<br>handa Akong matagpuan ng mga hindi naghanap sa Akin.<br>Sinabi Ko, 'Narito Ako, narito Ako,' sa isang bansang hindi tinawag sa Aking pangalan.\"", "verseRef": "Isaias 65:1", "s2heading": "5 Minutong Buod", "cards": [{"title": "Panimula · Bumalik din ba sa Ama ang mga Anak na Nakauwi?", "paragraphs": ["Dalawang kabanata na lamang ng Isaias ang natitira, 65 at 66. Naaalala mo ba ang panaghoy ng Diyos sa 1:2? <mark>\"Nag-alaga Ako at nagpalaki ng mga anak, ngunit naghimagsik sila laban sa Akin.\"</mark> Habang tinatapos natin ang Isaias, may isang tanong na natitira: <mark>ang mga anak ng Diyos na nakauwi mula sa Babilonia—bumalik din ba sila sa Diyos na kanilang Ama?</mark> Hinintay ng Israel ang araw na makababalik sila sa Jerusalem. Ngunit <mark>hinihintay ng Diyos na bumalik ang kanilang puso.</mark> At sa pamamagitan nila, nais Niyang lumapit din sa Kanya ang mga bansa.", "Kung ang pag-uwi lamang ang iisipin natin, ang pagkabihag ay magmumukhang paghatol lamang. Ngunit <mark>kahit sa panahong iyon ng paghatol, patuloy na tinatawag ng Diyos ang Kanyang bayan at tinutupad ang Kanyang pangako ng kaligtasan.</mark> Naaalala mo ba ang dalawang alagad sa daan patungong Emaus? Pinanghinaan sila ng loob dahil si Jesus, na pinaniwalaan nilang tutubos sa Israel, ay namatay sa krus. Ngunit kanino nila ito ikinukuwento? <mark>Sa nabuhay na Panginoon na naglalakad mismo sa tabi nila.</mark> Kung iniisip nating sumagot lamang ang Diyos kapag kumilos Siya ayon sa inaasahan natin, maaari rin tayong patuloy na magtanong sa Panginoong kasama nating naglalakad, \"Panginoon, nasaan Ka ba?\"", "Kahapon sa kabanata 64, pinagnilayan natin ang dalawang kamay: <mark>ang kamay ng aming mga kasamaan</mark> (t. 7) at <mark>ang kamay ng Magpapalayok</mark> (t. 8). Kung gayon, <mark>habang namumuhay tayong hawak ng kamay ng kasalanan, nasaan ang kamay ng Ama na lumikha sa atin?</mark> Ang talata ngayon ang sagot ng Diyos. Ngunit habang nakikinig, natutuklasan natin ang <mark>isang tanong ng Diyos na dapat nating sagutin</mark>. Suriin natin kung paano tayong naghihintay sa sagot ng Diyos ay tumutugon sa Kanyang salita."], "points": ["Hindi ko ba nakikilala ang Panginoong naglalakad sa tabi ko dahil hindi Siya kumikilos ayon sa inaasahan ko?"]}, {"title": "Talata 1–2 · Narito Ako—Nakaunat ang mga Kamay Buong Araw", "paragraphs": ["Ang unang tanong ay <mark>sino ang naghihintay sa sagot nino?</mark> Sa 64:12, nagtanong ang bayan, \"Mananahimik Ka ba?\" Sa talata 1, sumasagot ang Diyos: <mark>\"Narito Ako, narito Ako.\"</mark> Sa Hebreo, <mark>\"Hinneni, hinneni.\"</mark> Ito ang mismong pananalitang ginamit ni Isaias sa kabanata 6 nang tawagin siya ng Diyos: <mark>\"Narito ako!\"</mark>", "Ngunit ngayon, <mark>unang ipinakikilala ng Diyos ang Kanyang sarili sa mga taong hindi man lang naghahanap sa Kanya</mark>: <mark>\"Handa Akong hanapin ng mga hindi nagtanong sa Akin; handa Akong matagpuan ng mga hindi naghanap sa Akin.\"</mark> At ipinapakita ng talata 2 kung nasaan ang mga kamay ng Diyos na lumikha sa atin: <mark>\"Iniunat Ko ang Aking mga kamay buong araw sa isang bayang mapaghimagsik, na lumalakad sa daang hindi mabuti, ayon sa sarili nilang mga isipan.\"</mark> Ang mga kamay ng Diyos ay <mark>nakaunat buong araw</mark> patungo sa bayang lumalakad sa maling daan.", "Sa Isaias 1, <mark>iniunat ng bayan ang kanilang mga kamay sa Diyos</mark>, hinihiling na pakinggan Niya ang kanilang panalangin (1:15). Ngunit ngayon, habang patapos na ang Isaias, <mark>iniunat na ng Diyos ang Kanyang mga kamay patungo sa kanila</mark>. Hinihintay ng Israel ang sagot ng Diyos—ngunit <mark>matagal na ring hinihintay ng Diyos ang sagot nila.</mark> Bakit hindi nila narinig ang Kanyang pagtawag? Ang sagot ay nasa talata 2: <mark>\"ayon sa sarili nilang mga isipan.\"</mark> Ang mga taong dapat sanang namumuhay ayon sa salita ng Diyos ay namumuhay ayon sa sarili nilang isip."], "points": ["Naghihintay lamang ba ako sa sagot ng Diyos, o sumasagot ako sa Diyos na naghihintay sa akin na nakaunat ang mga kamay buong araw?"]}, {"title": "Talata 3–7 · \"Mas Banal Ako Kaysa sa Iyo\"", "paragraphs": ["Sa talata 3–5, <mark>naghahandog sila sa mga hardin at nagsusunog ng insenso sa ibabaw ng mga ladrilyo</mark>. Habang ginagawa ang mga ritwal na ipinagbawal ng Diyos, sinasabi nila sa iba, <mark>\"Lumayo ka, huwag kang lumapit sa akin, sapagkat mas banal ako kaysa sa iyo.\"</mark> Napakabalintuna! <mark>Iniuunat ng banal na Diyos ang Kanyang mga kamay sa mga makasalanan, habang ang mga nag-aakalang banal sila ay nagtataboy sa iba.</mark>", "Sa talata 2, iniunat ng Diyos ang Kanyang mga kamay <mark>buong araw</mark>. Sa talata 5, sila ay <mark>\"usok sa Aking ilong, apoy na nagniningas buong araw.\"</mark> <mark>Habang nagpapatuloy buong araw ang pag-ibig ng Diyos, nagpapatuloy rin buong araw ang paghihimagsik ng tao.</mark> Sa wakas, sa talata 6–7, sinasabi ng Diyos, <mark>\"Hindi Ako mananahimik, kundi Ako'y gaganti.\"</mark> Ngunit ang sagot na iyon ay paghatol sa Kanyang bayan, na inuulit ang mga kasalanan ng kanilang mga ninuno.", "Siyempre, ang pagkaantala ng sagot sa panalangin ay hindi palaging dahil sa ating pagsuway. Ngunit <mark>kung napagpasyahan na natin ang sagot, gaano man karami ang itanong natin sa Diyos, hindi natin maririnig ang Kanyang salita.</mark> Kaya kailangan nating tapat na itanong, <mark>\"Nais ko bang magsalita ang Diyos sa akin, o nais ko lamang na sabihin Niya ang gusto kong marinig?\"</mark>"], "points": ["Habang nagtatanong sa Diyos, napagpasyahan ko na ba ang sagot na gusto kong marinig?"]}, {"title": "Talata 8–10 · Bagong Alak sa Kumpol; ang Aking Bayang Naghanap sa Akin", "paragraphs": ["Ang ikalawang tanong ay <mark>hinahanap ko ba ang Diyos?</mark> Sa 63:17, nanalangin ang bayan, <mark>\"Bumalik Ka alang-alang sa Iyong mga lingkod.\"</mark> Ang talata 8 ang sagot ng Diyos: <mark>\"Gaya ng bagong alak na natatagpuan sa kumpol, at sinasabi nila, 'Huwag mo itong sirain, sapagkat may pagpapala rito,' gayon ang gagawin Ko alang-alang sa Aking mga lingkod, at hindi Ko sila lilipulin lahat.\"</mark> Kung may katas pa ang kumpol, hindi ito itinatapon ng magsasaka nang buo. Ito ang <mark>pangako ng nalabi</mark> na paulit-ulit sa buong Isaias.", "Sa talata 9–10, muling maninirahan sa lupain ang mga inapo ni Jacob at Juda: <mark>\"Ang Saron ay magiging pastulan ng mga kawan, at ang Lambak ng Acor ay lugar na hihigaan ng mga baka.\"</mark> <mark>Ang Lambak ng Acor</mark>, kung saan bumagsak ang paghatol dahil sa kasalanan ni Acan (Josue 7), ay nagiging lugar na payapang hinihigaan ng mga baka. Kung gayon, sino ang tinatawag ng Diyos na Kanyang mga lingkod? Ang sagot ay nasa dulo ng talata 10: <mark>\"ang Aking bayang naghanap sa Akin.\"</mark>", "Ngunit may tanong na lumilitaw. Sa kabanata 58, ang bayan din ay <mark>naghanap sa Diyos araw-araw at nag-ayuno pa</mark>. Bakit sila sinaway? <mark>Dahil habang hinahanap ang Diyos, hinahangad pa rin nila ang sariling kapakanan at inaapi ang kanilang mga manggagawa.</mark> Ganoon din tayo: \"Diyos ko, naglingkod ako nang tapat—hindi ba dapat ay ayusin Mo man lang ito, man lang para sa aking mga anak?\" Maaari tayong humingi ng pagpapala. Ngunit <mark>kapag sinimulan nating gamitin ang Diyos upang tuparin ang ating mga hangarin, ang buhay-pananampalataya mismo ay maaaring maging diyus-diyusan.</mark>"], "points": ["Hinahanap ko ba ang Diyos, o hinahanap ko ang gusto ko sa pamamagitan ng Diyos?"]}, {"title": "Talata 11–12 · Kapalaran at Tadhana—Sino ang Hinahanap Natin sa Harap ng Di-tiyak na Kinabukasan?", "paragraphs": ["Binabanggit ng talata 11 ang dalawang diyus-diyusan: <mark>\"Ngunit kayong tumatalikod sa PANGINOON, na lumilimot sa Aking banal na bundok, na naghahanda ng hapag para sa Kapalaran at pinupuno ang mga saro ng hinalong alak para sa Tadhana.\"</mark> <mark>Ang \"Gad\" ay kapalaran</mark>, at <mark>ang \"Meni\" ay tadhana</mark>. Naghain ang bayan ng pagkain at nagbuhos ng alak sa kanila. Bakit sila naglingkod sa ganitong mga diyos? <mark>Dahil hindi tiyak ang kanilang kinabukasan.</mark> Nais nilang hubugin kahit paano ang kinabukasan ayon sa gusto nila.", "Sa talata 12, sinasabi ng Diyos na hahatulan Niya sila sa pamamagitan ng tabak. Bakit? <mark>\"Sapagkat nang Ako'y tumawag, hindi kayo sumagot; nang Ako'y magsalita, hindi kayo nakinig, kundi ginawa ninyo ang masama sa Aking paningin at pinili ang hindi Ko kinalulugdan.\"</mark> Nang tumawag ang Diyos, hindi sila sumagot; nang magsalita Siya, hindi sila nakinig; at sa huli ay <mark>pinili</mark> nila ang hindi kinalulugdan ng Diyos. Inuulit ang mga salitang ito sa 66:4, ang huling kabanata ng Isaias.", "<mark>Kapag pareho ang gusto ko at ang gusto ng Diyos, hindi halata kung kaninong kalooban ang sinusunod ko.</mark> Ngunit <mark>kapag magkaiba ang aking kalooban at ang kalooban ng Diyos, ang pagpiling ginagawa ko—ang pasyang iyon—ang aking sagot sa Diyos.</mark> Kailangan nating suriin ang sarili: talaga bang nais kong malaman ang kalooban ng Diyos, o nais kong sumang-ayon ang Diyos sa kalooban ko?"], "points": ["Kapag magkaiba ang kalooban ko at ng Diyos, anong sagot sa Diyos ang ibinibigay ng aking pagpili ngayon?"]}, {"title": "Talata 13–16 · Kakain ang Aking mga Lingkod; ang Diyos ng Amen", "paragraphs": ["Ang ikatlong tanong ay <mark>kaninong pangako ang pinagkakatiwalaan natin sa ating pamumuhay?</mark> Ihambing ang talata 11 at 13. Sa talata 11, <mark>naghanda ng hapag at pinuno ang mga saro</mark> ng mga tao para sa kanilang mga diyos upang pagpalain. Ngunit sa talata 13, sino ang nagpapakain kanino? <mark>\"Narito, kakain ang Aking mga lingkod, ngunit kayo'y magugutom; narito, iinom ang Aking mga lingkod, ngunit kayo'y mauuhaw.\"</mark> <mark>Ang Diyos ang nagpapakain at nagpapainom sa Kanyang mga lingkod.</mark> Umaawit sa kagalakan ang Kanyang mga lingkod, habang nagugutom at nananaghoy ang mga naghanda ng hapag para sa diyus-diyusan. Siyempre, hindi natin dapat gamitin ito upang hatulan ang pananampalataya ng isang tao batay sa kanyang kalagayang pinansyal ngayon. Nangako si Jesus sa Lucas 6, <mark>\"Mapapalad kayong nagugutom ngayon, sapagkat kayo'y bubusugin.\"</mark>", "Sa talata 15, sinasabi ng Diyos, <mark>\"ang Kanyang mga lingkod ay tatawagin Niya sa ibang pangalan.\"</mark> Ngunit habang pinagninilayan mo ito, may pumapasok bang ganitong isip? \"Gayunman, mas malapit ako nang kaunti sa Diyos kaysa sa taong iyon.\" Sa sandaling isipin natin iyon, saang talata tayo bumabalik? <mark>Talata 5: \"Mas banal ako kaysa sa iyo.\"</mark> Sa Isaias 53, <mark>isang Lingkod</mark> ang nagpasan ng ating mga kasamaan. At sa kabanata 65, lumilitaw ang <mark>mga lingkod ng Diyos</mark>, na namumuhay sa biyayang iyon. <mark>Ang dapat nating ipagmalaki ay ang Diyos na unang lumapit sa atin.</mark>", "May napakaespesyal na pananalita sa talata 16: <mark>\"ang Diyos ng katotohanan\"</mark>—sa Hebreo, <mark>\"Elohe Amen,\"</mark> <mark>\"ang Diyos ng Amen.\"</mark> Siya ang tapat na Diyos na tiyak na tumutupad sa Kanyang mga pangako. Dahil takot sa di-tiyak na kinabukasan, pumunta ang Israel sa mga diyos ng kapalaran at tadhana. Sa kanila ay inihahayag ng Diyos kung gaano Siya mapagkakatiwalaan. Gayunman, madalas ay <mark>inilalatag natin ang ating mga plano sa harap ng Diyos at hinihintay na sabihan Niya ito ng \"Amen.\"</mark> Nagsasabi tayo ng amen sa dulo ng bawat panalangin. Kung gayon, <mark>kapag nagsasalita ang Diyos sa atin, tumutugon din ba tayo ng \"Amen\"?</mark>"], "points": ["Sa halip na hintayin ang amen ng Diyos sa aking mga plano, sinasagot ko ba ang Kanyang salita ng aking amen?"]}, {"title": "Pagsasabuhay · Biyaya Kapwa ang Kamay na Humahawak at ang Tanong na Sumusuri", "paragraphs": ["Sa Mateo 14, si Pedro, na nagsisimulang lumubog, ay sumigaw, <mark>\"Panginoon, iligtas Mo ako.\"</mark> <mark>Agad na iniunat ni Jesus ang Kanyang kamay at hinawakan siya</mark>, at nagtanong, <mark>\"Ikaw na maliit ang pananampalataya, bakit ka nag-alinlangan?\"</mark> Nang marinig ni Pedro ang tanong na iyon, kaninong kamay na ang humahawak sa kanya? <mark>Ang kamay ni Jesus.</mark> <mark>Biyaya ang kamay ng Panginoon na sumasagip sa akin—at gayundin ang Kanyang tanong na humahawak sa akin at nagpapasuri sa aking pananampalataya.</mark>", "Balikan natin ang dalawang alagad sa daan patungong Emaus. Tinanong ni Cleopas si Jesus, <mark>\"Ikaw lamang ba ang dayuhan sa Jerusalem na hindi nakaaalam ng mga nangyari roon nitong mga araw?\"</mark> Gayunman, ang dalawang alagad ang hindi nakauunawa sa kahulugan ng mga pangyayaring iyon. Matapos silang pakinggan, nagtanong si Jesus, <mark>\"Hindi ba kinailangang tiisin ng Cristo ang mga bagay na ito at pumasok sa Kanyang kaluwalhatian?\"</mark> At ipinaliwanag Niya ang mga Kasulatan. Akala nila ay winakasan ng krus ang kanilang pag-asa ng kaligtasan, ngunit <mark>sa krus ding iyon ay pinasan ni Jesus ang ating mga kasalanan, at sa ikatlong araw ay nabuhay Siyang muli.</mark> Nang pagputul-putulin ng Panginoon ang tinapay, nabuksan ang kanilang mga mata, at <mark>bumangon sila sa oras ding iyon at bumalik sa Jerusalem.</mark>", "Alalahanin ang panimulang tanong: ang bayang bumalik sa Jerusalem—bumalik din ba sa Diyos? Ang dalawang alagad, nang makatagpo ang nabuhay na Panginoon, ay bumaling at bumalik sa Jerusalem. <mark>Nang baguhin ng salita kung paano nila tingnan ang krus, nagbago pati ang direksyon ng kanilang paglakad.</mark>", "Hinahanap natin ang patunay na sinagot ng Diyos ang ating panalangin sa <mark>nagbagong kalagayan</mark>. Kung gayon, <mark>saan natin matatagpuan ang patunay na sinagot natin ang salita ng Diyos? Sa nagbago nating pag-iisip, mga pagpili at direksyon ng buhay.</mark> Nawa'y makinig tayo ngayon sa tinig ng Diyos na nakaunat ang mga kamay sa atin buong araw, at <mark>sagutin ang Kanyang pagtawag ng ating buhay</mark>."], "points": ["Bilang patunay na sinagot ko ang salita ngayon, talagang babaguhin ko ang isang pag-iisip o pagpili."]}], "s3heading": "Suriin Ko ang Sarili Ngayon", "checks": [{"key": "c1", "text": "Inalala ko ang Diyos na nakaunat ang mga kamay buong araw bago ko pa Siya hinanap."}, {"key": "c2", "text": "Nakinig ako sa salita ng Diyos nang hindi itinatakda ang sagot na gusto ko."}, {"key": "c3", "text": "Binitawan ko ang isip na, \"Kahit paano, mas mabuti ako kaysa sa taong iyon.\""}, {"key": "c4", "text": "Nang magkaiba ang kalooban ko at ng Diyos, pinili ko ang kalooban ng Diyos."}], "s4heading": "Isang-Linyang Pagninilay", "memoHint": "Anong tanong ang itinatanong sa akin ng Diyos ngayon, at paano ako sasagot ng aking amen?", "memoPlaceholder": "Sapat na ang isang pangungusap.", "s5heading": "Isang Gawain Ngayon", "pills": [{"key": "act1", "label": "Panalanging Hinneni", "value": "Simulan ang panalangin sa pagsasabing, \"Panginoon, narito ako. Magsalita Ka.\""}, {"key": "act2", "label": "Bitawan ang Aking Sagot", "value": "Isulat ang sagot na itinakda mo para sa isang bagay na hinihiling mo sa Diyos, at bitawan ito"}, {"key": "act3", "label": "Taong Itinaboy Ko", "value": "Unang kumustahin ang isang taong nilayuan mo dahil sa saloobing \"mas banal ako kaysa sa iyo\""}, {"key": "act4", "label": "Pagpili ng Amen", "value": "Ngayon, kapag magkaiba ang kalooban mo at ang salita, piliin ang salita kahit minsan"}, {"key": "act5", "label": "Isaulo ang Salita", "value": "Isaulo ang Isaias 65:1 at ipahayag, \"Bago Kita hinanap, Ikaw ang unang lumapit sa akin\""}], "s6heading": "Panalangin Ngayon", "prayers": [{"key": "p1", "tag": "Pasasalamat", "text": "Diyos ng Amen, salamat sa pagsasabing \"Narito Ako\" kahit hindi Kita hinahanap, at sa paghihintay sa akin na nakaunat ang Iyong mga kamay buong araw."}, {"key": "p2", "tag": "Pagsisisi", "text": "Pinagsisisihan ko ang pananalanging may itinakda nang sagot, ang paghahanap sa sariling kapakanan habang nagsasabing hinahanap Kita, at ang kapalaluang nag-akalang mas banal ako kaysa sa iba."}, {"key": "p3", "tag": "Kahilingan", "text": "Tulungan Mo akong sagutin ang Iyong salita ng amen, at hayaang makita ang sagot na iyon sa nagbago kong pag-iisip, mga pagpili at direksyon ng buhay."}], "s7heading": "Aking mga Kahilingan sa Panalangin", "pr1Label": "Para sa akin", "pr1Placeholder": "Isang linya", "pr2Label": "Para sa grupo · kapwa", "pr2Placeholder": "Upang makapanalangin tayo sa isa't isa", "actWhoPlaceholder": "Kanino · kailan · paano (hal., tawagan si ○○ ngayong gabi)", "footer": "Magalak kayong lagi · Manalangin kayong walang tigil · Magpasalamat kayo sa lahat ng bagay", "ui": {"bgmIdle": "🎵 Musika sa Pagninilay ", "bgmPlaying": "🎵 Tumutugtog ", "bgmTapToPlay": "🎵 Pindutin para tumugtog ", "fontLabel": "Font", "copyBtn": "📋 Kopyahin para Ibahagi", "shareBtn": "Ibahagi", "toastMusicFail": "Hindi ma-load ang music file", "toastCopied": "Nakopya! I-paste sa inyong group chat", "toastLinkCopied": "Nakopya ang link", "savedPrefix": "Awtomatikong na-save sa device na ito · ", "loadedPrev": "Na-load ang dati mong sagot", "shareText": "Sumali sa QT natin ngayon", "copyHeader": "QT sharing", "copyCheck": "Nasuri", "copyAct": "Gawain", "copyPrayer": "Panalangin", "copyPrayerReq": "Mga kahilingan", "copyMine": "Ako", "copyGroup": "Grupo"}}};
+const KEY='qt-2026-12-29';
+const LANGKEY='qt-lang';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+let LANG = ls.get(LANGKEY) || 'ko';
+
+// 글자 크기
+$$('.fs button').forEach(b=>b.onclick=()=>{document.documentElement.className=b.dataset.f;$$('.fs button').forEach(x=>x.classList.toggle('on',x===b));ls.set('qt-font',b.dataset.f)});
+const f=ls.get('qt-font');if(f!==null){document.documentElement.className=f;$$('.fs button').forEach(x=>x.classList.toggle('on',x.dataset.f===f))}
+
+// 배경음악
+const au=$('#audio'),bb=$('#bgm');au.volume=0.35;
+function bgmUI(on){bb.classList.toggle('on',on);$('#bgmLabel').textContent=on?CONTENT[LANG].ui.bgmPlaying:CONTENT[LANG].ui.bgmIdle}
+bb.onclick=async()=>{if(au.paused){try{await au.play();bgmUI(true);ls.set('qt-bgm','1')}catch(e){toast(CONTENT[LANG].ui.toastMusicFail)}}else{au.pause();bgmUI(false);ls.set('qt-bgm','0')}};
+au.onerror=()=>{bb.style.display='none'};
+
+// 영상 링크 없으면 숨김
+if($('#video').getAttribute('href')==='VIDEO_URL')$('#video').style.display='none';
+
+function actToggle(){$('#actDetail').classList.toggle('on',!!$('input[name=act]:checked'))}
+
+function state(){return{
+  c:$$('input[name=c]:checked').map(i=>i.value),
+  memo:$('#memo').value.trim(),
+  act:($('input[name=act]:checked')||{}).value||'', actWho:$('#actWho').value.trim(),
+  p:$$('input[name=p]:checked').map(i=>i.value),
+  pr1:$('#pr1').value.trim(), pr2:$('#pr2').value.trim()
+}}
+function save(){const s=state();ls.set(KEY,JSON.stringify(s));
+  $('#saved').textContent=CONTENT[LANG].ui.savedPrefix+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
+function load(){
+  const s=JSON.parse(ls.get(KEY)||'null');if(!s)return;
+  $$('input[name=c]').forEach(i=>i.checked=s.c.includes(i.value));
+  $('#memo').value=s.memo||'';if(s.act)($$('input[name=act]').find(i=>i.value===s.act)||{}).checked=true;
+  $('#actWho').value=s.actWho||'';$$('input[name=p]').forEach(i=>i.checked=(s.p||[]).includes(i.value));
+  $('#pr1').value=s.pr1||'';$('#pr2').value=s.pr2||'';
+  $('#saved').textContent=CONTENT[LANG].ui.loadedPrev}
+
+function bindDynamicEvents(){
+  document.removeEventListener('input',save);document.removeEventListener('change',changeHandler);
+  document.addEventListener('input',save);document.addEventListener('change',changeHandler);
+}
+function changeHandler(){actToggle();save()}
+
+function render(lang){
+  LANG = lang; ls.set(LANGKEY, lang);
+  const c = CONTENT[lang];
+  $$('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+
+  $('#dateEl').textContent = c.date;
+  $('#refEl').textContent = c.ref;
+  $('#headlineEl').innerHTML = c.headline;
+  $('#videoLabelEl').textContent = c.videoLabel;
+  $('#videoSubEl').textContent = c.videoSub;
+  $('#s1heading').textContent = c.s1heading;
+  $('#verseEl').innerHTML = c.verse;
+  $('#verseRefEl').textContent = c.verseRef;
+  $('#s2heading').textContent = c.s2heading;
+
+  $('#cardsContainer').innerHTML = c.cards.map(card=>{
+    const paras = card.paragraphs.map(p=>`<p>${p}</p>`).join('');
+    const points = (card.points||[]).map(p=>`<div class="point">${p}</div>`).join('');
+    return `<div class="card"><b class="t">${card.title}</b>${paras}${points}</div>`;
+  }).join('');
+
+  $('#s3heading').textContent = c.s3heading;
+  $('#checklistContainer').innerHTML = c.checks.map(ch=>
+    `<label class="chk"><input type="checkbox" name="c" value="${ch.key}"><span>${ch.text}</span></label>`
+  ).join('');
+
+  $('#s4heading').textContent = c.s4heading;
+  $('#memoHintEl').textContent = c.memoHint;
+  $('#memo').placeholder = c.memoPlaceholder;
+
+  $('#s5heading').textContent = c.s5heading;
+  $('#pillsContainer').innerHTML = c.pills.map(p=>
+    `<label><input type="radio" name="act" value="${p.key}">${p.label}</label>`
+  ).join('');
+  $('#actWho').placeholder = c.actWhoPlaceholder;
+
+  $('#s6heading').textContent = c.s6heading;
+  $('#prayerContainer').innerHTML = c.prayers.map(p=>
+    `<label class="chk"><input type="checkbox" name="p" value="${p.key}"><span><em class="tag">${p.tag}</em>${p.text}</span></label>`
+  ).join('');
+
+  $('#s7heading').textContent = c.s7heading;
+  $('#pr1LabelEl').textContent = c.pr1Label; $('#pr1').placeholder = c.pr1Placeholder;
+  $('#pr2LabelEl').textContent = c.pr2Label; $('#pr2').placeholder = c.pr2Placeholder;
+
+  $('#footerEl').textContent = c.footer;
+
+  $('#fontLabel').textContent = c.ui.fontLabel;
+  $('#copy').textContent = c.ui.copyBtn;
+  $('#share').textContent = c.ui.shareBtn;
+  bgmUI(!au.paused);
+
+  bindDynamicEvents();
+  load();
+  actToggle();
+}
+
+$$('#langsw button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+
+render(LANG);
+
+$('#copy').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const s=state();
+  const checkMap={}; c.checks.forEach(ch=>checkMap[ch.key]=ch.text);
+  const actMap={}; c.pills.forEach(p=>actMap[p.key]=p.label);
+  const prayerMap={}; c.prayers.forEach(p=>prayerMap[p.key]=p.tag);
+  const L=[`📖 ${c.date} ${c.ref} ${c.ui.copyHeader}`,`✅ ${c.ui.copyCheck} ${s.c.length}/${c.checks.length}`];
+  if(s.memo)L.push(`💭 ${s.memo}`);
+  if(s.act)L.push(`🙏 ${c.ui.copyAct}: ${actMap[s.act]||s.act}`+(s.actWho?` — ${s.actWho}`:''));
+  if(s.p.length)L.push(`🕯 ${c.ui.copyPrayer}: ${s.p.map(k=>prayerMap[k]||k).join('·')}`);
+  if(s.pr1||s.pr2)L.push(`🕊 ${c.ui.copyPrayerReq}`+(s.pr1?`\n  ${c.ui.copyMine} — ${s.pr1}`:'')+(s.pr2?`\n  ${c.ui.copyGroup} — ${s.pr2}`:''));
+  const txt=L.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(c.ui.toastCopied)}catch(e){prompt('',txt)}
+};
+$('#share').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const d={title:document.title,text:c.ui.shareText,url:location.href};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);toast(c.ui.toastLinkCopied)}catch(e){prompt('',location.href)}}
+};
+</script>
+
+</body>
+</html>
