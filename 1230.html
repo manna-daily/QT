@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>만나 큐티</title>
+<meta property="og:title" content="12/30(수) 큐티 · 이사야 65:17–25">
+<meta property="og:description" content="올 한 해 나의 수고가 헛된 것처럼 느껴질 때">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://manna-daily.github.io/QT/1230.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3eee5; --ink0:#1f1a14; --gold:#c9a25a; --ink:#2b241c; --ink2:#6b5f4e; --line:#d9cfbc;
+    --sun:#c8772a; --sun2:#f0b26a; --card:#fffaf0; --sky:#3f6d8e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:clamp(15px,4.1vw,18px)}
+  html.f1{font-size:clamp(13.5px,3.6vw,16px)} html.f3{font-size:clamp(17px,4.8vw,21px)}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;
+    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 3px)}
+  .wrap{max-width:560px;margin:0 auto;padding:.8rem 1.1rem 4rem}
+  h1,h2,blockquote.key{font-family:'Gowun Batang',serif}
+
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem .6rem;font-size:.8rem;color:var(--ink2);padding:0 .1rem}
+  .topRight{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+  .bgm{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+  .bgm.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+  .bgm.on .bar{display:inline-flex;gap:2px;align-items:flex-end;height:.8rem}
+  .bgm .bar{display:none}
+  .bgm .bar i{width:2px;background:#fff;animation:eq .8s ease-in-out infinite}
+  .bgm .bar i:nth-child(2){animation-delay:.2s}.bgm .bar i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+  .langsw{display:inline-flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.15rem}
+  .langsw button{font:inherit;font-size:.8rem;background:transparent;border:0;border-radius:999px;padding:.2rem .55rem;color:var(--ink2);cursor:pointer;line-height:1.3}
+  .langsw button.on{background:var(--sun);color:#fff}
+  .fs button{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.15rem .55rem;margin-left:.25rem;color:var(--ink2);cursor:pointer}
+  .fs button.on{background:var(--sun);color:#fff;border-color:var(--sun)}
+  .fs b:nth-child(2){font-size:.75rem}.fs b:nth-child(3){font-size:.95rem}.fs b:nth-child(4){font-size:1.15rem}
+
+  header{position:relative;margin:.9rem -1.1rem 0;padding:5.5rem 1.4rem 1.6rem;text-align:left;color:#f5efe3;
+    background:#3a2d21 url(header.jpg) center 22%/cover no-repeat;border-radius:0 0 26px 26px;overflow:hidden;min-height:17rem;display:flex;flex-direction:column;justify-content:flex-end}
+  header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,12,0) 0%,rgba(25,18,12,.05) 35%,rgba(35,24,14,.55) 70%,rgba(35,24,14,.82) 100%)}
+  header>*{position:relative}
+  .kicker{font-size:.7rem;letter-spacing:.28em;color:#f3d79a;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;align-items:center;gap:.6rem}
+  .kicker::before{content:'';width:1.4rem;height:1px;background:#f3d79a;opacity:.9}
+  .date{font-size:.85rem;margin-top:.45rem;color:#efe6d6;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .ref{display:inline-block;margin:.6rem 0 0;padding:.2rem .8rem;border:1px solid rgba(243,215,154,.65);border-radius:999px;font-size:.8rem;color:#f3d79a;background:rgba(25,18,12,.45);backdrop-filter:blur(3px)}
+  h1{font-size:1.55rem;line-height:1.4;margin:.8rem 0 0;font-weight:700;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.4)}
+  h1::after{display:none}
+
+  .name{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1rem;margin-top:1.2rem}
+  .name label{font-size:.9rem;color:var(--ink2);white-space:nowrap}
+  .name input{flex:1;font:inherit;font-size:1rem;border:0;border-bottom:1px solid var(--line);background:transparent;padding:.2rem;color:var(--ink)}
+  .name input:focus{outline:0;border-color:var(--sun)}
+
+  .video{display:flex;align-items:center;gap:.8rem;background:#2b241c;color:#fff;border-radius:14px;padding:.8rem 1rem;margin-top:1.2rem;text-decoration:none}
+  .video .play{width:2.4rem;height:2.4rem;border-radius:50%;background:#e33;display:flex;align-items:center;justify-content:center;flex:none}
+  .video .play::after{content:'';border-left:.8rem solid #fff;border-top:.5rem solid transparent;border-bottom:.5rem solid transparent;margin-left:.2rem}
+  .video small{display:block;opacity:.7;font-size:.8rem}
+
+  section{margin-top:2rem}
+  h2{font-size:1.15rem;color:var(--sun);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+  h2 .n{font-size:.75rem;background:var(--sun);color:#fff;border-radius:50%;width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-family:sans-serif;flex:none}
+
+  blockquote.key{background:var(--card);border-left:5px solid var(--sun);padding:1rem 1.1rem;border-radius:0 12px 12px 0;font-size:1.05rem;line-height:1.8}
+  blockquote.key small{display:block;margin-top:.5rem;color:var(--ink2);font-family:'Gowun Dodum';font-size:.85rem}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.7rem;overflow:hidden}
+  .card b.t{color:var(--sun);display:block;margin-bottom:.25rem}
+  mark{background:linear-gradient(transparent 45%,#ffd88f 45%);color:inherit;font-weight:700;padding:0 .1em}
+  .point{margin-top:.7rem;background:#fff3df;border:1px dashed var(--sun);border-radius:10px;padding:.6rem .8rem;font-size:.95rem;font-weight:700;color:#7a4a14;display:flex;gap:.5rem;align-items:flex-start}
+  .point::before{content:'★';color:var(--sun);flex:none}
+  .card p{font-size:.95rem;margin-bottom:.6rem}.card p:last-child{margin-bottom:0}
+
+  label.chk{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer;transition:.2s}
+  label.chk:has(input:checked){background:#fff3df;border-color:var(--sun)}
+  label.chk input{width:1.4rem;height:1.4rem;margin-top:.2rem;accent-color:var(--sun);flex:none}
+  label.chk span{font-size:.98rem}
+  label.chk .tag{display:inline-block;font-size:.75rem;background:var(--sun2);color:#5a3a12;border-radius:6px;padding:0 .4rem;margin-right:.3rem;vertical-align:middle}
+
+  textarea,input.line{width:100%;font:inherit;font-size:1rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+  textarea{min-height:100px;resize:vertical}
+  textarea:focus,input.line:focus{outline:2px solid var(--sun2)}
+  .hint{font-size:.85rem;color:var(--ink2);margin:0 0 .5rem}
+  .field{margin-bottom:.8rem}
+  .field label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:.3rem}
+
+  .pill{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pill label{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer}
+  .pill label:has(input:checked){background:var(--sun);color:#fff;border-color:var(--sun)}
+  .pill input{display:none}
+  #actDetail{display:none;margin-top:.7rem}
+  #actDetail.on{display:block}
+
+  .actions{position:fixed;bottom:0;left:0;right:0;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:.45rem .8rem calc(.45rem + env(safe-area-inset-bottom));display:flex;gap:.5rem;justify-content:center}
+  button.b{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer;white-space:nowrap;line-height:1.3}
+  .b1{background:var(--sun);color:#fff;flex:1;max-width:240px}
+  .b2{background:#fff;border:1px solid var(--line)!important;color:var(--ink2)}
+  .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1}
+  .done{font-size:.85rem;color:var(--ink2);text-align:center;margin-top:1.5rem}
+  footer{text-align:center;font-size:.8rem;color:var(--ink2);margin-top:2.5rem;font-family:'Gowun Batang',serif}
+</style>
+<div class="wrap">
+
+<div class="top">
+  <button class="bgm" id="bgm">🎵 <span id="bgmLabel">묵상 음악</span> <span class="bar"><i></i><i></i><i></i></span></button>
+  <div class="topRight">
+    <span class="langsw" id="langsw">
+      <button data-lang="ko">한국어</button><button data-lang="en">English</button><button data-lang="tl">Tagalog</button>
+    </span>
+    <span class="fs"><span id="fontLabel">글자</span> <button data-f="f1"><b>가</b></button><button data-f="" class="on"><b>가</b></button><button data-f="f3"><b>가</b></button></span>
+  </div>
+</div>
+
+<header>
+  <div class="kicker" id="kickerEl">Daily Bible QT</div>
+  <div class="date" id="dateEl"></div>
+  <div class="ref" id="refEl"></div>
+  <h1 id="headlineEl"></h1>
+</header>
+
+<a class="video" id="video" href="VIDEO_URL" target="_blank">
+  <div class="play"></div>
+  <div><span id="videoLabelEl"></span><small id="videoSubEl"></small></div>
+</a>
+
+<section>
+  <h2><span class="n">1</span><span id="s1heading"></span></h2>
+  <blockquote class="key">
+    <span id="verseEl"></span>
+    <small id="verseRefEl"></small>
+  </blockquote>
+</section>
+
+<section>
+  <h2><span class="n">2</span><span id="s2heading"></span></h2>
+  <div id="cardsContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">3</span><span id="s3heading"></span></h2>
+  <div id="checklistContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span><span id="s4heading"></span></h2>
+  <p class="hint" id="memoHintEl"></p>
+  <textarea id="memo" placeholder=""></textarea>
+</section>
+
+<section>
+  <h2><span class="n">5</span><span id="s5heading"></span></h2>
+  <div class="pill" id="pillsContainer"></div>
+  <div id="actDetail">
+    <input class="line" id="actWho" placeholder="">
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span><span id="s6heading"></span></h2>
+  <div id="prayerContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span><span id="s7heading"></span></h2>
+  <div class="field"><label id="pr1LabelEl"></label><input class="line" id="pr1" placeholder=""></div>
+  <div class="field"><label id="pr2LabelEl"></label><input class="line" id="pr2" placeholder=""></div>
+  <p class="done" id="saved"></p>
+</section>
+
+<footer id="footerEl"></footer>
+</div>
+
+<div class="actions">
+  <button class="b b1" id="copy"></button>
+  <button class="b b2" id="share"></button>
+</div>
+<audio id="audio" src="bgm.mp3" loop preload="none"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTENT = {"ko": {"kicker": "Daily Bible QT", "date": "12월 30일 수요일", "ref": "이사야 65장 17–25절", "headline": "올 한 해 나의 수고가<br>헛된 것처럼 느껴질 때", "videoLabel": "오늘의 10분 말씀 듣기", "videoSub": "매일성경 큐티 · 이사야 65:17-25", "s1heading": "오늘의 말씀", "verse": "\"그들의 수고가 헛되지 않겠고<br>그들이 생산한 것이 재난을 당하지 아니하리니<br>그들은 여호와의 복된 자의 자손이요 그들의 후손도 그들과 같을 것임이라\"", "verseRef": "이사야 65:23", "s2heading": "5분 요약", "cards": [{"title": "들어가며 · 하나님의 약속은 언제 이루어질까", "paragraphs": ["어제 본문에는 두 부류의 사람이 등장했습니다. <mark>자기 생각을 따라 사는 사람들</mark>과 <mark>하나님을 찾고 말씀에 응답하는 종들</mark>입니다. 하나님은 자기 종들이 먹고 마시며 기뻐할 것이라고 약속하셨습니다. 그런데 하나님을 신실하게 섬기는 사람들이 이 땅에서 모두 행복합니까? 악을 행하는 사람들은 이 땅에서 반드시 심판을 받습니까? <mark>오히려 정직한 사람이 손해를 보고, 남의 몫을 빼앗은 사람이 더 잘 살기도 합니다.</mark> 그렇다면 하나님의 약속은 언제 이루어질까요?", "오늘 하나님은 그 약속이 온전히 이루어질 <mark>새 하늘과 새 땅</mark>을 보여 주십니다. 그런데 그 모습이 의외로 참 평범합니다. <mark>아이가 건강하게 자랍니다. 나이 드신 부모님이 오래도록 곁에 계십니다. 자기가 지은 집에서 살고, 자기가 심은 포도나무의 열매를 먹습니다. 평생 수고한 것이 헛되지 않습니다.</mark> 생각해 보면 <mark>우리가 올 한 해 하나님께 기도해 왔던 일들</mark>입니다. 죄로 깨어진 세상에서는 이런 평범한 기쁨조차 온전히 누리기 어렵기 때문입니다.", "예수님께서 이 땅에 오심으로 하나님의 나라는 <mark>이미 시작되었습니다</mark>. 그리고 우리는 예수님께서 다시 오셔서 그 나라를 <mark>완성하실 날</mark>을 기다리고 있습니다. 그렇다면 <mark>하나님께서 완성하실 그날을 기다리는 우리의 오늘은 어떻게 달라져야 할까요?</mark> 오늘 본문을 기쁨의 회복(17–19절), 삶의 회복(20–23절), 관계의 회복(24–25절)으로 나누어 묵상하겠습니다."], "points": ["정직하게 살았는데 손해 본 것 같은 올 한 해, 나는 하나님의 약속을 어디에서 찾고 있습니까?"]}, {"title": "17–19절 · 새 하늘과 새 땅, 자기 백성을 기뻐하시는 하나님", "paragraphs": ["첫째는 <mark>기쁨의 회복</mark>입니다. <mark>\"보라 내가 새 하늘과 새 땅을 창조하나니 이전 것은 기억되거나 마음에 생각나지 아니할 것이라\"</mark>. 17–18절에는 <mark>\"창조하다\"</mark>라는 말이 세 번 나옵니다. 창세기 1장 1절에서 하나님이 천지를 창조하실 때 쓰인 히브리어 동사 <mark>\"바라\"</mark>입니다.", "이사야서가 어떻게 시작되었는지 기억하십니까? 1장에서 하나님은 <mark>하늘과 땅을 증인으로 부르셨습니다</mark>. 손수 기르신 자녀들이 하나님을 거역했기 때문입니다. 그런데 이사야서가 마무리되어 가는 지금, 하나님은 <mark>그 하늘과 땅을 새롭게 창조하겠다</mark>고 말씀하십니다. 그렇다면 아버지의 마음을 그토록 아프게 했던 자녀들은 어떻게 됩니까? 18절에서는 <mark>백성이</mark> 하나님이 창조하시는 것을 기뻐합니다. 그런데 19절에서는 기뻐하는 주체가 바뀝니다. <mark>\"내가 예루살렘을 즐거워하고 나의 백성을 기뻐하리니\"</mark>. <mark>하나님께서</mark> 그 백성을 바라보시며 기뻐하십니다.", "며칠 동안 아파서 밥도 제대로 못 먹던 아이가 식탁에 앉아 밥 한 그릇을 다 먹고는 말합니다. <mark>\"엄마, 나 밥 조금만 더 줘.\"</mark> 이때 누가 더 기뻐합니까? 밥을 먹는 아이일까요, 밥을 더 담아 주는 부모일까요? <mark>하나님은 자신을 근심하게 했던 자녀들을 포기하지 않으시고, 마침내 자신의 기쁨으로 빚어 가십니다.</mark> 이것이 62장에서 신랑이 신부를 기뻐하듯 자기 백성을 기뻐하겠다고 약속하신 하나님의 모습입니다."], "points": ["나를 바라보며 기뻐하시는 하나님의 얼굴을 떠올리며 오늘을 시작하고 있습니까?"]}, {"title": "19–20절 · 우는 소리가 그칠 날, 오늘 함께 우는 사람", "paragraphs": ["지난날의 아픔도 더 이상 그 기쁨을 빼앗지 못합니다. 19절 끝에서는 <mark>\"우는 소리와 부르짖는 소리가 그 가운데에서 다시는 들리지 아니할 것이며\"</mark>라고 말씀합니다. 울음소리까지 사라집니다. 그렇다면 이런 미래를 믿는 사람은 <mark>오늘 눈물을 흘리면 안 되는 것일까요?</mark>", "예수님은 나사로를 다시 살리실 것을 아시면서도 슬퍼하는 사람들과 함께 <mark>눈물을 흘리셨습니다</mark>(요 11:35). <mark>눈물이 사라질 그날을 믿는 우리도, 오늘 눈물 흘리는 사람 곁에서 함께 울어 줄 수 있어야 합니다.</mark> 소망은 눈물을 서둘러 멈추게 하는 것이 아니라, 눈물 곁에 머물 힘을 줍니다.", "둘째는 <mark>삶의 회복</mark>입니다. 19절에서 울음소리가 사라진다고 하신 뒤, 20절부터 하나님은 <mark>우리가 울 수밖에 없었던 원인들을 하나씩 해결해 가십니다</mark>. 20절에는 조금 이해하기 어려운 말씀이 나옵니다. <mark>\"백 세에 죽는 자를 젊은이라 하겠고\"</mark>. 새 하늘과 새 땅에서도 사람이 죽는다는 뜻일까요? 여러 해석이 있지만, 본문의 흐름에서 이사야는 <mark>백 세에 죽어도 젊다고 할 만큼 충만한 생명</mark>을 그리고 있습니다. <mark>\"날 수가 많지 못하여 죽는 유아\"</mark>, 곧 부모가 갓난아이를 먼저 떠나보내야 했던 비극이 끝나는 것입니다. 그리고 이사야 25장과 요한계시록 21장은 하나님께서 궁극적으로 <mark>사망까지 멸하실 것</mark>을 분명히 말씀합니다."], "points": ["눈물이 그칠 날을 믿는 나는, 오늘 누구 곁에서 함께 울어 주고 있습니까?"]}, {"title": "21–22절 · 집을 짓고 그 안에 살며, 심은 열매를 먹으리라", "paragraphs": ["21–22절을 이스라엘 백성의 입장에서 생각해 보십시오. 집을 지었습니다. 포도나무를 심고 몇 해 동안 정성껏 가꾸었습니다. 이제 열매를 먹을 만합니다. 그런데 바벨론 군대가 쳐들어옵니다. <mark>나는 포로로 끌려가고, 다른 사람이 내 집에 살면서 내가 가꾼 포도나무의 열매를 먹습니다.</mark> 신명기 28장에서 하나님이 경고하셨던 일입니다. <mark>\"네가 집을 건축하였으나 거기에 거주하지 못할 것이요 포도원을 심었으나 네가 그 열매를 거두지 못할 것이며\"</mark>.", "그런데 하나님께서 회복시키시는 세상에서는 <mark>\"그들이 가옥을 건축하고 그 안에 살겠고 포도나무를 심고 열매를 먹을 것이며… 그들이 건축한 데에 타인이 살지 아니할 것이며 그들이 심은 것을 타인이 먹지 아니하리니\"</mark>. 여전히 집을 짓습니다. 여전히 포도나무를 가꿉니다. 그렇다면 무엇이 사라졌습니까? <mark>수고하고도 그 열매를 누리지 못하는 허무함이 사라졌습니다.</mark> <mark>\"내가 택한 자가 그 손으로 일한 것을 길이 누릴 것임이며\"</mark>.", "그렇다면 이런 세상을 소망하는 우리는 오늘을 어떻게 살아야 할까요? 하나님 나라에서 사라질 허무함을, 오늘 내가 누군가에게 안겨 주고 있지는 않습니까? <mark>나는 내 곁에서 수고하는 사람들에게 그 수고에 합당한 몫을 돌려주고 있습니까?</mark> 함께 일하는 동료, 집안일을 묵묵히 감당하는 가족, 보이지 않는 곳에서 섬기는 사람들의 수고를 기억하고 인정해 주는 것도 그 나라를 미리 사는 모습입니다."], "points": ["내 곁에서 수고하는 사람에게, 그 수고에 합당한 몫과 인정을 돌려주고 있습니까?"]}, {"title": "23절 · 그들의 수고가 헛되지 않으리라", "paragraphs": ["<mark>\"그들의 수고가 헛되지 않겠고 그들이 생산한 것이 재난을 당하지 아니하리니\"</mark>. 여기서 <mark>\"생산하다\"</mark>는 히브리어로 <mark>\"얄라드\"</mark>, 곧 <mark>자녀를 낳는다</mark>는 뜻입니다. 애써 기른 자녀들이 재앙에 휩쓸리던 비극이 끝나고, <mark>\"그들은 여호와의 복된 자의 자손이요 그들의 후손도 그들과 같을 것\"</mark>, 곧 부모와 자녀가 함께 하나님의 복을 누리게 됩니다.", "한 해를 마무리하며 23절의 첫 말씀을 붙들었으면 좋겠습니다. 이사야 49장의 두 번째 종의 노래에서 여호와의 종은 <mark>\"내가 헛되이 수고하였으며 무익하게 공연히 내 힘을 다하였다\"</mark>고 탄식했습니다. 그런데 오늘 23절에는 <mark>\"헛되이\"와 \"수고하다\"라는 같은 두 단어가 다시 등장합니다</mark>. 이번에는 <mark>그들의 수고가 헛되지 않을 것</mark>이라고 말씀하십니다. 올 한 해 자녀를 위해 얼마나 기도하셨습니까? 어떤 분은 한 아이를 마음에 품고 1년 내내 말씀을 가르치셨을 것입니다. 그런데 연말에 돌아보면 여전히 달라진 것이 없어 보이기도 합니다. <mark>한 해가 끝났다고 해서 하나님께서 그 아이 안에서 하시는 일도 끝나는 것일까요?</mark>", "바울은 고린도전서 15장에서 우리 죄를 위해 죽으신 예수님이 다시 살아나셨고 우리도 부활할 것이라고 말한 뒤, 58절에서 선언합니다. <mark>\"너희 수고가 주 안에서 헛되지 않은 줄 앎이라\"</mark>. 왜 부활을 설명한 뒤에 수고를 말할까요? <mark>죽음이 인생의 마지막이 아니기 때문이고, 눈에 보이는 결과만으로 수고의 가치를 다 판단할 수 없기 때문입니다.</mark> 부활하신 주님께서 그 아이의 내일도 붙들고 계시기에, 우리는 <mark>내년에도 그 아이의 이름을 부르며 다시 기도할 수 있습니다.</mark> 부활과 새 창조의 소망은 오늘 포기하지 않고 사랑하며 섬길 수 있는 이유가 됩니다."], "points": ["달라진 것이 없어 보이는 그 사람을 위해, 내년에도 이름을 부르며 기도하겠습니까?"]}, {"title": "24–25절 · 부르기 전에 응답하시고, 이리와 어린 양이 함께 먹으리라", "paragraphs": ["셋째는 <mark>관계의 회복</mark>입니다. 어제 묵상한 12절과 오늘 24절을 비교해 보십시오. 두 구절에는 <mark>부르다, 응답하다, 말하다, 듣다</mark>라는 네 동사가 똑같이 등장합니다. 그런데 주어가 바뀝니다. 12절에서는 <mark>하나님이 불러도 백성이 대답하지 않았고, 말씀하셔도 듣지 않았습니다</mark>. 그런데 24절은 <mark>\"그들이 부르기 전에 내가 응답하겠고 그들이 말을 마치기 전에 내가 들을 것이며\"</mark>라고 말씀합니다. 죄로 끊어졌던 하나님과 사람의 관계가 마침내 온전히 회복된 것입니다.", "흥미로운 점이 있습니다. 19절에서는 <mark>울음소리가 사라졌습니다</mark>. 그런데 24절에서는 <mark>여전히 하나님을 부르는 소리가 들립니다</mark>. <mark>우리의 눈물이 다 그친 날에도 하나님과 나눌 이야기가 있다는 것입니다.</mark> 우리의 기도를 돌아봅시다. <mark>만약 오늘 하나님께서 내 모든 기도에 응답해 주신다면, 우리는 내일 아침에도 하나님을 만나고 싶을까요?</mark>", "25절에서는 <mark>\"이리와 어린 양이 함께 먹을 것이며 사자가 소처럼 짚을 먹을 것이며 뱀은 흙을 양식으로 삼을 것이니 나의 성산에서는 해함도 없겠고 상함도 없으리라\"</mark>. 창세기 3장을 떠올려 보십시오. 하나님을 피해 숨었던 인간이 이제 하나님을 부릅니다. 가시덤불과 엉겅퀴가 나던 땅에서 수고의 열매를 누립니다. 서로 해치고 상하게 하는 일이 사라집니다. <mark>무너졌던 창조의 질서가 회복되는 것입니다.</mark> 이사야 11장에도 나왔던 이리와 어린 양을 생각해 보십시오. 어린 양을 먹던 이리가 이제는 어린 양과 함께 먹습니다. <mark>어린 양이 이리 곁에서 안심하고 살아가려면 누가 달라져야 합니까? 우리가 먼저 달라져야 합니다.</mark>"], "points": ["모든 기도가 응답된 뒤에도 하나님을 만나고 싶을 만큼, 나는 하나님 자신을 사랑하고 있습니까?"]}, {"title": "적용 · 아직 오지 않은 나라의 기쁨을 오늘 나누십시오", "paragraphs": ["로마서 8장에서 바울은 <mark>\"성령의 처음 익은 열매를 받은 우리까지도 속으로 탄식하여… 우리 몸의 속량을 기다리느니라\"</mark>고 말합니다. 이미 우리 안에 성령님이 계십니다. 그런데 아직 우리 눈에는 눈물이 있습니다. <mark>이것이 이미 시작되었지만 아직 완성되지 않은 하나님 나라를 살아가는 우리의 모습입니다.</mark>", "그런 우리에게 예수님은 어떻게 기도하라고 가르치셨습니까? <mark>\"나라가 임하시오며 뜻이 하늘에서 이루어진 것 같이 땅에서도 이루어지이다 오늘 우리에게 일용할 양식을 주시옵고\"</mark>. 하나님 나라가 임하기를 기도한 바로 다음에 <mark>오늘 우리가 먹을 양식</mark>을 위해 기도합니다. 새 하늘과 새 땅으로 시작한 오늘 본문도 <mark>이리와 어린 양이 함께 먹는 장면</mark>으로 끝납니다. 하나님 나라의 소망은 오늘의 식탁과 오늘의 관계로 이어집니다.", "하나님께서 우리의 모든 눈물을 닦아 주실 날은 아직 오지 않았습니다. <mark>그러나 오늘 누군가의 눈물을 닦아 줄 수는 있습니다.</mark> 모든 수고가 온전히 열매 맺는 날은 아직 오지 않았습니다. <mark>그러나 오늘 누군가의 수고를 귀하게 여겨 줄 수 있습니다.</mark> 해함과 상함이 없는 세상은 아직 오지 않았습니다. <mark>그러나 오늘 내가 누군가에게 상처 주는 말과 행동은 멈출 수 있습니다.</mark>", "하나님께서 그 나라를 완성하실 날은 아직 오지 않았지만, <mark>그 나라의 기쁨을 나누는 일은 오늘 시작할 수 있습니다.</mark> 한 해를 마무리하는 오늘, 우리를 통해 누군가가 하나님께서 약속하신 <mark>내일의 기쁨을 미리 맛볼 수 있기를</mark> 소망합니다."], "points": ["오늘 한 사람의 눈물을 닦아 주거나, 수고를 인정해 주거나, 상처 주는 말을 멈추겠습니다."]}], "s3heading": "오늘 나를 점검합니다", "checks": [{"key": "c1", "text": "눈에 보이는 결과만으로 올해 나의 수고를 헛되다고 판단하지 않았다"}, {"key": "c2", "text": "눈물 흘리는 사람 곁에서 서둘러 말하기보다 함께 머물렀다"}, {"key": "c3", "text": "내 곁에서 수고하는 사람에게 합당한 몫과 인정을 돌려주었다"}, {"key": "c4", "text": "누군가에게 상처를 주는 말과 행동을 멈추었다"}], "s4heading": "묵상 한 줄", "memoHint": "올 한 해 헛된 것 같았던 나의 수고 하나를, 하나님은 어떻게 보고 계실까요?", "memoPlaceholder": "한 문장이면 충분합니다.", "s5heading": "오늘 실천 하나", "pills": [{"key": "act1", "label": "한 해 돌아보기", "value": "올해 헛되다고 느낀 수고 하나를 적고 \"주 안에서 헛되지 않습니다\"라고 기도하기"}, {"key": "act2", "label": "내년의 이름", "value": "내년에도 계속 이름을 부르며 기도할 사람 한 명을 정해 기도 노트에 적기"}, {"key": "act3", "label": "수고 인정하기", "value": "올 한 해 곁에서 수고한 가족이나 동료에게 구체적으로 고마움을 전하기"}, {"key": "act4", "label": "함께 우는 사람", "value": "마음 아픈 일을 겪는 한 사람에게 연락해 이야기를 들어 주기"}, {"key": "act5", "label": "말씀 암송", "value": "이사야 65:23을 외우며 \"제 수고가 주 안에서 헛되지 않습니다\" 고백하기"}], "s6heading": "오늘의 기도", "prayers": [{"key": "p1", "tag": "감사", "text": "근심하게 했던 저를 포기하지 않으시고 기쁨으로 빚어 가시며, 주 안에서 저의 수고가 헛되지 않다고 약속하신 하나님께 감사드립니다."}, {"key": "p2", "tag": "회개", "text": "눈에 보이는 결과로만 한 해를 평가하며 낙심했고, 곁에서 수고한 사람들의 몫과 마음을 귀하게 여기지 못했던 것을 회개합니다."}, {"key": "p3", "tag": "간구", "text": "아직 오지 않은 나라의 기쁨을 오늘 나누게 하시고, 내년에도 포기하지 않고 사랑하며 기도하는 사람이 되게 해 주십시오."}], "s7heading": "나의 기도제목", "pr1Label": "나를 위해", "pr1Placeholder": "한 줄", "pr2Label": "구역 · 이웃을 위해", "pr2Placeholder": "서로 기도해 드릴 수 있도록", "actWhoPlaceholder": "누구에게 · 언제 · 어떻게 (예: ○○에게 오늘 저녁 전화)", "footer": "항상 기뻐하라 · 쉬지 말고 기도하라 · 범사에 감사하라", "ui": {"bgmIdle": "🎵 묵상 음악 ", "bgmPlaying": "🎵 재생 중 ", "bgmTapToPlay": "🎵 눌러서 재생 ", "fontLabel": "글자", "copyBtn": "📋 나눔 복사", "shareBtn": "공유", "toastMusicFail": "음악 파일을 불러올 수 없습니다", "toastCopied": "복사됨! 카톡방에 붙여넣으세요", "toastLinkCopied": "링크 복사됨", "savedPrefix": "이 기기에 자동 저장됨 · ", "loadedPrev": "이전에 저장한 내용을 불러왔습니다", "shareText": "오늘 큐티 함께해요", "copyHeader": "나눔", "copyCheck": "점검", "copyAct": "실천", "copyPrayer": "기도", "copyPrayerReq": "기도제목", "copyMine": "나", "copyGroup": "구역"}}, "en": {"kicker": "Daily Bible QT", "date": "December 30, Wednesday", "ref": "Isaiah 65:17–25", "headline": "When This Year's Labor<br>Feels Like It Was in Vain", "videoLabel": "Listen to Today's 10-Minute Message", "videoSub": "Daily Bible QT · Isaiah 65:17-25", "s1heading": "Today's Word", "verse": "\"They shall not labor in vain<br>or bear children for calamity,<br>for they shall be the offspring of the blessed of the LORD, and their descendants with them.\"", "verseRef": "Isaiah 65:23", "s2heading": "5-Minute Summary", "cards": [{"title": "Introduction · When Will God's Promises Be Fulfilled?", "paragraphs": ["Yesterday's passage showed two kinds of people: <mark>those who live by their own thoughts</mark> and <mark>servants who seek God and answer His word</mark>. God promised that His servants would eat, drink and rejoice. But are all who faithfully serve God happy in this world? Are all evildoers surely judged in this world? <mark>In fact, the honest sometimes lose out, and those who take what belongs to others sometimes live better.</mark> Then when will God's promises be fulfilled?", "Today God shows us <mark>the new heavens and new earth</mark> where His promises will be fully realized. And the picture is surprisingly ordinary. <mark>Children grow up healthy. Elderly parents stay with us for many years. People live in houses they built and eat fruit from vines they planted. A lifetime of labor is not in vain.</mark> Come to think of it, these are <mark>the very things we've prayed for all year</mark>—because in a world broken by sin, even such ordinary joys are hard to enjoy fully.", "With Jesus' coming, God's kingdom <mark>has already begun</mark>. And we wait for the day Jesus returns to <mark>complete</mark> it. Then <mark>how should our today change as we wait for the day God completes it?</mark> We'll meditate on the passage in three parts: the restoration of joy (vv. 17–19), of life (vv. 20–23), and of relationship (vv. 24–25)."], "points": ["In a year when honesty seemed to cost me, where am I looking for God's promises?"]}, {"title": "Verses 17–19 · New Heavens and a New Earth; God Who Rejoices over His People", "paragraphs": ["First, <mark>the restoration of joy</mark>. <mark>\"For behold, I create new heavens and a new earth, and the former things shall not be remembered or come into mind.\"</mark> In verses 17–18 the word <mark>\"create\"</mark> appears three times. It's the Hebrew verb <mark>\"bara,\"</mark> used in Genesis 1:1 when God created the heavens and the earth.", "Do you remember how Isaiah began? In chapter 1 God <mark>called heaven and earth as witnesses</mark>, because the children He had raised rebelled against Him. But now, as Isaiah draws to a close, God says He will <mark>create that heaven and earth anew</mark>. Then what happens to the children who so grieved the Father's heart? In verse 18 <mark>the people</mark> rejoice in what God creates. But in verse 19 the one rejoicing changes: <mark>\"I will rejoice in Jerusalem and be glad in my people.\"</mark> <mark>God Himself</mark> looks at His people and rejoices.", "Imagine a child who's been sick for days and barely eating sits at the table, finishes a whole bowl of rice, and says, <mark>\"Mom, can I have a little more?\"</mark> Who is happier—the child eating, or the parent filling the bowl again? <mark>God does not give up on the children who grieved Him; in the end He shapes them into His joy.</mark> This is the God who promised in chapter 62 to rejoice over His people as a bridegroom rejoices over his bride."], "points": ["Am I starting today picturing the face of God rejoicing as He looks at me?"]}, {"title": "Verses 19–20 · The Day Weeping Ends—and Those Who Weep with Others Today", "paragraphs": ["The pains of the past can no longer steal that joy. At the end of verse 19: <mark>\"no more shall be heard in it the sound of weeping and the cry of distress.\"</mark> Even the sound of crying disappears. Then <mark>should people who believe in this future not shed tears today?</mark>", "Jesus, knowing He would raise Lazarus, still <mark>wept</mark> with those who grieved (John 11:35). <mark>We who believe in the day tears will vanish must also be able to weep beside those who are weeping today.</mark> Hope doesn't rush tears to a stop; it gives us strength to stay beside them.", "Second, <mark>the restoration of life</mark>. After saying weeping will cease in verse 19, from verse 20 God <mark>addresses one by one the causes that made us weep</mark>. Verse 20 is a little hard to understand: <mark>\"the young man shall die a hundred years old.\"</mark> Does that mean people still die in the new heavens and new earth? There are various interpretations, but in this passage Isaiah is painting <mark>a life so full that dying at a hundred would be called young</mark>. <mark>\"No more shall there be in it an infant who lives but a few days\"</mark>—the tragedy of parents losing a newborn comes to an end. And Isaiah 25 and Revelation 21 clearly say that God will ultimately <mark>swallow up death itself</mark>."], "points": ["Believing tears will one day end, whose side am I weeping beside today?"]}, {"title": "Verses 21–22 · They Shall Build Houses and Live in Them, Plant and Eat the Fruit", "paragraphs": ["Think about verses 21–22 from Israel's point of view. You built a house. You planted a vineyard and tended it carefully for years. Now the fruit is ready to eat. Then the Babylonian army invades. <mark>You're dragged off captive, and someone else lives in your house and eats the fruit of the vines you tended.</mark> This is what God warned of in Deuteronomy 28: <mark>\"You shall build a house, but you shall not dwell in it. You shall plant a vineyard, but you shall not enjoy its fruit.\"</mark>", "But in the world God restores, <mark>\"They shall build houses and inhabit them; they shall plant vineyards and eat their fruit. They shall not build and another inhabit; they shall not plant and another eat.\"</mark> They still build houses. They still tend vineyards. Then what has disappeared? <mark>The futility of laboring without enjoying the fruit has disappeared.</mark> <mark>\"My chosen shall long enjoy the work of their hands.\"</mark>", "Then how should we who hope for such a world live today? Am I causing someone else today the very futility that will vanish in God's kingdom? <mark>Am I giving the people who labor beside me the share their work deserves?</mark> Remembering and recognizing the labor of coworkers, family members who quietly carry the housework, and those who serve where no one sees—this too is living that kingdom ahead of time."], "points": ["Am I giving those who labor beside me the share and recognition their work deserves?"]}, {"title": "Verse 23 · They Shall Not Labor in Vain", "paragraphs": ["<mark>\"They shall not labor in vain or bear children for calamity.\"</mark> Here <mark>\"bear\"</mark> is the Hebrew <mark>\"yalad,\"</mark> meaning <mark>to give birth to children</mark>. The tragedy of children raised with great effort being swept away by disaster comes to an end; <mark>\"they shall be the offspring of the blessed of the LORD, and their descendants with them\"</mark>—parents and children enjoy God's blessing together.", "As we close the year, I hope we'll hold on to the first words of verse 23. In the second Servant Song of Isaiah 49, the Servant lamented, <mark>\"I have labored in vain; I have spent my strength for nothing and vanity.\"</mark> In verse 23 today, <mark>the same two words, \"vain\" and \"labor,\" appear again</mark>. This time God says <mark>their labor shall not be in vain</mark>. How much did you pray for your children this year? Some of you held one child in your heart and taught them the word all year. Yet looking back at year's end, nothing seems to have changed. <mark>But just because the year is over, does God's work in that child end too?</mark>", "In 1 Corinthians 15 Paul says that Jesus, who died for our sins, rose again and that we too will rise—then in verse 58 he declares, <mark>\"in the Lord your labor is not in vain.\"</mark> Why speak of our labor right after explaining the resurrection? <mark>Because death is not the end of life, and because we can't judge the value of our labor only by visible results.</mark> Because the risen Lord holds that child's tomorrow, <mark>we can call that child's name in prayer again next year.</mark> The hope of resurrection and new creation is the reason we can keep loving and serving today without giving up."], "points": ["For the person in whom nothing seems to have changed, will I keep calling their name in prayer next year?"]}, {"title": "Verses 24–25 · Before They Call I Will Answer; the Wolf and the Lamb Shall Eat Together", "paragraphs": ["Third, <mark>the restoration of relationship</mark>. Compare yesterday's verse 12 with today's verse 24. Both use the same four verbs: <mark>call, answer, speak, hear</mark>. But the subject changes. In verse 12, <mark>God called and the people didn't answer; He spoke and they didn't listen</mark>. But verse 24 says, <mark>\"Before they call I will answer; while they are yet speaking I will hear.\"</mark> The relationship between God and people, broken by sin, is finally fully restored.", "Here's something interesting. In verse 19 <mark>the sound of weeping disappeared</mark>. But in verse 24 <mark>the sound of people calling on God is still heard</mark>. <mark>Even on the day all our tears have stopped, we will still have things to talk about with God.</mark> Let's look at our prayers. <mark>If God answered all my prayers today, would I still want to meet Him tomorrow morning?</mark>", "Verse 25: <mark>\"The wolf and the lamb shall graze together; the lion shall eat straw like the ox, and dust shall be the serpent's food. They shall not hurt or destroy in all my holy mountain.\"</mark> Think of Genesis 3. Humans who hid from God now call on Him. In the land that produced thorns and thistles, they enjoy the fruit of their labor. Harming and destroying one another disappears. <mark>The order of creation that collapsed is restored.</mark> Think of the wolf and lamb from Isaiah 11: the wolf that once ate lambs now eats with them. <mark>For a lamb to live safely beside a wolf, who has to change? We do—first.</mark>"], "points": ["Do I love God Himself enough to want to meet Him even after all my prayers are answered?"]}, {"title": "Application · Share Today the Joy of a Kingdom Not Yet Come", "paragraphs": ["In Romans 8 Paul says, <mark>\"we ourselves, who have the firstfruits of the Spirit, groan inwardly as we wait eagerly for… the redemption of our bodies.\"</mark> The Holy Spirit already lives in us. Yet there are still tears in our eyes. <mark>This is what it looks like to live in God's kingdom, already begun but not yet complete.</mark>", "How did Jesus teach people like us to pray? <mark>\"Your kingdom come, your will be done, on earth as it is in heaven. Give us this day our daily bread.\"</mark> Right after praying for God's kingdom to come, we pray for <mark>the bread we'll eat today</mark>. Today's passage, which began with new heavens and a new earth, also ends with <mark>the wolf and the lamb eating together</mark>. The hope of God's kingdom flows into today's table and today's relationships.", "The day God wipes away all our tears hasn't come yet. <mark>But today we can wipe away someone's tears.</mark> The day all labor bears full fruit hasn't come yet. <mark>But today we can honor someone's labor.</mark> A world without harm or destruction hasn't come yet. <mark>But today I can stop the words and actions that hurt someone.</mark>", "The day God completes His kingdom hasn't come yet, but <mark>sharing the joy of that kingdom can begin today.</mark> On this day as we close the year, may someone, through us, <mark>taste ahead of time the joy of tomorrow</mark> that God has promised."], "points": ["Today I will wipe away one person's tears, honor someone's labor, or stop a hurtful word."]}], "s3heading": "Check Myself Today", "checks": [{"key": "c1", "text": "I didn't judge this year's labor as vain by visible results alone."}, {"key": "c2", "text": "I stayed beside someone in tears rather than rushing to speak."}, {"key": "c3", "text": "I gave those who labor beside me the share and recognition they deserve."}, {"key": "c4", "text": "I stopped words and actions that hurt someone."}], "s4heading": "One-Line Reflection", "memoHint": "How might God see one of my labors this year that felt like it was in vain?", "memoPlaceholder": "One sentence is enough.", "s5heading": "One Action Today", "pills": [{"key": "act1", "label": "Look Back on the Year", "value": "Write down one labor this year that felt vain and pray, \"In the Lord it is not in vain\""}, {"key": "act2", "label": "A Name for Next Year", "value": "Choose one person you'll keep praying for by name next year and write it in your prayer notes"}, {"key": "act3", "label": "Honor Someone's Labor", "value": "Thank a family member or coworker specifically for their labor beside you this year"}, {"key": "act4", "label": "Weep with Someone", "value": "Contact one person going through pain and listen to them"}, {"key": "act5", "label": "Memorize the Word", "value": "Memorize Isaiah 65:23 and confess, \"My labor in the Lord is not in vain\""}], "s6heading": "Today's Prayer", "prayers": [{"key": "p1", "tag": "Thanks", "text": "God, thank You for not giving up on me who grieved You, for shaping me into Your joy, and for promising that my labor in You is not in vain."}, {"key": "p2", "tag": "Repent", "text": "I repent of judging the year only by visible results and losing heart, and of not valuing the share and hearts of those who labored beside me."}, {"key": "p3", "tag": "Ask", "text": "Let me share today the joy of the kingdom not yet come, and make me someone who keeps loving and praying without giving up next year too."}], "s7heading": "My Prayer Requests", "pr1Label": "For myself", "pr1Placeholder": "One line", "pr2Label": "For my group · neighbors", "pr2Placeholder": "So we can pray for one another", "actWhoPlaceholder": "To whom · when · how (e.g., call ○○ this evening)", "footer": "Rejoice always · Pray without ceasing · Give thanks in all circumstances", "ui": {"bgmIdle": "🎵 Reflection Music ", "bgmPlaying": "🎵 Playing ", "bgmTapToPlay": "🎵 Tap to play ", "fontLabel": "Text", "copyBtn": "📋 Copy to Share", "shareBtn": "Share", "toastMusicFail": "Couldn't load the music file", "toastCopied": "Copied! Paste it in your group chat", "toastLinkCopied": "Link copied", "savedPrefix": "Auto-saved on this device · ", "loadedPrev": "Loaded your previous entry", "shareText": "Join today's QT with me", "copyHeader": "QT share", "copyCheck": "Checked", "copyAct": "Action", "copyPrayer": "Prayer", "copyPrayerReq": "Prayer requests", "copyMine": "Me", "copyGroup": "Group"}}, "tl": {"kicker": "Daily Bible QT", "date": "Disyembre 30, Miyerkules", "ref": "Isaias 65:17–25", "headline": "Kapag Parang Nasayang<br>ang Aking Pagpapagal Ngayong Taon", "videoLabel": "Pakinggan ang 10-Minutong Mensahe Ngayon", "videoSub": "Daily Bible QT · Isaias 65:17-25", "s1heading": "Salita Ngayon", "verse": "\"Hindi sila magpapagal nang walang kabuluhan<br>ni manganganak para sa kapahamakan,<br>sapagkat sila'y magiging supling ng mga pinagpala ng PANGINOON, at ang kanilang mga inapo ay kasama nila.\"", "verseRef": "Isaias 65:23", "s2heading": "5 Minutong Buod", "cards": [{"title": "Panimula · Kailan Matutupad ang mga Pangako ng Diyos?", "paragraphs": ["Ipinakita ng talata kahapon ang dalawang uri ng tao: <mark>ang mga namumuhay ayon sa sarili nilang isip</mark> at <mark>ang mga lingkod na naghahanap sa Diyos at tumutugon sa Kanyang salita</mark>. Ipinangako ng Diyos na kakain, iinom at magagalak ang Kanyang mga lingkod. Ngunit masaya ba sa mundong ito ang lahat ng tapat na naglilingkod sa Diyos? Tiyak bang hinahatulan sa mundong ito ang lahat ng gumagawa ng masama? <mark>Sa katunayan, kung minsan ay nalulugi ang tapat, at mas maginhawa pa ang buhay ng mga umaagaw ng bahagi ng iba.</mark> Kung gayon, kailan matutupad ang mga pangako ng Diyos?", "Ngayon ay ipinapakita ng Diyos ang <mark>bagong langit at bagong lupa</mark> kung saan lubos na matutupad ang Kanyang mga pangako. At nakagugulat na karaniwan ang larawan. <mark>Lumalaking malusog ang mga bata. Matagal na nananatili sa piling natin ang matatanda nating magulang. Nakatira ang mga tao sa bahay na sila ang nagtayo at kumakain ng bunga ng ubasang sila ang nagtanim. Hindi nasasayang ang pagpapagal ng buong buhay.</mark> Kung iisipin, ito <mark>ang mismong mga bagay na ipinanalangin natin buong taon</mark>—sapagkat sa mundong winasak ng kasalanan, mahirap matamasa nang lubos kahit ang ganitong karaniwang kagalakan.", "Sa pagdating ni Jesus, <mark>nagsimula na</mark> ang kaharian ng Diyos. At hinihintay natin ang araw na babalik si Jesus upang <mark>buuin</mark> ito. Kung gayon, <mark>paano dapat magbago ang ating ngayon habang hinihintay ang araw na bubuuin ito ng Diyos?</mark> Pagninilayan natin ang talata sa tatlong bahagi: ang panunumbalik ng kagalakan (t. 17–19), ng buhay (t. 20–23), at ng ugnayan (t. 24–25)."], "points": ["Sa taong tila nalugi ako sa pagiging tapat, saan ko hinahanap ang mga pangako ng Diyos?"]}, {"title": "Talata 17–19 · Bagong Langit at Bagong Lupa; ang Diyos na Nagagalak sa Kanyang Bayan", "paragraphs": ["Una, <mark>ang panunumbalik ng kagalakan</mark>. <mark>\"Sapagkat narito, lumilikha Ako ng bagong langit at bagong lupa, at ang mga dating bagay ay hindi na aalalahanin ni papasok sa isip.\"</mark> Sa talata 17–18, tatlong beses lumilitaw ang salitang <mark>\"lumikha\"</mark>. Ito ang pandiwang Hebreo na <mark>\"bara,\"</mark> na ginamit sa Genesis 1:1 nang likhain ng Diyos ang langit at lupa.", "Naaalala mo ba kung paano nagsimula ang Isaias? Sa kabanata 1, <mark>tinawag ng Diyos ang langit at lupa bilang mga saksi</mark>, dahil naghimagsik laban sa Kanya ang mga anak na Kanyang pinalaki. Ngunit ngayon, habang patapos na ang Isaias, sinasabi ng Diyos na <mark>lilikhain Niyang muli ang langit at lupang iyon</mark>. Kung gayon, ano ang mangyayari sa mga anak na labis na nagpalungkot sa puso ng Ama? Sa talata 18, <mark>ang bayan</mark> ang nagagalak sa nilikha ng Diyos. Ngunit sa talata 19, nagbabago ang nagagalak: <mark>\"Ako'y magagalak sa Jerusalem at matutuwa sa Aking bayan.\"</mark> <mark>Ang Diyos Mismo</mark> ang tumitingin sa Kanyang bayan at nagagalak.", "Isipin ang isang batang ilang araw nang may sakit at halos hindi kumakain, umupo sa hapag, inubos ang isang mangkok ng kanin, at nagsabi, <mark>\"Ma, puwede pa po ng kaunti?\"</mark> Sino ang mas masaya—ang batang kumakain, o ang magulang na muling pinupuno ang mangkok? <mark>Hindi sinusukuan ng Diyos ang mga anak na nagpalungkot sa Kanya; sa huli ay hinuhubog Niya sila tungo sa Kanyang kagalakan.</mark> Ito ang Diyos na nangako sa kabanata 62 na magagalak sa Kanyang bayan gaya ng nobyong nagagalak sa nobya."], "points": ["Sinisimulan ko ba ang araw na ito na inilalarawan ang mukha ng Diyos na nagagalak habang tinitingnan ako?"]}, {"title": "Talata 19–20 · Ang Araw na Titigil ang Pag-iyak—at ang mga Nakikiiyak Ngayon", "paragraphs": ["Hindi na maaagaw ng mga sakit ng nakaraan ang kagalakang iyon. Sa dulo ng talata 19: <mark>\"hindi na maririnig doon ang tinig ng pag-iyak at ang daing ng kapighatian.\"</mark> Nawawala pati ang tunog ng iyak. Kung gayon, <mark>hindi ba dapat lumuha ngayon ang mga naniniwala sa kinabukasang ito?</mark>", "Si Jesus, bagaman alam Niyang bubuhayin Niya si Lazaro, ay <mark>lumuha</mark> pa rin kasama ng mga nagdadalamhati (Juan 11:35). <mark>Tayong naniniwala sa araw na mawawala ang mga luha ay dapat ding makaiyak sa tabi ng mga umiiyak ngayon.</mark> Hindi minamadali ng pag-asa na patigilin ang luha; binibigyan tayo nito ng lakas na manatili sa tabi nito.", "Ikalawa, <mark>ang panunumbalik ng buhay</mark>. Matapos sabihin sa talata 19 na titigil ang pag-iyak, mula sa talata 20 ay <mark>isa-isang hinaharap ng Diyos ang mga dahilan kung bakit tayo umiyak</mark>. Medyo mahirap unawain ang talata 20: <mark>\"ang binatang mamamatay sa edad na isandaan.\"</mark> Ibig bang sabihin ay may namamatay pa rin sa bagong langit at bagong lupa? May iba't ibang pagpapakahulugan, ngunit sa talatang ito ay inilalarawan ni Isaias <mark>ang buhay na napakasagana na ang mamatay sa isandaang taon ay tatawaging bata pa</mark>. <mark>\"Wala nang sanggol doon na nabubuhay lamang nang ilang araw\"</mark>—nagtatapos ang trahedya ng mga magulang na nawawalan ng bagong silang. At malinaw na sinasabi ng Isaias 25 at Pahayag 21 na sa huli ay <mark>lilipulin ng Diyos pati ang kamatayan</mark>."], "points": ["Naniniwalang titigil balang araw ang mga luha, sa tabi nino ako nakikiiyak ngayon?"]}, {"title": "Talata 21–22 · Magtatayo Sila ng mga Bahay at Titira Roon, Magtatanim at Kakain ng Bunga", "paragraphs": ["Isipin ang talata 21–22 mula sa pananaw ng Israel. Nagtayo ka ng bahay. Nagtanim ka ng ubasan at maingat itong inalagaan sa loob ng ilang taon. Ngayon ay handa nang kainin ang bunga. Pagkatapos ay sumalakay ang hukbo ng Babilonia. <mark>Dinala kang bihag, at ibang tao ang tumira sa iyong bahay at kumain ng bunga ng mga ubas na inalagaan mo.</mark> Ito ang ibinabala ng Diyos sa Deuteronomio 28: <mark>\"Magtatayo ka ng bahay, ngunit hindi ka titira roon. Magtatanim ka ng ubasan, ngunit hindi mo matatamasa ang bunga nito.\"</mark>", "Ngunit sa mundong ibinabalik ng Diyos, <mark>\"Magtatayo sila ng mga bahay at titira roon; magtatanim sila ng ubasan at kakainin ang bunga nito. Hindi sila magtatayo para tirhan ng iba; hindi sila magtatanim para kainin ng iba.\"</mark> Nagtatayo pa rin sila ng bahay. Nag-aalaga pa rin ng ubasan. Kung gayon, ano ang nawala? <mark>Nawala ang kawalang-kabuluhan ng pagpapagal nang hindi natatamasa ang bunga.</mark> <mark>\"Matagal na tatamasahin ng Aking mga hinirang ang gawa ng kanilang mga kamay.\"</mark>", "Kung gayon, paano tayong umaasa sa ganitong mundo dapat mamuhay ngayon? Ipinararanas ko ba sa iba ngayon ang mismong kawalang-kabuluhang mawawala sa kaharian ng Diyos? <mark>Ibinibigay ko ba sa mga nagpapagal sa tabi ko ang bahaging nararapat sa kanilang gawa?</mark> Ang pag-alala at pagkilala sa pagpapagal ng mga katrabaho, ng mga kapamilyang tahimik na gumagawa ng gawaing-bahay, at ng mga naglilingkod sa lugar na walang nakakakita—ito rin ay pamumuhay sa kahariang iyon nang maaga."], "points": ["Ibinibigay ko ba sa mga nagpapagal sa tabi ko ang bahagi at pagkilalang nararapat sa kanilang gawa?"]}, {"title": "Talata 23 · Hindi Sila Magpapagal nang Walang Kabuluhan", "paragraphs": ["<mark>\"Hindi sila magpapagal nang walang kabuluhan ni manganganak para sa kapahamakan.\"</mark> Dito, ang <mark>\"manganganak\"</mark> ay ang Hebreong <mark>\"yalad,\"</mark> na nangangahulugang <mark>magsilang ng mga anak</mark>. Nagtatapos ang trahedya ng mga anak na pinalaki nang may matinding pagsisikap ngunit tinangay ng sakuna; <mark>\"sila'y magiging supling ng mga pinagpala ng PANGINOON, at ang kanilang mga inapo ay kasama nila\"</mark>—sabay na tinatamasa ng magulang at anak ang pagpapala ng Diyos.", "Habang tinatapos natin ang taon, sana'y panghawakan natin ang mga unang salita ng talata 23. Sa ikalawang Awit ng Lingkod sa Isaias 49, nanaghoy ang Lingkod, <mark>\"Nagpagal ako nang walang kabuluhan; ginugol ko ang aking lakas sa wala at sa walang kabuluhan.\"</mark> Sa talata 23 ngayon, <mark>muling lumilitaw ang dalawang salitang \"walang kabuluhan\" at \"magpagal.\"</mark> Ngayon ay sinasabi ng Diyos na <mark>hindi mawawalan ng kabuluhan ang kanilang pagpapagal</mark>. Gaano ka nanalangin para sa iyong mga anak ngayong taon? Ang ilan sa inyo ay nagdala sa puso ng isang bata at tinuruan siya ng salita buong taon. Gayunman, sa pagbabalik-tanaw sa katapusan ng taon, tila walang nagbago. <mark>Ngunit dahil lamang tapos na ang taon, tapos na rin ba ang gawa ng Diyos sa batang iyon?</mark>", "Sa 1 Corinto 15, sinasabi ni Pablo na si Jesus, na namatay para sa ating mga kasalanan, ay nabuhay na muli at tayo rin ay bubuhaying muli—pagkatapos sa talata 58 ay ipinahayag niya, <mark>\"ang inyong pagpapagal sa Panginoon ay hindi walang kabuluhan.\"</mark> Bakit binabanggit ang ating pagpapagal pagkatapos ipaliwanag ang muling pagkabuhay? <mark>Dahil ang kamatayan ay hindi ang wakas ng buhay, at dahil hindi natin mahuhusgahan ang halaga ng ating pagpapagal batay lamang sa nakikitang resulta.</mark> Dahil hawak ng nabuhay na Panginoon ang bukas ng batang iyon, <mark>maaari nating muling tawagin ang pangalan niya sa panalangin sa susunod na taon.</mark> Ang pag-asa ng muling pagkabuhay at bagong paglikha ang dahilan kung bakit makapagpapatuloy tayong magmahal at maglingkod ngayon nang hindi sumusuko."], "points": ["Para sa taong tila walang nagbago, patuloy ko bang tatawagin ang kanyang pangalan sa panalangin sa susunod na taon?"]}, {"title": "Talata 24–25 · Bago Sila Tumawag ay Sasagot Ako; Sabay na Kakain ang Lobo at ang Kordero", "paragraphs": ["Ikatlo, <mark>ang panunumbalik ng ugnayan</mark>. Ihambing ang talata 12 kahapon sa talata 24 ngayon. Pareho nilang ginagamit ang apat na pandiwa: <mark>tumawag, sumagot, magsalita, makinig</mark>. Ngunit nagbabago ang paksa. Sa talata 12, <mark>tumawag ang Diyos at hindi sumagot ang bayan; nagsalita Siya at hindi sila nakinig</mark>. Ngunit sinasabi ng talata 24, <mark>\"Bago sila tumawag ay sasagot Ako; habang sila'y nagsasalita pa ay diringgin Ko.\"</mark> Ang ugnayan ng Diyos at ng tao, na pinutol ng kasalanan, ay sa wakas lubos na naibalik.", "May kawili-wiling bagay dito. Sa talata 19, <mark>nawala ang tunog ng pag-iyak</mark>. Ngunit sa talata 24, <mark>naririnig pa rin ang tinig ng mga tumatawag sa Diyos</mark>. <mark>Kahit sa araw na tumigil na ang lahat ng ating luha, may mga bagay pa rin tayong pag-uusapan ng Diyos.</mark> Tingnan natin ang ating mga panalangin. <mark>Kung sasagutin ng Diyos ngayon ang lahat ng aking panalangin, nanaisin ko pa rin ba Siyang makatagpo bukas ng umaga?</mark>", "Talata 25: <mark>\"Sabay na manginginain ang lobo at ang kordero; kakain ng dayami ang leon gaya ng baka, at alabok ang magiging pagkain ng ahas. Hindi sila mananakit ni maninira sa buong banal Kong bundok.\"</mark> Isipin ang Genesis 3. Ang taong nagtago sa Diyos ay tumatawag na ngayon sa Kanya. Sa lupang nagbunga ng tinik at dawag, tinatamasa nila ang bunga ng kanilang pagpapagal. Nawawala ang pananakit at paninira sa isa't isa. <mark>Naibabalik ang kaayusan ng paglikha na gumuho.</mark> Isipin ang lobo at kordero mula sa Isaias 11: ang lobong dating kumakain ng kordero ay kumakain na ngayon kasama nito. <mark>Upang mamuhay nang panatag ang kordero sa tabi ng lobo, sino ang kailangang magbago? Tayo—una.</mark>"], "points": ["Mahal ko ba ang Diyos Mismo nang sapat upang nais ko pa rin Siyang makatagpo kahit masagot na ang lahat ng aking panalangin?"]}, {"title": "Pagsasabuhay · Ibahagi Ngayon ang Kagalakan ng Kahariang Hindi pa Dumarating", "paragraphs": ["Sa Roma 8, sinasabi ni Pablo, <mark>\"tayo mismo, na may unang bunga ng Espiritu, ay dumaraing sa loob habang sabik na naghihintay sa… pagtubos sa ating katawan.\"</mark> Nananahan na sa atin ang Banal na Espiritu. Gayunman, may luha pa rin sa ating mga mata. <mark>Ganito ang hitsura ng pamumuhay sa kaharian ng Diyos na nagsimula na ngunit hindi pa buo.</mark>", "Paano tinuruan ni Jesus na manalangin ang mga tulad natin? <mark>\"Dumating nawa ang Iyong kaharian, mangyari nawa ang Iyong kalooban, dito sa lupa gaya ng sa langit. Bigyan Mo kami ngayon ng aming kakanin sa araw-araw.\"</mark> Kasunod mismo ng panalangin na dumating ang kaharian ng Diyos, nananalangin tayo para sa <mark>tinapay na kakainin natin ngayon</mark>. Ang talata ngayon, na nagsimula sa bagong langit at bagong lupa, ay nagtatapos din sa <mark>lobo at kordero na sabay na kumakain</mark>. Dumadaloy ang pag-asa ng kaharian ng Diyos sa hapag at mga ugnayan natin ngayon.", "Hindi pa dumarating ang araw na papahirin ng Diyos ang lahat ng ating luha. <mark>Ngunit ngayon ay mapapahid natin ang luha ng isang tao.</mark> Hindi pa dumarating ang araw na lubos na magbubunga ang lahat ng pagpapagal. <mark>Ngunit ngayon ay mapararangalan natin ang pagpapagal ng isang tao.</mark> Hindi pa dumarating ang mundong walang pananakit at paninira. <mark>Ngunit ngayon ay mapahihinto ko ang mga salita at gawang nakasasakit sa iba.</mark>", "Hindi pa dumarating ang araw na bubuuin ng Diyos ang Kanyang kaharian, ngunit <mark>maaaring magsimula ngayon ang pagbabahagi ng kagalakan ng kahariang iyon.</mark> Sa araw na ito habang tinatapos natin ang taon, nawa'y may isang tao, sa pamamagitan natin, ang <mark>makatikim nang maaga ng kagalakan ng bukas</mark> na ipinangako ng Diyos."], "points": ["Ngayon ay papahirin ko ang luha ng isang tao, pararangalan ang pagpapagal ng iba, o ihihinto ang isang nakasasakit na salita."]}], "s3heading": "Suriin Ko ang Sarili Ngayon", "checks": [{"key": "c1", "text": "Hindi ko hinusgahang walang kabuluhan ang aking pagpapagal ngayong taon batay lamang sa nakikitang resulta."}, {"key": "c2", "text": "Nanatili ako sa tabi ng taong lumuluha sa halip na magmadaling magsalita."}, {"key": "c3", "text": "Ibinigay ko sa mga nagpapagal sa tabi ko ang bahagi at pagkilalang nararapat sa kanila."}, {"key": "c4", "text": "Inihinto ko ang mga salita at gawang nakasasakit sa iba."}], "s4heading": "Isang-Linyang Pagninilay", "memoHint": "Paano kaya tinitingnan ng Diyos ang isa kong pagpapagal ngayong taon na parang nasayang?", "memoPlaceholder": "Sapat na ang isang pangungusap.", "s5heading": "Isang Gawain Ngayon", "pills": [{"key": "act1", "label": "Balikan ang Taon", "value": "Isulat ang isang pagpapagal ngayong taon na tila nasayang at manalangin, \"Sa Panginoon ito'y hindi walang kabuluhan\""}, {"key": "act2", "label": "Pangalan para sa Susunod na Taon", "value": "Pumili ng isang taong patuloy mong ipapanalangin sa pangalan sa susunod na taon at isulat ito"}, {"key": "act3", "label": "Parangalan ang Pagpapagal", "value": "Pasalamatan nang tiyak ang isang kapamilya o katrabaho sa kanyang pagpapagal sa tabi mo ngayong taon"}, {"key": "act4", "label": "Makiiyak", "value": "Kontakin ang isang taong dumaranas ng sakit at pakinggan siya"}, {"key": "act5", "label": "Isaulo ang Salita", "value": "Isaulo ang Isaias 65:23 at ipahayag, \"Ang aking pagpapagal sa Panginoon ay hindi walang kabuluhan\""}], "s6heading": "Panalangin Ngayon", "prayers": [{"key": "p1", "tag": "Pasasalamat", "text": "Diyos ko, salamat sa hindi pagsuko sa akin na nagpalungkot sa Iyo, sa paghubog sa akin tungo sa Iyong kagalakan, at sa pangakong ang aking pagpapagal sa Iyo ay hindi walang kabuluhan."}, {"key": "p2", "tag": "Pagsisisi", "text": "Pinagsisisihan ko ang paghusga sa taon batay lamang sa nakikitang resulta at ang panghihina ng loob, at ang hindi pagpapahalaga sa bahagi at puso ng mga nagpagal sa tabi ko."}, {"key": "p3", "tag": "Kahilingan", "text": "Hayaan Mo akong ibahagi ngayon ang kagalakan ng kahariang hindi pa dumarating, at gawin Mo akong taong patuloy na nagmamahal at nananalangin nang hindi sumusuko sa susunod na taon."}], "s7heading": "Aking mga Kahilingan sa Panalangin", "pr1Label": "Para sa akin", "pr1Placeholder": "Isang linya", "pr2Label": "Para sa grupo · kapwa", "pr2Placeholder": "Upang makapanalangin tayo sa isa't isa", "actWhoPlaceholder": "Kanino · kailan · paano (hal., tawagan si ○○ ngayong gabi)", "footer": "Magalak kayong lagi · Manalangin kayong walang tigil · Magpasalamat kayo sa lahat ng bagay", "ui": {"bgmIdle": "🎵 Musika sa Pagninilay ", "bgmPlaying": "🎵 Tumutugtog ", "bgmTapToPlay": "🎵 Pindutin para tumugtog ", "fontLabel": "Font", "copyBtn": "📋 Kopyahin para Ibahagi", "shareBtn": "Ibahagi", "toastMusicFail": "Hindi ma-load ang music file", "toastCopied": "Nakopya! I-paste sa inyong group chat", "toastLinkCopied": "Nakopya ang link", "savedPrefix": "Awtomatikong na-save sa device na ito · ", "loadedPrev": "Na-load ang dati mong sagot", "shareText": "Sumali sa QT natin ngayon", "copyHeader": "QT sharing", "copyCheck": "Nasuri", "copyAct": "Gawain", "copyPrayer": "Panalangin", "copyPrayerReq": "Mga kahilingan", "copyMine": "Ako", "copyGroup": "Grupo"}}};
+const KEY='qt-2026-12-30';
+const LANGKEY='qt-lang';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+let LANG = ls.get(LANGKEY) || 'ko';
+
+// 글자 크기
+$$('.fs button').forEach(b=>b.onclick=()=>{document.documentElement.className=b.dataset.f;$$('.fs button').forEach(x=>x.classList.toggle('on',x===b));ls.set('qt-font',b.dataset.f)});
+const f=ls.get('qt-font');if(f!==null){document.documentElement.className=f;$$('.fs button').forEach(x=>x.classList.toggle('on',x.dataset.f===f))}
+
+// 배경음악
+const au=$('#audio'),bb=$('#bgm');au.volume=0.35;
+function bgmUI(on){bb.classList.toggle('on',on);$('#bgmLabel').textContent=on?CONTENT[LANG].ui.bgmPlaying:CONTENT[LANG].ui.bgmIdle}
+bb.onclick=async()=>{if(au.paused){try{await au.play();bgmUI(true);ls.set('qt-bgm','1')}catch(e){toast(CONTENT[LANG].ui.toastMusicFail)}}else{au.pause();bgmUI(false);ls.set('qt-bgm','0')}};
+au.onerror=()=>{bb.style.display='none'};
+
+// 영상 링크 없으면 숨김
+if($('#video').getAttribute('href')==='VIDEO_URL')$('#video').style.display='none';
+
+function actToggle(){$('#actDetail').classList.toggle('on',!!$('input[name=act]:checked'))}
+
+function state(){return{
+  c:$$('input[name=c]:checked').map(i=>i.value),
+  memo:$('#memo').value.trim(),
+  act:($('input[name=act]:checked')||{}).value||'', actWho:$('#actWho').value.trim(),
+  p:$$('input[name=p]:checked').map(i=>i.value),
+  pr1:$('#pr1').value.trim(), pr2:$('#pr2').value.trim()
+}}
+function save(){const s=state();ls.set(KEY,JSON.stringify(s));
+  $('#saved').textContent=CONTENT[LANG].ui.savedPrefix+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
+function load(){
+  const s=JSON.parse(ls.get(KEY)||'null');if(!s)return;
+  $$('input[name=c]').forEach(i=>i.checked=s.c.includes(i.value));
+  $('#memo').value=s.memo||'';if(s.act)($$('input[name=act]').find(i=>i.value===s.act)||{}).checked=true;
+  $('#actWho').value=s.actWho||'';$$('input[name=p]').forEach(i=>i.checked=(s.p||[]).includes(i.value));
+  $('#pr1').value=s.pr1||'';$('#pr2').value=s.pr2||'';
+  $('#saved').textContent=CONTENT[LANG].ui.loadedPrev}
+
+function bindDynamicEvents(){
+  document.removeEventListener('input',save);document.removeEventListener('change',changeHandler);
+  document.addEventListener('input',save);document.addEventListener('change',changeHandler);
+}
+function changeHandler(){actToggle();save()}
+
+function render(lang){
+  LANG = lang; ls.set(LANGKEY, lang);
+  const c = CONTENT[lang];
+  $$('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+
+  $('#dateEl').textContent = c.date;
+  $('#refEl').textContent = c.ref;
+  $('#headlineEl').innerHTML = c.headline;
+  $('#videoLabelEl').textContent = c.videoLabel;
+  $('#videoSubEl').textContent = c.videoSub;
+  $('#s1heading').textContent = c.s1heading;
+  $('#verseEl').innerHTML = c.verse;
+  $('#verseRefEl').textContent = c.verseRef;
+  $('#s2heading').textContent = c.s2heading;
+
+  $('#cardsContainer').innerHTML = c.cards.map(card=>{
+    const paras = card.paragraphs.map(p=>`<p>${p}</p>`).join('');
+    const points = (card.points||[]).map(p=>`<div class="point">${p}</div>`).join('');
+    return `<div class="card"><b class="t">${card.title}</b>${paras}${points}</div>`;
+  }).join('');
+
+  $('#s3heading').textContent = c.s3heading;
+  $('#checklistContainer').innerHTML = c.checks.map(ch=>
+    `<label class="chk"><input type="checkbox" name="c" value="${ch.key}"><span>${ch.text}</span></label>`
+  ).join('');
+
+  $('#s4heading').textContent = c.s4heading;
+  $('#memoHintEl').textContent = c.memoHint;
+  $('#memo').placeholder = c.memoPlaceholder;
+
+  $('#s5heading').textContent = c.s5heading;
+  $('#pillsContainer').innerHTML = c.pills.map(p=>
+    `<label><input type="radio" name="act" value="${p.key}">${p.label}</label>`
+  ).join('');
+  $('#actWho').placeholder = c.actWhoPlaceholder;
+
+  $('#s6heading').textContent = c.s6heading;
+  $('#prayerContainer').innerHTML = c.prayers.map(p=>
+    `<label class="chk"><input type="checkbox" name="p" value="${p.key}"><span><em class="tag">${p.tag}</em>${p.text}</span></label>`
+  ).join('');
+
+  $('#s7heading').textContent = c.s7heading;
+  $('#pr1LabelEl').textContent = c.pr1Label; $('#pr1').placeholder = c.pr1Placeholder;
+  $('#pr2LabelEl').textContent = c.pr2Label; $('#pr2').placeholder = c.pr2Placeholder;
+
+  $('#footerEl').textContent = c.footer;
+
+  $('#fontLabel').textContent = c.ui.fontLabel;
+  $('#copy').textContent = c.ui.copyBtn;
+  $('#share').textContent = c.ui.shareBtn;
+  bgmUI(!au.paused);
+
+  bindDynamicEvents();
+  load();
+  actToggle();
+}
+
+$$('#langsw button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+
+render(LANG);
+
+$('#copy').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const s=state();
+  const checkMap={}; c.checks.forEach(ch=>checkMap[ch.key]=ch.text);
+  const actMap={}; c.pills.forEach(p=>actMap[p.key]=p.label);
+  const prayerMap={}; c.prayers.forEach(p=>prayerMap[p.key]=p.tag);
+  const L=[`📖 ${c.date} ${c.ref} ${c.ui.copyHeader}`,`✅ ${c.ui.copyCheck} ${s.c.length}/${c.checks.length}`];
+  if(s.memo)L.push(`💭 ${s.memo}`);
+  if(s.act)L.push(`🙏 ${c.ui.copyAct}: ${actMap[s.act]||s.act}`+(s.actWho?` — ${s.actWho}`:''));
+  if(s.p.length)L.push(`🕯 ${c.ui.copyPrayer}: ${s.p.map(k=>prayerMap[k]||k).join('·')}`);
+  if(s.pr1||s.pr2)L.push(`🕊 ${c.ui.copyPrayerReq}`+(s.pr1?`\n  ${c.ui.copyMine} — ${s.pr1}`:'')+(s.pr2?`\n  ${c.ui.copyGroup} — ${s.pr2}`:''));
+  const txt=L.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(c.ui.toastCopied)}catch(e){prompt('',txt)}
+};
+$('#share').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const d={title:document.title,text:c.ui.shareText,url:location.href};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);toast(c.ui.toastLinkCopied)}catch(e){prompt('',location.href)}}
+};
+</script>
+
+</body>
+</html>
