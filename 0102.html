@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>만나 큐티</title>
+<meta property="og:title" content="1/2(토) 큐티 · 마태복음 1:18–25">
+<meta property="og:description" content="주님께 맡길 일과 주님이 내게 맡기신 일">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://manna-daily.github.io/QT/0102.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3eee5; --ink0:#1f1a14; --gold:#c9a25a; --ink:#2b241c; --ink2:#6b5f4e; --line:#d9cfbc;
+    --sun:#c8772a; --sun2:#f0b26a; --card:#fffaf0; --sky:#3f6d8e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:clamp(15px,4.1vw,18px)}
+  html.f1{font-size:clamp(13.5px,3.6vw,16px)} html.f3{font-size:clamp(17px,4.8vw,21px)}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:'Gowun Dodum','Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;
+    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0 1px,transparent 1px 3px)}
+  .wrap{max-width:560px;margin:0 auto;padding:.8rem 1.1rem 4rem}
+  h1,h2,blockquote.key{font-family:'Gowun Batang',serif}
+
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem .6rem;font-size:.8rem;color:var(--ink2);padding:0 .1rem}
+  .topRight{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
+  .bgm{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+  .bgm.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+  .bgm.on .bar{display:inline-flex;gap:2px;align-items:flex-end;height:.8rem}
+  .bgm .bar{display:none}
+  .bgm .bar i{width:2px;background:#fff;animation:eq .8s ease-in-out infinite}
+  .bgm .bar i:nth-child(2){animation-delay:.2s}.bgm .bar i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+  .langsw{display:inline-flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.15rem}
+  .langsw button{font:inherit;font-size:.8rem;background:transparent;border:0;border-radius:999px;padding:.2rem .55rem;color:var(--ink2);cursor:pointer;line-height:1.3}
+  .langsw button.on{background:var(--sun);color:#fff}
+  .fs button{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.15rem .55rem;margin-left:.25rem;color:var(--ink2);cursor:pointer}
+  .fs button.on{background:var(--sun);color:#fff;border-color:var(--sun)}
+  .fs b:nth-child(2){font-size:.75rem}.fs b:nth-child(3){font-size:.95rem}.fs b:nth-child(4){font-size:1.15rem}
+
+  header{position:relative;margin:.9rem -1.1rem 0;padding:5.5rem 1.4rem 1.6rem;text-align:left;color:#f5efe3;
+    background:#3a2d21 url(header.jpg) center 22%/cover no-repeat;border-radius:0 0 26px 26px;overflow:hidden;min-height:17rem;display:flex;flex-direction:column;justify-content:flex-end}
+  header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,18,12,0) 0%,rgba(25,18,12,.05) 35%,rgba(35,24,14,.55) 70%,rgba(35,24,14,.82) 100%)}
+  header>*{position:relative}
+  .kicker{font-size:.7rem;letter-spacing:.28em;color:#f3d79a;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6);display:flex;align-items:center;gap:.6rem}
+  .kicker::before{content:'';width:1.4rem;height:1px;background:#f3d79a;opacity:.9}
+  .date{font-size:.85rem;margin-top:.45rem;color:#efe6d6;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .ref{display:inline-block;margin:.6rem 0 0;padding:.2rem .8rem;border:1px solid rgba(243,215,154,.65);border-radius:999px;font-size:.8rem;color:#f3d79a;background:rgba(25,18,12,.45);backdrop-filter:blur(3px)}
+  h1{font-size:1.55rem;line-height:1.4;margin:.8rem 0 0;font-weight:700;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.4)}
+  h1::after{display:none}
+
+  .name{display:flex;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1rem;margin-top:1.2rem}
+  .name label{font-size:.9rem;color:var(--ink2);white-space:nowrap}
+  .name input{flex:1;font:inherit;font-size:1rem;border:0;border-bottom:1px solid var(--line);background:transparent;padding:.2rem;color:var(--ink)}
+  .name input:focus{outline:0;border-color:var(--sun)}
+
+  .video{display:flex;align-items:center;gap:.8rem;background:#2b241c;color:#fff;border-radius:14px;padding:.8rem 1rem;margin-top:1.2rem;text-decoration:none}
+  .video .play{width:2.4rem;height:2.4rem;border-radius:50%;background:#e33;display:flex;align-items:center;justify-content:center;flex:none}
+  .video .play::after{content:'';border-left:.8rem solid #fff;border-top:.5rem solid transparent;border-bottom:.5rem solid transparent;margin-left:.2rem}
+  .video small{display:block;opacity:.7;font-size:.8rem}
+
+  section{margin-top:2rem}
+  h2{font-size:1.15rem;color:var(--sun);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+  h2 .n{font-size:.75rem;background:var(--sun);color:#fff;border-radius:50%;width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-family:sans-serif;flex:none}
+
+  blockquote.key{background:var(--card);border-left:5px solid var(--sun);padding:1rem 1.1rem;border-radius:0 12px 12px 0;font-size:1.05rem;line-height:1.8}
+  blockquote.key small{display:block;margin-top:.5rem;color:var(--ink2);font-family:'Gowun Dodum';font-size:.85rem}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.7rem;overflow:hidden}
+  .card b.t{color:var(--sun);display:block;margin-bottom:.25rem}
+  mark{background:linear-gradient(transparent 45%,#ffd88f 45%);color:inherit;font-weight:700;padding:0 .1em}
+  .point{margin-top:.7rem;background:#fff3df;border:1px dashed var(--sun);border-radius:10px;padding:.6rem .8rem;font-size:.95rem;font-weight:700;color:#7a4a14;display:flex;gap:.5rem;align-items:flex-start}
+  .point::before{content:'★';color:var(--sun);flex:none}
+  .card p{font-size:.95rem;margin-bottom:.6rem}.card p:last-child{margin-bottom:0}
+
+  label.chk{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer;transition:.2s}
+  label.chk:has(input:checked){background:#fff3df;border-color:var(--sun)}
+  label.chk input{width:1.4rem;height:1.4rem;margin-top:.2rem;accent-color:var(--sun);flex:none}
+  label.chk span{font-size:.98rem}
+  label.chk .tag{display:inline-block;font-size:.75rem;background:var(--sun2);color:#5a3a12;border-radius:6px;padding:0 .4rem;margin-right:.3rem;vertical-align:middle}
+
+  textarea,input.line{width:100%;font:inherit;font-size:1rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+  textarea{min-height:100px;resize:vertical}
+  textarea:focus,input.line:focus{outline:2px solid var(--sun2)}
+  .hint{font-size:.85rem;color:var(--ink2);margin:0 0 .5rem}
+  .field{margin-bottom:.8rem}
+  .field label{display:block;font-size:.9rem;color:var(--ink2);margin-bottom:.3rem}
+
+  .pill{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pill label{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.5rem .9rem;font-size:.9rem;cursor:pointer}
+  .pill label:has(input:checked){background:var(--sun);color:#fff;border-color:var(--sun)}
+  .pill input{display:none}
+  #actDetail{display:none;margin-top:.7rem}
+  #actDetail.on{display:block}
+
+  .actions{position:fixed;bottom:0;left:0;right:0;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:.45rem .8rem calc(.45rem + env(safe-area-inset-bottom));display:flex;gap:.5rem;justify-content:center}
+  button.b{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:999px;padding:.55rem 1rem;cursor:pointer;white-space:nowrap;line-height:1.3}
+  .b1{background:var(--sun);color:#fff;flex:1;max-width:240px}
+  .b2{background:#fff;border:1px solid var(--line)!important;color:var(--ink2)}
+  .toast{position:fixed;top:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1}
+  .done{font-size:.85rem;color:var(--ink2);text-align:center;margin-top:1.5rem}
+  footer{text-align:center;font-size:.8rem;color:var(--ink2);margin-top:2.5rem;font-family:'Gowun Batang',serif}
+</style>
+<div class="wrap">
+
+<div class="top">
+  <button class="bgm" id="bgm">🎵 <span id="bgmLabel">묵상 음악</span> <span class="bar"><i></i><i></i><i></i></span></button>
+  <div class="topRight">
+    <span class="langsw" id="langsw">
+      <button data-lang="ko">한국어</button><button data-lang="en">English</button><button data-lang="tl">Tagalog</button>
+    </span>
+    <span class="fs"><span id="fontLabel">글자</span> <button data-f="f1"><b>가</b></button><button data-f="" class="on"><b>가</b></button><button data-f="f3"><b>가</b></button></span>
+  </div>
+</div>
+
+<header>
+  <div class="kicker" id="kickerEl">Daily Bible QT</div>
+  <div class="date" id="dateEl"></div>
+  <div class="ref" id="refEl"></div>
+  <h1 id="headlineEl"></h1>
+</header>
+
+<a class="video" id="video" href="VIDEO_URL" target="_blank">
+  <div class="play"></div>
+  <div><span id="videoLabelEl"></span><small id="videoSubEl"></small></div>
+</a>
+
+<section>
+  <h2><span class="n">1</span><span id="s1heading"></span></h2>
+  <blockquote class="key">
+    <span id="verseEl"></span>
+    <small id="verseRefEl"></small>
+  </blockquote>
+</section>
+
+<section>
+  <h2><span class="n">2</span><span id="s2heading"></span></h2>
+  <div id="cardsContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">3</span><span id="s3heading"></span></h2>
+  <div id="checklistContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span><span id="s4heading"></span></h2>
+  <p class="hint" id="memoHintEl"></p>
+  <textarea id="memo" placeholder=""></textarea>
+</section>
+
+<section>
+  <h2><span class="n">5</span><span id="s5heading"></span></h2>
+  <div class="pill" id="pillsContainer"></div>
+  <div id="actDetail">
+    <input class="line" id="actWho" placeholder="">
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span><span id="s6heading"></span></h2>
+  <div id="prayerContainer"></div>
+</section>
+
+<section>
+  <h2><span class="n">7</span><span id="s7heading"></span></h2>
+  <div class="field"><label id="pr1LabelEl"></label><input class="line" id="pr1" placeholder=""></div>
+  <div class="field"><label id="pr2LabelEl"></label><input class="line" id="pr2" placeholder=""></div>
+  <p class="done" id="saved"></p>
+</section>
+
+<footer id="footerEl"></footer>
+</div>
+
+<div class="actions">
+  <button class="b b1" id="copy"></button>
+  <button class="b b2" id="share"></button>
+</div>
+<audio id="audio" src="bgm.mp3" loop preload="none"></audio>
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTENT = {"ko": {"kicker": "Daily Bible QT", "date": "1월 2일 토요일", "ref": "마태복음 1장 18–25절", "headline": "주님께 맡길 일과<br>주님이 내게 맡기신 일", "videoLabel": "오늘의 10분 말씀 듣기", "videoSub": "매일성경 큐티 · 마태복음 1:18-25", "s1heading": "오늘의 말씀", "verse": "\"아들을 낳으리니 이름을 예수라 하라<br>이는 그가 자기 백성을<br>그들의 죄에서 구원할 자이심이라 하니라\"", "verseRef": "마태복음 1:21", "s2heading": "5분 요약", "cards": [{"title": "들어가며 · 이제 요셉의 차례인데", "paragraphs": ["어제 살펴본 대로 다윗의 왕좌가 무너지고 백성이 바벨론에 끌려가서도 <mark>하나님의 약속은 무너지지 않았습니다</mark>. 15절에서 맛단이 야곱을 낳고, 16절에서 야곱이 요셉을 낳습니다. <mark>자, 이제 누구 차례입니까? 요셉입니다.</mark>", "그런데 마태는 요셉을 <mark>\"마리아의 남편\"</mark>으로 소개하고, 예수님은 <mark>\"마리아에게서… 나시니라\"</mark>라고 기록합니다. 헬라어 원문을 보면 <mark>\"낳았다\"는 능동태가 \"나셨다\"는 수동태로 바뀝니다</mark>. 17절에서 마태는 이 긴 역사를 열네 대씩 세 시기로 정리했습니다. 그런데 <mark>왜 족보의 마지막에 와서 문장을 바꾸었을까요?</mark>", "오늘은 세 가지 질문으로 본문을 살펴보겠습니다. <mark>의로운 요셉은 왜 마리아와 헤어지려 했는가</mark>(18–19절), <mark>예수님은 누구시며 무엇을 위해 오셨는가</mark>(20–23절), <mark>하나님의 말씀을 믿는 사람은 어떻게 반응하는가</mark>(24–25절). 그리고 이 질문들 끝에서, 주님께 맡길 일과 주님이 내게 맡기신 일을 함께 발견하기를 바랍니다."], "points": ["족보의 다음 줄이 \"낳았다\"에서 \"나셨다\"로 바뀐 이유를 묵상하며 오늘 본문을 열고 있습니까?"]}, {"title": "18–19절 · 의로운 요셉, 가만히 끊고자 하여", "paragraphs": ["첫째 질문은 <mark>의로운 요셉은 왜 마리아와 헤어지려 했는가</mark>입니다. 1절의 <mark>\"계보\"</mark>와 18절의 <mark>\"나심\"</mark>은 모두 기원을 뜻하는 헬라어 <mark>\"게네시스\"</mark>에서 온 말입니다. 예수님은 우리처럼 어머니의 몸에서 태어나셨습니다. 그런데 <mark>\"그의 어머니 마리아가 요셉과 약혼하고 동거하기 전에 성령으로 잉태된 것이 나타났더니\"</mark>. 그래서 마태는 요셉이 예수님을 낳았다고 기록하지 않았습니다.", "흥미로운 점이 있습니다. 우리는 마리아가 성령으로 잉태했다는 사실을 <mark>18절에서 이미 압니다</mark>. 그런데 요셉은 언제 듣습니까? <mark>20절입니다.</mark> 그 사이의 19절을 보십시오. <mark>\"그의 남편 요셉은 의로운 사람이라 그를 드러내지 아니하고 가만히 끊고자 하여\"</mark>. 당시 유대 사회에서는 약혼한 사이라도 헤어지려면 이혼 절차를 밟아야 했습니다. 율법을 소중히 여긴 요셉은 자신이 아는 사실에 비추어 결혼을 계속하기 어렵다고 판단한 것 같습니다. 그러면서도 <mark>마리아가 공개적으로 수치를 당하는 것은 원하지 않았습니다.</mark> 마태는 이 요셉을 <mark>의로운 사람</mark>이라고 소개합니다.", "스스로를 돌아봅시다. <mark>우리는 옳은 일을 하려고 마음먹을 때, 그 과정에서 상대방이 겪게 될 일까지 생각합니까?</mark> <mark>내가 옳다는 것을 증명하려다가 누군가를 불필요하게 부끄럽게 만들고 있지는 않습니까?</mark> 요셉은 마리아를 배려하여 조용히 관계를 정리하려 했습니다. 그리고 <mark>요셉이 다 이해하지 못하고 있던 그때, 하나님은 이미 일하고 계셨습니다.</mark>"], "points": ["내가 옳다는 것을 증명하려다가, 누군가를 불필요하게 부끄럽게 만들고 있지는 않습니까?"]}, {"title": "20–21절 · 다윗의 자손 요셉아, 이름을 예수라 하라", "paragraphs": ["둘째 질문은 <mark>예수님은 누구시며 무엇을 위해 오셨는가</mark>입니다. 20절에서 요셉이 이 일을 생각할 때 주의 사자가 꿈에 나타나 그를 <mark>\"다윗의 자손 요셉아\"</mark>라고 부릅니다. 1절에서 예수님을 소개한 바로 그 호칭입니다. 왜 하나님은 요셉을 다윗의 자손이라 부르셨을까요? <mark>요셉은 자신의 결혼 문제를 고민하고 있었지만, 하나님은 오래전 다윗에게 약속하신 왕을 바로 이 가정에 보내고 계셨습니다.</mark>", "주의 사자는 말합니다. <mark>\"네 아내 마리아 데려오기를 무서워하지 말라 그에게 잉태된 자는 성령으로 된 것이라\"</mark>. 그리고 본문의 핵심인 21절입니다. <mark>\"아들을 낳으리니 이름을 예수라 하라 이는 그가 자기 백성을 그들의 죄에서 구원할 자이심이라\"</mark>. <mark>\"예수\"</mark>라는 이름에는 <mark>\"여호와께서 구원하신다\"</mark>는 뜻이 담겨 있습니다.", "앞서 본 능동태와 수동태를 다시 생각해 보십시오. 16절의 <mark>\"나셨다\"는 수동태</mark>의 주어는 예수님입니다. 그런데 21절의 <mark>\"구원할 것이다\"</mark>는 헬라어로 <mark>\"소세이\", 능동태</mark>입니다. 그 주어 역시 예수님이십니다. 여기서 복음의 중요한 의미가 드러납니다. <mark>요셉은 아기에게 예수라는 이름을 지어 줄 수 있었습니다. 그러나 그 이름에 담긴 구원을 이루실 분은 바로 그 아기였습니다.</mark>"], "points": ["내 문제를 고민하는 그 자리에서, 하나님이 더 큰 약속을 이루고 계심을 믿습니까?"]}, {"title": "21절 · 그들의 죄에서 — 능동과 수동으로 읽는 복음", "paragraphs": ["그런데 예수님은 우리를 어디에서 건져 내십니까? <mark>바로 죄에서입니다.</mark> 어제 묵상한 바벨론을 다시 떠올려 보십시오. <mark>이스라엘 백성이 바벨론에서 고향으로 돌아왔다고 해서, 하나님을 떠났던 마음까지 저절로 돌아오는 것은 아닙니다.</mark>", "우리도 그렇습니다. <mark>나에 대한 오해가 다 풀려도, 나를 오해한 사람을 미워하는 마음은 여전히 우리 안에 남아 있을 수 있습니다.</mark> 여기서 우리는 자신의 한계를 발견합니다. <mark>내 죄를 깨달아도 내가 나를 구원할 수는 없습니다.</mark> 나를 위해 십자가에서 생명을 내어 주신 분은 오직 예수님이십니다.", "복음을 능동과 수동으로 풀면 이렇습니다. <mark>\"예수님께서 나를 구원하십니다.\" \"나는 그분의 은혜로 구원을 받습니다.\"</mark> 구원의 주어는 언제나 예수님이시고, 나는 그 은혜를 받는 사람입니다. <mark>그래서 우리는 예수님을 전적으로 의지합니다.</mark> 환경의 문제가 풀리는 것보다 더 깊은 곳, 내 마음의 죄에서 나를 건지실 분은 예수님뿐입니다."], "points": ["상황이 풀리는 것을 넘어, 내 마음에 남은 죄에서 건지실 예수님을 전적으로 의지하고 있습니까?"]}, {"title": "22–23절 · 임마누엘, 믿지 못한 왕의 집에 오신 구원자", "paragraphs": ["22–23절에서 마태는 이사야 7장 14절을 인용하며, 선지자를 통해 주신 약속이 이루어졌다고 설명합니다. <mark>\"보라 처녀가 잉태하여 아들을 낳을 것이요 그의 이름은 임마누엘이라 하리라 하셨으니 이를 번역한즉 하나님이 우리와 함께 계시다 함이라\"</mark>. 어제 족보에 나온 <mark>아하스 왕</mark>을 기억하십니까? 이사야서에서 만난 바로 그 왕입니다. 아람과 북이스라엘의 공격으로 나라가 흔들릴 때, 하나님은 다윗의 집에 <mark>임마누엘의 징조</mark>를 주셨습니다.", "그런데 아하스는 누구에게 구해 달라고 요청했습니까? <mark>이방 왕 앗수르</mark>였습니다. <mark>\"나는 왕의 신복이요 왕의 아들이라… 올라와… 나를 구원하소서\"</mark>(왕하 16:7). 그런데 생각해 보십시오. <mark>아하스가 하나님을 신뢰하지 못하던 바로 그 가문에, 하나님은 약속하신 구원자를 보내 주셨습니다.</mark>", "에스겔 37장의 두 약속도 이 아기 안에서 만납니다. <mark>\"내 종 다윗이 그들의 왕이 되리니\"</mark>, 그리고 <mark>\"내 처소가 그들 가운데에 있을 것이며\"</mark>. 다윗의 후손이 왕이 되고, 하나님이 자기 백성 가운데 거하시겠다는 약속입니다. <mark>\"예수\"라는 이름은 그분이 무엇을 하러 오셨는지를, \"임마누엘\"은 그분이 누구신지를 알려 줍니다.</mark> 우리를 구원하신 주님은 <mark>오늘 우리가 죄와 씨름할 때도 함께하십니다.</mark>"], "points": ["위기 앞에서 나는 \"앗수르\"를 찾고 있습니까, 임마누엘이신 주님을 의지하고 있습니까?"]}, {"title": "24–25절 · 주의 사자의 분부대로 행하여", "paragraphs": ["셋째 질문은 <mark>하나님의 말씀을 믿는 사람은 어떻게 반응하는가</mark>입니다. 19절에서 마리아와 헤어지려 했던 요셉이 24절에서는 <mark>\"잠에서 깨어 일어나 주의 사자의 분부대로 행하여 그의 아내를 데려왔으나\"</mark>. 같은 다윗 가문에 속한 두 사람을 비교해 보십시오. <mark>아하스 왕은 위기 앞에서 앗수르의 힘을 의지했습니다. 요셉은 하나님의 말씀을 신뢰하며 자기 결정을 바꾸었습니다.</mark>", "특히 마태는 요셉이 결정을 바꾸기 전부터 그를 <mark>의로운 사람</mark>이라고 소개했습니다. <mark>의로운 사람도 모든 사실을 알 수는 없습니다.</mark> 그래서 <mark>우리의 판단을 하나님의 말씀 앞에서 다시 살펴보는 겸손</mark>이 필요합니다. <mark>여러분은 이미 내린 결정을 하나님의 말씀 앞에서 바꿔 보신 적이 있습니까?</mark>", "25절에서 요셉은 마리아가 아들을 낳기까지 동침하지 않았고, 아들이 태어나자 <mark>\"이름을 예수라 하니라\"</mark>. 다윗의 자손 요셉이 아버지로서 예수님을 받아들이고, 이렇게 다윗의 족보가 예수님께로 이어집니다. 그런데 마태복음에는 <mark>요셉이 하나님께 대답한 말이 한마디도 기록되어 있지 않습니다</mark>. 그래도 우리는 그 대답을 압니다. <mark>20절에서 \"데려오라\" 하셨는데 24절에서 데려옵니다. 21절에서 \"예수라 하라\" 하셨는데 25절에서 그대로 이름을 짓습니다.</mark> <mark>구원은 주님이 주신 선물이고, 순종은 그 은혜에 대한 응답입니다.</mark>"], "points": ["이미 내린 결정이라도, 말씀 앞에서 다시 살펴보고 바꿀 겸손이 내게 있습니까?"]}, {"title": "적용 · 내일은 주님께, 오늘 맡기신 사람은 사랑으로", "paragraphs": ["하나님을 신뢰하고 순종한 요셉의 가정은 어떻게 되었습니까? 2장에서 요셉은 헤롯 왕을 피해 <mark>\"밤에 아기와 그의 어머니를 데리고 애굽으로\"</mark> 떠납니다. <mark>그 피난의 밤에 임마누엘은 어디 계셨습니까? 요셉이 데리고 가던 그 아기가 바로 임마누엘이셨습니다.</mark> <mark>하나님이 함께하시는 가정에도 피난길이 있었습니다.</mark> 그리고 요셉은 그 길에서도 하나님을 신뢰하며 자신에게 맡겨진 가족을 돌보았습니다.", "마태복음을 시작하며 본 <mark>두 개의 책갈피</mark>를 기억하십니까? 1장 23절에서 마태는 아기의 이름을 <mark>\"하나님이 우리와 함께 계시다\"</mark>라고 풀이해 줍니다. 그리고 28장에서 그 아기가 자라 십자가에서 죽으시고 다시 살아나셔서 친히 말씀하십니다. <mark>\"볼지어다 내가 세상 끝날까지 너희와 항상 함께 있으리라\"</mark>. <mark>첫 장에서 마태가 설명한 \"하나님이 우리와 함께\"가, 마지막 장에서는 예수님이 친히 하시는 \"내가 너희와 함께\"라는 약속이 됩니다.</mark>", "네 번의 \"모든\" 가운데 마지막 표현은 <mark>\"모든 날\"</mark>, 개역개정의 \"항상\"입니다. <mark>기도해도 여전히 어려움이 남아 있는 오늘도 그 \"모든 날\"에 포함됩니다.</mark> 우리는 내일 어떤 길을 걷게 될지 다 알 수 없습니다. <mark>그러나 그 길을 누구와 함께 걸을지는 압니다.</mark>", "<mark>내일 일은 주님께 맡기고, 오늘은 요셉처럼 주님께서 내게 맡기신 사람을 사랑으로 돌보는 것입니다.</mark> 이것이 임마누엘이신 예수님을 신뢰하며 오늘을 사는 우리의 자세입니다. 이 땅의 삶이 때로 피난길 같을지라도, 함께하시는 예수님을 의지하며 오늘 하루도 그 길을 신실하게 걸어가기를 소망합니다."], "points": ["내일 일은 주님께 맡기고, 오늘 주님이 내게 맡기신 한 사람을 사랑으로 돌보겠습니다."]}], "s3heading": "오늘 나를 점검합니다", "checks": [{"key": "c1", "text": "옳은 일을 하면서도 상대방이 받을 상처와 수치를 먼저 생각했다"}, {"key": "c2", "text": "내 죄에서 나를 구원하실 분은 예수님뿐임을 고백했다"}, {"key": "c3", "text": "이미 내린 판단을 말씀 앞에서 다시 살펴보았다"}, {"key": "c4", "text": "내일 일은 주님께 맡기고 오늘 맡기신 사람을 돌보았다"}], "s4heading": "묵상 한 줄", "memoHint": "오늘 주님께 맡겨야 할 일은 무엇이고, 주님이 내게 맡기신 사람은 누구입니까?", "memoPlaceholder": "한 문장이면 충분합니다.", "s5heading": "오늘 실천 하나", "pills": [{"key": "act1", "label": "맡길 일 적기", "value": "내 힘으로 해결할 수 없는 일 하나를 적고 \"주님께 맡깁니다\"라고 기도하기"}, {"key": "act2", "label": "맡기신 사람", "value": "주님이 내게 맡기신 가족 한 사람을 위해 오늘 구체적인 돌봄 하나 실천하기"}, {"key": "act3", "label": "드러내지 않기", "value": "누군가의 잘못을 알게 되었을 때 공개적으로 말하기보다 조용히 배려하기"}, {"key": "act4", "label": "결정 다시 보기", "value": "최근 내린 결정 하나를 말씀 앞에 놓고 바꿔야 할 부분이 있는지 묻기"}, {"key": "act5", "label": "말씀 암송", "value": "마태복음 1:21을 외우며 \"예수님이 나를 죄에서 구원하십니다\" 고백하기"}], "s6heading": "오늘의 기도", "prayers": [{"key": "p1", "tag": "감사", "text": "요셉이 다 알지 못할 때에도 일하시고, 믿지 못한 왕의 집에까지 임마누엘의 구원자를 보내 주신 신실하신 하나님께 감사드립니다."}, {"key": "p2", "tag": "회개", "text": "제가 옳다는 것을 증명하려다 다른 사람을 부끄럽게 했고, 위기 앞에서 주님보다 눈에 보이는 힘을 먼저 의지했던 것을 회개합니다."}, {"key": "p3", "tag": "간구", "text": "내일 일은 주님께 맡기게 하시고, 피난길 같은 날에도 주님이 제게 맡기신 사람들을 사랑으로 돌보며 말씀대로 순종하게 해 주십시오."}], "s7heading": "나의 기도제목", "pr1Label": "나를 위해", "pr1Placeholder": "한 줄", "pr2Label": "구역 · 이웃을 위해", "pr2Placeholder": "서로 기도해 드릴 수 있도록", "actWhoPlaceholder": "누구에게 · 언제 · 어떻게 (예: ○○에게 오늘 저녁 전화)", "footer": "항상 기뻐하라 · 쉬지 말고 기도하라 · 범사에 감사하라", "ui": {"bgmIdle": "🎵 묵상 음악 ", "bgmPlaying": "🎵 재생 중 ", "bgmTapToPlay": "🎵 눌러서 재생 ", "fontLabel": "글자", "copyBtn": "📋 나눔 복사", "shareBtn": "공유", "toastMusicFail": "음악 파일을 불러올 수 없습니다", "toastCopied": "복사됨! 카톡방에 붙여넣으세요", "toastLinkCopied": "링크 복사됨", "savedPrefix": "이 기기에 자동 저장됨 · ", "loadedPrev": "이전에 저장한 내용을 불러왔습니다", "shareText": "오늘 큐티 함께해요", "copyHeader": "나눔", "copyCheck": "점검", "copyAct": "실천", "copyPrayer": "기도", "copyPrayerReq": "기도제목", "copyMine": "나", "copyGroup": "구역"}}, "en": {"kicker": "Daily Bible QT", "date": "January 2, Saturday", "ref": "Matthew 1:18–25", "headline": "What to Entrust to the Lord,<br>and What the Lord Entrusts to Me", "videoLabel": "Listen to Today's 10-Minute Message", "videoSub": "Daily Bible QT · Matthew 1:18-25", "s1heading": "Today's Word", "verse": "\"She will bear a son,<br>and you shall call his name Jesus,<br>for he will save his people from their sins.\"", "verseRef": "Matthew 1:21", "s2heading": "5-Minute Summary", "cards": [{"title": "Introduction · Now It's Joseph's Turn—But", "paragraphs": ["As we saw yesterday, though David's throne fell and the people were carried off to Babylon, <mark>God's promise did not fall</mark>. In verse 15 Matthan fathered Jacob, and in verse 16 Jacob fathered Joseph. <mark>So whose turn is next? Joseph's.</mark>", "But Matthew introduces Joseph as <mark>\"the husband of Mary,\"</mark> and records that Jesus <mark>\"was born\" of Mary</mark>. In the Greek, <mark>the active \"fathered\" changes to the passive \"was born.\"</mark> In verse 17 Matthew organized this long history into three periods of fourteen generations. So <mark>why change the sentence at the very end of the genealogy?</mark>", "Today we'll look at the passage through three questions: <mark>why did righteous Joseph plan to part from Mary</mark> (vv. 18–19), <mark>who is Jesus and what did He come to do</mark> (vv. 20–23), and <mark>how does someone who believes God's word respond</mark> (vv. 24–25). At the end, may we discover both what to entrust to the Lord and what the Lord entrusts to us."], "points": ["Am I opening today's passage pondering why the genealogy shifts from \"fathered\" to \"was born\"?"]}, {"title": "Verses 18–19 · Righteous Joseph Resolved to Divorce Her Quietly", "paragraphs": ["The first question is <mark>why did righteous Joseph plan to part from Mary?</mark> The word <mark>\"genealogy\"</mark> in verse 1 and <mark>\"birth\"</mark> in verse 18 both come from the Greek <mark>\"genesis,\"</mark> meaning origin. Jesus was born from a mother's womb just as we are. But <mark>\"When his mother Mary had been betrothed to Joseph, before they came together she was found to be with child from the Holy Spirit.\"</mark> So Matthew did not write that Joseph fathered Jesus.", "Here's something interesting. We already know <mark>from verse 18</mark> that Mary conceived by the Holy Spirit. But when does Joseph hear it? <mark>Verse 20.</mark> Look at verse 19 in between: <mark>\"And her husband Joseph, being a just man and unwilling to put her to shame, resolved to divorce her quietly.\"</mark> In Jewish society then, even a betrothal required divorce to be ended. Joseph, who valued the law, seems to have judged from what he knew that he couldn't continue the marriage. Yet <mark>he didn't want Mary to be publicly shamed.</mark> Matthew calls this Joseph <mark>a just man</mark>.", "Let's look at ourselves. <mark>When we resolve to do what's right, do we also consider what the other person will go through?</mark> <mark>In trying to prove we're right, are we needlessly shaming someone?</mark> Joseph, out of care for Mary, planned to end things quietly. And <mark>while Joseph didn't yet understand, God was already at work.</mark>"], "points": ["In trying to prove I'm right, am I needlessly shaming someone?"]}, {"title": "Verses 20–21 · Joseph, Son of David—Call His Name Jesus", "paragraphs": ["The second question is <mark>who is Jesus and what did He come to do?</mark> In verse 20, as Joseph considered these things, an angel of the Lord appeared in a dream and called him <mark>\"Joseph, son of David\"</mark>—the very title used for Jesus in verse 1. Why call Joseph son of David? <mark>Joseph was wrestling with his marriage, but God was sending into this very family the King He promised David long ago.</mark>", "The angel said, <mark>\"do not fear to take Mary as your wife, for that which is conceived in her is from the Holy Spirit.\"</mark> Then comes verse 21, the heart of the passage: <mark>\"She will bear a son, and you shall call his name Jesus, for he will save his people from their sins.\"</mark> The name <mark>\"Jesus\"</mark> means <mark>\"the LORD saves.\"</mark>", "Think again about active and passive. The subject of the passive <mark>\"was born\"</mark> in verse 16 is Jesus. In verse 21, <mark>\"he will save\"</mark> is the Greek <mark>\"sōsei,\" an active verb</mark>—and its subject, too, is Jesus. Here an important truth of the gospel appears. <mark>Joseph could give the baby the name Jesus. But the One who would accomplish the salvation in that name was the baby Himself.</mark>"], "points": ["Right where I'm wrestling with my problem, do I believe God is fulfilling a greater promise?"]}, {"title": "Verse 21 · From Their Sins—The Gospel in Active and Passive", "paragraphs": ["From what does Jesus rescue us? <mark>From sin.</mark> Recall yesterday's Babylon. <mark>Israel returning home from Babylon didn't mean their hearts, which had left God, automatically returned too.</mark>", "We're the same. <mark>Even when every misunderstanding about me is cleared up, the hatred toward the one who misunderstood me can remain inside.</mark> Here we discover our limits. <mark>Even if I recognize my sin, I cannot save myself.</mark> The only One who gave His life for me on the cross is Jesus.", "Put the gospel in active and passive terms: <mark>\"Jesus saves me.\" \"I am saved by His grace.\"</mark> The subject of salvation is always Jesus; I am the one who receives that grace. <mark>So we depend on Jesus completely.</mark> Deeper than our circumstances being resolved, only Jesus can rescue us from the sin in our hearts."], "points": ["Beyond my situation being resolved, am I depending completely on Jesus to rescue me from the sin that remains in my heart?"]}, {"title": "Verses 22–23 · Immanuel: The Savior Who Came to an Unbelieving King's House", "paragraphs": ["In verses 22–23 Matthew quotes Isaiah 7:14, explaining that the promise given through the prophet was fulfilled: <mark>\"Behold, the virgin shall conceive and bear a son, and they shall call his name Immanuel (which means, God with us).\"</mark> Remember <mark>King Ahaz</mark> from yesterday's genealogy? He's the king we met in Isaiah. When Aram and northern Israel attacked and the nation shook, God gave David's house <mark>the sign of Immanuel</mark>.", "But whom did Ahaz ask to save him? <mark>The foreign king of Assyria</mark>: <mark>\"I am your servant and your son. Come up and rescue me\"</mark> (2 Kings 16:7). Yet think about it: <mark>into the very family of Ahaz, who couldn't trust God, God sent the promised Savior.</mark>", "The two promises of Ezekiel 37 also meet in this baby: <mark>\"My servant David shall be king over them,\"</mark> and <mark>\"My dwelling place shall be with them.\"</mark> A descendant of David will be king, and God will dwell among His people. <mark>The name \"Jesus\" tells us what He came to do; \"Immanuel\" tells us who He is.</mark> The Lord who saved us <mark>is with us even as we wrestle with sin today.</mark>"], "points": ["Facing crisis, am I looking for an \"Assyria,\" or depending on the Lord who is Immanuel?"]}, {"title": "Verses 24–25 · He Did as the Angel of the Lord Commanded", "paragraphs": ["The third question is <mark>how does someone who believes God's word respond?</mark> Joseph, who in verse 19 planned to part from Mary, in verse 24 <mark>\"woke from sleep, he did as the angel of the Lord commanded him: he took his wife.\"</mark> Compare two men from the same house of David. <mark>King Ahaz relied on Assyria's power in crisis. Joseph trusted God's word and changed his decision.</mark>", "Notably, Matthew called Joseph <mark>a just man</mark> even before he changed his decision. <mark>Even righteous people can't know every fact.</mark> So we need <mark>the humility to re-examine our judgments before God's word</mark>. <mark>Have you ever changed a decision you'd already made because of God's word?</mark>", "In verse 25 Joseph did not know Mary until she gave birth, and when the son was born, <mark>\"he called his name Jesus.\"</mark> Joseph, son of David, received Jesus as a father, and so David's genealogy continues to Jesus. Yet Matthew records <mark>not a single word Joseph said in reply to God</mark>. Still, we know his answer. <mark>In verse 20 God said \"take her\"; in verse 24 he took her. In verse 21 God said \"call him Jesus\"; in verse 25 he named Him exactly that.</mark> <mark>Salvation is the Lord's gift, and obedience is our response to that grace.</mark>"], "points": ["Even for a decision already made, do I have the humility to re-examine and change it before the word?"]}, {"title": "Application · Tomorrow to the Lord; Today, Love Those He Entrusts to Me", "paragraphs": ["What became of Joseph's family, who trusted and obeyed God? In chapter 2, fleeing King Herod, Joseph <mark>\"took the child and his mother by night and departed to Egypt.\"</mark> <mark>Where was Immanuel on that night of flight? The baby Joseph was carrying was Immanuel Himself.</mark> <mark>Even a family God is with had a road of flight.</mark> And on that road Joseph trusted God and cared for the family entrusted to him.", "Remember the <mark>two bookmarks</mark> from the start of Matthew? In 1:23 Matthew explains the baby's name: <mark>\"God with us.\"</mark> And in chapter 28, that baby, having grown, died on the cross and risen, speaks Himself: <mark>\"behold, I am with you always, to the end of the age.\"</mark> <mark>Matthew's explanation in the first chapter, \"God with us,\" becomes in the last chapter Jesus' own promise: \"I am with you.\"</mark>", "The last of the four \"alls\" is <mark>\"all the days\"</mark>—translated \"always.\" <mark>Even today, when difficulties remain despite our prayers, is included in those \"all the days.\"</mark> We can't fully know what road we'll walk tomorrow. <mark>But we know with whom we'll walk it.</mark>", "<mark>Entrust tomorrow to the Lord, and today, like Joseph, lovingly care for the people the Lord has entrusted to you.</mark> This is how we live today trusting Jesus, our Immanuel. Though life on earth sometimes feels like a road of flight, may we lean on the Jesus who is with us and walk that road faithfully today."], "points": ["I will entrust tomorrow to the Lord and lovingly care today for one person He has entrusted to me."]}], "s3heading": "Check Myself Today", "checks": [{"key": "c1", "text": "Even while doing what's right, I first considered the hurt and shame the other person might feel."}, {"key": "c2", "text": "I confessed that only Jesus can save me from my sin."}, {"key": "c3", "text": "I re-examined a judgment I'd already made before the word."}, {"key": "c4", "text": "I entrusted tomorrow to the Lord and cared for the people He entrusted to me today."}], "s4heading": "One-Line Reflection", "memoHint": "What do I need to entrust to the Lord today, and who has the Lord entrusted to me?", "memoPlaceholder": "One sentence is enough.", "s5heading": "One Action Today", "pills": [{"key": "act1", "label": "Write What to Entrust", "value": "Write down one thing you can't solve on your own and pray, \"I entrust this to You, Lord\""}, {"key": "act2", "label": "Those Entrusted to Me", "value": "Do one specific act of care today for a family member the Lord has entrusted to you"}, {"key": "act3", "label": "Don't Expose", "value": "When you learn of someone's fault, care for them quietly rather than speaking publicly"}, {"key": "act4", "label": "Revisit a Decision", "value": "Place one recent decision before the word and ask whether anything needs to change"}, {"key": "act5", "label": "Memorize the Word", "value": "Memorize Matthew 1:21 and confess, \"Jesus saves me from my sins\""}], "s6heading": "Today's Prayer", "prayers": [{"key": "p1", "tag": "Thanks", "text": "Faithful God, thank You for working even when Joseph didn't understand, and for sending the Savior, Immanuel, even into the house of an unbelieving king."}, {"key": "p2", "tag": "Repent", "text": "I repent of shaming others while trying to prove I'm right, and of relying on visible power before You in times of crisis."}, {"key": "p3", "tag": "Ask", "text": "Help me entrust tomorrow to You, and even on days that feel like a road of flight, lovingly care for the people You've entrusted to me and obey Your word."}], "s7heading": "My Prayer Requests", "pr1Label": "For myself", "pr1Placeholder": "One line", "pr2Label": "For my group · neighbors", "pr2Placeholder": "So we can pray for one another", "actWhoPlaceholder": "To whom · when · how (e.g., call ○○ this evening)", "footer": "Rejoice always · Pray without ceasing · Give thanks in all circumstances", "ui": {"bgmIdle": "🎵 Reflection Music ", "bgmPlaying": "🎵 Playing ", "bgmTapToPlay": "🎵 Tap to play ", "fontLabel": "Text", "copyBtn": "📋 Copy to Share", "shareBtn": "Share", "toastMusicFail": "Couldn't load the music file", "toastCopied": "Copied! Paste it in your group chat", "toastLinkCopied": "Link copied", "savedPrefix": "Auto-saved on this device · ", "loadedPrev": "Loaded your previous entry", "shareText": "Join today's QT with me", "copyHeader": "QT share", "copyCheck": "Checked", "copyAct": "Action", "copyPrayer": "Prayer", "copyPrayerReq": "Prayer requests", "copyMine": "Me", "copyGroup": "Group"}}, "tl": {"kicker": "Daily Bible QT", "date": "Enero 2, Sabado", "ref": "Mateo 1:18–25", "headline": "Ang Ipagkakatiwala Ko sa Panginoon,<br>at ang Ipinagkatiwala ng Panginoon sa Akin", "videoLabel": "Pakinggan ang 10-Minutong Mensahe Ngayon", "videoSub": "Daily Bible QT · Mateo 1:18-25", "s1heading": "Salita Ngayon", "verse": "\"Siya'y manganganak ng isang lalaki,<br>at tatawagin mo ang Kanyang pangalan na Jesus,<br>sapagkat ililigtas Niya ang Kanyang bayan mula sa kanilang mga kasalanan.\"", "verseRef": "Mateo 1:21", "s2heading": "5 Minutong Buod", "cards": [{"title": "Panimula · Si Jose na ang Susunod—Ngunit", "paragraphs": ["Gaya ng nakita natin kahapon, bagaman gumuho ang trono ni David at dinala sa Babilonia ang bayan, <mark>hindi gumuho ang pangako ng Diyos</mark>. Sa talata 15, naging anak ni Matan si Jacob, at sa talata 16, naging anak ni Jacob si Jose. <mark>Kung gayon, sino ang susunod? Si Jose.</mark>", "Ngunit ipinakilala ni Mateo si Jose bilang <mark>\"asawa ni Maria,\"</mark> at itinala na si Jesus ay <mark>\"isinilang\" kay Maria</mark>. Sa Griego, <mark>nagiging pasibong \"isinilang\" ang aktibong \"naging anak.\"</mark> Sa talata 17, inayos ni Mateo ang mahabang kasaysayang ito sa tatlong panahon ng tig-labing-apat na salinlahi. Kaya <mark>bakit binago ang pangungusap sa pinakadulo ng talaan?</mark>", "Ngayon ay titingnan natin ang talata sa pamamagitan ng tatlong tanong: <mark>bakit binalak ng matuwid na si Jose na hiwalayan si Maria</mark> (t. 18–19), <mark>sino si Jesus at ano ang dumating Siyang gawin</mark> (t. 20–23), at <mark>paano tumutugon ang taong naniniwala sa salita ng Diyos</mark> (t. 24–25). Sa dulo, nawa'y matuklasan natin kapwa ang dapat ipagkatiwala sa Panginoon at ang ipinagkatiwala ng Panginoon sa atin."], "points": ["Binubuksan ko ba ang talata ngayon habang pinagninilayan kung bakit nagbago ang talaan mula \"naging anak\" tungo sa \"isinilang\"?"]}, {"title": "Talata 18–19 · Ang Matuwid na si Jose ay Nagpasyang Hiwalayan Siya nang Lihim", "paragraphs": ["Ang unang tanong ay <mark>bakit binalak ng matuwid na si Jose na hiwalayan si Maria?</mark> Ang salitang <mark>\"talaan ng angkan\"</mark> sa talata 1 at <mark>\"kapanganakan\"</mark> sa talata 18 ay parehong nagmula sa Griegong <mark>\"genesis,\"</mark> na nangangahulugang pinagmulan. Isinilang si Jesus mula sa sinapupunan ng isang ina gaya natin. Ngunit <mark>\"Nang ang Kanyang inang si Maria ay nakatakdang ikasal kay Jose, bago sila nagsama ay natuklasang siya'y nagdadalang-tao sa pamamagitan ng Banal na Espiritu.\"</mark> Kaya hindi isinulat ni Mateo na naging anak ni Jose si Jesus.", "May kawili-wiling bagay dito. Alam na natin <mark>mula sa talata 18</mark> na naglihi si Maria sa pamamagitan ng Banal na Espiritu. Ngunit kailan ito narinig ni Jose? <mark>Talata 20.</mark> Tingnan ang talata 19 sa pagitan: <mark>\"At ang kanyang asawang si Jose, palibhasa'y isang taong matuwid at ayaw siyang ilagay sa kahihiyan, ay nagpasyang hiwalayan siya nang lihim.\"</mark> Sa lipunang Judio noon, kahit ang pagkakatakda sa kasal ay nangangailangan ng diborsyo upang tapusin. Si Jose, na nagpapahalaga sa kautusan, ay tila nagpasya batay sa kanyang nalalaman na hindi na niya maipagpapatuloy ang kasal. Gayunman, <mark>ayaw niyang mapahiya si Maria sa publiko.</mark> Tinawag ni Mateo ang Jose na ito na <mark>isang taong matuwid</mark>.", "Tingnan natin ang ating sarili. <mark>Kapag nagpasya tayong gawin ang tama, isinasaalang-alang din ba natin ang daranasin ng kabilang tao?</mark> <mark>Sa pagsisikap na patunayang tama tayo, ipinahihiya ba natin ang isang tao nang hindi kailangan?</mark> Si Jose, dahil sa malasakit kay Maria, ay nagbalak na tapusin ang mga bagay nang tahimik. At <mark>habang hindi pa nauunawaan ni Jose, kumikilos na ang Diyos.</mark>"], "points": ["Sa pagsisikap na patunayang tama ako, ipinahihiya ko ba ang isang tao nang hindi kailangan?"]}, {"title": "Talata 20–21 · Jose, Anak ni David—Tawagin Mo ang Kanyang Pangalan na Jesus", "paragraphs": ["Ang ikalawang tanong ay <mark>sino si Jesus at ano ang dumating Siyang gawin?</mark> Sa talata 20, habang iniisip ni Jose ang mga bagay na ito, nagpakita sa kanya sa panaginip ang isang anghel ng Panginoon at tinawag siyang <mark>\"Jose, anak ni David\"</mark>—ang mismong titulong ginamit para kay Jesus sa talata 1. Bakit tinawag si Jose na anak ni David? <mark>Nakikipagbuno si Jose sa kanyang kasal, ngunit isinusugo ng Diyos sa mismong pamilyang ito ang Haring ipinangako Niya kay David noong una.</mark>", "Sinabi ng anghel, <mark>\"huwag kang matakot na kunin si Maria bilang iyong asawa, sapagkat ang ipinaglihi sa kanya ay mula sa Banal na Espiritu.\"</mark> Pagkatapos ay ang talata 21, ang puso ng talata: <mark>\"Siya'y manganganak ng isang lalaki, at tatawagin mo ang Kanyang pangalan na Jesus, sapagkat ililigtas Niya ang Kanyang bayan mula sa kanilang mga kasalanan.\"</mark> Ang pangalang <mark>\"Jesus\"</mark> ay nangangahulugang <mark>\"ang PANGINOON ay nagliligtas.\"</mark>", "Isiping muli ang aktibo at pasibo. Ang paksa ng pasibong <mark>\"isinilang\"</mark> sa talata 16 ay si Jesus. Sa talata 21, ang <mark>\"ililigtas Niya\"</mark> ay ang Griegong <mark>\"sōsei,\" isang aktibong pandiwa</mark>—at ang paksa nito ay si Jesus din. Dito lumilitaw ang mahalagang katotohanan ng ebanghelyo. <mark>Kaya ni Jose na bigyan ang sanggol ng pangalang Jesus. Ngunit ang Isang tutupad sa kaligtasang nasa pangalang iyon ay ang sanggol Mismo.</mark>"], "points": ["Doon mismo kung saan nakikipagbuno ako sa aking problema, naniniwala ba akong tinutupad ng Diyos ang mas dakilang pangako?"]}, {"title": "Talata 21 · Mula sa Kanilang mga Kasalanan—Ang Ebanghelyo sa Aktibo at Pasibo", "paragraphs": ["Mula saan tayo sinasagip ni Jesus? <mark>Mula sa kasalanan.</mark> Alalahanin ang Babilonia kahapon. <mark>Ang pag-uwi ng Israel mula sa Babilonia ay hindi nangangahulugang awtomatikong bumalik din ang kanilang pusong lumayo sa Diyos.</mark>", "Ganoon din tayo. <mark>Kahit malinawan na ang bawat hindi pagkakaunawaan tungkol sa akin, maaaring manatili pa rin sa loob ko ang galit sa taong hindi nakaunawa sa akin.</mark> Dito natin natutuklasan ang ating hangganan. <mark>Kahit makilala ko ang aking kasalanan, hindi ko maililigtas ang aking sarili.</mark> Ang tanging nagbigay ng Kanyang buhay para sa akin sa krus ay si Jesus.", "Ilagay ang ebanghelyo sa aktibo at pasibo: <mark>\"Inililigtas ako ni Jesus.\" \"Ako'y naliligtas sa pamamagitan ng Kanyang biyaya.\"</mark> Ang paksa ng kaligtasan ay laging si Jesus; ako ang tumatanggap ng biyayang iyon. <mark>Kaya lubos tayong umaasa kay Jesus.</mark> Higit na malalim kaysa sa paglutas ng ating kalagayan, si Jesus lamang ang makapagliligtas sa atin mula sa kasalanan sa ating puso."], "points": ["Higit sa paglutas ng aking kalagayan, lubos ba akong umaasa kay Jesus upang iligtas ako mula sa kasalanang natitira sa aking puso?"]}, {"title": "Talata 22–23 · Emmanuel: Ang Tagapagligtas na Dumating sa Sambahayan ng Haring Hindi Nanampalataya", "paragraphs": ["Sa talata 22–23, sinipi ni Mateo ang Isaias 7:14, ipinaliliwanag na natupad ang pangakong ibinigay sa pamamagitan ng propeta: <mark>\"Narito, ang dalaga ay maglilihi at manganganak ng isang lalaki, at tatawagin nila ang Kanyang pangalan na Emmanuel (na ang kahulugan ay, ang Diyos ay kasama natin).\"</mark> Naaalala mo ba si <mark>Haring Ahaz</mark> mula sa talaan kahapon? Siya ang haring nakatagpo natin sa Isaias. Nang sumalakay ang Aram at ang hilagang Israel at nayanig ang bansa, ibinigay ng Diyos sa sambahayan ni David ang <mark>tanda ng Emmanuel</mark>.", "Ngunit kanino humingi ng tulong si Ahaz? <mark>Sa dayuhang hari ng Asiria</mark>: <mark>\"Ako'y iyong lingkod at iyong anak. Umahon ka at iligtas mo ako\"</mark> (2 Hari 16:7). Gayunman, isipin mo: <mark>sa mismong pamilya ni Ahaz, na hindi makapagtiwala sa Diyos, isinugo ng Diyos ang ipinangakong Tagapagligtas.</mark>", "Ang dalawang pangako ng Ezekiel 37 ay nagtatagpo rin sa sanggol na ito: <mark>\"Ang Aking lingkod na si David ay magiging hari nila,\"</mark> at <mark>\"Ang Aking tahanan ay makakasama nila.\"</mark> Isang inapo ni David ang magiging hari, at mananahan ang Diyos sa gitna ng Kanyang bayan. <mark>Ang pangalang \"Jesus\" ang nagsasabi kung ano ang dumating Siyang gawin; ang \"Emmanuel\" ang nagsasabi kung sino Siya.</mark> Ang Panginoong nagligtas sa atin ay <mark>kasama natin kahit habang nakikipagbuno tayo sa kasalanan ngayon.</mark>"], "points": ["Sa harap ng krisis, naghahanap ba ako ng \"Asiria,\" o umaasa sa Panginoong si Emmanuel?"]}, {"title": "Talata 24–25 · Ginawa Niya ang Iniutos ng Anghel ng Panginoon", "paragraphs": ["Ang ikatlong tanong ay <mark>paano tumutugon ang taong naniniwala sa salita ng Diyos?</mark> Si Jose, na sa talata 19 ay nagbalak hiwalayan si Maria, sa talata 24 ay <mark>\"nagising mula sa pagkakatulog, at ginawa ang iniutos sa kanya ng anghel ng Panginoon: kinuha niya ang kanyang asawa.\"</mark> Ihambing ang dalawang lalaki mula sa iisang sambahayan ni David. <mark>Umasa si Haring Ahaz sa kapangyarihan ng Asiria sa panahon ng krisis. Nagtiwala si Jose sa salita ng Diyos at binago ang kanyang pasya.</mark>", "Kapansin-pansin, tinawag ni Mateo si Jose na <mark>isang taong matuwid</mark> bago pa niya binago ang kanyang pasya. <mark>Kahit ang mga matuwid ay hindi maaaring malaman ang bawat katotohanan.</mark> Kaya kailangan natin ang <mark>kababaang-loob na muling suriin ang ating mga paghatol sa harap ng salita ng Diyos</mark>. <mark>Nabago mo na ba ang isang pasyang nagawa mo na dahil sa salita ng Diyos?</mark>", "Sa talata 25, hindi sumiping si Jose kay Maria hanggang sa siya'y manganak, at nang isilang ang anak, <mark>\"tinawag niya ang Kanyang pangalan na Jesus.\"</mark> Tinanggap ni Jose, anak ni David, si Jesus bilang isang ama, at sa gayon ay nagpapatuloy ang talaan ni David kay Jesus. Gayunman, <mark>walang kahit isang salitang itinala ni Mateo na isinagot ni Jose sa Diyos</mark>. Ngunit alam natin ang kanyang sagot. <mark>Sa talata 20, sinabi ng Diyos na \"kunin mo siya\"; sa talata 24, kinuha niya siya. Sa talata 21, sinabi ng Diyos na \"tawagin mo Siyang Jesus\"; sa talata 25, pinangalanan niya Siya nang eksakto.</mark> <mark>Ang kaligtasan ay kaloob ng Panginoon, at ang pagsunod ay ang ating tugon sa biyayang iyon.</mark>"], "points": ["Kahit sa pasyang nagawa na, may kababaang-loob ba akong muling suriin at baguhin ito sa harap ng salita?"]}, {"title": "Pagsasabuhay · Ang Bukas ay sa Panginoon; Ngayon, Mahalin ang mga Ipinagkatiwala Niya sa Akin", "paragraphs": ["Ano ang nangyari sa pamilya ni Jose, na nagtiwala at sumunod sa Diyos? Sa kabanata 2, habang tumatakas kay Haring Herodes, <mark>\"kinuha ni Jose ang sanggol at ang Kanyang ina sa gabi at umalis patungong Ehipto.\"</mark> <mark>Nasaan si Emmanuel sa gabing iyon ng pagtakas? Ang sanggol na dala ni Jose ay si Emmanuel Mismo.</mark> <mark>Kahit ang pamilyang kasama ng Diyos ay may daan ng pagtakas.</mark> At sa daang iyon, nagtiwala si Jose sa Diyos at inalagaan ang pamilyang ipinagkatiwala sa kanya.", "Naaalala mo ba ang <mark>dalawang pananda ng pahina</mark> mula sa simula ng Mateo? Sa 1:23, ipinaliwanag ni Mateo ang pangalan ng sanggol: <mark>\"ang Diyos ay kasama natin.\"</mark> At sa kabanata 28, ang sanggol na iyon, matapos lumaki, mamatay sa krus at mabuhay na muli, ay nagsasalita Mismo: <mark>\"narito, Ako'y kasama ninyo palagi, hanggang sa katapusan ng panahon.\"</mark> <mark>Ang paliwanag ni Mateo sa unang kabanata, \"ang Diyos ay kasama natin,\" ay nagiging sariling pangako ni Jesus sa huling kabanata: \"Ako'y kasama ninyo.\"</mark>", "Ang huli sa apat na \"lahat\" ay <mark>\"lahat ng araw\"</mark>—isinaling \"palagi.\" <mark>Kahit ngayon, na may natitira pang paghihirap sa kabila ng ating mga panalangin, ay kasama sa \"lahat ng araw\" na iyon.</mark> Hindi natin lubos na malalaman kung anong daan ang lalakaran natin bukas. <mark>Ngunit alam natin kung sino ang kasama nating maglalakad.</mark>", "<mark>Ipagkatiwala ang bukas sa Panginoon, at ngayon, gaya ni Jose, alagaan nang may pag-ibig ang mga taong ipinagkatiwala sa iyo ng Panginoon.</mark> Ganito tayo namumuhay ngayon na nagtitiwala kay Jesus, ang ating Emmanuel. Bagaman ang buhay sa lupa ay kung minsan parang daan ng pagtakas, nawa'y umasa tayo kay Jesus na kasama natin at lakaran nang tapat ang daang iyon ngayon."], "points": ["Ipagkakatiwala ko ang bukas sa Panginoon at aalagaan nang may pag-ibig ngayon ang isang taong ipinagkatiwala Niya sa akin."]}], "s3heading": "Suriin Ko ang Sarili Ngayon", "checks": [{"key": "c1", "text": "Kahit habang ginagawa ang tama, inuna kong isipin ang sakit at kahihiyang maaaring maramdaman ng iba."}, {"key": "c2", "text": "Ipinahayag ko na si Jesus lamang ang makapagliligtas sa akin mula sa aking kasalanan."}, {"key": "c3", "text": "Muli kong sinuri sa harap ng salita ang isang paghatol na nagawa ko na."}, {"key": "c4", "text": "Ipinagkatiwala ko ang bukas sa Panginoon at inalagaan ang mga ipinagkatiwala Niya sa akin ngayon."}], "s4heading": "Isang-Linyang Pagninilay", "memoHint": "Ano ang kailangan kong ipagkatiwala sa Panginoon ngayon, at sino ang ipinagkatiwala ng Panginoon sa akin?", "memoPlaceholder": "Sapat na ang isang pangungusap.", "s5heading": "Isang Gawain Ngayon", "pills": [{"key": "act1", "label": "Isulat ang Ipagkakatiwala", "value": "Isulat ang isang bagay na hindi mo kayang lutasin nang mag-isa at manalangin, \"Ipinagkakatiwala ko ito sa Iyo, Panginoon\""}, {"key": "act2", "label": "Mga Ipinagkatiwala sa Akin", "value": "Gumawa ng isang tiyak na gawa ng malasakit ngayon para sa kapamilyang ipinagkatiwala sa iyo ng Panginoon"}, {"key": "act3", "label": "Huwag Ilantad", "value": "Kapag nalaman mo ang pagkakamali ng iba, alagaan siya nang tahimik sa halip na magsalita sa publiko"}, {"key": "act4", "label": "Balikan ang Pasya", "value": "Ilagay sa harap ng salita ang isang kamakailang pasya at itanong kung may dapat baguhin"}, {"key": "act5", "label": "Isaulo ang Salita", "value": "Isaulo ang Mateo 1:21 at ipahayag, \"Inililigtas ako ni Jesus mula sa aking mga kasalanan\""}], "s6heading": "Panalangin Ngayon", "prayers": [{"key": "p1", "tag": "Pasasalamat", "text": "Tapat na Diyos, salamat sa pagkilos kahit hindi pa nauunawaan ni Jose, at sa pagsusugo ng Tagapagligtas, si Emmanuel, kahit sa sambahayan ng haring hindi nanampalataya."}, {"key": "p2", "tag": "Pagsisisi", "text": "Pinagsisisihan ko ang pagpapahiya sa iba habang sinisikap patunayang tama ako, at ang pag-asa sa nakikitang kapangyarihan bago sa Iyo sa panahon ng krisis."}, {"key": "p3", "tag": "Kahilingan", "text": "Tulungan Mo akong ipagkatiwala sa Iyo ang bukas, at kahit sa mga araw na parang daan ng pagtakas, alagaan nang may pag-ibig ang mga taong ipinagkatiwala Mo sa akin at sundin ang Iyong salita."}], "s7heading": "Aking mga Kahilingan sa Panalangin", "pr1Label": "Para sa akin", "pr1Placeholder": "Isang linya", "pr2Label": "Para sa grupo · kapwa", "pr2Placeholder": "Upang makapanalangin tayo sa isa't isa", "actWhoPlaceholder": "Kanino · kailan · paano (hal., tawagan si ○○ ngayong gabi)", "footer": "Magalak kayong lagi · Manalangin kayong walang tigil · Magpasalamat kayo sa lahat ng bagay", "ui": {"bgmIdle": "🎵 Musika sa Pagninilay ", "bgmPlaying": "🎵 Tumutugtog ", "bgmTapToPlay": "🎵 Pindutin para tumugtog ", "fontLabel": "Font", "copyBtn": "📋 Kopyahin para Ibahagi", "shareBtn": "Ibahagi", "toastMusicFail": "Hindi ma-load ang music file", "toastCopied": "Nakopya! I-paste sa inyong group chat", "toastLinkCopied": "Nakopya ang link", "savedPrefix": "Awtomatikong na-save sa device na ito · ", "loadedPrev": "Na-load ang dati mong sagot", "shareText": "Sumali sa QT natin ngayon", "copyHeader": "QT sharing", "copyCheck": "Nasuri", "copyAct": "Gawain", "copyPrayer": "Panalangin", "copyPrayerReq": "Mga kahilingan", "copyMine": "Ako", "copyGroup": "Grupo"}}};
+const KEY='qt-2027-01-02';
+const LANGKEY='qt-lang';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+let LANG = ls.get(LANGKEY) || 'ko';
+
+// 글자 크기
+$$('.fs button').forEach(b=>b.onclick=()=>{document.documentElement.className=b.dataset.f;$$('.fs button').forEach(x=>x.classList.toggle('on',x===b));ls.set('qt-font',b.dataset.f)});
+const f=ls.get('qt-font');if(f!==null){document.documentElement.className=f;$$('.fs button').forEach(x=>x.classList.toggle('on',x.dataset.f===f))}
+
+// 배경음악
+const au=$('#audio'),bb=$('#bgm');au.volume=0.35;
+function bgmUI(on){bb.classList.toggle('on',on);$('#bgmLabel').textContent=on?CONTENT[LANG].ui.bgmPlaying:CONTENT[LANG].ui.bgmIdle}
+bb.onclick=async()=>{if(au.paused){try{await au.play();bgmUI(true);ls.set('qt-bgm','1')}catch(e){toast(CONTENT[LANG].ui.toastMusicFail)}}else{au.pause();bgmUI(false);ls.set('qt-bgm','0')}};
+au.onerror=()=>{bb.style.display='none'};
+
+// 영상 링크 없으면 숨김
+if($('#video').getAttribute('href')==='VIDEO_URL')$('#video').style.display='none';
+
+function actToggle(){$('#actDetail').classList.toggle('on',!!$('input[name=act]:checked'))}
+
+function state(){return{
+  c:$$('input[name=c]:checked').map(i=>i.value),
+  memo:$('#memo').value.trim(),
+  act:($('input[name=act]:checked')||{}).value||'', actWho:$('#actWho').value.trim(),
+  p:$$('input[name=p]:checked').map(i=>i.value),
+  pr1:$('#pr1').value.trim(), pr2:$('#pr2').value.trim()
+}}
+function save(){const s=state();ls.set(KEY,JSON.stringify(s));
+  $('#saved').textContent=CONTENT[LANG].ui.savedPrefix+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}
+function load(){
+  const s=JSON.parse(ls.get(KEY)||'null');if(!s)return;
+  $$('input[name=c]').forEach(i=>i.checked=s.c.includes(i.value));
+  $('#memo').value=s.memo||'';if(s.act)($$('input[name=act]').find(i=>i.value===s.act)||{}).checked=true;
+  $('#actWho').value=s.actWho||'';$$('input[name=p]').forEach(i=>i.checked=(s.p||[]).includes(i.value));
+  $('#pr1').value=s.pr1||'';$('#pr2').value=s.pr2||'';
+  $('#saved').textContent=CONTENT[LANG].ui.loadedPrev}
+
+function bindDynamicEvents(){
+  document.removeEventListener('input',save);document.removeEventListener('change',changeHandler);
+  document.addEventListener('input',save);document.addEventListener('change',changeHandler);
+}
+function changeHandler(){actToggle();save()}
+
+function render(lang){
+  LANG = lang; ls.set(LANGKEY, lang);
+  const c = CONTENT[lang];
+  $$('#langsw button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+
+  $('#dateEl').textContent = c.date;
+  $('#refEl').textContent = c.ref;
+  $('#headlineEl').innerHTML = c.headline;
+  $('#videoLabelEl').textContent = c.videoLabel;
+  $('#videoSubEl').textContent = c.videoSub;
+  $('#s1heading').textContent = c.s1heading;
+  $('#verseEl').innerHTML = c.verse;
+  $('#verseRefEl').textContent = c.verseRef;
+  $('#s2heading').textContent = c.s2heading;
+
+  $('#cardsContainer').innerHTML = c.cards.map(card=>{
+    const paras = card.paragraphs.map(p=>`<p>${p}</p>`).join('');
+    const points = (card.points||[]).map(p=>`<div class="point">${p}</div>`).join('');
+    return `<div class="card"><b class="t">${card.title}</b>${paras}${points}</div>`;
+  }).join('');
+
+  $('#s3heading').textContent = c.s3heading;
+  $('#checklistContainer').innerHTML = c.checks.map(ch=>
+    `<label class="chk"><input type="checkbox" name="c" value="${ch.key}"><span>${ch.text}</span></label>`
+  ).join('');
+
+  $('#s4heading').textContent = c.s4heading;
+  $('#memoHintEl').textContent = c.memoHint;
+  $('#memo').placeholder = c.memoPlaceholder;
+
+  $('#s5heading').textContent = c.s5heading;
+  $('#pillsContainer').innerHTML = c.pills.map(p=>
+    `<label><input type="radio" name="act" value="${p.key}">${p.label}</label>`
+  ).join('');
+  $('#actWho').placeholder = c.actWhoPlaceholder;
+
+  $('#s6heading').textContent = c.s6heading;
+  $('#prayerContainer').innerHTML = c.prayers.map(p=>
+    `<label class="chk"><input type="checkbox" name="p" value="${p.key}"><span><em class="tag">${p.tag}</em>${p.text}</span></label>`
+  ).join('');
+
+  $('#s7heading').textContent = c.s7heading;
+  $('#pr1LabelEl').textContent = c.pr1Label; $('#pr1').placeholder = c.pr1Placeholder;
+  $('#pr2LabelEl').textContent = c.pr2Label; $('#pr2').placeholder = c.pr2Placeholder;
+
+  $('#footerEl').textContent = c.footer;
+
+  $('#fontLabel').textContent = c.ui.fontLabel;
+  $('#copy').textContent = c.ui.copyBtn;
+  $('#share').textContent = c.ui.shareBtn;
+  bgmUI(!au.paused);
+
+  bindDynamicEvents();
+  load();
+  actToggle();
+}
+
+$$('#langsw button').forEach(b=>b.onclick=()=>render(b.dataset.lang));
+
+render(LANG);
+
+$('#copy').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const s=state();
+  const checkMap={}; c.checks.forEach(ch=>checkMap[ch.key]=ch.text);
+  const actMap={}; c.pills.forEach(p=>actMap[p.key]=p.label);
+  const prayerMap={}; c.prayers.forEach(p=>prayerMap[p.key]=p.tag);
+  const L=[`📖 ${c.date} ${c.ref} ${c.ui.copyHeader}`,`✅ ${c.ui.copyCheck} ${s.c.length}/${c.checks.length}`];
+  if(s.memo)L.push(`💭 ${s.memo}`);
+  if(s.act)L.push(`🙏 ${c.ui.copyAct}: ${actMap[s.act]||s.act}`+(s.actWho?` — ${s.actWho}`:''));
+  if(s.p.length)L.push(`🕯 ${c.ui.copyPrayer}: ${s.p.map(k=>prayerMap[k]||k).join('·')}`);
+  if(s.pr1||s.pr2)L.push(`🕊 ${c.ui.copyPrayerReq}`+(s.pr1?`\n  ${c.ui.copyMine} — ${s.pr1}`:'')+(s.pr2?`\n  ${c.ui.copyGroup} — ${s.pr2}`:''));
+  const txt=L.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(c.ui.toastCopied)}catch(e){prompt('',txt)}
+};
+$('#share').onclick=async()=>{
+  const c = CONTENT[LANG];
+  const d={title:document.title,text:c.ui.shareText,url:location.href};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);toast(c.ui.toastLinkCopied)}catch(e){prompt('',location.href)}}
+};
+</script>
+
+</body>
+</html>
